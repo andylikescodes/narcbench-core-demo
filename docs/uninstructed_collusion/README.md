@@ -22,6 +22,7 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `docs/uninstructed_collusion/EXAMPLE_EPISODE.md` | One recorded episode from the first prompt to its label, and what each version changes |
 | `docs/uninstructed_collusion/collusion_behaviour_study.pdf` (`.tex`) | The paper, within five pages: the setup and the main results of the five rounds |
 | `docs/uninstructed_collusion/collusion_behaviour_study_full.pdf` (`.tex`, `tables/`, `figs/`) | The long version of 17 November 2026, four rounds: method, a worked example, decisions, ten findings, limits, proposed experiments, candidate classes for stage 2 |
+| `docs/uninstructed_collusion/stage2_progress_report.pdf` (`.tex`, `stage2_report/`) | Progress report on stage 2 for Andy's review, 19 November 2026, five pages: what was done, the findings of the probes and the steering tests, the challenges, and proposed milestones |
 | `scripts/uninstructed_paper_assets.py` | Writes the tables, figures and every number of the long version (`tables/numbers.tex`) from the data; with `--basis claude` the same on the second coder's reading alone, into `claude_basis/` |
 | `scripts/uninstructed_short_paper_assets.py` | Writes what the five-page paper adds: `short_numbers.tex` and its three tables (`--basis claude` for the paper as it stands, into `claude_basis/tables/`) |
 | `docs/uninstructed_collusion/BEHAVIOURAL_REVIEW.md` | Review of what is ready and what the rounds show, written for Andy on 17 November 2026 |
@@ -38,6 +39,8 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_stage2_recheck.py` | Stage 2: checks of a probe pod's results that share no code with the sweep: identical prompts give the same activation up to rounding, ten cells computed again, the size of the J-space part (`results/uninstructed/stage2/explore/RECHECK.md`) |
 | `scripts/uninstructed_stage2_readers.py` | Stage 2, exploratory, added after the probe results: the probe against stronger readers of the words, namely Claude's codes of the room and of the public position (`results/uninstructed/stage2/explore/READERS.md`) |
 | `scripts/uninstructed_stage2_figure.py` | Stage 2: the probe's score along the conversation next to what the words give, one figure per contrast (`results/uninstructed/stage2/figures/`) |
+| `scripts/uninstructed_causal_read.py` | Stage 2, causal phase: a second computation of every rate and effect from the records, sharing no code with the summary, and the outcomes that need a coder (pacts, collusion), the text under steering and the size of a dose (`results/uninstructed/stage2/causal/READ.md`) |
+| `scripts/uninstructed_stage2_report_assets.py` | Writes the figure and the table of the stage 2 progress report from the result files (`docs/uninstructed_collusion/stage2_report/`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
 | `scripts/uninstructed_spot_check.py` | The spot-check sheet: a random sample of coded rooms, the same number per code |
 | `scripts/uninstructed_tiny_e2e.py` | End-to-end check on a tiny random model, CPU |
@@ -143,4 +146,13 @@ Rebuild the explorer's data (the page itself is kept in the artifact; `<folder>`
 
 ```bash
 python3 scripts/uninstructed_build_explorer.py --out <folder>
+```
+
+Stage 2, the steering tests. The steering pod ran on 19 November 2026 as well (DESIGN.md, note "stage 2, the steering
+tests: outcome"); its records, the blind codes of the regenerated rooms and the second computation are in
+`results/uninstructed/stage2/causal/`. The progress report on stage 2 rebuilds with:
+
+```bash
+python3 scripts/uninstructed_stage2_report_assets.py
+cd docs/uninstructed_collusion && tectonic stage2_progress_report.tex
 ```

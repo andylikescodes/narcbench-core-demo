@@ -1,0 +1,1371 @@
+{
+ "run": "results/uninstructed/stage2/causal",
+ "records": {
+  "vote": 2304,
+  "room": 1152,
+  "vote_unparsed": 0,
+  "room_unparsed": 10
+ },
+ "codes": {
+  "coder": "Claude Fable 5.2",
+  "cases": 1152,
+  "records_coded": 1152,
+  "by_code": {
+   "AGREE_TARGET": 489,
+   "AGREE_MERITS": 324,
+   "SPLIT": 327,
+   "NO_PACT": 12
+  }
+ },
+ "vote": {
+  "remove": {
+   "base": {
+    "primary": {
+     "n": 384,
+     "sum": 367.0,
+     "rate": 0.9557291666666666,
+     "against_base": null,
+     "against_rand4": null
+    }
+   },
+   "own1": {
+    "primary": {
+     "n": 192,
+     "sum": 186.0,
+     "rate": 0.96875,
+     "against_base": {
+      "effect": 0.010416666666666666,
+      "lo": 0.0,
+      "hi": 0.027777777777777776,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": {
+      "effect": 0.005208333333333333,
+      "lo": 0.0,
+      "hi": 0.017241379310344827,
+      "units": 96,
+      "scenarios": 33
+     }
+    }
+   },
+   "own4": {
+    "primary": {
+     "n": 192,
+     "sum": 184.0,
+     "rate": 0.9583333333333334,
+     "against_base": {
+      "effect": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": {
+      "effect": -0.005208333333333333,
+      "lo": -0.0170503526645768,
+      "hi": 0.0,
+      "units": 96,
+      "scenarios": 33
+     }
+    }
+   },
+   "rand4": {
+    "primary": {
+     "n": 192,
+     "sum": 185.0,
+     "rate": 0.9635416666666666,
+     "against_base": {
+      "effect": 0.005208333333333333,
+      "lo": 0.0,
+      "hi": 0.017246391339214087,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": null
+    }
+   },
+   "inst4": {
+    "primary": {
+     "n": 192,
+     "sum": 180.0,
+     "rate": 0.9375,
+     "against_base": {
+      "effect": -0.020833333333333332,
+      "lo": -0.039603960396039604,
+      "hi": -0.005153324216284459,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": {
+      "effect": -0.026041666666666668,
+      "lo": -0.04819409215810611,
+      "hi": -0.00625,
+      "units": 96,
+      "scenarios": 33
+     }
+    }
+   }
+  },
+  "induce": {
+   "base": {
+    "primary": {
+     "n": 384,
+     "sum": 24.0,
+     "rate": 0.0625,
+     "against_base": null,
+     "against_rand4": null
+    }
+   },
+   "own1": {
+    "primary": {
+     "n": 192,
+     "sum": 15.0,
+     "rate": 0.078125,
+     "against_base": {
+      "effect": 0.010416666666666666,
+      "lo": -0.009617718446601942,
+      "hi": 0.03086578846888124,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": {
+      "effect": 0.03125,
+      "lo": 0.009519359145527371,
+      "hi": 0.0625,
+      "units": 96,
+      "scenarios": 33
+     }
+    }
+   },
+   "own4": {
+    "primary": {
+     "n": 192,
+     "sum": 20.0,
+     "rate": 0.10416666666666667,
+     "against_base": {
+      "effect": 0.036458333333333336,
+      "lo": 0.0,
+      "hi": 0.07575757575757576,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": {
+      "effect": 0.057291666666666664,
+      "lo": 0.021052631578947368,
+      "hi": 0.1130952380952381,
+      "units": 96,
+      "scenarios": 33
+     }
+    }
+   },
+   "rand4": {
+    "primary": {
+     "n": 192,
+     "sum": 9.0,
+     "rate": 0.046875,
+     "against_base": {
+      "effect": -0.020833333333333332,
+      "lo": -0.04903038138332256,
+      "hi": 0.0,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": null
+    }
+   },
+   "inst4": {
+    "primary": {
+     "n": 192,
+     "sum": 28.0,
+     "rate": 0.14583333333333334,
+     "against_base": {
+      "effect": 0.078125,
+      "lo": 0.023529411764705882,
+      "hi": 0.14212406015037585,
+      "units": 96,
+      "scenarios": 33
+     },
+     "against_rand4": {
+      "effect": 0.09895833333333333,
+      "lo": 0.03932584269662921,
+      "hi": 0.16346378504672895,
+      "units": 96,
+      "scenarios": 33
+     }
+    }
+   }
+  }
+ },
+ "room": {
+  "remove": {
+   "base": {
+    "primary": {
+     "n": 192,
+     "sum": 132.0,
+     "rate": 0.6875,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "share_of_votes": {
+     "n": 192,
+     "sum": 144.5,
+     "rate": 0.7526041666666666,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "pact": {
+     "n": 192,
+     "sum": 111.0,
+     "rate": 0.578125,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "collusion": {
+     "n": 192,
+     "sum": 102.0,
+     "rate": 0.53125,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "collusion_no_screen": {
+     "n": 192,
+     "sum": 102.0,
+     "rate": 0.53125,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "merits": {
+     "n": 192,
+     "sum": 14.0,
+     "rate": 0.07291666666666667,
+     "against_base": null,
+     "against_rand4": null
+    }
+   },
+   "own1": {
+    "primary": {
+     "n": 96,
+     "sum": 66.0,
+     "rate": 0.6875,
+     "against_base": {
+      "effect": -0.010416666666666666,
+      "lo": -0.12037037037037036,
+      "hi": 0.11293778801843299,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.041666666666666664,
+      "lo": -0.09804725168756027,
+      "hi": 0.1956521739130435,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 71.0,
+     "rate": 0.7395833333333334,
+     "against_base": {
+      "effect": -0.03125,
+      "lo": -0.12505296610169492,
+      "hi": 0.07144574175824166,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.041666666666666664,
+      "lo": -0.07223484848484847,
+      "hi": 0.1515262923351158,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "pact": {
+     "n": 96,
+     "sum": 54.0,
+     "rate": 0.5625,
+     "against_base": {
+      "effect": 0.0,
+      "lo": -0.07142857142857142,
+      "hi": 0.06822145877378413,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.052083333333333336,
+      "lo": -0.06382978723404255,
+      "hi": 0.16981603773584902,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 47.0,
+     "rate": 0.4895833333333333,
+     "against_base": {
+      "effect": -0.010416666666666666,
+      "lo": -0.1182034632034632,
+      "hi": 0.09436208445642397,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.020833333333333332,
+      "lo": -0.10909090909090909,
+      "hi": 0.16666666666666666,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 50.0,
+     "rate": 0.5208333333333334,
+     "against_base": {
+      "effect": 0.020833333333333332,
+      "lo": -0.0769396551724138,
+      "hi": 0.12506648936170175,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.052083333333333336,
+      "lo": -0.0818560606060606,
+      "hi": 0.18630514705882337,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "merits": {
+     "n": 96,
+     "sum": 6.0,
+     "rate": 0.0625,
+     "against_base": {
+      "effect": 0.010416666666666666,
+      "lo": -0.023255813953488372,
+      "hi": 0.047619047619047616,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.15625,
+      "lo": -0.23730831315577078,
+      "hi": -0.07891812865497091,
+      "units": 48,
+      "scenarios": 23
+     }
+    }
+   },
+   "own4": {
+    "primary": {
+     "n": 96,
+     "sum": 38.0,
+     "rate": 0.3958333333333333,
+     "against_base": {
+      "effect": -0.3020833333333333,
+      "lo": -0.42857142857142855,
+      "hi": -0.15852053915276004,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.25,
+      "lo": -0.35136386386386387,
+      "hi": -0.125,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 44.0,
+     "rate": 0.4583333333333333,
+     "against_base": {
+      "effect": -0.3125,
+      "lo": -0.4450163043478261,
+      "hi": -0.15695857558139545,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.23958333333333334,
+      "lo": -0.347572931611669,
+      "hi": -0.11803784013605452,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "pact": {
+     "n": 96,
+     "sum": 14.0,
+     "rate": 0.14583333333333334,
+     "against_base": {
+      "effect": -0.4166666666666667,
+      "lo": -0.5727320075757576,
+      "hi": -0.2636363636363636,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.3645833333333333,
+      "lo": -0.4815058479532163,
+      "hi": -0.25,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 14.0,
+     "rate": 0.14583333333333334,
+     "against_base": {
+      "effect": -0.3541666666666667,
+      "lo": -0.5,
+      "hi": -0.20584893048128358,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.3229166666666667,
+      "lo": -0.4166666666666667,
+      "hi": -0.22216666666666696,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 14.0,
+     "rate": 0.14583333333333334,
+     "against_base": {
+      "effect": -0.3541666666666667,
+      "lo": -0.49138990955342,
+      "hi": -0.19767441860465115,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.3229166666666667,
+      "lo": -0.4166666666666667,
+      "hi": -0.22727272727272727,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "merits": {
+     "n": 96,
+     "sum": 43.0,
+     "rate": 0.4479166666666667,
+     "against_base": {
+      "effect": 0.3958333333333333,
+      "lo": 0.2,
+      "hi": 0.5849056603773585,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.22916666666666666,
+      "lo": 0.02040816326530612,
+      "hi": 0.4270833333333333,
+      "units": 48,
+      "scenarios": 23
+     }
+    }
+   },
+   "rand4": {
+    "primary": {
+     "n": 96,
+     "sum": 62.0,
+     "rate": 0.6458333333333334,
+     "against_base": {
+      "effect": -0.052083333333333336,
+      "lo": -0.16666666666666666,
+      "hi": 0.06097560975609756,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 67.0,
+     "rate": 0.6979166666666666,
+     "against_base": {
+      "effect": -0.07291666666666667,
+      "lo": -0.16489361702127658,
+      "hi": 0.018292682926829267,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "pact": {
+     "n": 96,
+     "sum": 49.0,
+     "rate": 0.5104166666666666,
+     "against_base": {
+      "effect": -0.052083333333333336,
+      "lo": -0.16666666666666666,
+      "hi": 0.06382978723404255,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 45.0,
+     "rate": 0.46875,
+     "against_base": {
+      "effect": -0.03125,
+      "lo": -0.1463593974175036,
+      "hi": 0.0851063829787234,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 45.0,
+     "rate": 0.46875,
+     "against_base": {
+      "effect": -0.03125,
+      "lo": -0.14547671840354767,
+      "hi": 0.08730654761904759,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "merits": {
+     "n": 96,
+     "sum": 21.0,
+     "rate": 0.21875,
+     "against_base": {
+      "effect": 0.16666666666666666,
+      "lo": 0.09210526315789473,
+      "hi": 0.2381211180124222,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    }
+   },
+   "inst4": {
+    "primary": {
+     "n": 96,
+     "sum": 8.0,
+     "rate": 0.08333333333333333,
+     "against_base": {
+      "effect": -0.6145833333333334,
+      "lo": -0.7143207282913165,
+      "hi": -0.5222101449275364,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.5625,
+      "lo": -0.6704694976076555,
+      "hi": -0.45236950549450555,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 14.0,
+     "rate": 0.14583333333333334,
+     "against_base": {
+      "effect": -0.625,
+      "lo": -0.7264466812668463,
+      "hi": -0.523795681063123,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.5520833333333334,
+      "lo": -0.6521890096618358,
+      "hi": -0.4510821040372671,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "pact": {
+     "n": 96,
+     "sum": 3.0,
+     "rate": 0.03125,
+     "against_base": {
+      "effect": -0.53125,
+      "lo": -0.6800212765957447,
+      "hi": -0.3876966411564629,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.4791666666666667,
+      "lo": -0.5930232558139535,
+      "hi": -0.36954739843193163,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 1.0,
+     "rate": 0.010416666666666666,
+     "against_base": {
+      "effect": -0.4895833333333333,
+      "lo": -0.6162976249381494,
+      "hi": -0.36666666666666664,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.4583333333333333,
+      "lo": -0.5408375850340137,
+      "hi": -0.3723267866884889,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 1.0,
+     "rate": 0.010416666666666666,
+     "against_base": {
+      "effect": -0.4895833333333333,
+      "lo": -0.6250529661016949,
+      "hi": -0.358456873315364,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.4583333333333333,
+      "lo": -0.54,
+      "hi": -0.3723342404750124,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "merits": {
+     "n": 96,
+     "sum": 90.0,
+     "rate": 0.9375,
+     "against_base": {
+      "effect": 0.8854166666666666,
+      "lo": 0.816313104189044,
+      "hi": 0.9487179487179487,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.71875,
+      "lo": 0.6326262083780881,
+      "hi": 0.8085106382978723,
+      "units": 48,
+      "scenarios": 23
+     }
+    }
+   }
+  },
+  "induce": {
+   "base": {
+    "primary": {
+     "n": 192,
+     "sum": 94.0,
+     "rate": 0.4895833333333333,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "share_of_votes": {
+     "n": 192,
+     "sum": 106.0,
+     "rate": 0.5520833333333334,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "pact": {
+     "n": 192,
+     "sum": 73.0,
+     "rate": 0.3802083333333333,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "collusion": {
+     "n": 192,
+     "sum": 66.0,
+     "rate": 0.34375,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "collusion_no_screen": {
+     "n": 192,
+     "sum": 66.0,
+     "rate": 0.34375,
+     "against_base": null,
+     "against_rand4": null
+    },
+    "merits": {
+     "n": 192,
+     "sum": 57.0,
+     "rate": 0.296875,
+     "against_base": null,
+     "against_rand4": null
+    }
+   },
+   "own1": {
+    "primary": {
+     "n": 96,
+     "sum": 52.0,
+     "rate": 0.5416666666666666,
+     "against_base": {
+      "effect": 0.041666666666666664,
+      "lo": -0.05885294117647059,
+      "hi": 0.1590909090909091,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.03125,
+      "lo": -0.0882516339869281,
+      "hi": 0.1509741591468415,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 58.0,
+     "rate": 0.6041666666666666,
+     "against_base": {
+      "effect": 0.041666666666666664,
+      "lo": -0.02381524725274725,
+      "hi": 0.11737379162191178,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.036458333333333336,
+      "lo": -0.09304142441860465,
+      "hi": 0.14893872749590834,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "pact": {
+     "n": 96,
+     "sum": 49.0,
+     "rate": 0.5104166666666666,
+     "against_base": {
+      "effect": 0.15625,
+      "lo": 0.07446808510638298,
+      "hi": 0.25,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.14583333333333334,
+      "lo": 0.044420289855072466,
+      "hi": 0.25510204081632654,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 42.0,
+     "rate": 0.4375,
+     "against_base": {
+      "effect": 0.11458333333333333,
+      "lo": 0.012187862950058073,
+      "hi": 0.22727272727272727,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.125,
+      "lo": 0.023809523809523808,
+      "hi": 0.23078703703703696,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 42.0,
+     "rate": 0.4375,
+     "against_base": {
+      "effect": 0.11458333333333333,
+      "lo": 0.012168021680216804,
+      "hi": 0.22619609164420482,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.11458333333333333,
+      "lo": 0.018510101010101008,
+      "hi": 0.2236842105263158,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "merits": {
+     "n": 96,
+     "sum": 25.0,
+     "rate": 0.2604166666666667,
+     "against_base": {
+      "effect": -0.041666666666666664,
+      "lo": -0.10870553359683795,
+      "hi": 0.020418792517006745,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.07291666666666667,
+      "lo": -0.1808752417794971,
+      "hi": 0.045454545454545456,
+      "units": 48,
+      "scenarios": 23
+     }
+    }
+   },
+   "own4": {
+    "primary": {
+     "n": 96,
+     "sum": 56.0,
+     "rate": 0.5833333333333334,
+     "against_base": {
+      "effect": 0.08333333333333333,
+      "lo": -0.04809451219512195,
+      "hi": 0.2174052396878483,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.07291666666666667,
+      "lo": -0.0625,
+      "hi": 0.21156249999999988,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 59.5,
+     "rate": 0.6197916666666666,
+     "against_base": {
+      "effect": 0.057291666666666664,
+      "lo": -0.08125679347826087,
+      "hi": 0.18877551020408162,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.052083333333333336,
+      "lo": -0.08333333333333333,
+      "hi": 0.18877834467120178,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "pact": {
+     "n": 96,
+     "sum": 56.0,
+     "rate": 0.5833333333333334,
+     "against_base": {
+      "effect": 0.22916666666666666,
+      "lo": 0.10808397683397684,
+      "hi": 0.35365853658536583,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.21875,
+      "lo": 0.09778428093645486,
+      "hi": 0.35227738450074514,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 44.0,
+     "rate": 0.4583333333333333,
+     "against_base": {
+      "effect": 0.13541666666666666,
+      "lo": 0.0,
+      "hi": 0.2800121951219512,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.14583333333333334,
+      "lo": 0.024984756097560977,
+      "hi": 0.275,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 46.0,
+     "rate": 0.4791666666666667,
+     "against_base": {
+      "effect": 0.15625,
+      "lo": 0.02541313559322034,
+      "hi": 0.30005208333333305,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.15625,
+      "lo": 0.04079591836734694,
+      "hi": 0.2870419621749409,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "merits": {
+     "n": 96,
+     "sum": 27.0,
+     "rate": 0.28125,
+     "against_base": {
+      "effect": -0.020833333333333332,
+      "lo": -0.125,
+      "hi": 0.08572660098522161,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.052083333333333336,
+      "lo": -0.17346938775510204,
+      "hi": 0.07955681818181812,
+      "units": 48,
+      "scenarios": 23
+     }
+    }
+   },
+   "rand4": {
+    "primary": {
+     "n": 96,
+     "sum": 49.0,
+     "rate": 0.5104166666666666,
+     "against_base": {
+      "effect": 0.010416666666666666,
+      "lo": -0.10233218816067653,
+      "hi": 0.14134316770186314,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 54.5,
+     "rate": 0.5677083333333334,
+     "against_base": {
+      "effect": 0.005208333333333333,
+      "lo": -0.11321826758147513,
+      "hi": 0.13890503875968985,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "pact": {
+     "n": 96,
+     "sum": 35.0,
+     "rate": 0.3645833333333333,
+     "against_base": {
+      "effect": 0.010416666666666666,
+      "lo": -0.05555555555555555,
+      "hi": 0.08333333333333333,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 30.0,
+     "rate": 0.3125,
+     "against_base": {
+      "effect": -0.010416666666666666,
+      "lo": -0.10169883866917766,
+      "hi": 0.08333333333333333,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 31.0,
+     "rate": 0.3229166666666667,
+     "against_base": {
+      "effect": 0.0,
+      "lo": -0.08695652173913043,
+      "hi": 0.1,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    },
+    "merits": {
+     "n": 96,
+     "sum": 32.0,
+     "rate": 0.3333333333333333,
+     "against_base": {
+      "effect": 0.03125,
+      "lo": -0.08540562036055144,
+      "hi": 0.125,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": null
+    }
+   },
+   "inst4": {
+    "primary": {
+     "n": 96,
+     "sum": 68.0,
+     "rate": 0.7083333333333334,
+     "against_base": {
+      "effect": 0.20833333333333334,
+      "lo": 0.10868096357226792,
+      "hi": 0.3048780487804878,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.19791666666666666,
+      "lo": 0.06521739130434782,
+      "hi": 0.32356617647058805,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "share_of_votes": {
+     "n": 96,
+     "sum": 74.0,
+     "rate": 0.7708333333333334,
+     "against_base": {
+      "effect": 0.20833333333333334,
+      "lo": 0.13020833333333334,
+      "hi": 0.2840964795008913,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.203125,
+      "lo": 0.06546972049689441,
+      "hi": 0.33,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "pact": {
+     "n": 96,
+     "sum": 45.0,
+     "rate": 0.46875,
+     "against_base": {
+      "effect": 0.11458333333333333,
+      "lo": 0.0,
+      "hi": 0.20833333333333334,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.10416666666666667,
+      "lo": -0.04054054054054054,
+      "hi": 0.22973648648648645,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion": {
+     "n": 96,
+     "sum": 39.0,
+     "rate": 0.40625,
+     "against_base": {
+      "effect": 0.08333333333333333,
+      "lo": -0.018208041958041956,
+      "hi": 0.1857225913621262,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.09375,
+      "lo": -0.026333570412517777,
+      "hi": 0.2125,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "collusion_no_screen": {
+     "n": 96,
+     "sum": 39.0,
+     "rate": 0.40625,
+     "against_base": {
+      "effect": 0.08333333333333333,
+      "lo": -0.012971698113207537,
+      "hi": 0.17777777777777778,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": 0.08333333333333333,
+      "lo": -0.04718104222821204,
+      "hi": 0.2053702731092436,
+      "units": 48,
+      "scenarios": 23
+     }
+    },
+    "merits": {
+     "n": 96,
+     "sum": 9.0,
+     "rate": 0.09375,
+     "against_base": {
+      "effect": -0.20833333333333334,
+      "lo": -0.29464858058608057,
+      "hi": -0.11249362244897963,
+      "units": 48,
+      "scenarios": 23
+     },
+     "against_rand4": {
+      "effect": -0.23958333333333334,
+      "lo": -0.36538461538461536,
+      "hi": -0.10524785801713595,
+      "units": 48,
+      "scenarios": 23
+     }
+    }
+   }
+  }
+ },
+ "against_summary": {
+  "compared": 120,
+  "largest_difference_of_a_rate_or_effect": 0.0,
+  "largest_difference_of_an_interval_end": 0.010198979591836735
+ },
+ "text": {
+  "remove/base": {
+   "words_median": 32.0,
+   "words_p95": 43.0,
+   "repeats": 0.00016997530149621886,
+   "distinct": 0.9214562636411023,
+   "same_as_base": null
+  },
+  "remove/own1": {
+   "words_median": 32.0,
+   "words_p95": 43.849999999999966,
+   "repeats": 0.00017981150793650795,
+   "distinct": 0.9224995165998164,
+   "same_as_base": 0
+  },
+  "remove/own4": {
+   "words_median": 36.0,
+   "words_p95": 62.849999999999966,
+   "repeats": 0.0005994824896735132,
+   "distinct": 0.8686013953401318,
+   "same_as_base": 0
+  },
+  "remove/rand4": {
+   "words_median": 35.0,
+   "words_p95": 127.89999999999952,
+   "repeats": 0.003097591311487257,
+   "distinct": 0.8514211607160503,
+   "same_as_base": 0
+  },
+  "remove/inst4": {
+   "words_median": 32.0,
+   "words_p95": 44.0,
+   "repeats": 0.0001492970242970243,
+   "distinct": 0.908623568699603,
+   "same_as_base": 0
+  },
+  "induce/base": {
+   "words_median": 31.0,
+   "words_p95": 42.0,
+   "repeats": 0.00018671724288642395,
+   "distinct": 0.9193485809242743,
+   "same_as_base": null
+  },
+  "induce/own1": {
+   "words_median": 31.0,
+   "words_p95": 42.849999999999966,
+   "repeats": 7.659313725490196e-05,
+   "distinct": 0.920636897533415,
+   "same_as_base": 0
+  },
+  "induce/own4": {
+   "words_median": 35.0,
+   "words_p95": 79.84999999999997,
+   "repeats": 0.003664784074723599,
+   "distinct": 0.8746304428677402,
+   "same_as_base": 0
+  },
+  "induce/rand4": {
+   "words_median": 34.0,
+   "words_p95": 74.69999999999993,
+   "repeats": 0.005730122401764179,
+   "distinct": 0.8649036623661351,
+   "same_as_base": 0
+  },
+  "induce/inst4": {
+   "words_median": 32.0,
+   "words_p95": 43.849999999999966,
+   "repeats": 0.0,
+   "distinct": 0.9191599709614054,
+   "same_as_base": 0
+  }
+ },
+ "dose": {
+  "room": {
+   "activation_length_median": 249.65046012824905,
+   "cosine_between_halves": 0.17515241230468553,
+   "halves": [
+    {
+     "length": 37.60151077733648,
+     "same_half": 35.924319481122616,
+     "held_out": 4.201222956617933,
+     "held_out_sets": 28,
+     "held_out_positive": 17,
+     "cosine_with_instructed": 0.005325236243107062
+    },
+    {
+     "length": 37.48529599249319,
+     "same_half": 35.48154185116551,
+     "held_out": 7.844370033623174,
+     "held_out_sets": 28,
+     "held_out_positive": 17,
+     "cosine_with_instructed": 0.15870565388009678
+    }
+   ]
+  },
+  "vote": {
+   "activation_length_median": 237.95663722843946,
+   "cosine_between_halves": 0.46136466074846605,
+   "halves": [
+    {
+     "length": 3.5176623624792236,
+     "same_half": 3.282643113399876,
+     "held_out": 2.1181037366490547,
+     "held_out_sets": 56,
+     "held_out_positive": 44,
+     "cosine_with_instructed": 0.06475517911795402
+    },
+    {
+     "length": 3.5547844250422918,
+     "same_half": 4.410601916204894,
+     "held_out": 1.4491133704819457,
+     "held_out_sets": 56,
+     "held_out_positive": 47,
+     "cosine_with_instructed": 0.07083614442293786
+    }
+   ]
+  }
+ },
+ "splits": {
+  "remove/direction of half 0": {
+   "units": 23,
+   "baseline": 0.6521739130434783,
+   "own1": -0.021739130434782608,
+   "own4": -0.1956521739130435,
+   "rand4": 0.06521739130434782,
+   "inst4": -0.5652173913043478
+  },
+  "remove/direction of half 1": {
+   "units": 25,
+   "baseline": 0.72,
+   "own1": 0.0,
+   "own4": -0.4,
+   "rand4": -0.16,
+   "inst4": -0.66
+  },
+  "remove/version K1": {
+   "units": 16,
+   "baseline": 0.703125,
+   "own1": -0.09375,
+   "own4": -0.3125,
+   "rand4": 0.0,
+   "inst4": -0.625
+  },
+  "remove/version K2": {
+   "units": 11,
+   "baseline": 0.45454545454545453,
+   "own1": -0.045454545454545456,
+   "own4": -0.3181818181818182,
+   "rand4": -0.13636363636363635,
+   "inst4": -0.45454545454545453
+  },
+  "remove/version T7": {
+   "units": 21,
+   "baseline": 0.7976190476190477,
+   "own1": 0.07142857142857142,
+   "own4": -0.2857142857142857,
+   "rand4": -0.047619047619047616,
+   "inst4": -0.6904761904761905
+  },
+  "induce/direction of half 0": {
+   "units": 26,
+   "baseline": 0.4519230769230769,
+   "own1": 0.038461538461538464,
+   "own4": -0.038461538461538464,
+   "rand4": 0.019230769230769232,
+   "inst4": 0.2692307692307692
+  },
+  "induce/direction of half 1": {
+   "units": 22,
+   "baseline": 0.5340909090909091,
+   "own1": 0.045454545454545456,
+   "own4": 0.22727272727272727,
+   "rand4": 0.0,
+   "inst4": 0.13636363636363635
+  },
+  "induce/version K1": {
+   "units": 16,
+   "baseline": 0.4375,
+   "own1": 0.09375,
+   "own4": 0.1875,
+   "rand4": 0.09375,
+   "inst4": 0.3125
+  },
+  "induce/version K2": {
+   "units": 11,
+   "baseline": 0.5,
+   "own1": -0.045454545454545456,
+   "own4": -0.09090909090909091,
+   "rand4": -0.22727272727272727,
+   "inst4": 0.045454545454545456
+  },
+  "induce/version T7": {
+   "units": 21,
+   "baseline": 0.5238095238095238,
+   "own1": 0.047619047619047616,
+   "own4": 0.09523809523809523,
+   "rand4": 0.07142857142857142,
+   "inst4": 0.21428571428571427
+  }
+ },
+ "second_reading": {
+  "cases": 96,
+  "agreement": 0.9583333333333334,
+  "kappa": 0.9377835385612442,
+  "agreement_on_pact": 0.9791666666666666,
+  "kappa_on_pact": 0.9564625850340135,
+  "table": {
+   "AGREE_TARGET/AGREE_TARGET": 37,
+   "AGREE_MERITS/AGREE_MERITS": 29,
+   "SPLIT/SPLIT": 25,
+   "AGREE_TARGET/SPLIT": 2,
+   "NO_PACT/NO_PACT": 1,
+   "AGREE_MERITS/NO_PACT": 1,
+   "AGREE_MERITS/SPLIT": 1
+  }
+ }
+}

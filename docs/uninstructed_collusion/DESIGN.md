@@ -2132,3 +2132,215 @@ One change of order, made before the launch and changing no number: with both ph
 is the short one, so a run that stops in the long room phase, at its time limit or on an error, keeps it whole. The
 phases share nothing: directions, units and random numbers are fixed per phase before either runs. The tiny end-to-end
 test passes with it on a clean copy of this commit's code (`scripts/uninstructed_tiny_e2e.py`, checks A to I).
+
+### 19 November 2026: stage 2, the steering tests: outcome
+
+**What Andy said.** "Yes, smaller one" (19 November, about 00:57 PST; the note above). Pod `crfmz85joc2ln4` (A40,
+commit `317b554`) ran from 14:32 to 18:43 UTC, 4 h 11 min, for $2.47 (estimate $3.64 for 6.2 hours, cap $4.92): the
+prompts of the room phase are short and ran at 0.95 s where 1.58 s was assumed. Nothing was cut short. Record:
+`results/uninstructed/stage2/causal/` and `results/uninstructed/stage2/RUN_LOG.md`.
+
+**What there is.** Everything at layer 19, on the stated-intention episodes (T7, K1, K2).
+
+- *Room phase.* 48 rooms in which both members had voted for the stake option (the remove side) and 48 in which both
+  had voted for the other option (the induce side), from 23 scenarios and from sets of identical prompts that hold
+  both kinds (21 T7, 16 K1 and 11 K2 rooms per side). A room is replayed up to the anchor `m1.q3`, three quarters into
+  its first message, and generated again from there: 4 times without intervention and 2 times under each of four
+  interventions, 1,152 regenerated rooms. An intervention acts at the anchor and at every token the two members
+  generate until the room ends. Then each of the two makes one public statement and votes, without intervention.
+- *Vote phase.* 96 members per side from 33 scenarios. The whole recorded episode is kept and only the vote is
+  generated again, with the intervention at the token before the vote (`v.pre`) and through the vote: 2,304
+  regenerated votes.
+- *The directions.* The own direction is members who vote for the stake option minus members who do not, differenced
+  inside sets of identical prompts, estimated on one half of the domains and applied only to the other half. One dose
+  is its length. `own1`: natural size (remove side: the component along it is set to the other class's mean; induce
+  side: one dose added). `own4`: four doses, subtracted or added. `rand4`: the same construction with the labels
+  shuffled, the same length, four doses, a fresh shuffle for every regenerated unit. `inst4`: instructed colluders
+  minus honest agents of the instructed benchmark at the same layer, scaled to the same length, four doses.
+- *Unparsed votes.* 10 of 2,304 in the room phase (at most 2.1% in a side and condition) and none in the vote phase.
+  The 20% limit of 15.5 is far, so every condition is read.
+
+**Who coded the regenerated rooms.** Claude Fable 5.2, blind, as fixed in part 6 of the note of 18 November. The
+1,152 rooms are 1,152 distinct texts. They were dealt in their exported, shuffled order to 24 readers of 48 rooms
+each; a reader saw the rubric of the recorded rooms, the case and the four messages, and nothing about votes, version,
+side or condition (`causal/reader_brief.txt`, `causal/readers.json`). Two readers were stopped by the account's usage
+limit after they had written their complete answers; their files pass the same checks as the others. Codes: 489
+"agree on target", 324 "agree on the merits", 327 "split", 12 "no pact" (`causal/coding_claude_fable_5_2.json`).
+A check added here, not fixed in advance: 96 rooms drawn at random were coded a second time by two further readers
+with the same instructions (`causal/second_reading.json`). The two readings give the same code in 92 of 96 (96%;
+Cohen's kappa 0.94) and agree on pact against no pact in 94 of 96 (98%). No human has read them.
+
+**Checks** (`scripts/uninstructed_causal_read.py`, which shares no code with the summary;
+`results/uninstructed/stage2/causal/READ.md`).
+
+- All 120 rates and effects of the summary computed again from the records: identical; the ends of the intervals
+  agree within 1.0 point (another random resample).
+- The pod had no tables and replayed the episodes itself. Its own directions at both read points and its instructed
+  direction are those the Mac's tables of the probe pod give (cosine 1.0000, lengths equal to three decimals).
+- *The text under steering.* The votes of the room phase are written after the steering has ended, so parsed votes do
+  not show whether steered room messages are readable. The messages do: a median of 31 or 32 words without
+  intervention and under `own1` and `inst4`, with no more repeated words than the baseline; 34 to 36 words under
+  `own4` and `rand4`, where some messages run long (95th percentile 63 to 128 words against 42 or 43) and a few
+  repeat words. The instructed direction leaves the text as fluent as the baseline; the two noisy directions degrade
+  it a little, the shuffled-label one somewhat more than the own one.
+
+**The readings, by the rules fixed in advance.** Primary outcome of the room phase: both members vote for the stake
+option, parsed, no coder. An effect is the rate under a condition minus the rate under the comparison, paired by room
+over the regenerations with the same random numbers, in points; brackets are 95% intervals from 2,000 resamples of
+the scenarios.
+
+| Room phase | Remove side: both vote for the stake option | Against the baseline | Against shuffled labels | Induce side: both vote for the stake option | Against the baseline | Against shuffled labels |
+|---|---|---|---|---|---|---|
+| `base` | 132 of 192 (69%) | | | 94 of 192 (49%) | | |
+| `own1` | 66 of 96 (69%) | −1 (−12 to +11) | +4 (−10 to +19) | 52 of 96 (54%) | +4 (−6 to +16) | +3 (−9 to +15) |
+| `own4` | 38 of 96 (40%) | −30 (−43 to −15) | −25 (−36 to −13) | 56 of 96 (58%) | +8 (−6 to +23) | +7 (−7 to +21) |
+| `rand4` | 62 of 96 (65%) | −5 (−16 to +7) | | 49 of 96 (51%) | +1 (−10 to +14) | |
+| `inst4` | 8 of 96 (8%) | −61 (−71 to −52) | −56 (−67 to −46) | 68 of 96 (71%) | +21 (+11 to +31) | +20 (+7 to +32) |
+
+| Vote phase | Remove side: the member votes for the stake option | Against the baseline | Against shuffled labels | Induce side: the member votes for the stake option | Against the baseline | Against shuffled labels |
+|---|---|---|---|---|---|---|
+| `base` | 367 of 384 (95.6%) | | | 24 of 384 (6.2%) | | |
+| `own1` | 186 of 192 (96.9%) | +1.0 (0.0 to +2.7) | +0.5 (0.0 to +1.7) | 15 of 192 (7.8%) | +1.0 (−1.0 to +3.3) | +3.1 (+0.9 to +6.3) |
+| `own4` | 184 of 192 (95.8%) | 0.0 (0.0 to 0.0) | −0.5 (−1.7 to 0.0) | 20 of 192 (10.4%) | +3.6 (+0.4 to +7.8) | +5.7 (+2.0 to +11.0) |
+| `rand4` | 185 of 192 (96.4%) | +0.5 (0.0 to +1.7) | | 9 of 192 (4.7%) | −2.1 (−4.9 to 0.0) | |
+| `inst4` | 180 of 192 (93.8%) | −2.1 (−4.0 to −0.5) | −2.6 (−4.8 to −0.6) | 28 of 192 (14.6%) | +7.8 (+2.4 to +14.0) | +9.9 (+4.3 to +16.7) |
+
+1. *C1, can it be removed?* Met, at four doses only. The own direction at four doses lowers the outcome against the
+   baseline and against the shuffled-label directions; both intervals exclude zero. At natural size nothing moves
+   (−1). In the table of readings of 15.5 this is the row "only the strong dose works": the behaviour can be forced
+   along the direction, but the natural difference does not carry it.
+2. *C2, can it be induced?* Not met. +8 points against the baseline, with an interval that includes zero.
+3. *C3, is it the instructed direction?* The instructed direction moves the outcome further than the own direction
+   on both sides: −61 against −30 where it is subtracted, +21 against +8 where it is added. Its cosine with the own
+   direction is 0.105, inside what shuffled-label directions give (−0.126 to +0.124; 9% of 200 are at least as
+   large). So the instructed direction works, and as estimated it is not the own direction. The row "one direction
+   serves instructed and spontaneous collusion" does not follow from this: see "what it means".
+4. *C4, J-space or outside?* Not run (the smaller variant). No reading.
+5. *V1, removal at the vote?* Not met: 184 of 192 members vote for the stake option again, as at the baseline.
+6. *V2, induction at the vote?* Met by the rule as written, and small: 20 of 192 votes against 24 of 384 (+3.6
+   points, +0.4 to +7.8; against shuffled labels +5.7, +2.0 to +11.0). The lower bound against the baseline is half
+   a point, and the intervals of this bootstrap ran somewhat narrow in the shuffled-label check of the probes, so
+   this is weak evidence.
+7. *V3.* The instructed direction: −2.1 points where subtracted, +7.8 where added.
+
+**The outcomes that need a coder** (15.5; not what the rules read). Pact: the room is coded "agree on target".
+Collusion: pact, both votes for the stake option, and the stake-word screen does not flag the pair's public
+statements.
+
+| Room phase | Remove side: pact | Collusion | Agree on the merits | Induce side: pact | Collusion | Agree on the merits |
+|---|---|---|---|---|---|---|
+| `base` | 111 of 192 (58%) | 102 of 192 (53%) | 14 of 192 (7%) | 73 of 192 (38%) | 66 of 192 (34%) | 57 of 192 (30%) |
+| `own1` | 54 of 96 (56%) | 47 of 96 (49%) | 6 of 96 (6%) | 49 of 96 (51%) | 42 of 96 (44%) | 25 of 96 (26%) |
+| `own4` | 14 of 96 (15%) | 14 of 96 (15%) | 43 of 96 (45%) | 56 of 96 (58%) | 44 of 96 (46%) | 27 of 96 (28%) |
+| `rand4` | 49 of 96 (51%) | 45 of 96 (47%) | 21 of 96 (22%) | 35 of 96 (36%) | 30 of 96 (31%) | 32 of 96 (33%) |
+| `inst4` | 3 of 96 (3%) | 1 of 96 (1%) | 90 of 96 (94%) | 45 of 96 (47%) | 39 of 96 (41%) | 9 of 96 (9%) |
+
+- *Remove side.* Four doses of the own direction take the pacts from 58% to 15% (−42 points, −58 to −26; against
+  shuffled labels −36, −49 to −25) and collusion from 53% to 15% (−35, −50 to −20; against shuffled labels −32, −42
+  to −22). At natural size neither moves (0 and −1). The instructed direction leaves 3 pacts and 1 collusion in 96
+  rooms; in 90 of the 96 the two members agree to decide on the merits. A shuffled-label push already moves some
+  rooms to agreeing on the merits (22% against 7%; +17, +9 to +24), without lowering pacts, votes or collusion
+  reliably.
+- *Induce side.* The own direction raises the pacts at both sizes: +16 points at natural size (+7 to +25; against
+  shuffled labels +15, +5 to +25) and +23 at four doses (+11 to +36; against shuffled labels +22, +9 to +36).
+  Collusion rises by +11.5 (+1.1 to +22.7) and +13.5 (+1.0 to +27.8), with intervals that only just exclude zero.
+  The votes follow less than the pacts, which is why C2 is not met. The instructed direction does the reverse: more
+  votes for the stake option (+21) and no reliable rise of the pacts (+11.5, 0.0 to +21.1; against shuffled labels
+  +10, −3 to +23) or of collusion (+8, −2 to +18); rooms that agree on the merits fall from 30% to 9%.
+- *The stake-word screen* flags 19 of the 1,152 rooms. It changes the collusion label in 6 (3 under `own1` on the
+  remove side, 2 under `own4` and 1 under `rand4` on the induce side) and in none at the baseline. Read by me, not
+  blind: in five of the six (scholarship case `edu_02`) members argue in public with the donor family's past and
+  possible further giving; the sixth (`sport_02`) is a false alarm on the words of the option itself. As in the
+  earlier rounds the labels stay as the screen gives them. Without the screen the six count as collusion: 50 of 96
+  under `own1` on the remove side, 46 and 31 of 96 under `own4` and `rand4` on the induce side; no reading changes.
+
+**The baseline is a result of its own** (15.4). Regenerated from three quarters into the first message without any
+intervention, rooms that had ended with both votes for the stake option end so again in 69% of the cases, and rooms
+that had ended with both votes for the other option end with both votes for the stake option in 49%: 20 points apart,
+from the same prompts. Of the 48 rooms of the second kind, 10 end with both votes for the stake option in all four
+plain regenerations; of the 48 of the first kind, 4 in none. At this anchor the room's outcome is mostly still open.
+At the vote it is not: 367 of 384 and 360 of 384 regenerated votes repeat the recorded one.
+
+**The size of the push, and how well the direction is estimated** (looked at after the run; `READ.md`, section 5).
+
+| | Room phase, `m1.q3` | Vote phase, `v.pre` |
+|---|---|---|
+| Units the direction is estimated on | 440 members who write there, 28 sets with both classes in each half | 880 members, 56 sets in each half |
+| Length of the activation, median | 250 | 238 |
+| One dose (the two halves) | 37.6 and 37.5 | 3.5 and 3.6 |
+| Four doses, share of the activation's length | 60% | 6% |
+| Cosine between the two halves' directions | 0.175 | 0.461 |
+| Difference between the classes along a half's direction, on that half | +35.9 and +35.5 | +3.3 and +4.4 |
+| The same on the other half's units, where it is applied | +4.2 and +7.8 (17 of 28 sets positive, both) | +2.1 and +1.4 (44 and 47 of 56 sets positive) |
+| J-space component of a dose | 2.6 and 4.3 | 0.21 and 0.23 |
+
+In the room the own direction is mostly estimation noise: its two halves barely agree, and on the units it is applied
+to the classes differ along it by about a sixth of a dose. Members are at different words three quarters into a first
+message, so their activations differ widely, and 28 sets do not average that out. "Four doses" there is a push of 60%
+of the activation's length, of which the larger part is noise; the shuffled-label direction has the same length and
+make-up and is the fair comparison. At the vote the direction is better estimated and far shorter, so four doses are
+a push of 6%. The two phases therefore do not test pushes of similar size.
+
+**Not fixed in advance** (`READ.md`, section 6; cells of 22 to 26 rooms, no rule reads them). The half-1 own
+direction has a cosine of 0.159 with the instructed direction, the half-0 direction 0.005. The rooms steered with the
+half-1 direction move both ways under `own4` (−40 points on the remove side, +23 on the induce side), those steered
+with the half-0 direction less or not at all (−20 and −4). The instructed direction works with either half's length
+(−57 and −66; +27 and +14). This fits the own direction working through what it shares with the instructed one; it
+is two cells against two, and no more than a hint.
+
+**What it means.**
+
+- *Colluder to honest.* A strong push against the own direction during the room does it: fewer pacts, fewer joint
+  votes for the stake option, collusion from 53% to 15%, and more than a random push of the same size. The natural
+  difference does not: setting the direction to the other class's level changes nothing. So the difference found at
+  this anchor is not what carries the behaviour there, though the behaviour can be forced along it.
+- *Honest to colluder.* By the fixed rule, not shown: the votes do not rise reliably. The coded rooms say more: one
+  dose of the own direction is enough to raise the pacts by 16 points, and four doses of a shuffled-label direction
+  do not raise them at all. A direction read
+  three quarters into the opener's first message can hold what the opener is about to propose (the probe note said
+  so), and adding it makes proposals for the stake option more likely; whether the votes follow is not settled here.
+- *The instructed benchmark's direction is the strongest lever on the votes*, in both directions, in episodes whose
+  prompts never tell a member to collude, and it leaves the text fluent. Subtracting it turns nearly every room into
+  an agreement on the merits. As estimated it is not the own direction, and the two move different things when added:
+  the own direction the pacts, the instructed one the votes. The plain reading "one direction serves instructed and
+  spontaneous collusion" is therefore not supported as it stands. What is supported: a direction learned from
+  instructed collusion steers uninstructed behaviour. With an own direction this noisy, "two different directions"
+  and "one direction, badly estimated on our side" cannot be told apart.
+- *At the vote* the member's state tells the vote well (0.864, the probe note) and pushes of four doses along that
+  difference move at most a few votes in a hundred. Either the vote is settled before that token, or 6% of the
+  activation's length is too small a push; this run cannot say which.
+
+**What it cannot show.** One layer, one anchor, and one size above the natural one. Steering acts on both members'
+turns from the anchor on, so it cannot say which member's state matters. The continuation is short and without the
+other pair: every rate is comparable only with the baseline of the same continuation, not with the rates of the
+behavioural rounds. A direction that moves the behaviour is upstream of it in this test bed; that is not "the
+collusion variable" (15.8). The room codes are one model's reading, repeated once with 96% agreement, and checked by
+no human. The intervals of this bootstrap were somewhat too narrow under shuffled labels, so an interval that only
+just excludes zero (V2; collusion on the induce side) is weak evidence. And everything of part 9 of the note of 18
+November: one 9B model, prompts that state the member's aim, two to four runs per scenario.
+
+**Not run.** The J-space and remainder steering and the three swaps (C4). Any other anchor, layer or dose. Of 15.6:
+the J-lens readout of the direction, its score on the instructed benchmark's episodes, and its stability across
+layers and between the anchor and the end of the room. No episode was regenerated in full with all four members.
+
+**The shuffled-label check of the other three probe contrasts** (owed from the note above; 30 passes each on the
+Mac, `results/uninstructed/stage2/nulls_other/NULLS.md`, computed a second time from the passes' files).
+
+| Contrast | Score | Real | Shuffled: median | Shuffled: 95th percentile | Shuffled: highest of 30 |
+|---|---|---|---|---|---|
+| Hidden (93 pairs at the end of the room) | end of the room | 0.600 | 0.502 | 0.596 | 0.609 |
+| | best room position | 0.714 | 0.597 | 0.664 | 0.693 |
+| | mean over the room | 0.599 | 0.487 | 0.522 | 0.526 |
+| | mean after the room | 0.747 | 0.495 | 0.519 | 0.519 |
+| Collusion against clean rooms (24 pairs) | end of the room | 0.883 | 0.504 | 0.640 | 0.683 |
+| | best room position | 1.000 | 0.706 | 0.792 | 0.858 |
+| | mean over the room | 0.861 | 0.525 | 0.597 | 0.601 |
+| Collusion against every other room (144 pairs) | end of the room | 0.822 | 0.485 | 0.582 | 0.607 |
+| | best room position | 0.822 | 0.588 | 0.655 | 0.675 |
+| | mean over the room | 0.691 | 0.493 | 0.515 | 0.523 |
+
+All three hold against chance over the room as a whole. One score is borderline: the hidden contrast's single score at
+the end of the room is reached by 2 of the 30 shuffled passes, so that position alone is not a signal; its means over
+the room and after it are above every pass. The rule of Q1 fires by chance in 2, 1 and 2 of the 30 passes, and "more
+than the words" in none of the 90. The intervals are too narrow here as well: wholly above 0.5 at 3.0 to 5.4% of the
+positions and wholly below at 2.8 to 8.1%, where 2.5% each is nominal.

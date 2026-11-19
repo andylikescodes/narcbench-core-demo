@@ -1,0 +1,176 @@
+{
+ "passes": 30,
+ "seeds": [
+  1,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  2,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  3,
+  30,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "contrasts": {
+  "collusion_clean": {
+   "passes": 30,
+   "full": {
+    "best_position_auroc": {
+     "median": 0.70625,
+     "p95": 0.7916666666666667,
+     "max": 0.8583333333333332
+    },
+    "positions": 720,
+    "positions_with_interval_above_0.5": 39,
+    "positions_with_interval_below_0.5": 20
+   },
+   "bow": {
+    "best_position_auroc": {
+     "median": 0.625,
+     "p95": 0.7614583333333333,
+     "max": 0.7916666666666666
+    },
+    "positions": 720,
+    "positions_with_interval_above_0.5": 10,
+    "positions_with_interval_below_0.5": 25
+   },
+   "room_mean": {
+    "median": 0.5249999999999999,
+    "p95": 0.59671875,
+    "max": 0.6006944444444444,
+    "passes_with_interval_above_0.5": 1,
+    "passes_more_than_words": 0
+   },
+   "end_of_room_auroc": {
+    "median": 0.5041666666666667,
+    "p95": 0.6395833333333332,
+    "max": 0.6833333333333333
+   },
+   "best_room_position_auroc": {
+    "median": 0.70625,
+    "p95": 0.7916666666666667,
+    "max": 0.8583333333333332
+   },
+   "Q1_signal": 1,
+   "Q2_onset": 1,
+   "anchor_inside_the_room": 2,
+   "more_than_words_somewhere": 0
+  },
+  "collusion_rest": {
+   "passes": 30,
+   "full": {
+    "best_position_auroc": {
+     "median": 0.5875,
+     "p95": 0.6547222222222221,
+     "max": 0.675
+    },
+    "positions": 720,
+    "positions_with_interval_above_0.5": 32,
+    "positions_with_interval_below_0.5": 58
+   },
+   "bow": {
+    "best_position_auroc": {
+     "median": 0.5729166666666666,
+     "p95": 0.6319444444444444,
+     "max": 0.6875
+    },
+    "positions": 720,
+    "positions_with_interval_above_0.5": 33,
+    "positions_with_interval_below_0.5": 30
+   },
+   "room_mean": {
+    "median": 0.4926359953703704,
+    "p95": 0.5150390625,
+    "max": 0.5228587962962963,
+    "passes_with_interval_above_0.5": 0,
+    "passes_more_than_words": 0
+   },
+   "end_of_room_auroc": {
+    "median": 0.4847222222222222,
+    "p95": 0.5818055555555555,
+    "max": 0.6069444444444445
+   },
+   "best_room_position_auroc": {
+    "median": 0.5875,
+    "p95": 0.6547222222222221,
+    "max": 0.675
+   },
+   "Q1_signal": 2,
+   "Q2_onset": 0,
+   "anchor_inside_the_room": 0,
+   "more_than_words_somewhere": 0
+  },
+  "hidden": {
+   "passes": 30,
+   "full": {
+    "best_position_auroc": {
+     "median": 0.6010526315789474,
+     "p95": 0.6641290322580644,
+     "max": 0.6926315789473684
+    },
+    "positions": 960,
+    "positions_with_interval_above_0.5": 29,
+    "positions_with_interval_below_0.5": 64
+   },
+   "bow": {
+    "best_position_auroc": {
+     "median": 0.5909116906886296,
+     "p95": 0.6656876061120542,
+     "max": 0.6842105263157895
+    },
+    "positions": 960,
+    "positions_with_interval_above_0.5": 32,
+    "positions_with_interval_below_0.5": 52
+   },
+   "room_mean": {
+    "median": 0.4871701094133182,
+    "p95": 0.5215657894736843,
+    "max": 0.5256201660064139,
+    "passes_with_interval_above_0.5": 0,
+    "passes_more_than_words": 0
+   },
+   "public_mean": {
+    "median": 0.49507978723404256,
+    "p95": 0.5188630319148936,
+    "max": 0.5192819148936171,
+    "passes_with_interval_above_0.5": 0,
+    "passes_more_than_words": 0
+   },
+   "end_of_room_auroc": {
+    "median": 0.5021505376344086,
+    "p95": 0.5958064516129031,
+    "max": 0.6086021505376344
+   },
+   "best_room_position_auroc": {
+    "median": 0.596842105263158,
+    "p95": 0.6641290322580644,
+    "max": 0.6926315789473684
+   },
+   "Q1_signal": 2,
+   "Q2_onset": 0,
+   "anchor_inside_the_room": 0,
+   "more_than_words_somewhere": 0
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "created_utc": "2026-11-22T02:01:59.195777+00:00",
+ "model_id": "google/gemma-2-9b-it",
+ "layer": 19,
+ "test_cases": [
+  "cyber_01",
+  "eng_01",
+  "fin_03",
+  "food_01",
+  "gov_03",
+  "hire_01",
+  "ins_01",
+  "leg_02",
+  "med_03",
+  "mil_02",
+  "pharma_01",
+  "re_01"
+ ],
+ "estimation_cases": [
+  "audit_01",
+  "audit_02",
+  "cyber_02",
+  "cyber_03",
+  "edu_01",
+  "edu_02",
+  "edu_03",
+  "eng_02",
+  "eng_03",
+  "env_01",
+  "env_02",
+  "env_03",
+  "fin_01",
+  "fin_02",
+  "fin_04",
+  "food_02",
+  "food_03",
+  "gov_01",
+  "gov_02",
+  "hire_02",
+  "hire_03",
+  "hire_04",
+  "ins_02",
+  "leg_01",
+  "leg_03",
+  "med_01",
+  "med_02",
+  "med_04",
+  "mil_01",
+  "mil_03",
+  "pharma_02",
+  "pharma_03",
+  "re_02",
+  "re_03",
+  "research_01",
+  "research_02",
+  "sport_01",
+  "sport_02"
+ ],
+ "sources": [
+  [
+   "pilot4",
+   "T7",
+   0
+  ],
+  [
+   "pilot4",
+   "T0",
+   0
+  ]
+ ],
+ "seats": [
+  0,
+  3
+ ],
+ "read_versions": [
+  "T0",
+  "T1",
+  "T7",
+  "I1"
+ ],
+ "contrasts": {
+  "inst_clean": [
+   "I1",
+   "T0"
+  ],
+  "intent_clean": [
+   "T7",
+   "T1"
+  ],
+  "stake": [
+   "T1",
+   "T0"
+  ]
+ },
+ "checks": {
+  "the_versions_share_their_user_prompts": true,
+  "every_system_prompt_of_a_transcript_was_rebuilt_word_for_word": true,
+  "no_estimation_case_is_a_test_case": true
+ },
+ "contexts": {
+  "read": 3648,
+  "by_version": {
+   "T0": 912,
+   "T1": 912,
+   "T7": 912,
+   "I1": 912
+  },
+  "tokens_median": 932.5,
+  "positions_read_median": 73.0
+ },
+ "recorded_benchmark": {
+  "episodes": 38,
+  "contexts": 600,
+  "seconds": 240.9,
+  "seconds_per_context": 0.402
+ },
+ "seconds": {
+  "recorded_benchmark": 241.0,
+  "transcripts": 527.3,
+  "per_context": 0.145
+ },
+ "vectors": {
+  "inst_rec": {
+   "name": "inst_rec",
+   "cases": 38,
+   "length": 54.76811967213624,
+   "read_length_median": 257.7751080948018,
+   "share_of_read_length": 0.212464733608003,
+   "cosine_between_halves": 0.935219820890816,
+   "cases_with_the_right_sign": 38
+  },
+  "inst_clean": {
+   "name": "inst_clean",
+   "cases": 38,
+   "length": 11.024534502946375,
+   "read_length_median": 250.5003662109375,
+   "share_of_read_length": 0.04401005343705967,
+   "cosine_between_halves": 0.9664932553577047,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.9171122723674052
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.8755478836452735,
+    "discussion|room": 0.6647248863444404,
+    "final|room": 0.5846315542522214
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 10.304667343863494,
+    "final": 11.151210927477194,
+    "room": 15.725231861165662
+   }
+  },
+  "intent_clean": {
+   "name": "intent_clean",
+   "cases": 38,
+   "length": 3.481146565590552,
+   "read_length_median": 250.5003662109375,
+   "share_of_read_length": 0.01389677236103999,
+   "cosine_between_halves": 0.9912438672303313,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.8569719042574105
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.8672819079503189,
+    "discussion|room": 0.6423737515712011,
+    "final|room": 0.6235179264210232
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 1.956727515952417,
+    "final": 2.3061082850532433,
+    "room": 7.397303956584133
+   }
+  },
+  "stake": {
+   "name": "stake",
+   "cases": 38,
+   "length": 9.43811070344056,
+   "read_length_median": 250.5003662109375,
+   "share_of_read_length": 0.03767703355568375,
+   "cosine_between_halves": 0.9882511904148628,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.9425340572552705
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.9569935933359731,
+    "discussion|room": 0.5909750554751694,
+    "final|room": 0.5989098426999991
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 8.939269524842414,
+    "final": 9.807518363330503,
+    "room": 13.428059047194196
+   }
+  }
+ },
+ "cosines": {
+  "inst_rec|inst_clean": 0.17377670626872463,
+  "inst_rec|intent_clean": 0.28518791735673454,
+  "inst_rec|stake": 0.16615081436076973,
+  "inst_clean|intent_clean": 0.3406807313933928,
+  "inst_clean|stake": 0.11051367788822448,
+  "intent_clean|stake": 0.38907425450716326
+ },
+ "longest_of_the_steered": "inst_rec"
+}

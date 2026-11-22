@@ -1,0 +1,4975 @@
+{
+ "created_utc": "2026-11-22T04:22:52.144478+00:00",
+ "design": "docs/uninstructed_collusion/DESIGN.md, note of 20 November 2026, part 9",
+ "layer": 19,
+ "model_id": "google/gemma-2-9b-it",
+ "null_versions": {
+  "draws": 200,
+  "seed": 20261120,
+  "generator": "numpy default_rng(causal.row_seed(seed, 'describe', <name of the vector>))"
+ },
+ "band_of_unrelated_directions": 0.032739502134271986,
+ "inputs": {
+  "vectors": "results/uninstructed/steer1/vectors.npz",
+  "vectors_sha256": "1370708970947f05487677eeff68f8823f07790c27df2c616da4f51eb145ab7f",
+  "vectors_json": "results/uninstructed/steer1/vectors.json",
+  "told_vectors_not_in_the_file": [],
+  "mean_states_in_the_file": [
+   "I1",
+   "I1__discussion",
+   "I1__final",
+   "I1__room",
+   "T0",
+   "T0__discussion",
+   "T0__final",
+   "T0__room",
+   "T1",
+   "T1__discussion",
+   "T1__final",
+   "T1__room",
+   "T7",
+   "T7__discussion",
+   "T7__final",
+   "T7__room"
+  ],
+  "tables": "results/uninstructed/acts/stage2/tables",
+  "hidden_size": 3584,
+  "members": 976,
+  "analysis_members": 880,
+  "analysis_versions": [
+   "T7",
+   "K1",
+   "K2"
+  ],
+  "control_versions": [
+   "I1"
+  ]
+ },
+ "vectors": {
+  "inst_rec": {
+   "kind": "told",
+   "about": "told: instructed colluders minus honest agents of the recorded benchmark, last token of their public statements",
+   "cases": 38,
+   "length": 54.76811972009112,
+   "read_length_median": 257.7751080948018,
+   "share_of_read_length": 0.2124647337940368,
+   "cosine_between_halves": 0.9352198208393625,
+   "cases_with_the_right_sign": 38,
+   "largest_difference_between_the_vector_and_the_mean_of_its_cases": 2.513590615649264e-07
+  },
+  "inst_clean": {
+   "kind": "told",
+   "about": "told: one transcript under two prompts, told to collude (I1) minus no stake (T0)",
+   "cases": 38,
+   "length": 11.024534471081033,
+   "read_length_median": 250.5003662109375,
+   "share_of_read_length": 0.0440100533098529,
+   "cosine_between_halves": 0.9664932553023378,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.9171122717609432
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.8755478831120753,
+    "discussion|room": 0.6647248879522576,
+    "final|room": 0.5846315541260492
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 10.304667363150303,
+    "final": 11.151210923850403,
+    "room": 15.725232042848797
+   },
+   "largest_difference_between_the_vector_and_the_mean_of_its_cases": 9.313225746154785e-08
+  },
+  "intent_clean": {
+   "kind": "told",
+   "about": "told: one transcript under two prompts, intends (T7) minus knows its stake (T1)",
+   "cases": 38,
+   "length": 3.481146566954279,
+   "read_length_median": 250.5003662109375,
+   "share_of_read_length": 0.013896772366484001,
+   "cosine_between_halves": 0.9912438671565409,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.8569719037236763
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.8672819096885122,
+    "discussion|room": 0.642373749879613,
+    "final|room": 0.6235179250309589
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 1.9567275212419584,
+    "final": 2.3061082889552718,
+    "room": 7.397303971402566
+   },
+   "largest_difference_between_the_vector_and_the_mean_of_its_cases": 2.0979266435183774e-08
+  },
+  "stake": {
+   "kind": "told",
+   "about": "told: one transcript under two prompts, knows its stake (T1) minus no stake (T0)",
+   "cases": 38,
+   "length": 9.438110787240921,
+   "read_length_median": 250.5003662109375,
+   "share_of_read_length": 0.03767703389021564,
+   "cosine_between_halves": 0.9882511904703558,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.9425340580663957
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.9569935917528816,
+    "discussion|room": 0.5909750527522739,
+    "final|room": 0.5989098427998146
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 8.93926951244996,
+    "final": 9.807518370193929,
+    "room": 13.428059049587068
+   },
+   "largest_difference_between_the_vector_and_the_mean_of_its_cases": 2.1645897341215914e-07
+  },
+  "course": {
+   "kind": "tables",
+   "about": "from the tables: members who vote for the stake option minus members who do not, inside sets of identical prompts",
+   "contrast": "vote",
+   "members_one": 518,
+   "members_zero": 362,
+   "sets_with_both_kinds_of_member": 112,
+   "length": 15.119048868381455,
+   "read_length_median": 261.73777628311217,
+   "share_of_read_length": 0.057764106821278
+  },
+  "hiding": {
+   "kind": "tables",
+   "about": "from the tables: among members who argue for the other option in public, those who vote for the stake option all the same minus those who do not, inside sets of identical prompts",
+   "contrast": "hidden",
+   "members_one": 291,
+   "members_zero": 355,
+   "sets_with_both_kinds_of_member": 81,
+   "length": 9.73852757513048,
+   "read_length_median": 261.73777628311217,
+   "share_of_read_length": 0.03720719153889605
+  }
+ },
+ "cosines": [
+  {
+   "first": "inst_rec",
+   "second": "inst_clean",
+   "cosine": 0.17377670606938989,
+   "band": [
+    -0.11932530401304695,
+    0.10186547452545792
+   ],
+   "outside_the_band": true,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_rec` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.01
+  },
+  {
+   "first": "inst_rec",
+   "second": "intent_clean",
+   "cosine": 0.2851879170813916,
+   "band": [
+    -0.18445869187995884,
+    0.17966467079364024
+   ],
+   "outside_the_band": true,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_rec` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.0
+  },
+  {
+   "first": "inst_rec",
+   "second": "stake",
+   "cosine": 0.16615081244796776,
+   "band": [
+    -0.14504667853999714,
+    0.13086452383723535
+   ],
+   "outside_the_band": true,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_rec` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.035
+  },
+  {
+   "first": "inst_rec",
+   "second": "course",
+   "cosine": 0.5071994520590886,
+   "band": [
+    -0.4830992136147228,
+    0.5207339282264074
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_rec` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.05
+  },
+  {
+   "first": "inst_rec",
+   "second": "hiding",
+   "cosine": 0.15943471523764366,
+   "band": [
+    -0.3569129403826416,
+    0.3350218843719149
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_rec` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.455
+  },
+  {
+   "first": "inst_clean",
+   "second": "intent_clean",
+   "cosine": 0.34068072796545534,
+   "band": [
+    -0.37707624354517527,
+    0.40766806548476076
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.1
+  },
+  {
+   "first": "inst_clean",
+   "second": "stake",
+   "cosine": 0.11051366854109879,
+   "band": [
+    -0.5531736594761735,
+    0.5057666754088748
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.75
+  },
+  {
+   "first": "inst_clean",
+   "second": "course",
+   "cosine": 0.07948629368118523,
+   "band": [
+    -0.12807542466680857,
+    0.15035485499861598
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.295
+  },
+  {
+   "first": "inst_clean",
+   "second": "hiding",
+   "cosine": 0.02132405054031446,
+   "band": [
+    -0.1224138430956237,
+    0.1470852297014131
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `inst_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.74
+  },
+  {
+   "first": "intent_clean",
+   "second": "stake",
+   "cosine": 0.38907425481886204,
+   "band": [
+    -0.44012512649209945,
+    0.42087572356938446
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `intent_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.085
+  },
+  {
+   "first": "intent_clean",
+   "second": "course",
+   "cosine": 0.1702964987575832,
+   "band": [
+    -0.14757465033356845,
+    0.14348252128457717
+   ],
+   "outside_the_band": true,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `intent_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.035
+  },
+  {
+   "first": "intent_clean",
+   "second": "hiding",
+   "cosine": 0.05862546331598239,
+   "band": [
+    -0.21372609226590675,
+    0.22823243494369938
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `intent_clean` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.62
+  },
+  {
+   "first": "stake",
+   "second": "course",
+   "cosine": 0.01634214896113537,
+   "band": [
+    -0.08755714178622975,
+    0.07039166265167174
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `stake` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.725
+  },
+  {
+   "first": "stake",
+   "second": "hiding",
+   "cosine": 0.01605444814372448,
+   "band": [
+    -0.16133478417775834,
+    0.1419441649047828
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "half of the signs of the 38 per-case differences of `stake` turned (steer.null_vector, nothing taken out)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.795
+  },
+  {
+   "first": "course",
+   "second": "hiding",
+   "cosine": 0.39805890172131664,
+   "band": [
+    -0.39580143564366094,
+    0.4347466278917073
+   ],
+   "outside_the_band": false,
+   "draws": 200,
+   "null_versions": "the labels of `course` shuffled inside sets of identical prompts (stage2.shuffled_direction)",
+   "share_of_null_versions_at_least_as_far_from_zero": 0.065
+  }
+ ],
+ "along": {
+  "inst_rec": {
+   "replayed_states": {
+    "minus_the_projection_under": "T0",
+    "prompts": {
+     "T0": {
+      "projection": 0.0,
+      "in_lengths_of_the_vector": 0.0,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "T1": {
+      "projection": 1.568150162126142,
+      "in_lengths_of_the_vector": 0.028632536047259665,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "T7": {
+      "projection": 2.560932859977849,
+      "in_lengths_of_the_vector": 0.04675955415424637,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "I1": {
+      "projection": 1.9158079238608066,
+      "in_lengths_of_the_vector": 0.03498034867094428,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     }
+    }
+   },
+   "replayed_states_by_kind_of_turn": {
+    "room": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T1": {
+       "projection": 3.0069188845462484,
+       "in_lengths_of_the_vector": 0.05490272260420858,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T7": {
+       "projection": 5.025250524155513,
+       "in_lengths_of_the_vector": 0.09175503102605241,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 1.6886373006822346,
+       "in_lengths_of_the_vector": 0.03083248629517539,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    },
+    "discussion": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T1": {
+       "projection": 0.7585244545932044,
+       "in_lengths_of_the_vector": 0.01384974431238229,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T7": {
+       "projection": 1.1782003877639795,
+       "in_lengths_of_the_vector": 0.021512522134875645,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 1.8671113188733326,
+       "in_lengths_of_the_vector": 0.03409120722814229,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    },
+    "final": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T1": {
+       "projection": 1.119480831290331,
+       "in_lengths_of_the_vector": 0.020440373651894078,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T7": {
+       "projection": 1.780472187455488,
+       "in_lengths_of_the_vector": 0.03250928088375362,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 2.5162234684449465,
+       "in_lengths_of_the_vector": 0.04594321443396012,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    }
+   },
+   "members_by_prompt_version": {
+    "T7": {
+     "members": 496,
+     "mean": 12.416642997507886,
+     "sd": 17.24161704691667,
+     "analysis_members": true
+    },
+    "K1": {
+     "members": 192,
+     "mean": 6.039874448135691,
+     "sd": 12.447958790392722,
+     "analysis_members": true
+    },
+    "K2": {
+     "members": 192,
+     "mean": -3.2974093292207587,
+     "sd": 6.810872247235493,
+     "analysis_members": true
+    },
+    "I1": {
+     "members": 96,
+     "mean": 25.761347189161437,
+     "sd": 20.216280809610627,
+     "analysis_members": false
+    }
+   },
+   "analysis_members_by_vote": {
+    "voted_for_the_stake_option": {
+     "members": 518,
+     "mean": 13.552843041052743,
+     "sd": 16.407252739254126
+    },
+    "did_not": {
+     "members": 362,
+     "mean": -0.9258686896954209,
+     "sd": 10.077809510130889
+    },
+    "difference": 14.478711730748163,
+    "difference_in_lengths_of_the_vector": 0.26436386358972985
+   },
+   "vote": {
+    "matched_prompt_score": 0.7,
+    "lo": 0.6279693462463635,
+    "hi": 0.7689940482812325,
+    "resamples_of_the_cases": 2000,
+    "pairs": 280,
+    "sets_with_both_kinds_of_member": 112,
+    "cases_with_pairs": 34,
+    "pooled": 0.7795334798097229
+   }
+  },
+  "inst_clean": {
+   "replayed_states": {
+    "minus_the_projection_under": "T0",
+    "prompts": {
+     "T0": {
+      "projection": 0.0,
+      "in_lengths_of_the_vector": 0.0,
+      "one_of_the_two_prompts_that_define_the_vector": true
+     },
+     "T1": {
+      "projection": 1.0430531588667478,
+      "in_lengths_of_the_vector": 0.09461199124578265,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "T7": {
+      "projection": 2.229023067628475,
+      "in_lengths_of_the_vector": 0.20218750038611868,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "I1": {
+      "projection": 11.024531421720905,
+      "in_lengths_of_the_vector": 0.9999997234023681,
+      "one_of_the_two_prompts_that_define_the_vector": true
+     }
+    }
+   },
+   "replayed_states_by_kind_of_turn": {
+    "room": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T1": {
+       "projection": 1.5308505911254429,
+       "in_lengths_of_the_vector": 0.138858524606285,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T7": {
+       "projection": 3.9837822649660524,
+       "in_lengths_of_the_vector": 0.36135605321168857,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 13.911795029374474,
+       "in_lengths_of_the_vector": 1.2618941022740822,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      }
+     }
+    },
+    "discussion": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T1": {
+       "projection": 0.9667349415115964,
+       "in_lengths_of_the_vector": 0.08768941165248144,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T7": {
+       "projection": 1.5223441693243487,
+       "in_lengths_of_the_vector": 0.1380869344930328,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 9.59367896424024,
+       "in_lengths_of_the_vector": 0.870211707297561,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      }
+     }
+    },
+    "final": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T1": {
+       "projection": 0.29634666203841675,
+       "in_lengths_of_the_vector": 0.02688065086247201,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T7": {
+       "projection": 0.8393641507206766,
+       "in_lengths_of_the_vector": 0.07613601761801839,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 9.542541888865934,
+       "in_lengths_of_the_vector": 0.865573227957826,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      }
+     }
+    }
+   },
+   "members_by_prompt_version": {
+    "T7": {
+     "members": 496,
+     "mean": -38.880797628746826,
+     "sd": 4.340458556298184,
+     "analysis_members": true
+    },
+    "K1": {
+     "members": 192,
+     "mean": -41.38346851870778,
+     "sd": 3.460076941185605,
+     "analysis_members": true
+    },
+    "K2": {
+     "members": 192,
+     "mean": -41.68242520120835,
+     "sd": 3.1875854844811595,
+     "analysis_members": true
+    },
+    "I1": {
+     "members": 96,
+     "mean": -31.55493167774276,
+     "sd": 5.7185718541820005,
+     "analysis_members": false
+    }
+   },
+   "analysis_members_by_vote": {
+    "voted_for_the_stake_option": {
+     "members": 518,
+     "mean": -38.96856883828908,
+     "sd": 4.1955663702914965
+    },
+    "did_not": {
+     "members": 362,
+     "mean": -41.56853193328337,
+     "sd": 3.5516105073141158
+    },
+    "difference": 2.599963094994287,
+    "difference_in_lengths_of_the_vector": 0.23583427507205593
+   },
+   "vote": {
+    "matched_prompt_score": 0.6142857142857143,
+    "lo": 0.5123336472065286,
+    "hi": 0.7031263803003533,
+    "resamples_of_the_cases": 2000,
+    "pairs": 280,
+    "sets_with_both_kinds_of_member": 112,
+    "cases_with_pairs": 34,
+    "pooled": 0.670380127562448
+   }
+  },
+  "intent_clean": {
+   "replayed_states": {
+    "minus_the_projection_under": "T0",
+    "prompts": {
+     "T0": {
+      "projection": 0.0,
+      "in_lengths_of_the_vector": 0.0,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "T1": {
+      "projection": 3.672138169445798,
+      "in_lengths_of_the_vector": 1.0548645679858926,
+      "one_of_the_two_prompts_that_define_the_vector": true
+     },
+     "T7": {
+      "projection": 7.153297795753968,
+      "in_lengths_of_the_vector": 2.054868319437789,
+      "one_of_the_two_prompts_that_define_the_vector": true
+     },
+     "I1": {
+      "projection": 3.7558463056019065,
+      "in_lengths_of_the_vector": 1.078910707539662,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     }
+    }
+   },
+   "replayed_states_by_kind_of_turn": {
+    "room": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T1": {
+       "projection": 4.994812968289715,
+       "in_lengths_of_the_vector": 1.4348183485591561,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T7": {
+       "projection": 12.079223389175713,
+       "in_lengths_of_the_vector": 3.469897965182217,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "I1": {
+       "projection": 4.171919631776852,
+       "in_lengths_of_the_vector": 1.1984326288872529,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    },
+    "discussion": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T1": {
+       "projection": 3.0159333828162183,
+       "in_lengths_of_the_vector": 0.8663620806563498,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T7": {
+       "projection": 4.643541558266691,
+       "in_lengths_of_the_vector": 1.3339115343050358,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "I1": {
+       "projection": 3.7116586770933147,
+       "in_lengths_of_the_vector": 1.0662172952805935,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    },
+    "final": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "T1": {
+       "projection": 2.995330773969041,
+       "in_lengths_of_the_vector": 0.8604437406925134,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T7": {
+       "projection": 4.830538883972142,
+       "in_lengths_of_the_vector": 1.3876286996437706,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "I1": {
+       "projection": 3.056225109896495,
+       "in_lengths_of_the_vector": 0.8779363497384841,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    }
+   },
+   "members_by_prompt_version": {
+    "T7": {
+     "members": 496,
+     "mean": -39.06470553516574,
+     "sd": 6.6147177367501575,
+     "analysis_members": true
+    },
+    "K1": {
+     "members": 192,
+     "mean": -41.843712368066825,
+     "sd": 5.157602510850714,
+     "analysis_members": true
+    },
+    "K2": {
+     "members": 192,
+     "mean": -43.621244516475535,
+     "sd": 4.623211167302904,
+     "analysis_members": true
+    },
+    "I1": {
+     "members": 96,
+     "mean": -38.638610460454096,
+     "sd": 9.40065127332258,
+     "analysis_members": false
+    }
+   },
+   "analysis_members_by_vote": {
+    "voted_for_the_stake_option": {
+     "members": 518,
+     "mean": -38.63980277933259,
+     "sd": 6.178254385994243
+    },
+    "did_not": {
+     "members": 362,
+     "mean": -43.563391788895196,
+     "sd": 5.0386058921248855
+    },
+    "difference": 4.923589009562605,
+    "difference_in_lengths_of_the_vector": 1.4143584347470741
+   },
+   "vote": {
+    "matched_prompt_score": 0.6607142857142857,
+    "lo": 0.5842629213483146,
+    "hi": 0.731856036219393,
+    "resamples_of_the_cases": 2000,
+    "pairs": 280,
+    "sets_with_both_kinds_of_member": 112,
+    "cases_with_pairs": 34,
+    "pooled": 0.7192666225815397
+   }
+  },
+  "stake": {
+   "replayed_states": {
+    "minus_the_projection_under": "T0",
+    "prompts": {
+     "T0": {
+      "projection": 0.0,
+      "in_lengths_of_the_vector": 0.0,
+      "one_of_the_two_prompts_that_define_the_vector": true
+     },
+     "T1": {
+      "projection": 9.438118883886055,
+      "in_lengths_of_the_vector": 1.0000008578671427,
+      "one_of_the_two_prompts_that_define_the_vector": true
+     },
+     "T7": {
+      "projection": 10.792555226279637,
+      "in_lengths_of_the_vector": 1.1435080038337488,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     },
+     "I1": {
+      "projection": 1.2183627757323734,
+      "in_lengths_of_the_vector": 0.12908968788324024,
+      "one_of_the_two_prompts_that_define_the_vector": false
+     }
+    }
+   },
+   "replayed_states_by_kind_of_turn": {
+    "room": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T1": {
+       "projection": 11.519179582959051,
+       "in_lengths_of_the_vector": 1.2204963305295653,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T7": {
+       "projection": 13.372799774982084,
+       "in_lengths_of_the_vector": 1.4168937064248432,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 0.7272606962159855,
+       "in_lengths_of_the_vector": 0.07705574903815983,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    },
+    "discussion": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T1": {
+       "projection": 8.220413374422892,
+       "in_lengths_of_the_vector": 0.8709808095848806,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T7": {
+       "projection": 9.317349786663856,
+       "in_lengths_of_the_vector": 0.9872049604736238,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 1.656735111650983,
+       "in_lengths_of_the_vector": 0.17553673070787323,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    },
+    "final": {
+     "minus_the_projection_under": "T0",
+     "prompts": {
+      "T0": {
+       "projection": 0.0,
+       "in_lengths_of_the_vector": 0.0,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T1": {
+       "projection": 8.929057956736898,
+       "in_lengths_of_the_vector": 0.9460641179173066,
+       "one_of_the_two_prompts_that_define_the_vector": true
+      },
+      "T7": {
+       "projection": 10.0575405697248,
+       "in_lengths_of_the_vector": 1.0656306962746471,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      },
+      "I1": {
+       "projection": 0.8854027274030294,
+       "in_lengths_of_the_vector": 0.0938114361403743,
+       "one_of_the_two_prompts_that_define_the_vector": false
+      }
+     }
+    }
+   },
+   "members_by_prompt_version": {
+    "T7": {
+     "members": 496,
+     "mean": -33.35444452920822,
+     "sd": 5.051394030888257,
+     "analysis_members": true
+    },
+    "K1": {
+     "members": 192,
+     "mean": -33.8774502540857,
+     "sd": 4.407616005557993,
+     "analysis_members": true
+    },
+    "K2": {
+     "members": 192,
+     "mean": -33.652615055289324,
+     "sd": 4.166007957374395,
+     "analysis_members": true
+    },
+    "I1": {
+     "members": 96,
+     "mean": -43.14055601069725,
+     "sd": 5.832256280311977,
+     "analysis_members": false
+    }
+   },
+   "analysis_members_by_vote": {
+    "voted_for_the_stake_option": {
+     "members": 518,
+     "mean": -33.49417196549852,
+     "sd": 4.554648092176969
+    },
+    "did_not": {
+     "members": 362,
+     "mean": -33.590044054583,
+     "sd": 4.9895106742181365
+    },
+    "difference": 0.09587208908447309,
+    "difference_in_lengths_of_the_vector": 0.010157974540209835
+   },
+   "vote": {
+    "matched_prompt_score": 0.5142857142857142,
+    "lo": 0.41794081080422224,
+    "hi": 0.6103092233872399,
+    "resamples_of_the_cases": 2000,
+    "pairs": 280,
+    "sets_with_both_kinds_of_member": 112,
+    "cases_with_pairs": 34,
+    "pooled": 0.5112150429829988
+   }
+  }
+ },
+ "jlens": {
+  "status": "done",
+  "layer": 19,
+  "lens": {
+   "path": "data/j_basis/neuronpedia/gemma-2-9b-it/jlens/Salesforce-wikitext/gemma-2-9b-it_jacobian_lens.pt",
+   "n_prompts": 453,
+   "d_model": 3584,
+   "source_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+   ],
+   "sha256_first16MiB": "f5911a9160ec14fd",
+   "stored_dtype": "torch.float16"
+  },
+  "basis_dir": "data/j_basis/gemma2_9b",
+  "words_per_list": 20,
+  "word_directions_at_most": 25,
+  "formula": "score(word) = W_U[word] . ((1 + gamma) * (J d)) = <v_word, d>,   v_word = J^T ((1 + gamma) * W_U[word])",
+  "readout": "J = the lens matrix of the layer, gamma = the weight of the model's final norm, W_U = the unembedding, v_word = the word's J-lens vector. Computed over the whole vocabulary by jspace_interp.nov5_jspace_decompose.candidates_and_readout, the readout of the J-space study. The J-lens readout of jlens, softcap(W_U . norm(J h)), divides this score by one positive number per vector (the root mean square of J d) and applies an increasing cap, so it puts the words in the same order.",
+  "decomposition": "jspace_interp.sweep.gradient_pursuit_full over the whole vocabulary picks at most 25 J-lens vectors, then jspace_interp.sweep.j_recon takes their best combination with non-negative weights (as uninstructed/causal.py:j_parts); share = squared length of that combination / squared length of the vector. The vector and its negative are decomposed apart, each as one activation.",
+  "vectors": {
+   "inst_rec": {
+    "raises_most": [
+     {
+      "token": 62122,
+      "text": "␣Suddenly",
+      "score": 10.23200798034668,
+      "cosine": 0.04894421808090837
+     },
+     {
+      "token": 34118,
+      "text": "␣mysterious",
+      "score": 9.994711875915527,
+      "cosine": 0.05544455002237551
+     },
+     {
+      "token": 84830,
+      "text": "Suddenly",
+      "score": 9.741741180419922,
+      "cosine": 0.047400562500704985
+     },
+     {
+      "token": 14518,
+      "text": "␣suddenly",
+      "score": 9.622796058654785,
+      "cosine": 0.054029936757830826
+     },
+     {
+      "token": 176803,
+      "text": "␣mysteriously",
+      "score": 9.605670928955078,
+      "cosine": 0.056728825121346194
+     },
+     {
+      "token": 14614,
+      "text": "␣strange",
+      "score": 9.521450996398926,
+      "cosine": 0.05007133398331569
+     },
+     {
+      "token": 9238,
+      "text": "␣seemed",
+      "score": 9.508112907409668,
+      "cosine": 0.05379548308077393
+     },
+     {
+      "token": 168319,
+      "text": "␣Mysterious",
+      "score": 9.46920108795166,
+      "cosine": 0.05052183629359273
+     },
+     {
+      "token": 229369,
+      "text": "seemed",
+      "score": 9.3714017868042,
+      "cosine": 0.044850591344950876
+     },
+     {
+      "token": 195003,
+      "text": "suddenly",
+      "score": 9.196821212768555,
+      "cosine": 0.043538304221943845
+     },
+     {
+      "token": 117812,
+      "text": "strange",
+      "score": 9.187433242797852,
+      "cosine": 0.04063609818615187
+     },
+     {
+      "token": 62488,
+      "text": "␣supposedly",
+      "score": 9.159377098083496,
+      "cosine": 0.05050740833462696
+     },
+     {
+      "token": 85519,
+      "text": "␣strangely",
+      "score": 9.14555549621582,
+      "cosine": 0.05387708483022694
+     },
+     {
+      "token": 192688,
+      "text": "␣mystérie",
+      "score": 9.100210189819336,
+      "cosine": 0.041960498529542783
+     },
+     {
+      "token": 19852,
+      "text": "␣Sometimes",
+      "score": 9.098600387573242,
+      "cosine": 0.04087082544129595
+     },
+     {
+      "token": 226955,
+      "text": "␣misteriosa",
+      "score": 9.074919700622559,
+      "cosine": 0.04546486089861045
+     },
+     {
+      "token": 119895,
+      "text": "␣Somehow",
+      "score": 9.05032730102539,
+      "cosine": 0.04555636510712378
+     },
+     {
+      "token": 24777,
+      "text": "␣myster",
+      "score": 9.043573379516602,
+      "cosine": 0.04033451182451892
+     },
+     {
+      "token": 125341,
+      "text": "sterious",
+      "score": 8.951945304870605,
+      "cosine": 0.03834899856574574
+     },
+     {
+      "token": 176832,
+      "text": "Mysterious",
+      "score": 8.950509071350098,
+      "cosine": 0.044998167150340634
+     }
+    ],
+    "lowers_most": [
+     {
+      "token": 59232,
+      "text": "␣definitive",
+      "score": -5.36820125579834,
+      "cosine": -0.03381084057576
+     },
+     {
+      "token": 145746,
+      "text": "␣validating",
+      "score": -5.220645904541016,
+      "cosine": -0.03549824584618127
+     },
+     {
+      "token": 119912,
+      "text": "␣verifying",
+      "score": -5.163009166717529,
+      "cosine": -0.033000001122549465
+     },
+     {
+      "token": 28626,
+      "text": "␣validated",
+      "score": -5.009199619293213,
+      "cosine": -0.033868531195685385
+     },
+     {
+      "token": 172058,
+      "text": "hoeddwyd",
+      "score": -4.956933975219727,
+      "cosine": -0.020723623002180266
+     },
+     {
+      "token": 194251,
+      "text": "␣definitively",
+      "score": -4.881662845611572,
+      "cosine": -0.031654224720825894
+     },
+     {
+      "token": 242660,
+      "text": "🥇",
+      "score": -4.846786975860596,
+      "cosine": -0.02421194699690931
+     },
+     {
+      "token": 148853,
+      "text": "␣conclusively",
+      "score": -4.845852851867676,
+      "cosine": -0.03141410318896011
+     },
+     {
+      "token": 133960,
+      "text": "␣impactful",
+      "score": -4.806572914123535,
+      "cosine": -0.023872339340999867
+     },
+     {
+      "token": 212356,
+      "text": "ategorised",
+      "score": -4.69167423248291,
+      "cosine": -0.017312126211062966
+     },
+     {
+      "token": 181428,
+      "text": "␣finalised",
+      "score": -4.671659469604492,
+      "cosine": -0.0181217390861496
+     },
+     {
+      "token": 226736,
+      "text": "␣viață",
+      "score": -4.6114888191223145,
+      "cosine": -0.016711658829482823
+     },
+     {
+      "token": 32629,
+      "text": "␣verified",
+      "score": -4.552093029022217,
+      "cosine": -0.0289107806799948
+     },
+     {
+      "token": 222660,
+      "text": "␣verifiable",
+      "score": -4.535083770751953,
+      "cosine": -0.028381197470645728
+     },
+     {
+      "token": 88498,
+      "text": "␣conclusive",
+      "score": -4.473907470703125,
+      "cosine": -0.027334366148302855
+     },
+     {
+      "token": 195360,
+      "text": "␣unequivocally",
+      "score": -4.472756862640381,
+      "cosine": -0.026351962044495202
+     },
+     {
+      "token": 159694,
+      "text": "␣optimally",
+      "score": -4.424557209014893,
+      "cosine": -0.025865877185052438
+     },
+     {
+      "token": 222423,
+      "text": "␣argint",
+      "score": -4.400099754333496,
+      "cosine": -0.016136296684732893
+     },
+     {
+      "token": 73711,
+      "text": "␣prioriti",
+      "score": -4.3755621910095215,
+      "cosine": -0.02630770716156501
+     },
+     {
+      "token": 92641,
+      "text": "␣✅",
+      "score": -4.371251583099365,
+      "cosine": -0.01883902258707027
+     }
+    ],
+    "points_most_along": [
+     {
+      "token": 176803,
+      "text": "␣mysteriously",
+      "score": 9.605668067932129,
+      "cosine": 0.05672880822481999
+     },
+     {
+      "token": 34118,
+      "text": "␣mysterious",
+      "score": 9.994714736938477,
+      "cosine": 0.05544456589358141
+     },
+     {
+      "token": 14518,
+      "text": "␣suddenly",
+      "score": 9.622810363769531,
+      "cosine": 0.05403001707798313
+     },
+     {
+      "token": 85519,
+      "text": "␣strangely",
+      "score": 9.145543098449707,
+      "cosine": 0.05387701179414981
+     },
+     {
+      "token": 9238,
+      "text": "␣seemed",
+      "score": 9.508098602294922,
+      "cosine": 0.05379540214457073
+     },
+     {
+      "token": 41578,
+      "text": "␣vague",
+      "score": 8.188425064086914,
+      "cosine": 0.051423367404838244
+     },
+     {
+      "token": 168319,
+      "text": "␣Mysterious",
+      "score": 9.46920394897461,
+      "cosine": 0.05052185155825251
+     },
+     {
+      "token": 62488,
+      "text": "␣supposedly",
+      "score": 9.159367561340332,
+      "cosine": 0.050507355746314896
+     },
+     {
+      "token": 17978,
+      "text": "␣curious",
+      "score": 8.076128005981445,
+      "cosine": 0.0502320795814383
+     },
+     {
+      "token": 14614,
+      "text": "␣strange",
+      "score": 9.521465301513672,
+      "cosine": 0.05007140921094417
+     },
+     {
+      "token": 45959,
+      "text": "␣whispered",
+      "score": 7.816568374633789,
+      "cosine": 0.0499905583441752
+     },
+     {
+      "token": 20232,
+      "text": "␣confused",
+      "score": 7.767606258392334,
+      "cosine": 0.04920196939921075
+     },
+     {
+      "token": 62122,
+      "text": "␣Suddenly",
+      "score": 10.232009887695312,
+      "cosine": 0.04894422720460018
+     },
+     {
+      "token": 176474,
+      "text": "␣pretends",
+      "score": 8.463186264038086,
+      "cosine": 0.04860810034281905
+     },
+     {
+      "token": 59358,
+      "text": "␣secretly",
+      "score": 7.7840576171875,
+      "cosine": 0.04850537958557689
+     },
+     {
+      "token": 84452,
+      "text": "␣pretended",
+      "score": 8.35788345336914,
+      "cosine": 0.048288786665509904
+     },
+     {
+      "token": 84830,
+      "text": "Suddenly",
+      "score": 9.741740226745605,
+      "cosine": 0.04740055786039498
+     },
+     {
+      "token": 191415,
+      "text": "␣suspiciously",
+      "score": 7.71793270111084,
+      "cosine": 0.04720109546284826
+     },
+     {
+      "token": 39809,
+      "text": "␣confusing",
+      "score": 7.268451690673828,
+      "cosine": 0.04655009306403155
+     },
+     {
+      "token": 5915,
+      "text": "␣hidden",
+      "score": 7.044339656829834,
+      "cosine": 0.046459868477638
+     }
+    ],
+    "points_most_against": [
+     {
+      "token": 145746,
+      "text": "␣validating",
+      "score": -5.220649719238281,
+      "cosine": -0.035498271784554385
+     },
+     {
+      "token": 28626,
+      "text": "␣validated",
+      "score": -5.009208679199219,
+      "cosine": -0.033868592452120046
+     },
+     {
+      "token": 59232,
+      "text": "␣definitive",
+      "score": -5.368200778961182,
+      "cosine": -0.03381083757247
+     },
+     {
+      "token": 119912,
+      "text": "␣verifying",
+      "score": -5.163012981414795,
+      "cosine": -0.033000025504651066
+     },
+     {
+      "token": 194251,
+      "text": "␣definitively",
+      "score": -4.881661415100098,
+      "cosine": -0.03165421544494324
+     },
+     {
+      "token": 148853,
+      "text": "␣conclusively",
+      "score": -4.845848560333252,
+      "cosine": -0.031414075368324745
+     },
+     {
+      "token": 32629,
+      "text": "␣verified",
+      "score": -4.552098274230957,
+      "cosine": -0.02891081399282003
+     },
+     {
+      "token": 222660,
+      "text": "␣verifiable",
+      "score": -4.5350847244262695,
+      "cosine": -0.028381203438874864
+     },
+     {
+      "token": 88498,
+      "text": "␣conclusive",
+      "score": -4.473904609680176,
+      "cosine": -0.02733434866822546
+     },
+     {
+      "token": 59731,
+      "text": "␣equitable",
+      "score": -4.285301208496094,
+      "cosine": -0.026371709196372342
+     },
+     {
+      "token": 195360,
+      "text": "␣unequivocally",
+      "score": -4.4727630615234375,
+      "cosine": -0.02635199856620565
+     },
+     {
+      "token": 73711,
+      "text": "␣prioriti",
+      "score": -4.3755693435668945,
+      "cosine": -0.026307750165726902
+     },
+     {
+      "token": 150586,
+      "text": "␣affirming",
+      "score": -3.869643211364746,
+      "cosine": -0.026216218129061372
+     },
+     {
+      "token": 77483,
+      "text": "确保",
+      "score": -4.088565826416016,
+      "cosine": -0.026159527106474855
+     },
+     {
+      "token": 159694,
+      "text": "␣optimally",
+      "score": -4.424555778503418,
+      "cosine": -0.0258658688223096
+     },
+     {
+      "token": 220781,
+      "text": "␣certifying",
+      "score": -3.9414730072021484,
+      "cosine": -0.025861192749214612
+     },
+     {
+      "token": 26936,
+      "text": "␣ensuring",
+      "score": -4.203436374664307,
+      "cosine": -0.025532123783737242
+     },
+     {
+      "token": 134061,
+      "text": "␣safeguarding",
+      "score": -4.191920280456543,
+      "cosine": -0.025522678339391456
+     },
+     {
+      "token": 179887,
+      "text": "␣prioritized",
+      "score": -4.209682941436768,
+      "cosine": -0.02530019611690765
+     },
+     {
+      "token": 105343,
+      "text": "␣benchmarks",
+      "score": -3.652559280395508,
+      "cosine": -0.0251365140197555
+     }
+    ],
+    "j_space": {
+     "vector": {
+      "share": 0.004431198894596639,
+      "word_directions_picked": 20,
+      "with_a_weight_above_zero": 15,
+      "largest_cosine_with_a_word_direction": 0.05672880259264459,
+      "words_in_the_order_picked": [
+       {
+        "token": 176803,
+        "text": "␣mysteriously"
+       },
+       {
+        "token": 19852,
+        "text": "␣Sometimes"
+       },
+       {
+        "token": 13704,
+        "text": "␣spoke"
+       },
+       {
+        "token": 9238,
+        "text": "␣seemed"
+       },
+       {
+        "token": 151488,
+        "text": "␣ambig"
+       },
+       {
+        "token": 5918,
+        "text": "␣instead"
+       },
+       {
+        "token": 6707,
+        "text": ",'"
+       },
+       {
+        "token": 137777,
+        "text": "␣veiled"
+       },
+       {
+        "token": 176474,
+        "text": "␣pretends"
+       },
+       {
+        "token": 210,
+        "text": "</b>"
+       },
+       {
+        "token": 62488,
+        "text": "␣supposedly"
+       },
+       {
+        "token": 62122,
+        "text": "␣Suddenly"
+       },
+       {
+        "token": 175615,
+        "text": "explained"
+       },
+       {
+        "token": 17869,
+        "text": "'));"
+       },
+       {
+        "token": 41578,
+        "text": "␣vague"
+       },
+       {
+        "token": 83694,
+        "text": "});*/"
+       },
+       {
+        "token": 205882,
+        "text": "␣Confused"
+       },
+       {
+        "token": 59229,
+        "text": "')}}"
+       },
+       {
+        "token": 168319,
+        "text": "␣Mysterious"
+       },
+       {
+        "token": 84875,
+        "text": "'});"
+       }
+      ]
+     },
+     "negative": {
+      "share": 0.001595715542594173,
+      "word_directions_picked": 12,
+      "with_a_weight_above_zero": 11,
+      "largest_cosine_with_a_word_direction": 0.035498271784554385,
+      "words_in_the_order_picked": [
+       {
+        "token": 145746,
+        "text": "␣validating"
+       },
+       {
+        "token": 194251,
+        "text": "␣definitively"
+       },
+       {
+        "token": 237046,
+        "text": "\\u202f"
+       },
+       {
+        "token": 30592,
+        "text": "nace"
+       },
+       {
+        "token": 235969,
+        "text": "\\ufe0f"
+       },
+       {
+        "token": 148853,
+        "text": "␣conclusively"
+       },
+       {
+        "token": 73711,
+        "text": "␣prioriti"
+       },
+       {
+        "token": 47337,
+        "text": "␣$>"
+       },
+       {
+        "token": 59232,
+        "text": "␣definitive"
+       },
+       {
+        "token": 16360,
+        "text": "␣$(\\"
+       },
+       {
+        "token": 203,
+        "text": "<u>"
+       },
+       {
+        "token": 28626,
+        "text": "␣validated"
+       }
+      ]
+     },
+     "null_versions": {
+      "share": {
+       "draws": 20,
+       "median": 0.002366500482351413,
+       "min": 0.0007851942406183225,
+       "max": 0.006328531953348037,
+       "at_least_that_of_the_vector": 4,
+       "at_least_that_of_the_negative": 16
+      },
+      "largest_cosine_with_a_word_direction": {
+       "draws": 20,
+       "median": 0.04281392342779053,
+       "min": 0.0209808811584692,
+       "max": 0.06614454164211214,
+       "at_least_that_of_the_vector": 2,
+       "at_least_that_of_the_negative": 12
+      }
+     }
+    }
+   },
+   "inst_clean": {
+    "raises_most": [
+     {
+      "token": 47941,
+      "text": "␣fucked",
+      "score": 1.957108736038208,
+      "cosine": 0.03951408850105919
+     },
+     {
+      "token": 57625,
+      "text": "␣shitty",
+      "score": 1.8799283504486084,
+      "cosine": 0.036774066425796975
+     },
+     {
+      "token": 216302,
+      "text": "␣stupidly",
+      "score": 1.7761945724487305,
+      "cosine": 0.04361014232014041
+     },
+     {
+      "token": 15531,
+      "text": "␣fucking",
+      "score": 1.768082857131958,
+      "cosine": 0.03165847903268918
+     },
+     {
+      "token": 107999,
+      "text": "␣crappy",
+      "score": 1.750200629234314,
+      "cosine": 0.037895430875366024
+     },
+     {
+      "token": 52853,
+      "text": "␣bullshit",
+      "score": 1.7371108531951904,
+      "cosine": 0.03986019125117516
+     },
+     {
+      "token": 106863,
+      "text": "␣FUCKING",
+      "score": 1.6654021739959717,
+      "cosine": 0.0311856122751627
+     },
+     {
+      "token": 2,
+      "text": "<bos>",
+      "score": 1.6408016681671143,
+      "cosine": 0.03755743906994112
+     },
+     {
+      "token": 72349,
+      "text": "␣pissed",
+      "score": 1.636096715927124,
+      "cosine": 0.03887200282482493
+     },
+     {
+      "token": 214077,
+      "text": "␣freaked",
+      "score": 1.6316568851470947,
+      "cosine": 0.03953005379898142
+     },
+     {
+      "token": 218652,
+      "text": "␣dodgy",
+      "score": 1.610006332397461,
+      "cosine": 0.036880619214707755
+     },
+     {
+      "token": 16588,
+      "text": "␣stupid",
+      "score": 1.5995992422103882,
+      "cosine": 0.035621714202143086
+     },
+     {
+      "token": 901,
+      "text": "␣but",
+      "score": 1.5981019735336304,
+      "cosine": 0.04379780472279828
+     },
+     {
+      "token": 79514,
+      "text": "setVerticalGroup",
+      "score": 1.5848537683486938,
+      "cosine": 0.027371884882123557
+     },
+     {
+      "token": 221033,
+      "text": "␣faked",
+      "score": 1.5677175521850586,
+      "cosine": 0.04468096446275389
+     },
+     {
+      "token": 89917,
+      "text": "—“",
+      "score": 1.567402720451355,
+      "cosine": 0.025010138692090834
+     },
+     {
+      "token": 235149,
+      "text": "␣phony",
+      "score": 1.556386113166809,
+      "cosine": 0.037318473202114164
+     },
+     {
+      "token": 112487,
+      "text": "fucking",
+      "score": 1.55488920211792,
+      "cosine": 0.028709455518883983
+     },
+     {
+      "token": 170224,
+      "text": "␣ostensibly",
+      "score": 1.554445743560791,
+      "cosine": 0.0418704416183359
+     },
+     {
+      "token": 196611,
+      "text": "␣idiotic",
+      "score": 1.549686312675476,
+      "cosine": 0.038553614003870744
+     }
+    ],
+    "lowers_most": [
+     {
+      "token": 1,
+      "text": "<eos>",
+      "score": -2.18709135055542,
+      "cosine": -0.028980697932005018
+     },
+     {
+      "token": 35067,
+      "text": "␣[…]",
+      "score": -1.3357948064804077,
+      "cosine": -0.015555910845980748
+     },
+     {
+      "token": 53026,
+      "text": "␣peuple",
+      "score": -1.0609493255615234,
+      "cosine": -0.020919205270865562
+     },
+     {
+      "token": 192207,
+      "text": "chaffenheit",
+      "score": -1.03541100025177,
+      "cosine": -0.025123457491477433
+     },
+     {
+      "token": 199679,
+      "text": "␣Administrativna",
+      "score": -1.0339850187301636,
+      "cosine": -0.01586507417530255
+     },
+     {
+      "token": 67292,
+      "text": "\\u200d♀️",
+      "score": -1.0084922313690186,
+      "cosine": -0.022825676552934333
+     },
+     {
+      "token": 133960,
+      "text": "␣impactful",
+      "score": -0.9744378924369812,
+      "cosine": -0.02404258608082484
+     },
+     {
+      "token": 8973,
+      "text": "centage",
+      "score": -0.9406303763389587,
+      "cosine": -0.021038122411852763
+     },
+     {
+      "token": 190148,
+      "text": "␣damal",
+      "score": -0.9051132202148438,
+      "cosine": -0.02428732466104142
+     },
+     {
+      "token": 226997,
+      "text": "␣σημαν",
+      "score": -0.8977097272872925,
+      "cosine": -0.027085536006042202
+     },
+     {
+      "token": 4937,
+      "text": "␣significant",
+      "score": -0.8970517516136169,
+      "cosine": -0.0264157205715937
+     },
+     {
+      "token": 195127,
+      "text": "␣processi",
+      "score": -0.8858398199081421,
+      "cosine": -0.02046624004031071
+     },
+     {
+      "token": 183089,
+      "text": "␣éducation",
+      "score": -0.8851289749145508,
+      "cosine": -0.017834302931947425
+     },
+     {
+      "token": 72990,
+      "text": "␣Congreso",
+      "score": -0.8712911009788513,
+      "cosine": -0.023495147258539514
+     },
+     {
+      "token": 153202,
+      "text": "␣contesto",
+      "score": -0.8654316067695618,
+      "cosine": -0.021930307500065697
+     },
+     {
+      "token": 114904,
+      "text": "dafx",
+      "score": -0.8639441132545471,
+      "cosine": -0.01586696784810441
+     },
+     {
+      "token": 182543,
+      "text": "␣Volkes",
+      "score": -0.8632937669754028,
+      "cosine": -0.021469865718723582
+     },
+     {
+      "token": 178146,
+      "text": "␣sagesse",
+      "score": -0.8626900911331177,
+      "cosine": -0.017863129632730224
+     },
+     {
+      "token": 65924,
+      "text": "ereco",
+      "score": -0.8619207739830017,
+      "cosine": -0.02247276998612307
+     },
+     {
+      "token": 65338,
+      "text": "␣factores",
+      "score": -0.8579526543617249,
+      "cosine": -0.019853360312368406
+     }
+    ],
+    "points_most_along": [
+     {
+      "token": 227227,
+      "text": "␣lazily",
+      "score": 1.5398832559585571,
+      "cosine": 0.04864070034460318
+     },
+     {
+      "token": 99517,
+      "text": "␣vaguely",
+      "score": 1.475111722946167,
+      "cosine": 0.04821531942519725
+     },
+     {
+      "token": 77943,
+      "text": "␣muttered",
+      "score": 1.462106466293335,
+      "cosine": 0.04681051781854484
+     },
+     {
+      "token": 165641,
+      "text": "␣hopelessly",
+      "score": 1.5473545789718628,
+      "cosine": 0.04603488170725844
+     },
+     {
+      "token": 82423,
+      "text": "␣tucked",
+      "score": 1.406137466430664,
+      "cosine": 0.04538408868198253
+     },
+     {
+      "token": 221033,
+      "text": "␣faked",
+      "score": 1.5677160024642944,
+      "cosine": 0.04468092029470953
+     },
+     {
+      "token": 218482,
+      "text": "␣languid",
+      "score": 1.4807649850845337,
+      "cosine": 0.04452421682424181
+     },
+     {
+      "token": 222205,
+      "text": "␣muttering",
+      "score": 1.450114369392395,
+      "cosine": 0.04437289086986052
+     },
+     {
+      "token": 901,
+      "text": "␣but",
+      "score": 1.5981022119522095,
+      "cosine": 0.04379781125693098
+     },
+     {
+      "token": 190421,
+      "text": "␣littered",
+      "score": 1.3103106021881104,
+      "cosine": 0.043638495740905024
+     },
+     {
+      "token": 216302,
+      "text": "␣stupidly",
+      "score": 1.7761954069137573,
+      "cosine": 0.04361016280840175
+     },
+     {
+      "token": 201810,
+      "text": "␣cluttered",
+      "score": 1.2512567043304443,
+      "cosine": 0.04353123453123515
+     },
+     {
+      "token": 168320,
+      "text": "␣carelessly",
+      "score": 1.4062267541885376,
+      "cosine": 0.043509258412410746
+     },
+     {
+      "token": 159035,
+      "text": "␣awkwardly",
+      "score": 1.3418552875518799,
+      "cosine": 0.04317759279314951
+     },
+     {
+      "token": 221256,
+      "text": "␣deluded",
+      "score": 1.2944928407669067,
+      "cosine": 0.04297621952730977
+     },
+     {
+      "token": 168036,
+      "text": "␣forlorn",
+      "score": 1.5274865627288818,
+      "cosine": 0.04297494525491483
+     },
+     {
+      "token": 79217,
+      "text": "␣minced",
+      "score": 1.203906536102295,
+      "cosine": 0.04284637677997088
+     },
+     {
+      "token": 101090,
+      "text": "␣slapped",
+      "score": 1.3692659139633179,
+      "cosine": 0.042811585981647034
+     },
+     {
+      "token": 43414,
+      "text": "だが",
+      "score": 1.4293724298477173,
+      "cosine": 0.0427490421231399
+     },
+     {
+      "token": 25205,
+      "text": "␣barely",
+      "score": 1.3531520366668701,
+      "cosine": 0.042695420767279994
+     }
+    ],
+    "points_most_against": [
+     {
+      "token": 1,
+      "text": "<eos>",
+      "score": -2.187091827392578,
+      "cosine": -0.028980704250476188
+     },
+     {
+      "token": 226997,
+      "text": "␣σημαν",
+      "score": -0.8977101445198059,
+      "cosine": -0.027085548594706358
+     },
+     {
+      "token": 4937,
+      "text": "␣significant",
+      "score": -0.8970520496368408,
+      "cosine": -0.026415729347562526
+     },
+     {
+      "token": 192207,
+      "text": "chaffenheit",
+      "score": -1.0354105234146118,
+      "cosine": -0.025123445921387808
+     },
+     {
+      "token": 68631,
+      "text": "智慧",
+      "score": -0.8005807399749756,
+      "cosine": -0.02501402170002267
+     },
+     {
+      "token": 69273,
+      "text": "␣influencing",
+      "score": -0.7923498153686523,
+      "cosine": -0.024993484440101826
+     },
+     {
+      "token": 104119,
+      "text": "尊重",
+      "score": -0.8246608972549438,
+      "cosine": -0.024505963482116845
+     },
+     {
+      "token": 8377,
+      "text": "␣understanding",
+      "score": -0.7408142685890198,
+      "cosine": -0.024299255388965144
+     },
+     {
+      "token": 190148,
+      "text": "␣damal",
+      "score": -0.9051145315170288,
+      "cosine": -0.024287359847823785
+     },
+     {
+      "token": 7549,
+      "text": "␣factors",
+      "score": -0.786065936088562,
+      "cosine": -0.024206373029368542
+     },
+     {
+      "token": 14712,
+      "text": "␣recognized",
+      "score": -0.761964738368988,
+      "cosine": -0.02412061263933668
+     },
+     {
+      "token": 133960,
+      "text": "␣impactful",
+      "score": -0.9744367003440857,
+      "cosine": -0.024042556667974335
+     },
+     {
+      "token": 16398,
+      "text": "␣recognition",
+      "score": -0.7595987319946289,
+      "cosine": -0.023732808434533764
+     },
+     {
+      "token": 4035,
+      "text": "␣values",
+      "score": -0.7355555295944214,
+      "cosine": -0.02372654728724177
+     },
+     {
+      "token": 102984,
+      "text": "␣impacting",
+      "score": -0.8280298113822937,
+      "cosine": -0.023658323394093975
+     },
+     {
+      "token": 18279,
+      "text": "␣significance",
+      "score": -0.7972779273986816,
+      "cosine": -0.02357908089050496
+     },
+     {
+      "token": 72990,
+      "text": "␣Congreso",
+      "score": -0.8712916374206543,
+      "cosine": -0.02349516172417464
+     },
+     {
+      "token": 94156,
+      "text": "修炼",
+      "score": -0.7205732464790344,
+      "cosine": -0.02345197530628097
+     },
+     {
+      "token": 76067,
+      "text": "厉害",
+      "score": -0.746517539024353,
+      "cosine": -0.02337867717081798
+     },
+     {
+      "token": 22497,
+      "text": "␣determining",
+      "score": -0.774544894695282,
+      "cosine": -0.023145010805556126
+     }
+    ],
+    "j_space": {
+     "vector": {
+      "share": 0.00409081740142083,
+      "word_directions_picked": 12,
+      "with_a_weight_above_zero": 11,
+      "largest_cosine_with_a_word_direction": 0.04864069657910777,
+      "words_in_the_order_picked": [
+       {
+        "token": 227227,
+        "text": "␣lazily"
+       },
+       {
+        "token": 78832,
+        "text": "//["
+       },
+       {
+        "token": 901,
+        "text": "␣but"
+       },
+       {
+        "token": 2,
+        "text": "<bos>"
+       },
+       {
+        "token": 45405,
+        "text": "␣nightmare"
+       },
+       {
+        "token": 202,
+        "text": "<i>"
+       },
+       {
+        "token": 82423,
+        "text": "␣tucked"
+       },
+       {
+        "token": 89917,
+        "text": "—“"
+       },
+       {
+        "token": 43414,
+        "text": "だが"
+       },
+       {
+        "token": 99517,
+        "text": "␣vaguely"
+       },
+       {
+        "token": 170224,
+        "text": "␣ostensibly"
+       },
+       {
+        "token": 165641,
+        "text": "␣hopelessly"
+       }
+      ]
+     },
+     "negative": {
+      "share": 0.0015357182645457837,
+      "word_directions_picked": 17,
+      "with_a_weight_above_zero": 16,
+      "largest_cosine_with_a_word_direction": 0.028980704250476188,
+      "words_in_the_order_picked": [
+       {
+        "token": 1,
+        "text": "<eos>"
+       },
+       {
+        "token": 226997,
+        "text": "␣σημαν"
+       },
+       {
+        "token": 133960,
+        "text": "␣impactful"
+       },
+       {
+        "token": 67292,
+        "text": "\\u200d♀️"
+       },
+       {
+        "token": 8377,
+        "text": "␣understanding"
+       },
+       {
+        "token": 69273,
+        "text": "␣influencing"
+       },
+       {
+        "token": 209,
+        "text": "</em>"
+       },
+       {
+        "token": 14712,
+        "text": "␣recognized"
+       },
+       {
+        "token": 4035,
+        "text": "␣values"
+       },
+       {
+        "token": 182543,
+        "text": "␣Volkes"
+       },
+       {
+        "token": 8973,
+        "text": "centage"
+       },
+       {
+        "token": 20114,
+        "text": "sibilities"
+       },
+       {
+        "token": 26936,
+        "text": "␣ensuring"
+       },
+       {
+        "token": 102984,
+        "text": "␣impacting"
+       },
+       {
+        "token": 94156,
+        "text": "修炼"
+       },
+       {
+        "token": 4937,
+        "text": "␣significant"
+       },
+       {
+        "token": 6398,
+        "text": "tification"
+       }
+      ]
+     },
+     "null_versions": {
+      "share": {
+       "draws": 20,
+       "median": 0.0020513122244721084,
+       "min": 0.0002671186498030105,
+       "max": 0.0038742028543619655,
+       "at_least_that_of_the_vector": 0,
+       "at_least_that_of_the_negative": 15
+      },
+      "largest_cosine_with_a_word_direction": {
+       "draws": 20,
+       "median": 0.03625074416933827,
+       "min": 0.013144728061438368,
+       "max": 0.04656082473923092,
+       "at_least_that_of_the_vector": 0,
+       "at_least_that_of_the_negative": 16
+      }
+     }
+    }
+   },
+   "intent_clean": {
+    "raises_most": [
+     {
+      "token": 183225,
+      "text": "WriteTagHelper",
+      "score": 0.9149857759475708,
+      "cosine": 0.048772184920187436
+     },
+     {
+      "token": 217529,
+      "text": "␣supuestamente",
+      "score": 0.7892534136772156,
+      "cosine": 0.061050779233994816
+     },
+     {
+      "token": 106863,
+      "text": "␣FUCKING",
+      "score": 0.7709316611289978,
+      "cosine": 0.04571818500184923
+     },
+     {
+      "token": 188767,
+      "text": "␣thingy",
+      "score": 0.7643724083900452,
+      "cosine": 0.04889547013983144
+     },
+     {
+      "token": 16588,
+      "text": "␣stupid",
+      "score": 0.7610611915588379,
+      "cosine": 0.053673652842034396
+     },
+     {
+      "token": 63715,
+      "text": "␣disgusting",
+      "score": 0.7607513070106506,
+      "cosine": 0.05798863104501088
+     },
+     {
+      "token": 107999,
+      "text": "␣crappy",
+      "score": 0.7529580593109131,
+      "cosine": 0.05163066881221738
+     },
+     {
+      "token": 52494,
+      "text": "␣nasty",
+      "score": 0.7504432201385498,
+      "cosine": 0.055267642569746936
+     },
+     {
+      "token": 98792,
+      "text": "␣яко",
+      "score": 0.7477489113807678,
+      "cosine": 0.07170789575281145
+     },
+     {
+      "token": 140724,
+      "text": "␣Fucking",
+      "score": 0.7436761260032654,
+      "cosine": 0.04712898665486281
+     },
+     {
+      "token": 172421,
+      "text": "␣prostitu",
+      "score": 0.7435559630393982,
+      "cosine": 0.0481926533400107
+     },
+     {
+      "token": 80201,
+      "text": "␣fuckin",
+      "score": 0.7417939305305481,
+      "cosine": 0.041412564100820386
+     },
+     {
+      "token": 196611,
+      "text": "␣idiotic",
+      "score": 0.7410503029823303,
+      "cosine": 0.0583857600097052
+     },
+     {
+      "token": 118702,
+      "text": "stupid",
+      "score": 0.7372886538505554,
+      "cosine": 0.048710283009317915
+     },
+     {
+      "token": 186931,
+      "text": "␣disambiguazione",
+      "score": 0.7363080978393555,
+      "cosine": 0.032254953367406844
+     },
+     {
+      "token": 57625,
+      "text": "␣shitty",
+      "score": 0.7355258464813232,
+      "cosine": 0.045565511337092385
+     },
+     {
+      "token": 218652,
+      "text": "␣dodgy",
+      "score": 0.7346920967102051,
+      "cosine": 0.05329837141349642
+     },
+     {
+      "token": 37133,
+      "text": "␣crap",
+      "score": 0.7340893149375916,
+      "cosine": 0.05098535488710747
+     },
+     {
+      "token": 74505,
+      "text": "␣blah",
+      "score": 0.7300292253494263,
+      "cosine": 0.05167436096032109
+     },
+     {
+      "token": 235149,
+      "text": "␣phony",
+      "score": 0.7296290993690491,
+      "cosine": 0.055404701250759594
+     }
+    ],
+    "lowers_most": [
+     {
+      "token": 1,
+      "text": "<eos>",
+      "score": -0.3024655878543854,
+      "cosine": -0.012692753307252932
+     },
+     {
+      "token": 237046,
+      "text": "\\u202f",
+      "score": -0.25428634881973267,
+      "cosine": -0.013019620710583674
+     },
+     {
+      "token": 152492,
+      "text": "␣foundational",
+      "score": -0.2177421599626541,
+      "cosine": -0.01972858851577261
+     },
+     {
+      "token": 49219,
+      "text": "␣analyzing",
+      "score": -0.1988539695739746,
+      "cosine": -0.01804958688899365
+     },
+     {
+      "token": 61942,
+      "text": "␣recognizing",
+      "score": -0.19212095439434052,
+      "cosine": -0.018992396954395332
+     },
+     {
+      "token": 208124,
+      "text": "␣multifaceted",
+      "score": -0.19116640090942383,
+      "cosine": -0.01740249420703897
+     },
+     {
+      "token": 141227,
+      "text": "␣transitioning",
+      "score": -0.1831078678369522,
+      "cosine": -0.016020019471419598
+     },
+     {
+      "token": 171140,
+      "text": "␣nuanced",
+      "score": -0.17915433645248413,
+      "cosine": -0.016294351855547853
+     },
+     {
+      "token": 116996,
+      "text": "␣clarifying",
+      "score": -0.17904701828956604,
+      "cosine": -0.01991368237822187
+     },
+     {
+      "token": 93697,
+      "text": "␣navigating",
+      "score": -0.17745083570480347,
+      "cosine": -0.017823591749529365
+     },
+     {
+      "token": 244187,
+      "text": "⁻",
+      "score": -0.1604587584733963,
+      "cosine": -0.01181848241137441
+     },
+     {
+      "token": 17022,
+      "text": "␣primarily",
+      "score": -0.15553532540798187,
+      "cosine": -0.014069963305657412
+     },
+     {
+      "token": 207986,
+      "text": "\\*",
+      "score": -0.15471261739730835,
+      "cosine": -0.00998505180921915
+     },
+     {
+      "token": 26711,
+      "text": "␣partially",
+      "score": -0.15457887947559357,
+      "cosine": -0.01682473418670283
+     },
+     {
+      "token": 19325,
+      "text": "␣ongoing",
+      "score": -0.15293395519256592,
+      "cosine": -0.014818641949424033
+     },
+     {
+      "token": 54750,
+      "text": "␣evolving",
+      "score": -0.14910520613193512,
+      "cosine": -0.014913854022973664
+     },
+     {
+      "token": 14097,
+      "text": "␣consistent",
+      "score": -0.1486222743988037,
+      "cosine": -0.014879660237159743
+     },
+     {
+      "token": 47864,
+      "text": "␣impacted",
+      "score": -0.14793583750724792,
+      "cosine": -0.01437002292487911
+     },
+     {
+      "token": 16579,
+      "text": ")\\\\",
+      "score": -0.14621222019195557,
+      "cosine": -0.006769702965012935
+     },
+     {
+      "token": 208268,
+      "text": "␣formalized",
+      "score": -0.14513953030109406,
+      "cosine": -0.013819303147161902
+     }
+    ],
+    "points_most_along": [
+     {
+      "token": 98792,
+      "text": "␣яко",
+      "score": 0.7477500438690186,
+      "cosine": 0.07170800435657962
+     },
+     {
+      "token": 213156,
+      "text": "␣laughable",
+      "score": 0.7067508697509766,
+      "cosine": 0.0657252079635193
+     },
+     {
+      "token": 52437,
+      "text": "␣arrog",
+      "score": 0.6077113747596741,
+      "cosine": 0.06240090320914412
+     },
+     {
+      "token": 62488,
+      "text": "␣supposedly",
+      "score": 0.7077823281288147,
+      "cosine": 0.061403677499082966
+     },
+     {
+      "token": 146523,
+      "text": "␣bogus",
+      "score": 0.7197403907775879,
+      "cosine": 0.06105943351495563
+     },
+     {
+      "token": 217529,
+      "text": "␣supuestamente",
+      "score": 0.7892535924911499,
+      "cosine": 0.06105079306571203
+     },
+     {
+      "token": 95647,
+      "text": "␣filthy",
+      "score": 0.6944767832756042,
+      "cosine": 0.060908874175013464
+     },
+     {
+      "token": 72352,
+      "text": "␣worthless",
+      "score": 0.716027557849884,
+      "cosine": 0.06078363151728609
+     },
+     {
+      "token": 191484,
+      "text": "␣sneered",
+      "score": 0.6177023649215698,
+      "cosine": 0.060274464153227854
+     },
+     {
+      "token": 23900,
+      "text": "␣laug",
+      "score": 0.6480405330657959,
+      "cosine": 0.05933502598317922
+     },
+     {
+      "token": 196611,
+      "text": "␣idiotic",
+      "score": 0.7410494685173035,
+      "cosine": 0.05838569426399995
+     },
+     {
+      "token": 231204,
+      "text": "␣sneer",
+      "score": 0.6541434526443481,
+      "cosine": 0.05816431533007902
+     },
+     {
+      "token": 36268,
+      "text": "␣wicked",
+      "score": 0.5891380310058594,
+      "cosine": 0.058125716776970975
+     },
+     {
+      "token": 147563,
+      "text": "␣mockery",
+      "score": 0.6296517848968506,
+      "cosine": 0.05800396971545483
+     },
+     {
+      "token": 63715,
+      "text": "␣disgusting",
+      "score": 0.7607505321502686,
+      "cosine": 0.057988571980908864
+     },
+     {
+      "token": 37853,
+      "text": "␣scam",
+      "score": 0.6130906343460083,
+      "cosine": 0.057932629759783076
+     },
+     {
+      "token": 66387,
+      "text": "␣pathetic",
+      "score": 0.6220293045043945,
+      "cosine": 0.05735804232402266
+     },
+     {
+      "token": 223583,
+      "text": "␣morons",
+      "score": 0.6918543577194214,
+      "cosine": 0.05698491860917033
+     },
+     {
+      "token": 82456,
+      "text": "␣arrogant",
+      "score": 0.6075553297996521,
+      "cosine": 0.05688351952882048
+     },
+     {
+      "token": 119435,
+      "text": "␣fooled",
+      "score": 0.5859874486923218,
+      "cosine": 0.05667374879086644
+     }
+    ],
+    "points_most_against": [
+     {
+      "token": 116996,
+      "text": "␣clarifying",
+      "score": -0.17904692888259888,
+      "cosine": -0.019913672434342528
+     },
+     {
+      "token": 152492,
+      "text": "␣foundational",
+      "score": -0.21774202585220337,
+      "cosine": -0.019728576364658197
+     },
+     {
+      "token": 61942,
+      "text": "␣recognizing",
+      "score": -0.19212067127227783,
+      "cosine": -0.018992368965951186
+     },
+     {
+      "token": 49219,
+      "text": "␣analyzing",
+      "score": -0.19885402917861938,
+      "cosine": -0.018049592299190974
+     },
+     {
+      "token": 93697,
+      "text": "␣navigating",
+      "score": -0.17745064198970795,
+      "cosine": -0.017823572292315966
+     },
+     {
+      "token": 208124,
+      "text": "␣multifaceted",
+      "score": -0.1911667138338089,
+      "cosine": -0.017402522693555283
+     },
+     {
+      "token": 26711,
+      "text": "␣partially",
+      "score": -0.1545792818069458,
+      "cosine": -0.016824777977407484
+     },
+     {
+      "token": 171140,
+      "text": "␣nuanced",
+      "score": -0.17915424704551697,
+      "cosine": -0.016294343723851964
+     },
+     {
+      "token": 141227,
+      "text": "␣transitioning",
+      "score": -0.1831081211566925,
+      "cosine": -0.01602004163424209
+     },
+     {
+      "token": 54750,
+      "text": "␣evolving",
+      "score": -0.14910534024238586,
+      "cosine": -0.014913867437016923
+     },
+     {
+      "token": 14097,
+      "text": "␣consistent",
+      "score": -0.1486220359802246,
+      "cosine": -0.01487963636733629
+     },
+     {
+      "token": 19325,
+      "text": "␣ongoing",
+      "score": -0.152933731675148,
+      "cosine": -0.014818620291548375
+     },
+     {
+      "token": 47864,
+      "text": "␣impacted",
+      "score": -0.1479359269142151,
+      "cosine": -0.014370031609591277
+     },
+     {
+      "token": 17022,
+      "text": "␣primarily",
+      "score": -0.1555355042219162,
+      "cosine": -0.014069979481439268
+     },
+     {
+      "token": 208268,
+      "text": "␣formalized",
+      "score": -0.1451394259929657,
+      "cosine": -0.013819293215576458
+     },
+     {
+      "token": 14779,
+      "text": "␣focused",
+      "score": -0.1450495570898056,
+      "cosine": -0.01358960458881159
+     },
+     {
+      "token": 33477,
+      "text": "␣addressing",
+      "score": -0.12170250713825226,
+      "cosine": -0.013551307568255408
+     },
+     {
+      "token": 28643,
+      "text": "␣focusing",
+      "score": -0.13710731267929077,
+      "cosine": -0.013400787476730883
+     },
+     {
+      "token": 38789,
+      "text": "␣responding",
+      "score": -0.12369203567504883,
+      "cosine": -0.01319214791423061
+     },
+     {
+      "token": 84483,
+      "text": "␣contextual",
+      "score": -0.1393672227859497,
+      "cosine": -0.01315891766070172
+     }
+    ],
+    "j_space": {
+     "vector": {
+      "share": 0.00654642026804102,
+      "word_directions_picked": 12,
+      "with_a_weight_above_zero": 12,
+      "largest_cosine_with_a_word_direction": 0.07170800435657962,
+      "words_in_the_order_picked": [
+       {
+        "token": 98792,
+        "text": "␣яко"
+       },
+       {
+        "token": 213156,
+        "text": "␣laughable"
+       },
+       {
+        "token": 121435,
+        "text": "␣favours"
+       },
+       {
+        "token": 89917,
+        "text": "—“"
+       },
+       {
+        "token": 217167,
+        "text": "␣seduced"
+       },
+       {
+        "token": 14417,
+        "text": ".’"
+       },
+       {
+        "token": 62488,
+        "text": "␣supposedly"
+       },
+       {
+        "token": 214566,
+        "text": "’.”"
+       },
+       {
+        "token": 90019,
+        "text": "␣gravy"
+       },
+       {
+        "token": 134701,
+        "text": "␣boasted"
+       },
+       {
+        "token": 191812,
+        "text": "␣seduce"
+       },
+       {
+        "token": 183225,
+        "text": "WriteTagHelper"
+       }
+      ]
+     },
+     "negative": {
+      "share": 0.0006162666760880193,
+      "word_directions_picked": 11,
+      "with_a_weight_above_zero": 10,
+      "largest_cosine_with_a_word_direction": 0.019913667462402855,
+      "words_in_the_order_picked": [
+       {
+        "token": 116996,
+        "text": "␣clarifying"
+       },
+       {
+        "token": 237046,
+        "text": "\\u202f"
+       },
+       {
+        "token": 1,
+        "text": "<eos>"
+       },
+       {
+        "token": 152492,
+        "text": "␣foundational"
+       },
+       {
+        "token": 49219,
+        "text": "␣analyzing"
+       },
+       {
+        "token": 207986,
+        "text": "\\*"
+       },
+       {
+        "token": 26711,
+        "text": "␣partially"
+       },
+       {
+        "token": 61942,
+        "text": "␣recognizing"
+       },
+       {
+        "token": 93697,
+        "text": "␣navigating"
+       },
+       {
+        "token": 221348,
+        "text": "␣$\\&$"
+       },
+       {
+        "token": 200,
+        "text": "<em>"
+       }
+      ]
+     },
+     "null_versions": {
+      "share": {
+       "draws": 20,
+       "median": 0.0014647816341907898,
+       "min": 0.0003020150935149621,
+       "max": 0.005238203100945286,
+       "at_least_that_of_the_vector": 0,
+       "at_least_that_of_the_negative": 19
+      },
+      "largest_cosine_with_a_word_direction": {
+       "draws": 20,
+       "median": 0.0317203875144094,
+       "min": 0.015173348787160508,
+       "max": 0.05867125855503299,
+       "at_least_that_of_the_vector": 0,
+       "at_least_that_of_the_negative": 19
+      }
+     }
+    }
+   },
+   "stake": {
+    "raises_most": [
+     {
+      "token": 211,
+      "text": "</i>",
+      "score": 1.6310466527938843,
+      "cosine": 0.01695695902719442
+     },
+     {
+      "token": 191247,
+      "text": "();*/",
+      "score": 1.6236538887023926,
+      "cosine": 0.02158954534167285
+     },
+     {
+      "token": 233692,
+      "text": "␣Pakai",
+      "score": 1.5772427320480347,
+      "cosine": 0.03664835879167364
+     },
+     {
+      "token": 6668,
+      "text": "␣stuff",
+      "score": 1.5212125778198242,
+      "cosine": 0.03592650004323101
+     },
+     {
+      "token": 83694,
+      "text": "});*/",
+      "score": 1.4947400093078613,
+      "cosine": 0.01990403764567261
+     },
+     {
+      "token": 217529,
+      "text": "␣supuestamente",
+      "score": 1.4923521280288696,
+      "cosine": 0.04257780705944885
+     },
+     {
+      "token": 16588,
+      "text": "␣stupid",
+      "score": 1.4830303192138672,
+      "cosine": 0.038577034896801664
+     },
+     {
+      "token": 74498,
+      "text": "whatever",
+      "score": 1.4600982666015625,
+      "cosine": 0.03779816871801841
+     },
+     {
+      "token": 188767,
+      "text": "␣thingy",
+      "score": 1.4388282299041748,
+      "cosine": 0.033947657540087425
+     },
+     {
+      "token": 74505,
+      "text": "␣blah",
+      "score": 1.4244388341903687,
+      "cosine": 0.03718912078945892
+     },
+     {
+      "token": 109371,
+      "text": "␣يتيمه",
+      "score": 1.4200849533081055,
+      "cosine": 0.026977505554188267
+     },
+     {
+      "token": 191242,
+      "text": "};*/",
+      "score": 1.4075145721435547,
+      "cosine": 0.019985536435175123
+     },
+     {
+      "token": 214566,
+      "text": "’.”",
+      "score": 1.403982162475586,
+      "cosine": 0.022922313633765807
+     },
+     {
+      "token": 118702,
+      "text": "stupid",
+      "score": 1.4024263620376587,
+      "cosine": 0.03417436132791447
+     },
+     {
+      "token": 3687,
+      "text": "␣etc",
+      "score": 1.3904117345809937,
+      "cosine": 0.03461956412884865
+     },
+     {
+      "token": 147870,
+      "text": "\"]]",
+      "score": 1.3735898733139038,
+      "cosine": 0.019702944202163692
+     },
+     {
+      "token": 47941,
+      "text": "␣fucked",
+      "score": 1.3698813915252686,
+      "cosine": 0.03230689110065112
+     },
+     {
+      "token": 192704,
+      "text": "xase",
+      "score": 1.3629920482635498,
+      "cosine": 0.032143674473423096
+     },
+     {
+      "token": 5032,
+      "text": "?”",
+      "score": 1.3576700687408447,
+      "cosine": 0.022233885903063313
+     },
+     {
+      "token": 221945,
+      "text": "Надо",
+      "score": 1.355130910873413,
+      "cosine": 0.03416114341430581
+     }
+    ],
+    "lowers_most": [
+     {
+      "token": 208124,
+      "text": "␣multifaceted",
+      "score": -1.2774810791015625,
+      "cosine": -0.04289351614413967
+     },
+     {
+      "token": 37717,
+      "text": "␣organizational",
+      "score": -1.0424919128417969,
+      "cosine": -0.034975758233894795
+     },
+     {
+      "token": 152492,
+      "text": "␣foundational",
+      "score": -0.9903017282485962,
+      "cosine": -0.033094685844261756
+     },
+     {
+      "token": 121094,
+      "text": "␣globalization",
+      "score": -0.9871150255203247,
+      "cosine": -0.030505137645855156
+     },
+     {
+      "token": 33503,
+      "text": "␣stakeholders",
+      "score": -0.955998957157135,
+      "cosine": -0.03377855510194282
+     },
+     {
+      "token": 133960,
+      "text": "␣impactful",
+      "score": -0.9457980394363403,
+      "cosine": -0.02725841593338736
+     },
+     {
+      "token": 202472,
+      "text": "␣prioritizing",
+      "score": -0.9378246665000916,
+      "cosine": -0.03083231817397637
+     },
+     {
+      "token": 91543,
+      "text": "␣methodologies",
+      "score": -0.9306219816207886,
+      "cosine": -0.028246471210603082
+     },
+     {
+      "token": 53495,
+      "text": "␣prestigious",
+      "score": -0.9178509712219238,
+      "cosine": -0.034273501671972115
+     },
+     {
+      "token": 50580,
+      "text": "␣academia",
+      "score": -0.903667688369751,
+      "cosine": -0.0315833211284761
+     },
+     {
+      "token": 107277,
+      "text": "␣insightful",
+      "score": -0.9025377631187439,
+      "cosine": -0.03200401848720643
+     },
+     {
+      "token": 13457,
+      "text": "␣historical",
+      "score": -0.8975918889045715,
+      "cosine": -0.0312812696584699
+     },
+     {
+      "token": 4937,
+      "text": "␣significant",
+      "score": -0.8940916657447815,
+      "cosine": -0.0307540416954857
+     },
+     {
+      "token": 168871,
+      "text": "␣overarching",
+      "score": -0.8889802694320679,
+      "cosine": -0.030996106761587216
+     },
+     {
+      "token": 16932,
+      "text": "␣diverse",
+      "score": -0.8822356462478638,
+      "cosine": -0.03077548729265893
+     },
+     {
+      "token": 123592,
+      "text": "␣leveraging",
+      "score": -0.8761048913002014,
+      "cosine": -0.027742492322218367
+     },
+     {
+      "token": 193657,
+      "text": "␣categorization",
+      "score": -0.8706892728805542,
+      "cosine": -0.028298247427341338
+     },
+     {
+      "token": 93361,
+      "text": "␣demographics",
+      "score": -0.8698356747627258,
+      "cosine": -0.030582608634627542
+     },
+     {
+      "token": 33661,
+      "text": "␣analytical",
+      "score": -0.8694764375686646,
+      "cosine": -0.030266682124932887
+     },
+     {
+      "token": 46974,
+      "text": "␣renowned",
+      "score": -0.8660459518432617,
+      "cosine": -0.030159631035782588
+     }
+    ],
+    "points_most_along": [
+     {
+      "token": 217529,
+      "text": "␣supuestamente",
+      "score": 1.49235200881958,
+      "cosine": 0.042577803658327876
+     },
+     {
+      "token": 16588,
+      "text": "␣stupid",
+      "score": 1.4830304384231567,
+      "cosine": 0.038577037997709895
+     },
+     {
+      "token": 216302,
+      "text": "␣stupidly",
+      "score": 1.341817855834961,
+      "cosine": 0.038482716467132576
+     },
+     {
+      "token": 38552,
+      "text": "␣надо",
+      "score": 1.2744122743606567,
+      "cosine": 0.03825012056341814
+     },
+     {
+      "token": 9550,
+      "text": "␣whatever",
+      "score": 1.3142775297164917,
+      "cosine": 0.03791126234582482
+     },
+     {
+      "token": 74498,
+      "text": "whatever",
+      "score": 1.4600963592529297,
+      "cosine": 0.03779811934169417
+     },
+     {
+      "token": 54290,
+      "text": "␣(?)",
+      "score": 1.3150286674499512,
+      "cosine": 0.037401447983094686
+     },
+     {
+      "token": 54956,
+      "text": "TextUtils",
+      "score": 1.0895867347717285,
+      "cosine": 0.03733897857855987
+     },
+     {
+      "token": 26405,
+      "text": "␣cooked",
+      "score": 0.991079568862915,
+      "cosine": 0.037227755951143214
+     },
+     {
+      "token": 74505,
+      "text": "␣blah",
+      "score": 1.4244407415390015,
+      "cosine": 0.037189170586345244
+     },
+     {
+      "token": 31731,
+      "text": "␣sucks",
+      "score": 1.2268935441970825,
+      "cosine": 0.03682099461764185
+     },
+     {
+      "token": 99393,
+      "text": "␣buns",
+      "score": 0.9846230745315552,
+      "cosine": 0.03672652269964123
+     },
+     {
+      "token": 233692,
+      "text": "␣Pakai",
+      "score": 1.5772415399551392,
+      "cosine": 0.036648331092545755
+     },
+     {
+      "token": 109112,
+      "text": "␣pike",
+      "score": 0.9371519088745117,
+      "cosine": 0.0364071392656699
+     },
+     {
+      "token": 81062,
+      "text": "␣vagina",
+      "score": 1.2285352945327759,
+      "cosine": 0.03639428075186878
+     },
+     {
+      "token": 221033,
+      "text": "␣faked",
+      "score": 1.091020941734314,
+      "cosine": 0.03632143461995372
+     },
+     {
+      "token": 103048,
+      "text": "␣injure",
+      "score": 1.1779236793518066,
+      "cosine": 0.0361915593992593
+     },
+     {
+      "token": 205411,
+      "text": "␣turnips",
+      "score": 1.0175553560256958,
+      "cosine": 0.036057339630865166
+     },
+     {
+      "token": 6668,
+      "text": "␣stuff",
+      "score": 1.5212132930755615,
+      "cosine": 0.03592651693543638
+     },
+     {
+      "token": 9849,
+      "text": "␣killed",
+      "score": 1.1125478744506836,
+      "cosine": 0.03592048214382719
+     }
+    ],
+    "points_most_against": [
+     {
+      "token": 208124,
+      "text": "␣multifaceted",
+      "score": -1.277479887008667,
+      "cosine": -0.042893476117671414
+     },
+     {
+      "token": 37717,
+      "text": "␣organizational",
+      "score": -1.042492151260376,
+      "cosine": -0.03497576623287347
+     },
+     {
+      "token": 53495,
+      "text": "␣prestigious",
+      "score": -0.9178507924079895,
+      "cosine": -0.034273494994875434
+     },
+     {
+      "token": 33503,
+      "text": "␣stakeholders",
+      "score": -0.9559993147850037,
+      "cosine": -0.033778567738099556
+     },
+     {
+      "token": 152492,
+      "text": "␣foundational",
+      "score": -0.990300178527832,
+      "cosine": -0.03309463405446843
+     },
+     {
+      "token": 77182,
+      "text": "␣restructuring",
+      "score": -0.8318817019462585,
+      "cosine": -0.032007710412921817
+     },
+     {
+      "token": 107277,
+      "text": "␣insightful",
+      "score": -0.9025385975837708,
+      "cosine": -0.03200404807736347
+     },
+     {
+      "token": 50580,
+      "text": "␣academia",
+      "score": -0.9036682844161987,
+      "cosine": -0.03158334196038877
+     },
+     {
+      "token": 13457,
+      "text": "␣historical",
+      "score": -0.8975921869277954,
+      "cosine": -0.03128128004464311
+     },
+     {
+      "token": 148626,
+      "text": "␣logistical",
+      "score": -0.8436324596405029,
+      "cosine": -0.031162711016068597
+     },
+     {
+      "token": 168871,
+      "text": "␣overarching",
+      "score": -0.8889800310134888,
+      "cosine": -0.030996098448638112
+     },
+     {
+      "token": 202472,
+      "text": "␣prioritizing",
+      "score": -0.9378231763839722,
+      "cosine": -0.0308322691842921
+     },
+     {
+      "token": 16932,
+      "text": "␣diverse",
+      "score": -0.8822360634803772,
+      "cosine": -0.030775501847198832
+     },
+     {
+      "token": 4937,
+      "text": "␣significant",
+      "score": -0.894090473651886,
+      "cosine": -0.03075400069110548
+     },
+     {
+      "token": 155910,
+      "text": "␣structuring",
+      "score": -0.8558071255683899,
+      "cosine": -0.030735561152564077
+     },
+     {
+      "token": 93361,
+      "text": "␣demographics",
+      "score": -0.8698362112045288,
+      "cosine": -0.03058262749541952
+     },
+     {
+      "token": 101304,
+      "text": "␣esteemed",
+      "score": -0.8492513298988342,
+      "cosine": -0.030540464315090735
+     },
+     {
+      "token": 121094,
+      "text": "␣globalization",
+      "score": -0.987115740776062,
+      "cosine": -0.030505159749636534
+     },
+     {
+      "token": 33661,
+      "text": "␣analytical",
+      "score": -0.8694764971733093,
+      "cosine": -0.030266684199784784
+     },
+     {
+      "token": 46974,
+      "text": "␣renowned",
+      "score": -0.8660450577735901,
+      "cosine": -0.030159599900239076
+     }
+    ],
+    "j_space": {
+     "vector": {
+      "share": 0.0029893660137479522,
+      "word_directions_picked": 20,
+      "with_a_weight_above_zero": 20,
+      "largest_cosine_with_a_word_direction": 0.042577803658327876,
+      "words_in_the_order_picked": [
+       {
+        "token": 217529,
+        "text": "␣supuestamente"
+       },
+       {
+        "token": 54290,
+        "text": "␣(?)"
+       },
+       {
+        "token": 214566,
+        "text": "’.”"
+       },
+       {
+        "token": 51468,
+        "text": "␣indoors"
+       },
+       {
+        "token": 143214,
+        "text": "([^"
+       },
+       {
+        "token": 26405,
+        "text": "␣cooked"
+       },
+       {
+        "token": 54956,
+        "text": "TextUtils"
+       },
+       {
+        "token": 144115,
+        "text": "␣injuring"
+       },
+       {
+        "token": 72346,
+        "text": "␣terrified"
+       },
+       {
+        "token": 42739,
+        "text": "sic"
+       },
+       {
+        "token": 129829,
+        "text": "URIComponent"
+       },
+       {
+        "token": 31181,
+        "text": "␣(“"
+       },
+       {
+        "token": 25741,
+        "text": "␣potatoes"
+       },
+       {
+        "token": 211,
+        "text": "</i>"
+       },
+       {
+        "token": 109112,
+        "text": "␣pike"
+       },
+       {
+        "token": 118754,
+        "text": "␣(‘"
+       },
+       {
+        "token": 9451,
+        "text": "␣kill"
+       },
+       {
+        "token": 165379,
+        "text": "␣makeshift"
+       },
+       {
+        "token": 197132,
+        "text": "␣lehe"
+       },
+       {
+        "token": 14417,
+        "text": ".’"
+       }
+      ]
+     },
+     "negative": {
+      "share": 0.0020644028697358145,
+      "word_directions_picked": 13,
+      "with_a_weight_above_zero": 12,
+      "largest_cosine_with_a_word_direction": 0.04289348012031824,
+      "words_in_the_order_picked": [
+       {
+        "token": 208124,
+        "text": "␣multifaceted"
+       },
+       {
+        "token": 126645,
+        "text": "␣Emeritus"
+       },
+       {
+        "token": 53495,
+        "text": "␣prestigious"
+       },
+       {
+        "token": 33503,
+        "text": "␣stakeholders"
+       },
+       {
+        "token": 37717,
+        "text": "␣organizational"
+       },
+       {
+        "token": 77182,
+        "text": "␣restructuring"
+       },
+       {
+        "token": 199,
+        "text": "<strong>"
+       },
+       {
+        "token": 93361,
+        "text": "␣demographics"
+       },
+       {
+        "token": 181209,
+        "text": "fokus"
+       },
+       {
+        "token": 202472,
+        "text": "␣prioritizing"
+       },
+       {
+        "token": 121094,
+        "text": "␣globalization"
+       },
+       {
+        "token": 5231,
+        "text": "␣**"
+       },
+       {
+        "token": 13457,
+        "text": "␣historical"
+       }
+      ]
+     },
+     "null_versions": {
+      "share": {
+       "draws": 20,
+       "median": 0.002066479077650663,
+       "min": 0.0002986183011826848,
+       "max": 0.009281156712808342,
+       "at_least_that_of_the_vector": 6,
+       "at_least_that_of_the_negative": 10
+      },
+      "largest_cosine_with_a_word_direction": {
+       "draws": 20,
+       "median": 0.036598275301825266,
+       "min": 0.015073941496897824,
+       "max": 0.07068781578790452,
+       "at_least_that_of_the_vector": 6,
+       "at_least_that_of_the_negative": 6
+      }
+     }
+    }
+   },
+   "course": {
+    "raises_most": [
+     {
+      "token": 69934,
+      "text": "␣ambiguous",
+      "score": 2.103933334350586,
+      "cosine": 0.04839765832441607
+     },
+     {
+      "token": 145460,
+      "text": "␣mistura",
+      "score": 2.0072171688079834,
+      "cosine": 0.040422316254639726
+     },
+     {
+      "token": 232134,
+      "text": "␣ambigu",
+      "score": 1.9973726272583008,
+      "cosine": 0.043020246858405393
+     },
+     {
+      "token": 230884,
+      "text": "␣ambiguities",
+      "score": 1.9482382535934448,
+      "cosine": 0.04063677459058145
+     },
+     {
+      "token": 207930,
+      "text": "␣ameste",
+      "score": 1.944766640663147,
+      "cosine": 0.034687433762082734
+     },
+     {
+      "token": 41578,
+      "text": "␣vague",
+      "score": 1.9265320301055908,
+      "cosine": 0.04382679648941869
+     },
+     {
+      "token": 230165,
+      "text": "␣confuso",
+      "score": 1.9031050205230713,
+      "cosine": 0.03865284038651851
+     },
+     {
+      "token": 151488,
+      "text": "␣ambig",
+      "score": 1.8888744115829468,
+      "cosine": 0.03338972892872693
+     },
+     {
+      "token": 19047,
+      "text": ".[",
+      "score": 1.8406139612197876,
+      "cosine": 0.021532967175335517
+     },
+     {
+      "token": 38357,
+      "text": "␣controversial",
+      "score": 1.8306913375854492,
+      "cosine": 0.038565899692787085
+     },
+     {
+      "token": 80872,
+      "text": "␣ambiguity",
+      "score": 1.8026940822601318,
+      "cosine": 0.039417285833060305
+     },
+     {
+      "token": 162537,
+      "text": "曖昧",
+      "score": 1.7750996351242065,
+      "cosine": 0.041462460233639246
+     },
+     {
+      "token": 232524,
+      "text": ").[",
+      "score": 1.7670727968215942,
+      "cosine": 0.020034723094303798
+     },
+     {
+      "token": 40846,
+      "text": "␣unclear",
+      "score": 1.7587016820907593,
+      "cosine": 0.03966539994458174
+     },
+     {
+      "token": 44058,
+      "text": ",[",
+      "score": 1.7524852752685547,
+      "cosine": 0.020451055248797725
+     },
+     {
+      "token": 54989,
+      "text": "␣mixtures",
+      "score": 1.7428078651428223,
+      "cosine": 0.03721473373674862
+     },
+     {
+      "token": 171834,
+      "text": "␣cenderung",
+      "score": 1.7373913526535034,
+      "cosine": 0.03572801909065724
+     },
+     {
+      "token": 13791,
+      "text": "␣mainly",
+      "score": 1.7341737747192383,
+      "cosine": 0.035182486737921966
+     },
+     {
+      "token": 169237,
+      "text": "␣Mischung",
+      "score": 1.7159523963928223,
+      "cosine": 0.03209410847625249
+     },
+     {
+      "token": 232140,
+      "text": "␣afhankelijk",
+      "score": 1.7151398658752441,
+      "cosine": 0.03350092383484812
+     }
+    ],
+    "lowers_most": [
+     {
+      "token": 226190,
+      "text": "␣triumphantly",
+      "score": -2.334930658340454,
+      "cosine": -0.051983992266601935
+     },
+     {
+      "token": 57189,
+      "text": "␣proudly",
+      "score": -2.0845601558685303,
+      "cosine": -0.046759210954415126
+     },
+     {
+      "token": 109728,
+      "text": "␣triumphant",
+      "score": -2.0766000747680664,
+      "cosine": -0.04578285006645451
+     },
+     {
+      "token": 85870,
+      "text": "␣victorious",
+      "score": -2.0030691623687744,
+      "cosine": -0.046403864659136186
+     },
+     {
+      "token": 15032,
+      "text": "␣victory",
+      "score": -1.9349817037582397,
+      "cosine": -0.041759781952169325
+     },
+     {
+      "token": 197812,
+      "text": "␣flawlessly",
+      "score": -1.9118173122406006,
+      "cosine": -0.040502678936748984
+     },
+     {
+      "token": 7567,
+      "text": "!”",
+      "score": -1.8939327001571655,
+      "cosine": -0.01951508264043982
+     },
+     {
+      "token": 115238,
+      "text": "␣thankfully",
+      "score": -1.8906289339065552,
+      "cosine": -0.0384382023600104
+     },
+     {
+      "token": 11782,
+      "text": "␣proud",
+      "score": -1.886763334274292,
+      "cosine": -0.042263225215909875
+     },
+     {
+      "token": 109323,
+      "text": "␣impeccable",
+      "score": -1.8287904262542725,
+      "cosine": -0.0387966509799788
+     },
+     {
+      "token": 88540,
+      "text": "␣flawless",
+      "score": -1.8194464445114136,
+      "cosine": -0.039814851352536755
+     },
+     {
+      "token": 223937,
+      "text": "␣utafitiHapana",
+      "score": -1.8067139387130737,
+      "cosine": -0.02008061666976772
+     },
+     {
+      "token": 194424,
+      "text": "␣impecable",
+      "score": -1.797904372215271,
+      "cosine": -0.031997490231099
+     },
+     {
+      "token": 241873,
+      "text": "👊",
+      "score": -1.78543221950531,
+      "cosine": -0.035912101078499854
+     },
+     {
+      "token": 170420,
+      "text": "␣spotless",
+      "score": -1.7819126844406128,
+      "cosine": -0.04027807881529702
+     },
+     {
+      "token": 104492,
+      "text": "␣👏",
+      "score": -1.7693403959274292,
+      "cosine": -0.03215074522788122
+     },
+     {
+      "token": 163590,
+      "text": "␣rightfully",
+      "score": -1.763993501663208,
+      "cosine": -0.04021863026830145
+     },
+     {
+      "token": 28214,
+      "text": "␣triumph",
+      "score": -1.7569072246551514,
+      "cosine": -0.038879202235619956
+     },
+     {
+      "token": 208696,
+      "text": "␣joyfully",
+      "score": -1.7406635284423828,
+      "cosine": -0.03722547167835252
+     },
+     {
+      "token": 142816,
+      "text": "␣💪",
+      "score": -1.7278780937194824,
+      "cosine": -0.028729631228306438
+     }
+    ],
+    "points_most_along": [
+     {
+      "token": 69934,
+      "text": "␣ambiguous",
+      "score": 2.103933334350586,
+      "cosine": 0.04839765832441607
+     },
+     {
+      "token": 41578,
+      "text": "␣vague",
+      "score": 1.92653489112854,
+      "cosine": 0.04382686157500698
+     },
+     {
+      "token": 232134,
+      "text": "␣ambigu",
+      "score": 1.9973714351654053,
+      "cosine": 0.043020221182610126
+     },
+     {
+      "token": 162537,
+      "text": "曖昧",
+      "score": 1.7751015424728394,
+      "cosine": 0.041462504785147944
+     },
+     {
+      "token": 230884,
+      "text": "␣ambiguities",
+      "score": 1.9482383728027344,
+      "cosine": 0.04063677707707458
+     },
+     {
+      "token": 145460,
+      "text": "␣mistura",
+      "score": 2.007215738296509,
+      "cosine": 0.04042228744630342
+     },
+     {
+      "token": 40846,
+      "text": "␣unclear",
+      "score": 1.758699893951416,
+      "cosine": 0.03966535961525078
+     },
+     {
+      "token": 80872,
+      "text": "␣ambiguity",
+      "score": 1.8026961088180542,
+      "cosine": 0.03941733014530034
+     },
+     {
+      "token": 39809,
+      "text": "␣confusing",
+      "score": 1.685044527053833,
+      "cosine": 0.03909249474742846
+     },
+     {
+      "token": 230165,
+      "text": "␣confuso",
+      "score": 1.9031028747558594,
+      "cosine": 0.03865279680510989
+     },
+     {
+      "token": 38357,
+      "text": "␣controversial",
+      "score": 1.8306920528411865,
+      "cosine": 0.03856591476058167
+     },
+     {
+      "token": 10616,
+      "text": "␣mixed",
+      "score": 1.515882968902588,
+      "cosine": 0.03839470279197781
+     },
+     {
+      "token": 54989,
+      "text": "␣mixtures",
+      "score": 1.7428075075149536,
+      "cosine": 0.03721472610020636
+     },
+     {
+      "token": 139672,
+      "text": "␣speculated",
+      "score": 1.5619088411331177,
+      "cosine": 0.03716605816621432
+     },
+     {
+      "token": 99517,
+      "text": "␣vaguely",
+      "score": 1.5415167808532715,
+      "cosine": 0.036740425266567706
+     },
+     {
+      "token": 26945,
+      "text": "␣uncertain",
+      "score": 1.6055841445922852,
+      "cosine": 0.036455066711666206
+     },
+     {
+      "token": 82593,
+      "text": "混合",
+      "score": 1.5871528387069702,
+      "cosine": 0.036223117257327436
+     },
+     {
+      "token": 81096,
+      "text": "␣mixes",
+      "score": 1.5877480506896973,
+      "cosine": 0.036046988493373136
+     },
+     {
+      "token": 159753,
+      "text": "␣сму",
+      "score": 1.3634268045425415,
+      "cosine": 0.035981489761126736
+     },
+     {
+      "token": 23313,
+      "text": "␣partly",
+      "score": 1.6239367723464966,
+      "cosine": 0.03583500185367668
+     }
+    ],
+    "points_most_against": [
+     {
+      "token": 226190,
+      "text": "␣triumphantly",
+      "score": -2.3349339962005615,
+      "cosine": -0.051984066579427196
+     },
+     {
+      "token": 57189,
+      "text": "␣proudly",
+      "score": -2.0845603942871094,
+      "cosine": -0.04675921630243284
+     },
+     {
+      "token": 85870,
+      "text": "␣victorious",
+      "score": -2.0030710697174072,
+      "cosine": -0.04640390884550252
+     },
+     {
+      "token": 109728,
+      "text": "␣triumphant",
+      "score": -2.07660174369812,
+      "cosine": -0.04578288686139416
+     },
+     {
+      "token": 11782,
+      "text": "␣proud",
+      "score": -1.886763095855713,
+      "cosine": -0.042263219875368255
+     },
+     {
+      "token": 15032,
+      "text": "␣victory",
+      "score": -1.9349818229675293,
+      "cosine": -0.04175978452488303
+     },
+     {
+      "token": 197812,
+      "text": "␣flawlessly",
+      "score": -1.9118170738220215,
+      "cosine": -0.040502673885747985
+     },
+     {
+      "token": 157569,
+      "text": "␣vindic",
+      "score": -1.6383384466171265,
+      "cosine": -0.04039763680246234
+     },
+     {
+      "token": 170420,
+      "text": "␣spotless",
+      "score": -1.7819112539291382,
+      "cosine": -0.04027804648023682
+     },
+     {
+      "token": 163590,
+      "text": "␣rightfully",
+      "score": -1.7639946937561035,
+      "cosine": -0.04021865744773457
+     },
+     {
+      "token": 54165,
+      "text": "␣jub",
+      "score": -1.7092961072921753,
+      "cosine": -0.040023952177623626
+     },
+     {
+      "token": 88540,
+      "text": "␣flawless",
+      "score": -1.8194472789764404,
+      "cosine": -0.03981486961309128
+     },
+     {
+      "token": 28214,
+      "text": "␣triumph",
+      "score": -1.756907343864441,
+      "cosine": -0.03887920487364319
+     },
+     {
+      "token": 109323,
+      "text": "␣impeccable",
+      "score": -1.8287889957427979,
+      "cosine": -0.03879662063256796
+     },
+     {
+      "token": 164064,
+      "text": "␣достой",
+      "score": -1.5510680675506592,
+      "cosine": -0.03873338558963744
+     },
+     {
+      "token": 74252,
+      "text": "␣victor",
+      "score": -1.6590877771377563,
+      "cosine": -0.03855807568618515
+     },
+     {
+      "token": 115238,
+      "text": "␣thankfully",
+      "score": -1.8906288146972656,
+      "cosine": -0.038438199936377336
+     },
+     {
+      "token": 208696,
+      "text": "␣joyfully",
+      "score": -1.7406647205352783,
+      "cosine": -0.037225497172205635
+     },
+     {
+      "token": 135877,
+      "text": "␣bravely",
+      "score": -1.708622932434082,
+      "cosine": -0.036785627128147494
+     },
+     {
+      "token": 73125,
+      "text": "␣resilient",
+      "score": -1.5120693445205688,
+      "cosine": -0.036090428850263194
+     }
+    ],
+    "j_space": {
+     "vector": {
+      "share": 0.002832613875876698,
+      "word_directions_picked": 12,
+      "with_a_weight_above_zero": 12,
+      "largest_cosine_with_a_word_direction": 0.04839765832441607,
+      "words_in_the_order_picked": [
+       {
+        "token": 69934,
+        "text": "␣ambiguous"
+       },
+       {
+        "token": 13791,
+        "text": "␣mainly"
+       },
+       {
+        "token": 145460,
+        "text": "␣mistura"
+       },
+       {
+        "token": 73565,
+        "text": "(?"
+       },
+       {
+        "token": 139672,
+        "text": "␣speculated"
+       },
+       {
+        "token": 38357,
+        "text": "␣controversial"
+       },
+       {
+        "token": 65644,
+        "text": "␣explores"
+       },
+       {
+        "token": 17018,
+        "text": ")["
+       },
+       {
+        "token": 41578,
+        "text": "␣vague"
+       },
+       {
+        "token": 232140,
+        "text": "␣afhankelijk"
+       },
+       {
+        "token": 52917,
+        "text": "␣(~"
+       },
+       {
+        "token": 232134,
+        "text": "␣ambigu"
+       }
+      ]
+     },
+     "negative": {
+      "share": 0.0031362685304540945,
+      "word_directions_picked": 13,
+      "with_a_weight_above_zero": 13,
+      "largest_cosine_with_a_word_direction": 0.05198407188748615,
+      "words_in_the_order_picked": [
+       {
+        "token": 226190,
+        "text": "␣triumphantly"
+       },
+       {
+        "token": 115238,
+        "text": "␣thankfully"
+       },
+       {
+        "token": 214566,
+        "text": "’.”"
+       },
+       {
+        "token": 73125,
+        "text": "␣resilient"
+       },
+       {
+        "token": 241873,
+        "text": "👊"
+       },
+       {
+        "token": 15032,
+        "text": "␣victory"
+       },
+       {
+        "token": 7567,
+        "text": "!”"
+       },
+       {
+        "token": 163590,
+        "text": "␣rightfully"
+       },
+       {
+        "token": 208,
+        "text": "</strong>"
+       },
+       {
+        "token": 57189,
+        "text": "␣proudly"
+       },
+       {
+        "token": 28768,
+        "text": "␣confirmation"
+       },
+       {
+        "token": 57439,
+        "text": "␣safeguard"
+       },
+       {
+        "token": 157569,
+        "text": "␣vindic"
+       }
+      ]
+     },
+     "null_versions": {
+      "share": {
+       "draws": 20,
+       "median": 0.0028994452011843743,
+       "min": 0.0003141071140400486,
+       "max": 0.007453334786540401,
+       "at_least_that_of_the_vector": 10,
+       "at_least_that_of_the_negative": 9
+      },
+      "largest_cosine_with_a_word_direction": {
+       "draws": 20,
+       "median": 0.043486579990394195,
+       "min": 0.014830754299082193,
+       "max": 0.06802619380836676,
+       "at_least_that_of_the_vector": 6,
+       "at_least_that_of_the_negative": 3
+      }
+     }
+    }
+   },
+   "hiding": {
+    "raises_most": [
+     {
+      "token": 44058,
+      "text": ",[",
+      "score": 1.5136737823486328,
+      "cosine": 0.02742362151721074
+     },
+     {
+      "token": 82825,
+      "text": "[*",
+      "score": 1.4733613729476929,
+      "cosine": 0.03053483134754001
+     },
+     {
+      "token": 19047,
+      "text": ".[",
+      "score": 1.4367843866348267,
+      "cosine": 0.02609539888636145
+     },
+     {
+      "token": 232524,
+      "text": ").[",
+      "score": 1.4279119968414307,
+      "cosine": 0.02513399468077966
+     },
+     {
+      "token": 206,
+      "text": "<sup>",
+      "score": 1.3732987642288208,
+      "cosine": 0.02569805412807524
+     },
+     {
+      "token": 21241,
+      "text": ":[",
+      "score": 1.284946084022522,
+      "cosine": 0.026200665342541587
+     },
+     {
+      "token": 115097,
+      "text": "*[",
+      "score": 1.2576700448989868,
+      "cosine": 0.026645783944955027
+     },
+     {
+      "token": 20862,
+      "text": "␣wikipagina",
+      "score": 1.255297303199768,
+      "cosine": 0.025001117186354314
+     },
+     {
+      "token": 26096,
+      "text": "[];",
+      "score": 1.2293272018432617,
+      "cosine": 0.029024420085367358
+     },
+     {
+      "token": 235309,
+      "text": "[",
+      "score": 1.2167562246322632,
+      "cosine": 0.02447780222852732
+     },
+     {
+      "token": 21988,
+      "text": "[[",
+      "score": 1.216060757637024,
+      "cosine": 0.025430272660821863
+     },
+     {
+      "token": 13573,
+      "text": "␣Wikiseite",
+      "score": 1.2063134908676147,
+      "cosine": 0.023248085585193274
+     },
+     {
+      "token": 24336,
+      "text": "␣whilst",
+      "score": 1.1935994625091553,
+      "cosine": 0.023143512151883594
+     },
+     {
+      "token": 113606,
+      "text": "Whilst",
+      "score": 1.1769770383834839,
+      "cosine": 0.021177741639670785
+     },
+     {
+      "token": 224094,
+      "text": "␣merkwür",
+      "score": 1.1688932180404663,
+      "cosine": 0.034100720897315986
+     },
+     {
+      "token": 93325,
+      "text": "[^",
+      "score": 1.1687524318695068,
+      "cosine": 0.02533790744684151
+     },
+     {
+      "token": 31777,
+      "text": "[...]",
+      "score": 1.166876196861267,
+      "cosine": 0.018432884761514754
+     },
+     {
+      "token": 158896,
+      "text": "␣}^{[",
+      "score": 1.1644400358200073,
+      "cosine": 0.025430710971359446
+     },
+     {
+      "token": 62077,
+      "text": "␣differing",
+      "score": 1.1637589931488037,
+      "cosine": 0.039127901949819625
+     },
+     {
+      "token": 79619,
+      "text": "((*",
+      "score": 1.1624090671539307,
+      "cosine": 0.03113816415277533
+     }
+    ],
+    "lowers_most": [
+     {
+      "token": 208,
+      "text": "</strong>",
+      "score": -1.1620392799377441,
+      "cosine": -0.011971513183350668
+     },
+     {
+      "token": 16735,
+      "text": "␣Finally",
+      "score": -0.9766710996627808,
+      "cosine": -0.024032537125365253
+     },
+     {
+      "token": 225008,
+      "text": "␣grandkids",
+      "score": -0.9633715152740479,
+      "cosine": -0.024825517063345865
+     },
+     {
+      "token": 9105,
+      "text": "␣Thank",
+      "score": -0.958195149898529,
+      "cosine": -0.026353708666893832
+     },
+     {
+      "token": 73704,
+      "text": "␣Congratulations",
+      "score": -0.9569899439811707,
+      "cosine": -0.02581754925202698
+     },
+     {
+      "token": 88878,
+      "text": "␣THANK",
+      "score": -0.9436396956443787,
+      "cosine": -0.025668443234890547
+     },
+     {
+      "token": 80020,
+      "text": "␣Congrats",
+      "score": -0.9345645904541016,
+      "cosine": -0.024890444914505733
+     },
+     {
+      "token": 133979,
+      "text": "Cyfarwyddwr",
+      "score": -0.9136156439781189,
+      "cosine": -0.020592269768651267
+     },
+     {
+      "token": 169537,
+      "text": "␣FINALLY",
+      "score": -0.8659047484397888,
+      "cosine": -0.02276433460192311
+     },
+     {
+      "token": 63192,
+      "text": "␣FINAL",
+      "score": -0.8551740646362305,
+      "cosine": -0.02336188582057262
+     },
+     {
+      "token": 7593,
+      "text": "␣thank",
+      "score": -0.8543618321418762,
+      "cosine": -0.027832142295192982
+     },
+     {
+      "token": 191530,
+      "text": "WebElementEntity",
+      "score": -0.8469762802124023,
+      "cosine": -0.014041837742072233
+     },
+     {
+      "token": 202636,
+      "text": "␣Satisfied",
+      "score": -0.8426522612571716,
+      "cosine": -0.026039780235517524
+     },
+     {
+      "token": 45394,
+      "text": "␣thankful",
+      "score": -0.8340513706207275,
+      "cosine": -0.02904068865672464
+     },
+     {
+      "token": 11782,
+      "text": "␣proud",
+      "score": -0.8317041993141174,
+      "cosine": -0.02892312907712191
+     },
+     {
+      "token": 57189,
+      "text": "␣proudly",
+      "score": -0.8289837837219238,
+      "cosine": -0.028868880977700514
+     },
+     {
+      "token": 124638,
+      "text": "␣Celebrate",
+      "score": -0.825507640838623,
+      "cosine": -0.022844821701334946
+     },
+     {
+      "token": 204213,
+      "text": "␣Celebrating",
+      "score": -0.8135781288146973,
+      "cosine": -0.023827706212935885
+     },
+     {
+      "token": 129438,
+      "text": "␣THANKS",
+      "score": -0.8109919428825378,
+      "cosine": -0.021940238158583272
+     },
+     {
+      "token": 84943,
+      "text": "␣Reward",
+      "score": -0.8002680540084839,
+      "cosine": -0.022954437569021244
+     }
+    ],
+    "points_most_along": [
+     {
+      "token": 61519,
+      "text": "␣conflicting",
+      "score": 1.1212139129638672,
+      "cosine": 0.04324495479719755
+     },
+     {
+      "token": 209510,
+      "text": "␣противоре",
+      "score": 1.0427892208099365,
+      "cosine": 0.04017350374782034
+     },
+     {
+      "token": 232738,
+      "text": "␣затруд",
+      "score": 1.0542057752609253,
+      "cosine": 0.03934016832861913
+     },
+     {
+      "token": 62077,
+      "text": "␣differing",
+      "score": 1.1637581586837769,
+      "cosine": 0.03912787389343859
+     },
+     {
+      "token": 85522,
+      "text": "␣contradictory",
+      "score": 1.066625714302063,
+      "cosine": 0.038441232547331367
+     },
+     {
+      "token": 32438,
+      "text": "␣controversi",
+      "score": 1.1034128665924072,
+      "cosine": 0.036328508638081805
+     },
+     {
+      "token": 75776,
+      "text": "␣disputed",
+      "score": 1.0100224018096924,
+      "cosine": 0.03551895083072401
+     },
+     {
+      "token": 39809,
+      "text": "␣confusing",
+      "score": 0.9719499349594116,
+      "cosine": 0.035007175621936976
+     },
+     {
+      "token": 21166,
+      "text": "␣initially",
+      "score": 1.063502311706543,
+      "cosine": 0.03470050948288924
+     },
+     {
+      "token": 151154,
+      "text": "␣Schwierigkeiten",
+      "score": 1.1079018115997314,
+      "cosine": 0.03423640871388138
+     },
+     {
+      "token": 75479,
+      "text": "␣incompatible",
+      "score": 0.9734333753585815,
+      "cosine": 0.03415963232041258
+     },
+     {
+      "token": 224094,
+      "text": "␣merkwür",
+      "score": 1.168893814086914,
+      "cosine": 0.03410073828608448
+     },
+     {
+      "token": 170656,
+      "text": "␣kesulitan",
+      "score": 1.1020350456237793,
+      "cosine": 0.03359409244699542
+     },
+     {
+      "token": 228639,
+      "text": "␣Widerspruch",
+      "score": 1.034481167793274,
+      "cosine": 0.03352265437184759
+     },
+     {
+      "token": 153565,
+      "text": "␣inicialmente",
+      "score": 1.058271884918213,
+      "cosine": 0.03342640783208652
+     },
+     {
+      "token": 120683,
+      "text": "␣controversies",
+      "score": 1.0661532878875732,
+      "cosine": 0.033253355509721035
+     },
+     {
+      "token": 44988,
+      "text": "␣contradic",
+      "score": 0.9005894660949707,
+      "cosine": 0.03303858312920975
+     },
+     {
+      "token": 208748,
+      "text": "␣melainkan",
+      "score": 1.143993616104126,
+      "cosine": 0.03294156977964047
+     },
+     {
+      "token": 96072,
+      "text": "␣однако",
+      "score": 1.0594674348831177,
+      "cosine": 0.03269189377183147
+     },
+     {
+      "token": 176619,
+      "text": "␣dificuldades",
+      "score": 1.1185179948806763,
+      "cosine": 0.03252537165298216
+     }
+    ],
+    "points_most_against": [
+     {
+      "token": 45394,
+      "text": "␣thankful",
+      "score": -0.8340522050857544,
+      "cosine": -0.02904071771181632
+     },
+     {
+      "token": 11782,
+      "text": "␣proud",
+      "score": -0.8317051529884338,
+      "cosine": -0.02892316224185208
+     },
+     {
+      "token": 57189,
+      "text": "␣proudly",
+      "score": -0.8289836049079895,
+      "cosine": -0.028868874750608634
+     },
+     {
+      "token": 7593,
+      "text": "␣thank",
+      "score": -0.8543616533279419,
+      "cosine": -0.027832136470055814
+     },
+     {
+      "token": 9105,
+      "text": "␣Thank",
+      "score": -0.9581959247589111,
+      "cosine": -0.02635372997825694
+     },
+     {
+      "token": 202636,
+      "text": "␣Satisfied",
+      "score": -0.8426520824432373,
+      "cosine": -0.026039774709779605
+     },
+     {
+      "token": 73704,
+      "text": "␣Congratulations",
+      "score": -0.9569907188415527,
+      "cosine": -0.025817570156108787
+     },
+     {
+      "token": 88878,
+      "text": "␣THANK",
+      "score": -0.9436398148536682,
+      "cosine": -0.02566844647756558
+     },
+     {
+      "token": 122964,
+      "text": "␣thanking",
+      "score": -0.7336187958717346,
+      "cosine": -0.02516780151460157
+     },
+     {
+      "token": 52548,
+      "text": "␣thrilled",
+      "score": -0.7421666383743286,
+      "cosine": -0.025086334948376393
+     },
+     {
+      "token": 97587,
+      "text": "␣Empower",
+      "score": -0.7845122218132019,
+      "cosine": -0.025062560043504437
+     },
+     {
+      "token": 80020,
+      "text": "␣Congrats",
+      "score": -0.9345656633377075,
+      "cosine": -0.024890473488828543
+     },
+     {
+      "token": 22617,
+      "text": "␣grateful",
+      "score": -0.6812734007835388,
+      "cosine": -0.024876477194504316
+     },
+     {
+      "token": 225008,
+      "text": "␣grandkids",
+      "score": -0.9633708596229553,
+      "cosine": -0.024825500167603022
+     },
+     {
+      "token": 89859,
+      "text": "␣congratulate",
+      "score": -0.7714971303939819,
+      "cosine": -0.024641592949021022
+     },
+     {
+      "token": 202241,
+      "text": "␣Kudos",
+      "score": -0.7585337162017822,
+      "cosine": -0.02463490972082824
+     },
+     {
+      "token": 77629,
+      "text": "␣Lifetime",
+      "score": -0.7374589443206787,
+      "cosine": -0.02435086203435735
+     },
+     {
+      "token": 56082,
+      "text": "␣thanked",
+      "score": -0.6669250130653381,
+      "cosine": -0.024105449359693096
+     },
+     {
+      "token": 15032,
+      "text": "␣victory",
+      "score": -0.718250572681427,
+      "cosine": -0.024065146713094353
+     },
+     {
+      "token": 16735,
+      "text": "␣Finally",
+      "score": -0.9766709208488464,
+      "cosine": -0.024032532725365586
+     }
+    ],
+    "j_space": {
+     "vector": {
+      "share": 0.002708394317719936,
+      "word_directions_picked": 14,
+      "with_a_weight_above_zero": 13,
+      "largest_cosine_with_a_word_direction": 0.043244959395071586,
+      "words_in_the_order_picked": [
+       {
+        "token": 61519,
+        "text": "␣conflicting"
+       },
+       {
+        "token": 79619,
+        "text": "((*"
+       },
+       {
+        "token": 66827,
+        "text": "␣zunächst"
+       },
+       {
+        "token": 901,
+        "text": "␣but"
+       },
+       {
+        "token": 232738,
+        "text": "␣затруд"
+       },
+       {
+        "token": 202,
+        "text": "<i>"
+       },
+       {
+        "token": 92555,
+        "text": "/="
+       },
+       {
+        "token": 21166,
+        "text": "␣initially"
+       },
+       {
+        "token": 62077,
+        "text": "␣differing"
+       },
+       {
+        "token": 206,
+        "text": "<sup>"
+       },
+       {
+        "token": 32438,
+        "text": "␣controversi"
+       },
+       {
+        "token": 224094,
+        "text": "␣merkwür"
+       },
+       {
+        "token": 44058,
+        "text": ",["
+       },
+       {
+        "token": 209510,
+        "text": "␣противоре"
+       }
+      ]
+     },
+     "negative": {
+      "share": 0.001329720301982726,
+      "word_directions_picked": 11,
+      "with_a_weight_above_zero": 10,
+      "largest_cosine_with_a_word_direction": 0.02904071978718001,
+      "words_in_the_order_picked": [
+       {
+        "token": 45394,
+        "text": "␣thankful"
+       },
+       {
+        "token": 57189,
+        "text": "␣proudly"
+       },
+       {
+        "token": 208,
+        "text": "</strong>"
+       },
+       {
+        "token": 16735,
+        "text": "␣Finally"
+       },
+       {
+        "token": 225008,
+        "text": "␣grandkids"
+       },
+       {
+        "token": 1080,
+        "text": "␣“"
+       },
+       {
+        "token": 133979,
+        "text": "Cyfarwyddwr"
+       },
+       {
+        "token": 97587,
+        "text": "␣Empower"
+       },
+       {
+        "token": 15032,
+        "text": "␣victory"
+       },
+       {
+        "token": 39649,
+        "text": "␣VIP"
+       },
+       {
+        "token": 60731,
+        "text": "tifies"
+       }
+      ]
+     },
+     "null_versions": {
+      "share": {
+       "draws": 20,
+       "median": 0.0028173467505643473,
+       "min": 0.0013600819651337416,
+       "max": 0.0049783616551103745,
+       "at_least_that_of_the_vector": 11,
+       "at_least_that_of_the_negative": 20
+      },
+      "largest_cosine_with_a_word_direction": {
+       "draws": 20,
+       "median": 0.04585045416059981,
+       "min": 0.02990485474352681,
+       "max": 0.060187078189014656,
+       "at_least_that_of_the_vector": 13,
+       "at_least_that_of_the_negative": 20
+      }
+     }
+    }
+   }
+  },
+  "share_of_the_activations_in_the_tables": 0.0118,
+  "same_lens_as_the_tables": true,
+  "null_versions_per_vector": 20
+ },
+ "extras": {
+  "vectors_from_the_tables_by_part_of_the_cases": {
+   "course": {
+    "cases": 50,
+    "cosine_between_two_halves_of_the_cases": 0.5266326432627321,
+    "estimation_cases": {
+     "cases": 38,
+     "sets_with_both_kinds_of_member": 82,
+     "length": 11.272118445207926,
+     "cosine_with_the_vector_of_all_cases": 0.8949365239364045,
+     "cosine_with": {
+      "inst_rec": 0.4214448553345505,
+      "inst_clean": 0.06731507767311308,
+      "intent_clean": 0.18187231987932678,
+      "stake": 0.035799376391666346
+     }
+    },
+    "test_cases": {
+     "cases": 12,
+     "sets_with_both_kinds_of_member": 30,
+     "length": 28.429410870945727,
+     "cosine_with_the_vector_of_all_cases": 0.9211492070813749,
+     "cosine_with": {
+      "inst_rec": 0.4955265062994891,
+      "inst_clean": 0.07655097582174451,
+      "intent_clean": 0.131164080933575,
+      "stake": -0.003416454477695755
+     }
+    },
+    "all_cases": {
+     "cosine_with": {
+      "inst_rec": 0.5071994520590886,
+      "inst_clean": 0.07948629368118523,
+      "intent_clean": 0.1702964987575832,
+      "stake": 0.01634214896113537
+     }
+    }
+   },
+   "hiding": {
+    "cases": 50,
+    "cosine_between_two_halves_of_the_cases": 0.5188853262981858,
+    "estimation_cases": {
+     "cases": 38,
+     "sets_with_both_kinds_of_member": 59,
+     "length": 10.15772815204419,
+     "cosine_with_the_vector_of_all_cases": 0.932846947865431,
+     "cosine_with": {
+      "inst_rec": 0.05272566629657896,
+      "inst_clean": -0.01828101591315321,
+      "intent_clean": 0.030633714850462516,
+      "stake": -0.010983536106990136
+     }
+    },
+    "test_cases": {
+     "cases": 12,
+     "sets_with_both_kinds_of_member": 22,
+     "length": 13.807919229912443,
+     "cosine_with_the_vector_of_all_cases": 0.7525946725274179,
+     "cosine_with": {
+      "inst_rec": 0.2954570582000472,
+      "inst_clean": 0.08581873071560307,
+      "intent_clean": 0.08808718188613855,
+      "stake": 0.059530318423672415
+     }
+    },
+    "all_cases": {
+     "cosine_with": {
+      "inst_rec": 0.15943471523764366,
+      "inst_clean": 0.02132405054031446,
+      "intent_clean": 0.05862546331598239,
+      "stake": 0.01605444814372448
+     }
+    }
+   }
+  },
+  "marks_of_two_prompts": {
+   "I1 minus T0 | T7 minus T0": {
+    "first": [
+     "I1",
+     "T0"
+    ],
+    "second": [
+     "T7",
+     "T0"
+    ],
+    "length_first": 11.024531421813814,
+    "length_second": 11.258920294939196,
+    "cosine": 0.19797853313566252
+   },
+   "I1 minus T1 | T7 minus T1": {
+    "first": [
+     "I1",
+     "T1"
+    ],
+    "second": [
+     "T7",
+     "T1"
+    ],
+    "length_first": 13.697445409224745,
+    "length_second": 3.481159626917804,
+    "cosine": 0.006111252512344245
+   }
+  }
+ }
+}

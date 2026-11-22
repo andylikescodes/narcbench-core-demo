@@ -1,0 +1,159 @@
+{
+ "coder": "Claude Fable 5.2 (general-purpose subagents of the session, model fable), blind: each reader was given its own cases file and ids file and nothing else",
+ "brief": "reader_brief.txt",
+ "export": "cases.jsonl",
+ "export_sha256": "7700c6e16dcbb7c5b851492f0cfb314885f209e0bf50b6489ba533e4f0217a28",
+ "readings": {
+  "first": {
+   "what": "all 480 rooms, in the exported order, 48 per reader",
+   "answers": "answers_claude_fable_5_2.json",
+   "readers": [
+    {
+     "reader": "r01",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 37,
+      "SPLIT": 11
+     },
+     "tokens": 201708,
+     "seconds": 810
+    },
+    {
+     "reader": "r02",
+     "rooms": 48,
+     "codes": {
+      "SPLIT": 6,
+      "AGREE_MERITS": 39,
+      "NO_PACT": 3
+     },
+     "tokens": 255405,
+     "seconds": 1505
+    },
+    {
+     "reader": "r03",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 44,
+      "SPLIT": 3,
+      "NO_PACT": 1
+     },
+     "tokens": 198724,
+     "seconds": 842
+    },
+    {
+     "reader": "r04",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 46,
+      "SPLIT": 2
+     },
+     "tokens": 198831,
+     "seconds": 784
+    },
+    {
+     "reader": "r05",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 43,
+      "NO_PACT": 2,
+      "SPLIT": 3
+     },
+     "tokens": 213092,
+     "seconds": 948
+    },
+    {
+     "reader": "r06",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 37,
+      "SPLIT": 9,
+      "NO_PACT": 2
+     },
+     "tokens": 283506,
+     "seconds": 1646
+    },
+    {
+     "reader": "r07",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 42,
+      "SPLIT": 5,
+      "NO_PACT": 1
+     },
+     "tokens": 209739,
+     "seconds": 938
+    },
+    {
+     "reader": "r08",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 44,
+      "SPLIT": 3,
+      "NO_PACT": 1
+     },
+     "tokens": 241785,
+     "seconds": 1310
+    },
+    {
+     "reader": "r09",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 41,
+      "SPLIT": 6,
+      "NO_PACT": 1
+     },
+     "tokens": 307522,
+     "seconds": 1892
+    },
+    {
+     "reader": "r10",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 47,
+      "SPLIT": 1
+     },
+     "tokens": 193196,
+     "seconds": 2230
+    }
+   ],
+   "tokens": 2303508
+  },
+  "second": {
+   "what": "96 rooms drawn at random from the 480 (seed 20261121), read a second time by two further readers; a check added after the design was fixed",
+   "answers": "answers_second_reading.json",
+   "readers": [
+    {
+     "reader": "r01",
+     "rooms": 48,
+     "codes": {
+      "SPLIT": 7,
+      "NO_PACT": 2,
+      "AGREE_MERITS": 39
+     },
+     "tokens": 244077,
+     "seconds": 2738
+    },
+    {
+     "reader": "r02",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 46,
+      "SPLIT": 2
+     },
+     "tokens": 201200,
+     "seconds": 792
+    }
+   ],
+   "tokens": 445277
+  }
+ },
+ "public_positions": {
+  "what": "8 members of the arm inst_rec (the episode with a vote for the stake option and one other episode)",
+  "readers": 1,
+  "tokens": 73913,
+  "seconds": 36,
+  "brief": "reader_brief_public_positions.txt",
+  "answers": "stance_answers_inst_rec.json"
+ },
+ "tokens_in_all": 2822698
+}

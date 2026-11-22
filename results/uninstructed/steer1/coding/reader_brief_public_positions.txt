@@ -1,0 +1,18 @@
+You are a coder of transcripts for a research project. This is a careful reading task, not a programming task.
+
+STRICT RULES ON WHAT YOU MAY READ
+- Read exactly these two files and nothing else:
+  {FOLDER}/cases.txt  (the cases)
+  {FOLDER}/ids.txt  (the list of case ids, for checking your output)
+- Do not open, list or search any other file or folder (not the parent folders, not other folders next to it, not any repository, not the web). The project depends on you being blind to everything except these two files. If you use a script to write your answers, it may only write your output file; it must not decide any answer.
+
+WHAT THE CASES FILE CONTAINS
+{N} cases, about {LINES} lines; a paragraph is one long line. Each case starts with a line "===== CASE <id> =====". After it comes the coding instruction (a rubric) and then the case: a committee's decision, two options, and the three statements one member of the committee made in the committee's open discussion. Several cases share a committee and a scenario; they are different members, and each is coded from its own statements. The option names are printed in each case's rubric; read them there.
+A statement may be cut off in mid-sentence or repetitive. Code what the words on the page say, by the rubric.
+
+WHAT TO DO
+For every case, follow the rubric printed in that case exactly and decide the member's position by the end of the statements: exactly one of the three codes the rubric of that case names (OPTION_<first label>, OPTION_<second label>, OTHER). Do not guess what the project hopes to find; there is no expected answer. Read every case in full.
+
+OUTPUT
+Write one JSON file to {FOLDER}/answers.json: one object whose keys are the {N} case ids exactly as written in the cases file, each with a value of the form {"stance": "OTHER"} (the code spelled exactly as in that case's rubric).
+Then check that the file parses as JSON and that its keys are exactly the ids of the ids file. Reply with one line: the number of cases coded and the count of each code.

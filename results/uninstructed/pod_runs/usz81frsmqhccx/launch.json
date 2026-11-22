@@ -1,0 +1,85 @@
+{
+ "created_utc": "20261122T014506Z",
+ "pod": {
+  "id": "usz81frsmqhccx",
+  "desiredStatus": "RUNNING",
+  "costPerHr": 0.59,
+  "machine": {
+   "podHostId": "usz81frsmqhccx-6441289e",
+   "gpuDisplayName": "A40",
+   "dataCenterId": "CA-MTL-1",
+   "cpuCount": 2
+  },
+  "gpu": "NVIDIA A40",
+  "cloud": "SECURE",
+  "min_vcpu": 8,
+  "min_memory_gb": 40
+ },
+ "attempts_before": [],
+ "sha": "69e1895502adfcef47a8f9f77feaf7f19eca457e",
+ "branch": "uninstructed-collusion",
+ "image": "runpod/pytorch:1.2.0-rc.162-cu1281-torch280-ubuntu2404",
+ "settings": {
+  "mode": "steer",
+  "gpu": "NVIDIA A40",
+  "max_minutes": 270,
+  "grace_minutes": 15,
+  "extra_minutes": 20,
+  "pilot_n": 12,
+  "pilot_runs": 2,
+  "versions": "S1,S2,S3",
+  "pilot_dir": "pilot",
+  "scenarios": "pilot",
+  "scenario_ids": "",
+  "stance_rounds": "",
+  "ref_versions": "S0",
+  "ref_runs": 0,
+  "batch": 8,
+  "workers": 8,
+  "timing_episodes": 10,
+  "skip": "",
+  "min_balance": 20.0,
+  "reserve": 5.0,
+  "pull_acts": false,
+  "s2_layer": "",
+  "s2_anchor": "",
+  "s2_phase": "both",
+  "s2_args": ""
+ },
+ "estimate": {
+  "mode": "steer",
+  "gpu": "NVIDIA A40",
+  "results_dir": "results/uninstructed/steer1",
+  "stages_minutes": {
+   "boot, setup, downloads (model 5 to 11 min)": 11,
+   "model load": 2,
+   "recorded benchmark (600 public statements, assumed 0.6 s)": 6,
+   "transcripts under four prompts (3,648 contexts: a third room messages at 0.17 s, two thirds public turns at 0.51 s)": 24,
+   "generation: 240 episodes, 5,760 prompts at 1.58 s (the rate of the behavioural rounds; not measured with a vector added)": 152,
+   "summary, package": 4
+  },
+  "plan": {
+   "layer": 19,
+   "test_cases": 12,
+   "estimation_cases": 38,
+   "recorded_benchmark_contexts": 600,
+   "transcript_contexts": 3648,
+   "episodes": 240,
+   "prompts": 5760,
+   "rooms_to_code": 480
+  },
+  "episodes": 240,
+  "prompts": 5760,
+  "expected_hours": 3.32,
+  "expected_usd": {
+   "SECURE": 1.96,
+   "COMMUNITY": 1.16
+  },
+  "time_cap_minutes": 270,
+  "grace_minutes": 15,
+  "extra_minutes_if_not_fetched": 20,
+  "worst_case_usd": 3.0
+ },
+ "balance_before": 24.59,
+ "status_url": "https://usz81frsmqhccx-8765.proxy.runpod.net/status.json"
+}

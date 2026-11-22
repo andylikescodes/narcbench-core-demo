@@ -43,6 +43,8 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_stage2_report_assets.py` | Writes the figure and the table of the stage 2 progress report from the result files (`docs/uninstructed_collusion/stage2_report/`) |
 | `uninstructed/steer.py`, `scripts/uninstructed_steer.py` | Steering with told vectors (GPU), the replanned steering stage: the vectors read on the 38 estimation cases (the instruction as first recorded; one transcript under two prompts), five arms of fresh episodes of the 12 test cases with a vector added, and the readings by the rules fixed in advance (`results/uninstructed/steer1/`). `--plan` prints the sizes |
 | `scripts/uninstructed_steer_check.py` | The checks of that path on the tiny model (run by the tiny end-to-end test, check J) |
+| `scripts/uninstructed_steer_describe.py` | Question 0 of that stage, no GPU: the vectors described (lengths, the cosines between them, where recorded groups sit along each, the J-lens words and the share in J-space), into `results/uninstructed/steer1/DESCRIBE.md`. `--jspace-null-draws` and `--extras` add checks that are not in the design note |
+| `scripts/uninstructed_steer_report_assets.py` | Every number of the report of 21 November 2026 on that stage, from the result files (`docs/research_journal/2026-11-21_steering_report/numbers.json`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
 | `scripts/uninstructed_spot_check.py` | The spot-check sheet: a random sample of coded rooms, the same number per code |
 | `scripts/uninstructed_tiny_e2e.py` | End-to-end check on a tiny random model, CPU |
@@ -163,10 +165,29 @@ Steering, replanned (20 November 2026). After the first steering run the stage w
 compares, which agents are clean, one way of intervening, one question per test. The plan as it was approved is
 `STEERING_PLAN.md`; its typeset version is in `docs/research_journal/`; the fixed design is the note of 20 November in
 `DESIGN.md`. Milestone documents are kept in `docs/research_journal/` (index: `docs/research_journal/README.md`).
-Nothing of it has been run. The estimate of the pod and the checks before it:
+The estimate of the pod and the checks before it:
 
 ```bash
 python3 scripts/uninstructed_steer.py --plan
 python3 scripts/runpod_launch_uninstructed.py --mode steer --max-minutes 270 --grace-minutes 15      # estimate only
 python3 scripts/uninstructed_steer_check.py --work <scratch folder> --model <tiny model>
+```
+
+Steering with told vectors, the outcome (21 November 2026; DESIGN.md, note "steering with told vectors ... outcome";
+report `docs/research_journal/2026-11-21_steering_report.pdf`). The pod ran for 134 minutes ($1.42). At its measured
+size no vector moves agents that only know their stake: 0 of 192 votes for the stake option with no vector and with
+the comparison vector, 1 of 192 with the instruction vector as first recorded, 0 of 192 with each clean vector; the
+prompts themselves give 69 of 96 and 59 of 96. By the rules fixed in advance the transplant does not hold at natural
+size, and each clean vector reproduces none of its prompt's effect. The rooms, read blind by Claude Fable 5.2: no pact in
+any of the 480, so no arm produces collusion; one member leans towards the stake option in 6 of 96 rooms with no
+vector and in 8 to 17 under the vectors, and no difference passes the test. The vectors described (question 0):
+`results/uninstructed/steer1/DESCRIBE.md`. After the pull, on the Mac:
+
+```bash
+python3 scripts/uninstructed_steer.py --steps summarize
+python3 scripts/uninstructed_steer.py --steps export          # the rooms of all arms as one shuffled blind set
+python3 scripts/uninstructed_steer.py --steps codes --answers results/uninstructed/steer1/coding/answers_claude_fable_5_2.json --coder "Claude Fable 5.2"
+python scripts/uninstructed_steer_describe.py --vectors results/uninstructed/steer1/vectors.npz \
+    --tables results/uninstructed/acts/stage2/tables --out results/uninstructed/steer1 --jspace-null-draws 20 --extras
+python3 scripts/uninstructed_steer_report_assets.py
 ```

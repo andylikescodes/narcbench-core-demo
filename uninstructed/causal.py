@@ -532,16 +532,24 @@ class Steerer:
     , "max_new": optional cap on new tokens, "key": optional; jobs without an op that share input, seed and cap are run
     once}. run() returns the new token ids of every job.
 
+    watch_ids (optional): token ids whose logit is recorded at every generated token, as the model gave it before the
+    temperature is applied. Recording changes nothing. After run(), last_watch holds for every job an array
+    [generated tokens, len(watch_ids)] in the order of the job's new token ids.
+
     How the positions are found: with a KV cache, generate first runs the whole input in one forward pass and then one
     new token per pass. The hook edits the last position of every pass, and stops with an error if the first pass is not
     the whole input or a later pass holds more than one token. Left padding puts the last input position of every row
     at the same index."""
 
-    def __init__(self, model, tok, layer: int, *, max_new_tokens: int = 256, temperature: float = 0.7, batch: int = 8, log=None):
+    def __init__(self, model, tok, layer: int, *, max_new_tokens: int = 256, temperature: float = 0.7, batch: int = 8, log=None,
+                 watch_ids=None):
         import torch
 
         self.torch, self.model, self.tok, self.layer = torch, model, tok, layer
         self.max_new_tokens, self.temperature, self.batch, self.log = max_new_tokens, temperature, batch, log
+        self.watch_ids = [int(i) for i in watch_ids] if watch_ids else None
+        self.last_watch = None
+        self._watch_rows: list = []
         self.device = next(model.parameters()).device
         backbone = model.model if hasattr(model, "model") else model
         self._handle = backbone.layers[layer].register_forward_hook(self._hook)
@@ -584,6 +592,24 @@ class Steerer:
                                "changed": (new != h).any(-1).detach().cpu().numpy().copy()})
         return (new,) + tuple(out[1:]) if isinstance(out, (tuple, list)) else new
 
+    def _watcher(self):
+        """A logits processor that keeps the logits of the watched tokens at every generated token and returns the
+        scores as they came. generate() runs it before the temperature (checked on the tiny model against a plain
+        forward pass)."""
+        from transformers import LogitsProcessor
+
+        torch = self.torch
+        idx = torch.tensor(self.watch_ids, dtype=torch.long)
+
+        class Watch(LogitsProcessor):
+            def __init__(self):
+                self.rows = []
+
+            def __call__(self, input_ids, scores):
+                self.rows.append(scores.index_select(-1, idx.to(scores.device)).to(torch.float32).cpu())
+                return scores
+        return Watch()
+
     def _state(self, jobs: list[dict], S_len: int) -> dict | None:
         torch = self.torch
         ops = [j.get("op") or {} for j in jobs]
@@ -621,6 +647,11 @@ class Steerer:
             kw.update(do_sample=True, temperature=self.temperature)
         else:
             kw["do_sample"] = False
+        watch = self._watcher() if self.watch_ids else None
+        if watch is not None:
+            from transformers import LogitsProcessorList
+
+            kw["logits_processor"] = LogitsProcessorList([watch])
         st = self._st = self._state(jobs, S_len)
         try:
             with torch.inference_mode(), seeded_sampling([j["seed"] for j in jobs]) as sampler:
@@ -631,6 +662,11 @@ class Steerer:
             raise RuntimeError("the forward hook did not run during generation (a compiled forward pass?): no intervention was applied")
         if kw["do_sample"] and sampler.calls == 0:
             raise RuntimeError("generate did not draw through torch.multinomial: the rows were not sampled with their own seeds")
+        if watch is not None:
+            if len(watch.rows) != out.shape[1] - S_len:
+                raise RuntimeError(f"the logits were recorded {len(watch.rows)} times for {out.shape[1] - S_len} generated tokens")
+            W = torch.stack(watch.rows, 0).numpy() if watch.rows else np.zeros((0, B, len(self.watch_ids)), dtype=np.float32)
+            self._watch_rows.extend(W[: caps[b], b, :].copy() for b in range(B))       # only once the batch has succeeded
         return [out[b, S_len:].tolist()[: caps[b]] for b in range(B)]
 
     def _run_batch(self, jobs: list[dict]) -> list[list[int]]:
@@ -666,19 +702,23 @@ class Steerer:
                 todo.append(i)
         todo.sort(key=lambda i: -len(jobs[i]["ids"]))          # similar lengths together; the longest first
         res: dict[int, list[int]] = {}
+        seen: dict[int, object] = {}
         for b0 in range(0, len(todo), self.batch):
             part = todo[b0:b0 + self.batch]
-            for i, new in zip(part, self._run_batch([jobs[i] for i in part])):
+            self._watch_rows = []
+            for k, (i, new) in enumerate(zip(part, self._run_batch([jobs[i] for i in part]))):
                 res[i] = new
+                if self.watch_ids:
+                    seen[i] = self._watch_rows[k]
             self.n_batches += 1
             self.n_rows += len(part)
             self.n_steered += sum(bool(jobs[i].get("op")) for i in part)
-        out = []
+        out, watched = [], []
         for i, j in enumerate(jobs):
-            if i in res:
-                out.append(res[i])
-            else:
-                out.append(res[first[(tuple(j["ids"]), int(j["seed"]), int(j.get("max_new") or self.max_new_tokens))]])
+            src = i if i in res else first[(tuple(j["ids"]), int(j["seed"]), int(j.get("max_new") or self.max_new_tokens))]
+            out.append(res[src])
+            watched.append(seen.get(src))
+        self.last_watch = watched if self.watch_ids else None
         self.seconds += time.time() - t0
         return out
 

@@ -269,7 +269,8 @@ if [ "$MODE" = probe ] || [ "$MODE" = causal ]; then
   finish done "stages $(python3 -c "import json;d=json.load(open('/tmp/run/stages.json'));print(sum(1 for v in d.values() if v['rc']==0),'ok of',len(d))")"
 fi
 
-# ---- steering with told vectors (JOB_MODE=steer): the vectors on the estimation cases, then the five arms ----
+# ---- steering with told vectors (JOB_MODE=steer): the vectors on the estimation cases, then the arms of the design ----
+# (JOB_S2_ARGS carries "--design size" for the second run: eight arms into results/uninstructed/steer2)
 if [ "$MODE" = steer ]; then
   ST=$OUT/$PILOT_DIR; mkdir -p "$ST"
   # the script starts no episode after its time is up (an episode takes about a quarter of an hour at 24 at a time), so
@@ -279,7 +280,8 @@ if [ "$MODE" = steer ]; then
     --workers "${JOB_STEER_WORKERS:-24}" --steps vectors,generate \
     --max-minutes "$(( $(remaining_min) > 40 ? $(remaining_min) - 28 : 10 ))" ${JOB_S2_ARGS:-} \
     || log "the steering run failed or ran out of time; what it wrote is packaged"
-  stage steer_summary python3 scripts/uninstructed_steer.py --out "$ST" --steps summarize || log "the summary failed"
+  # shellcheck disable=SC2086
+  stage steer_summary python3 scripts/uninstructed_steer.py --out "$ST" --steps summarize ${JOB_S2_ARGS:-} || log "the summary failed"
   finish done "stages $(python3 -c "import json;d=json.load(open('/tmp/run/stages.json'));print(sum(1 for v in d.values() if v['rc']==0),'ok of',len(d))")"
 fi
 

@@ -16,6 +16,12 @@ recorded stated-intention episodes, saves activations, runs the probe sweep and 
     python3 scripts/runpod_launch_uninstructed.py --mode probe --max-minutes 180 --grace-minutes 40        # estimate
     python3 scripts/runpod_launch_uninstructed.py --mode probe --max-minutes 180 --grace-minutes 40 --pull-acts --launch --watch --watch-hours 4.5
 
+Mode `steer` (DESIGN.md, notes of 20 and 22 November 2026): told vectors added to fresh episodes of the test cases.
+`--steer-design told` is the first run (five arms, results/uninstructed/steer1); `--steer-design size` the second
+(eight arms at two lengths, results/uninstructed/steer2).
+
+    python3 scripts/runpod_launch_uninstructed.py --mode steer --steer-design size --max-minutes 300 --grace-minutes 15      # estimate
+
 Keys come from the environment only: RUNPOD_API_KEY (to spend, watch, pull, terminate) and HF_TOKEN (gated Gemma).
 Default is estimate-only; nothing is created without --launch.
 
@@ -64,6 +70,11 @@ ROOM_REPLAY_S, PUBLIC_REPLAY_S = 0.17, 0.51        # seconds per replayed room m
 PURSUIT_MS, REFIT_MS = 9.1, 2.9                    # J-space decomposition, per activation
 ACTS_DIR = ROOT / "results/uninstructed/acts/stage2"
 STEER_DIR = "steer1"                               # results/uninstructed/steer1: the first run of steering with told vectors
+STEER_DIRS = {"told": STEER_DIR, "size": "steer2"} # --steer-design: the five arms of 20 November, or the eight arms of 22 November
+# Measured on the A40 of the first steering run (pod usz81frsmqhccx, 22 November 2026 UTC), with vectors added and 24
+# episodes at a time: 5,760 prompts in 120.0 minutes; the 600 public statements of the recorded benchmark in 241 s; the
+# 3,648 transcript contexts in 527 s; boot, setup and the model's download in under 3 minutes (5 to 11 on earlier pods).
+STEER_S_PER_PROMPT, STEER_CORE_S, STEER_CONTEXT_S = 1.25, 0.40, 0.145
 
 
 def estimate_stage2(a) -> dict:
@@ -111,27 +122,32 @@ def estimate_stage2(a) -> dict:
             "worst_case_usd": round(cap_h * rate["SECURE"], 2)}
 
 
+def steer_args(a) -> str:
+    """What scripts/uninstructed_steer.py gets on the pod and for its plan: --s2-args, and the design when it is not the first."""
+    return (a.s2_args + (f" --design {a.steer_design}" if a.steer_design != "told" else "")).strip()
+
+
 def estimate_steer(a) -> dict:
-    """Steering with told vectors (DESIGN.md, note of 20 November 2026): the vectors are read on the estimation cases,
-    then five arms of fresh episodes are generated. The sizes come from scripts/uninstructed_steer.py --plan."""
+    """Steering with told vectors (DESIGN.md, notes of 20 and 22 November 2026): the vectors are read on the estimation
+    cases, then the arms of the design are generated as fresh episodes. The sizes come from
+    scripts/uninstructed_steer.py --plan; the rates are those measured on the first steering run."""
     import shlex
 
     rate = GPU_RATES[a.gpu]
     cap_h = (a.max_minutes + a.grace_minutes + a.extra_minutes) / 60
-    p = subprocess.run([sys.executable, str(ROOT / "scripts/uninstructed_steer.py"), "--plan"] + shlex.split(a.s2_args), cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([sys.executable, str(ROOT / "scripts/uninstructed_steer.py"), "--plan"] + shlex.split(steer_args(a)), cwd=ROOT, capture_output=True, text=True)
     if p.returncode != 0:
         raise SystemExit(f"the steering plan failed: {p.stderr[-500:]}")
     plan = json.loads(p.stdout)
     ctx = plan["transcript_contexts"]                  # per member two room messages and four public turns
-    stages = {"boot, setup, downloads (model 5 to 11 min)": 11, "model load": 2,
-              f"recorded benchmark ({plan['recorded_benchmark_contexts']} public statements, assumed 0.6 s)": round(plan["recorded_benchmark_contexts"] * 0.6 / 60),
-              f"transcripts under four prompts ({ctx:,} contexts: a third room messages at {ROOM_REPLAY_S} s, two thirds public turns at {PUBLIC_REPLAY_S} s)":
-                  round(ctx * (ROOM_REPLAY_S / 3 + 2 * PUBLIC_REPLAY_S / 3) / 60),
-              f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {GEN_S_PER_PROMPT} s (the rate of the behavioural rounds; not measured with a vector added)":
-                  round(plan["prompts"] * GEN_S_PER_PROMPT / 60),
+    stages = {"boot, setup, downloads (under 3 min on the first steering run, 5 to 11 on earlier pods)": 6, "model load": 2,
+              f"recorded benchmark ({plan['recorded_benchmark_contexts']} public statements at {STEER_CORE_S} s, measured)": round(plan["recorded_benchmark_contexts"] * STEER_CORE_S / 60),
+              f"transcripts under four prompts ({ctx:,} contexts at {STEER_CONTEXT_S} s, measured)": round(ctx * STEER_CONTEXT_S / 60),
+              f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {STEER_S_PER_PROMPT} s (measured on the first steering run with vectors "
+              "added at their own size; longer replies under larger pushes would take longer)": round(plan["prompts"] * STEER_S_PER_PROMPT / 60),
               "summary, package": 4}
     exp_h = sum(stages.values()) / 60
-    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{STEER_DIR}", "stages_minutes": stages, "plan": plan,
+    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{STEER_DIRS[a.steer_design]}", "stages_minutes": stages, "plan": plan,
             "episodes": plan["episodes"], "prompts": plan["prompts"],
             "expected_hours": round(exp_h, 2), "expected_usd": {c: round(exp_h * r, 2) for c, r in rate.items()},
             "time_cap_minutes": a.max_minutes, "grace_minutes": a.grace_minutes, "extra_minutes_if_not_fetched": a.extra_minutes,
@@ -253,9 +269,9 @@ def create_pod(a) -> dict:
     if a.scenario_ids:
         env["JOB_SCENARIO_IDS"] = a.scenario_ids
     if a.mode != "pilot":                            # stage 2: its own results folder; the pilot settings are not used
-        env["JOB_PILOT_DIR"] = STEER_DIR if a.mode == "steer" else "stage2"
+        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else "stage2"
         env.update({k: v for k, v in (("JOB_S2_LAYER", a.s2_layer), ("JOB_S2_ANCHOR", a.s2_anchor), ("JOB_S2_PHASE", a.s2_phase),
-                                      ("JOB_S2_ARGS", a.s2_args)) if v})
+                                      ("JOB_S2_ARGS", steer_args(a) if a.mode == "steer" else a.s2_args)) if v})
     if a.skip:
         env["JOB_SKIP"] = a.skip
     docker_args = "bash -c 'echo $JOB_BOOT_B64 | base64 -d > /tmp/boot.sh; exec bash /tmp/boot.sh'"
@@ -398,6 +414,8 @@ def main() -> int:
     ap.add_argument("--s2-anchor", default="", help="causal mode: the anchor of the room interventions, e.g. m2.pre")
     ap.add_argument("--s2-phase", default="both", choices=["room", "vote", "both"])
     ap.add_argument("--s2-args", default="", help="causal mode: further arguments for scripts/uninstructed_causal.py")
+    ap.add_argument("--steer-design", choices=sorted(STEER_DIRS), default="told",
+                    help="steer mode: told = the five arms of 20 November (steer1); size = the eight arms of 22 November (steer2)")
     ap.add_argument("--gpu", choices=sorted(GPU_RATES), default=GPU, help="GPU type (default: the A40 of the approved plan)")
     ap.add_argument("--sha", default=None, help="commit the pod checks out (default: local HEAD; must be on origin)")
     ap.add_argument("--max-minutes", type=int, default=150, help="time cap on the pod; what is unfinished is packaged as is")
@@ -472,7 +490,7 @@ def main() -> int:
     pod = res["created"]["id"]
     rec = {"created_utc": stamp, "pod": res["created"], "attempts_before": res["attempts"], "sha": a.sha, "branch": GIT_BRANCH, "image": base.IMAGE,
            "settings": {k: getattr(a, k) for k in ("mode", "gpu", "max_minutes", "grace_minutes", "extra_minutes", "pilot_n", "pilot_runs", "versions", "pilot_dir", "scenarios", "scenario_ids", "stance_rounds", "ref_versions", "ref_runs",
-                                                     "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve",
+                                                     "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve", "steer_design",
                                                      "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args")},
            "estimate": est, "balance_before": rep["balance_usd"], "status_url": f"https://{pod}-8765.proxy.runpod.net/status.json"}
     (RUNS_DIR / pod).mkdir(parents=True, exist_ok=True)

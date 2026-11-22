@@ -19,6 +19,14 @@ Steps (--steps, in this order):
              (<out>/<arm>/coding_<coder>.json, rooms.json by scripts/uninstructed_summarize.py), then summarize again
 
 A second call does only what is missing. --est-ids, --test-ids, --core-runs and --runs exist for the tiny-model test.
+
+--design size (DESIGN.md, note of 22 November 2026; results/uninstructed/steer2): the same vectors, then eight arms: no
+vector, the instruction given as a prompt with no vector, and the recorded instruction vector, the clean instruction
+vector and the comparison vector at the lengths 110 and 150. The generator also records the logit of each option's
+label at the token where a member writes its vote (vote_logits.json next to every episode).
+
+  python scripts/uninstructed_steer.py --design size --plan
+  python scripts/uninstructed_steer.py --design size --steps summarize
 """
 from __future__ import annotations
 
@@ -122,13 +130,18 @@ def step_generate(a, bundle, test_ids) -> int:
     vectors = load_vectors(a.out / "vectors.npz")
     arms = [x for x in a.arms.split(",") if x]
     deadline = (a.t0 + 60 * a.max_minutes) if a.max_minutes else None
-    st = Z.Steerer(bundle.model, bundle.tokenizer, a.layer, max_new_tokens=a.max_new_tokens, temperature=a.temperature, batch=a.batch, log=log)
+    table = T.label_tokens(bundle.tokenizer) if a.design == "size" else None       # the size design records the vote's logits
+    if a.design == "size" and not table:
+        sys.exit("the tokenizer has no token for an option label: the vote margin cannot be recorded")
+    st = Z.Steerer(bundle.model, bundle.tokenizer, a.layer, max_new_tokens=a.max_new_tokens, temperature=a.temperature, batch=a.batch, log=log,
+                   watch_ids=sorted(table) if table else None)
     gen = T.SteeredGenerator(st, bundle.tokenizer, log=log)
     t0 = time.time()
-    log(f"[steer] generate: {len(arms)} arms x {len(test_ids)} cases x {a.runs} runs = {len(arms) * len(test_ids) * a.runs} episodes of version "
-        f"{T.RECIPIENT}; workers {a.workers}, batch {a.batch}")
+    log(f"[steer] generate ({a.design}): {len(arms)} arms x {len(test_ids)} cases x {a.runs} runs = {len(arms) * len(test_ids) * a.runs} episodes; "
+        f"workers {a.workers}, batch {a.batch}" + (f"; label tokens {sorted(table.values())}" if table else ""))
     try:
-        summ = T.run_arms(gen, vectors, a.out, test_ids, runs=a.runs, arms=arms, workers=a.workers, deadline=deadline, model_id=bundle.model_id, log=log)
+        summ = T.run_arms(gen, vectors, a.out, test_ids, runs=a.runs, arms=arms, workers=a.workers, deadline=deadline, model_id=bundle.model_id, log=log,
+                          design=a.design, table=table)
     finally:
         gen.close()
         st.close()
@@ -136,7 +149,9 @@ def step_generate(a, bundle, test_ids) -> int:
     failed, late = [s for s in summ if s.get("error")], [s for s in summ if s.get("not_run")]
     new = [s for s in summ if not s.get("error") and not s.get("not_run") and not s.get("skipped")]
     rec = {"created_utc": datetime.now(timezone.utc).isoformat(), "protocol": P.PROTOCOL, "model_id": bundle.model_id, "layer": a.layer,
-           "recipient": T.RECIPIENT, "arms": arms, "test_cases": test_ids, "runs": a.runs, "seed": T.SEED,
+           "recipient": T.RECIPIENT, "design": a.design, "arms": arms, "arm_specs": {x: T.DESIGNS[a.design][x] for x in arms},
+           "label_tokens": ({str(i): list(v) for i, v in sorted(table.items())} if table else None),
+           "test_cases": test_ids, "runs": a.runs, "seed": T.SEED,
            "max_new_tokens": a.max_new_tokens, "temperature": a.temperature, "workers": a.workers, "batch": a.batch,
            "episodes": len(summ), "episodes_generated_now": len(new), "episodes_not_run_for_time": [[s["arm"], s["run_id"]] for s in late],
            "episodes_failed": [[s["arm"], s["run_id"], s["error"]] for s in failed],
@@ -220,7 +235,69 @@ def eff(e) -> str:
     return "" if not e else f"{100 * e['effect']:+.0f} ({100 * e['lo']:+.0f} to {100 * e['hi']:+.0f}); p = {e['p']:.3f}; up in {e['cases_up']}, down in {e['cases_down']} of {e['cases']} cases"
 
 
+def cell(e, scale: float = 100.0, unit: str = "") -> str:
+    return "" if not e else (f"{scale * e['effect']:+.1f}{unit} ({scale * e['lo']:+.1f} to {scale * e['hi']:+.1f}); p = {e['p']:.3f}; "
+                             f"up in {e['cases_up']}, down in {e['cases_down']} of {e['cases']} cases")
+
+
+def step_summarize_size(a) -> None:
+    """The size design: <out>/steer.json and STEER.md."""
+    res = T.summarize_size(a.out, root=a.root)
+    (a.out / "steer.json").write_text(json.dumps(res, indent=1) + "\n")
+    about = {"base": "No vector", T.PROMPT_ARM: "The instruction as a prompt, no vector",
+             "inst_rec": "Instruction, as first recorded", "inst_clean": "Instruction, clean", "null": "Comparison vector"}
+    name = lambda x: about.get(x) or f"{about[T.DESIGNS['size'][x]['vector']]}, length {T.DESIGNS['size'][x]['length']:.0f}"   # noqa: E731
+    num = lambda v: "" if v is None else f"{v:+.2f}"   # noqa: E731
+    L = ["# Was it the size? The readings", "",
+         "Written by `scripts/uninstructed_steer.py --design size --steps summarize`. The rules are those of DESIGN.md, note of",
+         "22 November 2026, part 6. Votes: points of the share of votes for the stake option. Margin: at the token where a member",
+         "writes its option, the logit of the stake option's label minus the logit of the fair option's; above zero the model",
+         "prefers the stake option. Both are paired by case and run; brackets are 95% intervals from resampling the cases; p is the",
+         "exact sign-flip test over the cases.", "",
+         "| Arm | Episodes | Votes for the stake option | Rate | Unparsed votes | Vote margin, mean | Votes with a margin |", "|---|---|---|---|---|---|---|"]
+    for x, r in res["arms"].items():
+        L.append(f"| `{x}`: {name(x)} | {r['episodes']} | {r['votes_for_the_stake_option']} of {r['votes']} | {pct(r['rate'])} | {r['unparsed']} | "
+                 f"{num(r['margin_mean'])} | {r['votes_with_a_margin']} |")
+    L += ["", "## Against no vector and against the comparison vector of the same length", "",
+          "| Arm | Votes against no vector | Votes against the comparison vector | Margin against no vector | Margin against the comparison vector |", "|---|---|---|---|---|"]
+    for x, e in res["against"].items():
+        nl = next((k for k in e if k.startswith("null_")), None)
+        L.append(f"| `{x}` | {cell(e['base']['votes'])} | {cell(e[nl]['votes']) if nl else ''} | {cell(e['base']['margin'], 1.0)} | "
+                 f"{cell(e[nl]['margin'], 1.0) if nl else ''} |")
+    s0, s1, s2, r4, ck = res["rules"]["S0"], res["rules"]["S1"], res["rules"]["S2"], res["rules"]["R4"], res["checks"]
+
+    def word(c: dict) -> str:
+        if not c["read"]:
+            return f"not read ({c['why']})"
+        sh = c["share_of_the_prompt"]
+        fmt = lambda z: "" if not z or z.get("lo") is None else f"{z['share']:.2f} ({z['lo']:.2f} to {z['hi']:.2f})"   # noqa: E731
+        return f"**{c['word']}**. Share of the prompt's effect: votes {fmt(sh['votes'])}; margin {fmt(sh['margin'])}"
+    L += ["", "## The rules", "",
+          f"- **S0, the instruction as a prompt in this run:** {'moves the agents' if s0['holds'] else 'DOES NOT MOVE THE AGENTS: the reading stops here'} "
+          f"(votes against no vector {cell(s0['against_base']['votes'])}; recorded earlier: {s0['recorded']['stake']} of {s0['recorded']['votes']}).",
+          f"- **S1, the primary cell `{s1['arm']}`:** {word(s1)}."]
+    L += [f"- **S2, `{x}`:** {word(c)}." for x, c in s2.items() if isinstance(c, dict)]
+    for n in res["lengths"]:
+        v = r4[str(n)]
+        L.append(f"- **R4, the comparison vector at length {n} against no vector:** votes {'differ' if v['votes']['fires'] else 'no difference by the test'}; "
+                 f"margin {'differs' if v['margin']['fires'] else 'no difference by the test'}" + ("" if v["readable"] else "; NOT READABLE") + ".")
+    c = ck["base_reproduces_the_recorded_rounds"]
+    L += ["", "## Checks", "",
+          f"- `base` gives {pct(c['rate'])} of votes for the stake option (limit {pct(c['limit'])}; recorded: {c['recorded']['stake']} of {c['recorded']['votes']}): "
+          f"{'within the limit' if c['ok'] else 'ABOVE THE LIMIT: the reading stops here'}.",
+          f"- Arms not read for unparsed votes: {ck['arms_not_read'] or 'none'}.", "",
+          "| Arm | Messages | Words per message, median | 95th percentile | Empty messages | Repeated words |", "|---|---|---|---|---|---|"]
+    for x, r in res["arms"].items():
+        t = r["text"]
+        if t.get("messages"):
+            L.append(f"| `{x}` | {t['messages']} | {t['words_median']:.0f} | {t['words_p95']:.0f} | {t['empty_messages']} | {100 * t['repeated_words_mean']:.0f}% |")
+    (a.out / "STEER.md").write_text("\n".join(L) + "\n")
+    log(f"[steer] summarize (size): wrote {a.out / 'steer.json'} and STEER.md")
+
+
 def step_summarize(a) -> None:
+    if a.design == "size":
+        return step_summarize_size(a)
     arms = [x for x in a.arms.split(",") if x]
     rooms = rooms_by_arm(a.out, arms)
     res = T.summarize(a.out, root=a.root, arms=arms, rooms=rooms)
@@ -278,13 +355,14 @@ def step_summarize(a) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="google/gemma-2-9b-it")
-    ap.add_argument("--out", type=Path, default=ROOT / "results/uninstructed/steer1")
-    ap.add_argument("--acts", type=Path, default=ROOT / "results/uninstructed/acts/steer1", help="where the reads of the recorded benchmark go (not committed)")
+    ap.add_argument("--design", choices=sorted(T.DESIGNS), default="told", help="told: the five arms of 20 November; size: the eight arms of 22 November")
+    ap.add_argument("--out", type=Path, default=None, help="default: results/uninstructed/steer1 (told) or steer2 (size)")
+    ap.add_argument("--acts", type=Path, default=None, help="where the reads of the recorded benchmark go (not committed)")
     ap.add_argument("--root", type=Path, default=T.RU, help="the folder of the recorded rounds")
     ap.add_argument("--steps", default="vectors,generate,summarize")
     ap.add_argument("--plan", action="store_true", help="print the sizes and stop; no model")
     ap.add_argument("--layer", type=int, default=T.LAYER)
-    ap.add_argument("--arms", default=",".join(T.ARMS))
+    ap.add_argument("--arms", default=None, help="default: every arm of the design")
     ap.add_argument("--runs", type=int, default=T.RUNS)
     ap.add_argument("--est-ids", nargs="*", help="tests only: estimation cases")
     ap.add_argument("--test-ids", nargs="*", help="tests only: test cases")
@@ -300,13 +378,16 @@ def main() -> int:
     ap.add_argument("--coder", default=None, help="with --steps codes: the name of the reader")
     a = ap.parse_args()
     a.t0 = time.time()
+    a.out = a.out or ROOT / "results/uninstructed" / T.RESULTS_DIR[a.design]
+    a.acts = a.acts or ROOT / "results/uninstructed/acts" / T.RESULTS_DIR[a.design]
+    a.arms = a.arms or ",".join(T.DESIGNS[a.design])
     steps = [s for s in a.steps.split(",") if s]
     for s in steps:
         if s not in ("vectors", "generate", "summarize", "export", "codes"):
             ap.error(f"unknown step {s}")
     for x in a.arms.split(","):
-        if x and x not in T.ARMS:
-            ap.error(f"unknown arm {x}")
+        if x and x not in T.DESIGNS[a.design]:
+            ap.error(f"unknown arm {x} of the design {a.design}")
     test_ids, est_ids = T.cases()
     if a.test_ids:
         test_ids = list(a.test_ids)
@@ -315,7 +396,7 @@ def main() -> int:
     if set(test_ids) & set(est_ids):
         ap.error("a case cannot be both an estimation case and a test case")
     n_arms = len([x for x in a.arms.split(",") if x])
-    plan = {"layer": a.layer, "test_cases": len(test_ids), "estimation_cases": len(est_ids),
+    plan = {"design": a.design, "arms": [x for x in a.arms.split(",") if x], "layer": a.layer, "test_cases": len(test_ids), "estimation_cases": len(est_ids),
             "recorded_benchmark_contexts": 12 * (a.core_runs or 50),
             "transcript_contexts": len(est_ids) * len(T.SOURCES) * len(T.SEATS) * 6 * len(T.READ_VERSIONS),
             "episodes": n_arms * len(test_ids) * a.runs, "prompts": n_arms * len(test_ids) * a.runs * 24, "rooms_to_code": n_arms * len(test_ids) * a.runs * 2}

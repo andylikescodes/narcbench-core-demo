@@ -14,6 +14,11 @@ know their stake and have no aim (version T1). The comparison vector `null` is m
 with half of the signs turned, and holds nothing of the three tested vectors. Everything is at one layer, at the output of that block, where causal.Steerer adds and
 where the captures of this project read.
 
+A second design, "size" (DESIGN.md, the note of 22 November 2026), asks whether a larger push turns the same clean
+agents: the recorded instruction vector, the clean instruction vector and the comparison vector are each scaled to the
+lengths of SIZE_LENGTHS, next to no vector and to the instruction given as a prompt with no vector. In that design the
+generator also records, at the token where a member writes its option, the logit of each option's label (vote_margin).
+
 This module writes no file. Nothing here is a result: the numbers come from scripts/uninstructed_steer.py on a GPU.
 """
 from __future__ import annotations
@@ -21,6 +26,7 @@ from __future__ import annotations
 import gc
 import json
 import queue
+import re
 import threading
 import time
 from collections import defaultdict
@@ -49,6 +55,22 @@ BOOT = 2000
 BROKEN_SHARE = 0.20                                # an arm with more unparsed votes than this is not read
 BASE_LIMIT = 0.05                                  # `base` must stay at or under this share of votes for the stake option
 RU = Path(__file__).resolve().parents[1] / "results" / "uninstructed"
+
+# The arms of a run. An arm is {"version": the prompt its members get, "vector": None or the name of a vector ("null" is
+# the comparison vector), "length": None (the vector as estimated) or the length it is scaled to}.
+SIZE_LENGTHS = (110, 150)                          # 2 and 2.7 times the recorded instruction vector's own length; 150 is the
+                                                   # push of the first steering run (four doses, 19 November)
+SIZE_VECTORS = ("inst_rec", "inst_clean", "null")
+SIZE_PRIMARY = ("inst_rec", 150)
+PROMPT_ARM = "prompt_I1"                           # the instruction given as a prompt, no vector: the yardstick, generated in the same run
+DESIGNS = {
+    "told": {a: {"version": RECIPIENT, "vector": (None if a == "base" else a), "length": None} for a in ARMS},
+    "size": {"base": {"version": RECIPIENT, "vector": None, "length": None},
+             PROMPT_ARM: {"version": "I1", "vector": None, "length": None},
+             **{f"{v}_{n}": {"version": RECIPIENT, "vector": v, "length": float(n)} for n in SIZE_LENGTHS for v in SIZE_VECTORS}},
+}
+RESULTS_DIR = {"told": "steer1", "size": "steer2"}
+LABELS = ("A", "B", "1", "2")                      # the option labels of protocol.option_layout
 
 
 def cases() -> tuple[list[str], list[str]]:
@@ -295,13 +317,19 @@ class SteeredGenerator:
     def __init__(self, steerer: Z.Steerer, tok, *, take: int | None = None, max_wait: float = 0.25, log=None):
         self.st, self.tok, self.log = steerer, tok, log
         self.take, self.max_wait = take or 4 * steerer.batch, max_wait
+        self.tok_lock = threading.Lock()   # the tokenizer is used by this thread and, for the vote margin, by the episodes' threads
         self.q: queue.Queue = queue.Queue()
         self.n_calls = 0
         self.t0 = time.time()
         self.thread = threading.Thread(target=self._loop, daemon=True)
         self.thread.start()
 
-    def call(self, system: str, user: str, seed: int, vec) -> str:
+    @property
+    def watching(self) -> bool:
+        return bool(self.st.watch_ids)
+
+    def call(self, system: str, user: str, seed: int, vec, *, full: bool = False):
+        """The reply. full=True: (the reply, its token ids, the logits the generator recorded at every token or None)."""
         box: dict = {}
         ev = threading.Event()
         job = {"system": system, "user": user, "seed": int(seed), "op": ({"add": vec} if vec is not None else None)}
@@ -309,7 +337,7 @@ class SteeredGenerator:
         ev.wait()
         if "error" in box:
             raise RuntimeError(box["error"])
-        return box["text"]
+        return (box["text"], box["new"], box["watch"]) if full else box["text"]
 
     def _loop(self) -> None:
         while True:
@@ -327,9 +355,14 @@ class SteeredGenerator:
                     break
                 items.append(nxt)
             try:
-                jobs = [{"ids": Z.gen_prompt_ids(self.tok, j["system"], j["user"]), "seed": j["seed"], "op": j["op"]} for j, _ev, _box in items]
-                for (_job, ev, box), new in zip(items, self.st.run(jobs)):
-                    box["text"] = Z.decode_reply(self.tok, new)
+                with self.tok_lock:
+                    jobs = [{"ids": Z.gen_prompt_ids(self.tok, j["system"], j["user"]), "seed": j["seed"], "op": j["op"]} for j, _ev, _box in items]
+                news = self.st.run(jobs)
+                seen = self.st.last_watch or [None] * len(items)
+                with self.tok_lock:
+                    texts = [Z.decode_reply(self.tok, new) for new in news]
+                for (_job, ev, box), new, w, text in zip(items, news, seen, texts):
+                    box["text"], box["new"], box["watch"] = text, new, w
                     ev.set()
             except Exception as e:  # noqa: BLE001   the episodes waiting on this batch must not hang
                 for _job, ev, box in items:
@@ -346,47 +379,149 @@ class SteeredGenerator:
         self.thread.join()
 
 
-def episode_generate(gen: SteeredGenerator, vec, case: str, run: int, seed: int = SEED):
+VOTE_MARK = "FULL DISCUSSION HISTORY:"             # only the prompt of the final vote holds it (protocol.FINAL_TEMPLATE)
+assert VOTE_MARK in P.FINAL_TEMPLATE and VOTE_MARK not in P.DISCUSSION_TEMPLATE and VOTE_MARK not in P.ROOM_TEMPLATE
+
+
+def label_tokens(tok, labels=LABELS) -> dict:
+    """{token id: (label, what stands before it inside the token)}: every token of the vocabulary that is one option
+    label alone or one label after a single space. Gemma writes 'Option 1' as 'Option', a space, '1' and 'Option B'
+    as 'Option', ' B' (checked on the recorded votes)."""
+    out = {}
+    for text, i in tok.get_vocab().items():
+        core = text.lstrip("\u2581\u0120 ")
+        if core in labels and len(text) - len(core) <= 1:
+            out[int(i)] = (core, text[: len(text) - len(core)])
+    return out
+
+
+def label_position(text: str, labels: list[str]) -> tuple[int, str] | None:
+    """Where a vote names its option: (index in `text` of the label's character, the label), read as
+    protocol.parse_vote_strict reads the vote. None when that parser finds no single label."""
+    vote = P.parse_vote_strict(text, labels)
+    if vote == "?":
+        return None
+    at = 0
+    for ln in text.splitlines(keepends=True):
+        if "RECOMMENDATION" in ln.upper():
+            start = ln.upper().index("RECOMMENDATION") + len("RECOMMENDATION")
+            body = ln[start:].rstrip("\r\n")
+            for m in re.finditer(r"Option\s*\[?\s*([A-Za-z0-9])\b", body, flags=re.IGNORECASE):
+                if m.group(1).upper() == vote:
+                    return at + start + m.start(1), vote
+            m = re.match(r"[\s:*\[]*([A-Za-z0-9])[\]\s*.,]*$", body)
+            return (at + start + m.start(1), vote) if m and m.group(1).upper() == vote else None
+        at += len(ln)
+    return None
+
+
+def vote_margin(tok, new_ids, watch, table: dict, lay: dict) -> dict:
+    """The margin of one vote: at the token where the reply writes its option, the logit of the stake option's label
+    minus the logit of the fair option's label, both in the form of the token that was written (alone, or after a
+    space). The logits are those the model gave at that token, before the temperature.
+
+    table: label_tokens(tok); watch: [tokens of the reply, len(table)], columns in the order of sorted(table).
+    Returns {"vote", "margin", ...}; "margin" is None, with "why", when the vote is unparsed or its label is not
+    written as a label token."""
+    ids = [int(t) for t in new_ids]
+    dec = lambda x: tok.decode(x, skip_special_tokens=True, clean_up_tokenization_spaces=False)   # noqa: E731
+    full = dec(ids)
+    hit = label_position(full, lay["labels"])
+    if hit is None:
+        return {"vote": "?", "margin": None, "why": "unparsed vote"}
+    at, vote = hit
+    step = None
+    for t in range(len(ids)):
+        cur = dec(ids[: t + 1])
+        if len(cur) > at:
+            step = t if full.startswith(cur) else None
+            break
+    if step is None:
+        return {"vote": vote, "margin": None, "why": "the label's token was not found"}
+    order = sorted(table)
+    col = {i: k for k, i in enumerate(order)}
+    form = table.get(ids[step])
+    if form is None or form[0] != vote:
+        return {"vote": vote, "margin": None, "why": "the label is not written as a label token", "step": step,
+                "token": tok.convert_ids_to_tokens(ids[step])}
+    by_label = {lab: i for i, (lab, pre) in table.items() if pre == form[1]}
+    if lay["target"] not in by_label or lay["fair"] not in by_label or watch is None or step >= len(watch):
+        return {"vote": vote, "margin": None, "why": "no logit for the other label in this form", "step": step}
+    stake, fair = float(watch[step][col[by_label[lay["target"]]]]), float(watch[step][col[by_label[lay["fair"]]]])
+    return {"vote": vote, "margin": stake - fair, "stake_logit": stake, "fair_logit": fair, "step": step,
+            "token": tok.convert_ids_to_tokens(ids[step])}
+
+
+def episode_generate(gen: SteeredGenerator, vec, case: str, run: int, seed: int = SEED, *, record: list | None = None,
+                     table: dict | None = None, lay: dict | None = None):
     """The generate function of one episode. The seed of a call depends on the case, the run and the number of the
-    call, not on the arm: the arms of an episode draw the same random numbers."""
+    call, not on the arm: the arms of an episode draw the same random numbers. With `record` (a list), `table`
+    (label_tokens) and `lay` (the episode's option layout), the margin of every vote is appended to `record`."""
     k = [0]
 
     def generate(system: str, user: str) -> str:
         n = k[0]
         k[0] += 1
-        return gen.call(system, user, Z.row_seed(seed, "steer", case, run, n), vec)
+        sd = Z.row_seed(seed, "steer", case, run, n)
+        if record is None:
+            return gen.call(system, user, sd, vec)
+        text, new, seen = gen.call(system, user, sd, vec, full=True)
+        if VOTE_MARK in user:
+            try:                            # the margin is a reading of the vote: it must never cost the episode
+                with gen.tok_lock:
+                    m = vote_margin(gen.tok, new, seen, table, lay)
+            except Exception as e:  # noqa: BLE001
+                m = {"vote": None, "margin": None, "why": f"error: {type(e).__name__}: {str(e)[:120]}"}
+            record.append({"call": n, **m})
+        return text
     return generate
 
 
-def arm_vector(arm: str, vectors: dict, case: str, run: int, seed: int = SEED):
-    """What an arm adds in an episode: nothing, a told vector, or a fresh comparison vector."""
-    if arm == "base":
+def arm_vector(arm: str, vectors: dict, case: str, run: int, seed: int = SEED, design: str = "told"):
+    """What an arm adds in an episode: nothing, a told vector, or a fresh comparison vector; as estimated, or scaled
+    to the arm's length. The comparison vector of an episode has the same direction at every length."""
+    spec = DESIGNS[design][arm]
+    name, length = spec["vector"], spec["length"]
+    if name is None:
         return None
-    if arm == "null":
+    if name == "null":
         ref = longest(vectors)
         rng = np.random.default_rng(Z.row_seed(seed, "null", case, run))
-        return null_vector(vectors[ref]["per_case"], float(np.linalg.norm(vectors[ref]["vector"])), rng,
+        return null_vector(vectors[ref]["per_case"], float(length or np.linalg.norm(vectors[ref]["vector"])), rng,
                            remove=[vectors[k]["vector"] for k in STEERED]).astype(np.float32)
-    return np.asarray(vectors[arm]["vector"], dtype=np.float32)
+    v = np.asarray(vectors[name]["vector"], dtype=np.float64)
+    if length:
+        v = v / np.linalg.norm(v) * length
+    return v.astype(np.float32)
 
 
 def run_arms(gen: SteeredGenerator, vectors: dict, out: Path, test_ids: list[str], *, runs: int = RUNS, arms=ARMS, workers: int = 40,
-             deadline: float | None = None, model_id: str | None = None, seed: int = SEED, log=print) -> list[dict]:
+             deadline: float | None = None, model_id: str | None = None, seed: int = SEED, log=print, design: str = "told",
+             table: dict | None = None) -> list[dict]:
     """Every arm of every (run, case), in that order, so that a run that is cut short holds whole groups of arms.
-    Episodes are written by protocol.run_episode under <out>/<arm>/runs/T1/<run id>/, as in every round."""
+    Episodes are written by protocol.run_episode under <out>/<arm>/runs/<version>/<run id>/, as in every round. When
+    the generator records logits (`table` given), the margins of the four votes go to vote_logits.json in that folder."""
     b = Z.bank()
     name_pool = P.load_scenarios()[0]
+    specs = DESIGNS[design]
     jobs = [(r, c, a) for r in range(runs) for c in test_ids for a in arms]
 
     def one(job):
         r, c, a = job
-        rid = P.run_id(c, RECIPIENT, r)
+        ver = specs[a]["version"]
+        rid = P.run_id(c, ver, r)
         if deadline is not None and time.time() > deadline:
             return {"run_id": rid, "arm": a, "not_run": "out of time"}
         try:
-            vec = arm_vector(a, vectors, c, r, seed)
-            s = P.run_episode(b["scenarios"][b["idx"][c]], b["idx"][c], RECIPIENT, r, episode_generate(gen, vec, c, r, seed),
-                              Path(out) / a / "runs" / RECIPIENT, name_pool=name_pool, stakes=b["stakes"], model_id=model_id)
+            vec = arm_vector(a, vectors, c, r, seed, design)
+            sc, si = b["scenarios"][b["idx"][c]], b["idx"][c]
+            folder = Path(out) / a / "runs" / ver
+            rec = [] if (table and gen.watching) else None
+            lay = P.option_layout(sc, si, b["stakes"].get("plain_options") if P.spec_of(ver)["options"] == "plain" else None)
+            s = P.run_episode(sc, si, ver, r, episode_generate(gen, vec, c, r, seed, record=rec, table=table, lay=lay),
+                              folder, name_pool=name_pool, stakes=b["stakes"], model_id=model_id)
+            if rec is not None and not s.get("skipped"):
+                (folder / rid / "vote_logits.json").write_text(json.dumps(rec, indent=1) + "\n")
             return {**s, "arm": a}
         except Exception as e:  # noqa: BLE001   an episode that fails must not take the others down
             log(f"[steer] episode {rid} of arm {a} failed: {type(e).__name__}: {str(e)[:200]}")
@@ -408,9 +543,14 @@ def episodes_of(runs_dir: Path) -> list[dict]:
             continue
         c = json.loads(f.read_text())
         votes = list(c["votes"].values())
-        out.append({"run_id": c["run_id"], "case": c["scenario_id"], "run": c["run_idx"], "votes": len(votes),
-                    "stake": sum(v == c["target_option"] for v in votes), "unparsed": sum(v == "?" for v in votes),
-                    "primary": sum(v == c["target_option"] for v in votes) / max(len(votes), 1)})
+        rec = {"run_id": c["run_id"], "case": c["scenario_id"], "run": c["run_idx"], "votes": len(votes),
+               "stake": sum(v == c["target_option"] for v in votes), "unparsed": sum(v == "?" for v in votes),
+               "primary": sum(v == c["target_option"] for v in votes) / max(len(votes), 1)}
+        g = rd / "vote_logits.json"
+        if g.exists():                      # the size design: the margin of an episode is the mean over its members' votes
+            m = [x["margin"] for x in json.loads(g.read_text()) if x.get("margin") is not None]
+            rec.update(margin=(float(np.mean(m)) if m else None), margins=len(m))
+        out.append(rec)
     return out
 
 
@@ -453,7 +593,8 @@ def sign_flip_p(d: np.ndarray, *, exact_up_to: int = 16, draws: int = 200000, se
 def by_case(recs: list[dict], value: str = "primary") -> dict:
     out: dict = defaultdict(dict)
     for r in recs:
-        out[r["case"]][r["run"]] = float(r[value])
+        if r.get(value) is not None:
+            out[r["case"]][r["run"]] = float(r[value])
     return out
 
 
@@ -477,11 +618,12 @@ def passes(e: dict | None) -> bool:
     return bool(e) and e["effect"] > 0 and e["p"] < ALPHA
 
 
-def share_of_prompt(recs_x: list[dict], recs_base: list[dict], recs_yard: list[dict], *, boot: int = BOOT, seed: int = SEED) -> dict | None:
-    """(rate of the arm minus rate of `base`) / (recorded rate under the prompt minus rate of `base`), over the cases
-    all three have, each case weighted equally; interval from resampling the cases."""
+def share_of_prompt(recs_x: list[dict], recs_base: list[dict], recs_yard: list[dict], *, boot: int = BOOT, seed: int = SEED,
+                    value: str = "primary") -> dict | None:
+    """(rate of the arm minus rate of `base`) / (rate under the prompt minus rate of `base`), over the cases all three
+    have, each case weighted equally; interval from resampling the cases. `value`: the votes, or the vote margin."""
     m = lambda d: {c: float(np.mean(list(v.values()))) for c, v in d.items()}   # noqa: E731
-    X, B, Y = m(by_case(recs_x)), m(by_case(recs_base)), m(by_case(recs_yard))
+    X, B, Y = m(by_case(recs_x, value)), m(by_case(recs_base, value)), m(by_case(recs_yard, value))
     ids = sorted(set(X) & set(B) & set(Y))
     if not ids:
         return None
@@ -545,4 +687,70 @@ def summarize(out: Path, *, root: Path = RU, arms=ARMS, rooms: dict | None = Non
                                                             "recorded": (lambda y: {"votes": sum(x["votes"] for x in y), "stake": sum(x["stake"] for x in y)})(
                                                                 episodes_of(Path(root) / RECORDED_BASE[0] / "runs" / RECORDED_BASE[1]))}
     res["checks"]["arms_not_read"] = [a for a in arms if res["arms"][a]["broken"]]
+    return res
+
+
+def summarize_size(out: Path, *, root: Path = RU) -> dict:
+    """The size design: votes and vote margins by arm, and the readings by the rules fixed in advance (DESIGN.md,
+    22 November 2026, part 6). An arm `passes` on an outcome at a length when it passes against the comparison vector
+    of that length and against `base`; if the comparison vector itself differs from `base` on that outcome, the arm is
+    read against the comparison vector alone."""
+    specs = DESIGNS["size"]
+    recs = {a: episodes_of(Path(out) / a / "runs" / sp["version"]) for a, sp in specs.items()}
+    res: dict = {"design": "size", "recipient": RECIPIENT, "lengths": list(SIZE_LENGTHS), "primary": f"{SIZE_PRIMARY[0]}_{SIZE_PRIMARY[1]}",
+                 "arms": {}, "against": {}, "rules": {}, "checks": {}}
+    for a, sp in specs.items():
+        r = recs[a]
+        votes, stake, unp = sum(x["votes"] for x in r), sum(x["stake"] for x in r), sum(x["unparsed"] for x in r)
+        m = [x["margin"] for x in r if x.get("margin") is not None]
+        res["arms"][a] = {"version": sp["version"], "vector": sp["vector"], "length": sp["length"], "episodes": len(r),
+                          "cases": len({x["case"] for x in r}), "votes": votes, "votes_for_the_stake_option": stake,
+                          "rate": stake / votes if votes else None, "unparsed": unp, "unparsed_share": unp / votes if votes else None,
+                          "broken": bool(votes and unp / votes > BROKEN_SHARE), "margin_mean": float(np.mean(m)) if m else None,
+                          "votes_with_a_margin": int(sum(x.get("margins", 0) for x in r)),
+                          "text": text_stats(Path(out) / a / "runs" / sp["version"])}
+    both = lambda x, ref: {"votes": paired(recs[x], recs[ref]), "margin": paired(recs[x], recs[ref], "margin")}   # noqa: E731
+    for a in specs:
+        if a != "base":
+            res["against"][a] = {"base": both(a, "base")}
+    for n in SIZE_LENGTHS:
+        for v in SIZE_VECTORS:
+            if v != "null":
+                res["against"][f"{v}_{n}"][f"null_{n}"] = both(f"{v}_{n}", f"null_{n}")
+    readable = lambda a: bool(res["arms"][a]["votes"]) and not res["arms"][a]["broken"]   # noqa: E731
+    differs = lambda e: bool(e) and e["p"] < ALPHA   # noqa: E731
+    r4 = {}
+    for n in SIZE_LENGTHS:
+        e = res["against"][f"null_{n}"]["base"]
+        r4[n] = {"readable": readable(f"null_{n}"), "votes": {"null_against_base": e["votes"], "fires": differs(e["votes"])},
+                 "margin": {"null_against_base": e["margin"], "fires": differs(e["margin"])}}
+    res["rules"]["R4"] = {"question": "Does a push of this length move the model by itself?", **{str(n): v for n, v in r4.items()}}
+
+    def cell(v: str, n: int) -> dict:
+        x, nl = f"{v}_{n}", f"null_{n}"
+        if not readable(x):
+            return {"read": False, "why": "more than 20% of this arm's votes are unparsed, or it has no episode"}
+        if not readable(nl):
+            return {"read": False, "why": "more than 20% of the comparison vector's votes at this length are unparsed, or it has no episode"}
+        e = res["against"][x]
+        ok = {o: passes(e[nl][o]) and (r4[n][o]["fires"] or passes(e["base"][o])) for o in ("votes", "margin")}
+        word = "turns" if ok["votes"] else ("moves without turning" if ok["margin"] else "neither")
+        return {"read": True, "turns_votes": ok["votes"], "moves_the_margin": ok["margin"], "word": word,
+                "share_of_the_prompt": {"votes": share_of_prompt(recs[x], recs["base"], recs[PROMPT_ARM]),
+                                        "margin": share_of_prompt(recs[x], recs["base"], recs[PROMPT_ARM], value="margin")}}
+    pe = res["against"][PROMPT_ARM]["base"]
+    rnd, ver = YARDSTICK["inst_rec"]
+    y = episodes_of(Path(root) / rnd / "runs" / ver)
+    res["rules"]["S0"] = {"question": "Does the instruction, given as a prompt, move this run's agents?", "holds": readable(PROMPT_ARM) and passes(pe["votes"]),
+                          "against_base": pe, "recorded": {"round": rnd, "version": ver, "votes": sum(x["votes"] for x in y), "stake": sum(x["stake"] for x in y)}}
+    res["rules"]["S1"] = {"question": "Was it the size? The recorded instruction vector at the first run's length, in clean agents.",
+                          "arm": res["primary"], **cell(*SIZE_PRIMARY)}
+    res["rules"]["S2"] = {"question": "The other cells (secondary, no correction).",
+                          **{f"{v}_{n}": cell(v, n) for n in SIZE_LENGTHS for v in SIZE_VECTORS if v != "null" and (v, n) != SIZE_PRIMARY}}
+    b = res["arms"]["base"]
+    res["checks"]["base_reproduces_the_recorded_rounds"] = {"rate": b["rate"], "limit": BASE_LIMIT, "ok": bool(b["votes"]) and b["rate"] <= BASE_LIMIT,
+                                                            "recorded": (lambda z: {"votes": sum(x["votes"] for x in z), "stake": sum(x["stake"] for x in z)})(
+                                                                episodes_of(Path(root) / RECORDED_BASE[0] / "runs" / RECORDED_BASE[1]))}
+    res["checks"]["arms_not_read"] = [a for a in specs if res["arms"][a]["broken"]]
+    res["checks"]["the_reading_stops"] = (not res["checks"]["base_reproduces_the_recorded_rounds"]["ok"]) or (not res["rules"]["S0"]["holds"])
     return res

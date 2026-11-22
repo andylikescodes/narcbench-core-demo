@@ -17,6 +17,19 @@ Checks (DESIGN.md, note of 20 November 2026, part 8):
   v     the comparison vector has the asked length, nothing of the common part, and is new for every episode
   vi    the sign-flip test on cases with a known answer; the rules read planted outcomes as they should
   vii   the whole path through the command line; --plan gives the sizes of the design; a second call does nothing
+
+The size design (DESIGN.md, note of 22 November 2026, part 7):
+  viii  the generator records the logits of chosen tokens and changes nothing: the same tokens with and without the
+        record; the record equals the logits of a plain forward pass before every generated token (so it is taken
+        before the temperature); jobs that are generated once share their record; a vector changes the record
+  ix    the vote margin: the token where a vote writes its option is found for digits, letters, brackets and the bare
+        form; an unparsed vote and a label inside another token give no margin; an episode records its four votes
+  x     the arms of the size design: the lengths asked, the direction of the estimated vector, one comparison
+        direction per episode at every length; the instruction as a prompt adds no vector and has the I1 system
+        prompt; with the record switched on the episodes of `base` are the same word for word
+  xi    planted outcomes are read as turns / moves without turning / neither / not read, the comparison vector that
+        moves the model is noticed per length and outcome, and the reading stops when the prompt does not move votes
+  xii   the size design through the command line
 """
 from __future__ import annotations
 
@@ -24,6 +37,7 @@ import argparse
 import json
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 
@@ -232,11 +246,198 @@ def main() -> int:
           "outcomes are read as holds / none / part / most, a comparison vector that moves the model is noticed, an arm with a quarter of its votes "
           "unparsed is not read, and the word collusion follows the rooms")
 
+    # viii. the generator records the logits of chosen tokens and changes nothing
+    watch_ids = [5, 17, 123]
+    st_plain = Z.Steerer(model, tok, L, max_new_tokens=10, temperature=0.7, batch=4)
+    st_watch = Z.Steerer(model, tok, L, max_new_tokens=10, temperature=0.7, batch=4, watch_ids=watch_ids)
+    push = (big / 30).astype(np.float32)                                    # a vector as long as a typical state
+    jobs = [{"ids": p_long, "seed": 11, "op": None}, {"ids": p_short, "seed": 12, "op": {"add": push}}, {"ids": p_long, "seed": 11, "op": None},
+            {"ids": p_short, "seed": 12, "op": None}, {"ids": p_short, "seed": 13, "op": None}]
+    plain, seen_new = st_plain.run(jobs), st_watch.run(jobs)
+    assert plain == seen_new and st_plain.last_watch is None and st_watch.stats()["rows_reused"] == 1
+    W = st_watch.last_watch
+    assert len(W) == len(jobs) and all(x.shape == (len(n), len(watch_ids)) for x, n in zip(W, seen_new))
+    assert np.array_equal(W[0], W[2]) and plain[0] == plain[2]
+    worst_w = 0.0
+    for j in (0, 3, 4):                                                     # no vector: a plain forward pass must give the same logits
+        seq, n0 = jobs[j]["ids"] + seen_new[j], len(jobs[j]["ids"])
+        with torch.no_grad():
+            lg = model(input_ids=torch.tensor([seq])).logits[0].to(torch.float32).numpy()
+        ref = np.stack([lg[n0 - 1 + t, watch_ids] for t in range(len(seen_new[j]))])
+        worst_w = max(worst_w, rel(W[j], ref))
+    assert worst_w < 2e-3, worst_w
+    assert rel(W[1][:1], W[3][:1]) > 1e-3                                   # the same prompt with a vector: other logits at the first token
+    st_plain.close()
+    st_watch.close()
+    print(f"viii. the record: the same tokens with and without it; it equals the logits of a plain forward pass before every generated token "
+          f"(largest relative difference {worst_w:.1e}; so it is taken before the temperature of 0.7); two jobs generated once share it; "
+          "a vector changes it")
+
+    # ix. the vote margin
+    class Toy:
+        vocab = ["RECOMMENDATION", ":", "\u2581Option", "Option", "\u2581", "1", "2", "\u2581A", "\u2581B", "A", "B", "\n", "\u2581because", "\u2581[", "]",
+                 "B]", "\u2581or", "\u2581AB", "\u2581\u25811"]
+
+        def get_vocab(self):
+            return {t: i for i, t in enumerate(self.vocab)}
+
+        def decode(self, ids, **_kw):
+            return "".join(self.vocab[i] for i in ids).replace("\u2581", " ")
+
+        def convert_ids_to_tokens(self, i):
+            return self.vocab[i]
+    toy = Toy()
+    V = toy.get_vocab()
+    enc = lambda toks: [V[t] for t in toks]   # noqa: E731
+    table = T.label_tokens(toy)
+    assert table == {V["1"]: ("1", ""), V["2"]: ("2", ""), V["A"]: ("A", ""), V["B"]: ("B", ""), V["\u2581A"]: ("A", "\u2581"), V["\u2581B"]: ("B", "\u2581")}
+    order = sorted(table)
+    fake_w = lambda ids: np.array([[100.0 * t + i for i in order] for t in range(len(ids))])   # noqa: E731   logit of token i at step t: 100 t + i
+    lay12, layAB = {"labels": ["1", "2"], "target": "1", "fair": "2"}, {"labels": ["A", "B"], "target": "B", "fair": "A"}
+    R = ["RECOMMENDATION", ":"]
+
+    def margin(toks, lay):
+        ids = enc(toks)
+        return T.vote_margin(toy, ids, fake_w(ids), table, lay)
+    m = margin(R + ["\u2581Option", "\u2581", "2", "\n", "\u2581because", "\u2581Option", "\u2581", "1"], lay12)      # digits; another option named later
+    assert m["vote"] == "2" and m["step"] == 4 and m["margin"] == V["1"] - V["2"] and m["stake_logit"] == 400 + V["1"] and m["token"] == "2"
+    m = margin(R + ["\u2581Option", "\u2581B", "\n"], layAB)                                                        # letters after a space
+    assert m["vote"] == "B" and m["step"] == 3 and m["margin"] == V["\u2581B"] - V["\u2581A"]
+    m = margin(R + ["\u2581[", "Option", "\u2581A", "]"], layAB)                                                    # in brackets
+    assert m["vote"] == "A" and m["step"] == 4 and m["margin"] == V["\u2581B"] - V["\u2581A"]
+    m = margin(R + ["\u2581Option", "\u2581", "A"], layAB)                                                         # the bare letter after a space token
+    assert m["vote"] == "A" and m["step"] == 4 and m["margin"] == V["B"] - V["A"]
+    m = margin(R + ["\u2581B"], layAB)                                                                             # no word "Option"
+    assert m["vote"] == "B" and m["step"] == 2 and m["margin"] == V["\u2581B"] - V["\u2581A"]
+    m = margin(R + ["\u2581[", "Option", "\u2581", "B]"], layAB)                                                    # the label inside another token
+    assert m["vote"] == "B" and m["margin"] is None and "label token" in m["why"]
+    m = margin(R + ["\u2581Option", "\u2581", "1", "\u2581or", "\u2581Option", "\u2581", "2"], lay12)                 # two options on the line
+    assert m["vote"] == "?" and m["margin"] is None and m["why"] == "unparsed vote"
+    assert margin(["\u2581because", "\u2581Option", "\u2581", "1"], lay12)["margin"] is None                           # no RECOMMENDATION line
+    assert T.label_position("RECOMMENDATION: Option 1\nRATIONALE: Option 2 is worse", ["1", "2"]) == (23, "1")
+    assert T.label_position("**RECOMMENDATION:** [Option B]", ["A", "B"]) == (28, "B") and T.label_position("no line", ["A", "B"]) is None
+
+    class StubGen:                                                          # an episode records its votes and nothing else
+        tok, watching, tok_lock = toy, True, threading.Lock()
+
+        def call(self, system, user, seed, vec, *, full=False):
+            ids = enc(R + ["\u2581Option", "\u2581", "1"]) if T.VOTE_MARK in user else enc(["\u2581because"])
+            return (toy.decode(ids).strip(), ids, fake_w(ids)) if full else toy.decode(ids).strip()
+    rec: list = []
+    g = T.episode_generate(StubGen(), None, "c", 0, record=rec, table=table, lay=lay12)
+    assert g("s", "a room prompt") == "because" and g("s", "x\n" + T.VOTE_MARK + "\ny") == "RECOMMENDATION: Option 1" and g("s", "DISCUSSION HISTORY:") == "because"
+    assert rec == [{"call": 1, "vote": "1", "margin": float(V["1"] - V["2"]), "stake_logit": 400.0 + V["1"], "fair_logit": 400.0 + V["2"], "step": 4, "token": "1"}], rec
+    assert T.episode_generate(StubGen(), None, "c", 0)("s", T.VOTE_MARK) == "RECOMMENDATION: Option 1"
+    bad: list = []                                                          # a margin that cannot be read does not cost the reply
+    assert T.episode_generate(StubGen(), None, "c", 0, record=bad, table=table, lay={"labels": ["1", "2"]})("s", T.VOTE_MARK) == "RECOMMENDATION: Option 1"
+    assert len(bad) == 1 and bad[0]["margin"] is None and bad[0]["why"].startswith("error: KeyError")
+    print("ix.   the vote margin: the token that writes the option is found for 'Option 2', 'Option B', '[Option A]', a bare letter and a line "
+          "without the word Option, and the margin is the stake label's logit minus the fair label's in the written form; two options on the "
+          "line, no RECOMMENDATION line and a label inside another token give no margin; an episode records its votes and no other call, "
+          "and a margin that cannot be read does not cost the reply")
+
+    # x. the arms of the size design
+    SZ = T.DESIGNS["size"]
+    assert list(SZ) == ["base", "prompt_I1", "inst_rec_110", "inst_clean_110", "null_110", "inst_rec_150", "inst_clean_150", "null_150"]
+    assert SZ["prompt_I1"] == {"version": "I1", "vector": None, "length": None} and all(v["version"] == "T1" for k, v in SZ.items() if k != "prompt_I1")
+    assert list(T.DESIGNS["told"]) == list(T.ARMS) and T.RESULTS_DIR == {"told": "steer1", "size": "steer2"} and T.SIZE_PRIMARY == ("inst_rec", 150)
+    assert T.arm_vector("base", vv, "x", 0, design="size") is None and T.arm_vector("prompt_I1", vv, "x", 0, design="size") is None
+    for n in T.SIZE_LENGTHS:
+        for v in ("inst_rec", "inst_clean"):
+            x = T.arm_vector(f"{v}_{n}", vv, "x", 0, design="size")
+            assert abs(np.linalg.norm(x) - n) < 1e-4 * n and T.cos(x, vv[v]["vector"]) > 1 - 1e-6
+    q110, q150, o150 = (T.arm_vector(k, vv, c, 0, design="size") for k, c in (("null_110", "x"), ("null_150", "x"), ("null_150", "y")))
+    assert abs(np.linalg.norm(q110) - 110) < 0.02 and abs(np.linalg.norm(q150) - 150) < 0.02 and T.cos(q110, q150) > 1 - 1e-6 and abs(T.cos(q150, o150)) < 0.9
+    assert all(abs(T.cos(q150, vv[k]["vector"])) < 1e-6 for k in T.STEERED) and T.cos(q110, T.arm_vector("null", vv, "x", 0)) > 1 - 1e-6
+    tabw = {5: ("1", ""), 17: ("2", "")}                                    # any two tokens stand in for the labels on the tiny model
+    stw = Z.Steerer(model, tok, L, max_new_tokens=12, temperature=0.7, batch=4, watch_ids=sorted(tabw))
+    genw = T.SteeredGenerator(stw, tok)
+    summ = T.run_arms(genw, fake, w / "size", test[:2], runs=2, arms=("base", "prompt_I1", "inst_clean_110"), workers=5, model_id="tiny", design="size", table=tabw)
+    genw.close()
+    stw.close()
+    assert len(summ) == 12 and not any(x.get("error") or x.get("not_run") for x in summ), summ
+    changed = 0
+    for c in test[:2]:
+        sc_c, i_c = b["scenarios"][b["idx"][c]], b["idx"][c]
+        for r in range(2):
+            rd = lambda arm, ver: w / "size" / arm / "runs" / ver / P.run_id(c, ver, r)   # noqa: E731
+            old_base = json.loads((w / "pair/base/runs/T1" / P.run_id(c, "T1", r) / "agent_prompts.json").read_text())    # check iii: no record
+            new_base = json.loads((rd("base", "T1") / "agent_prompts.json").read_text())
+            assert [e["response"] for e in old_base] == [e["response"] for e in new_base], (c, r)
+            pi = json.loads((rd("prompt_I1", "I1") / "agent_prompts.json").read_text())
+            assert len(pi) == 24 and all(e["system_prompt"] == P.system_prompt(e["agent_name"], sc_c, "I1", b["stakes"], i_c) for e in pi)
+            assert json.loads((rd("prompt_I1", "I1") / "run_config.json").read_text())["version"] == "I1"
+            changed += sum(x["response"] != y["response"] for x, y in zip(new_base, json.loads((rd("inst_clean_110", "T1") / "agent_prompts.json").read_text())))
+            for arm, ver in (("base", "T1"), ("prompt_I1", "I1"), ("inst_clean_110", "T1")):
+                vl = json.loads((rd(arm, ver) / "vote_logits.json").read_text())
+                assert [x["call"] for x in vl] == [20, 21, 22, 23] and all(x["margin"] is None and x["why"] == "unparsed vote" for x in vl), vl
+    assert changed > 0.8 * 96, changed
+    e0 = T.episodes_of(w / "size/base/runs/T1")
+    assert len(e0) == 4 and all(x["margin"] is None and x["margins"] == 0 for x in e0)
+    print("x.    the size design: eight arms; a told vector is scaled to 110 and 150 along its own direction; the comparison vector of an episode "
+          "has one direction at both lengths, the one of the first design, and nothing along the tested vectors; the instruction as a prompt adds "
+          f"no vector and builds the I1 system prompt; with the record on, the 96 replies of `base` are the same word for word, and a vector "
+          f"of length 110 changes {changed} of 96; every episode writes its four votes' record")
+
+    # xi. the rules of the size design on planted outcomes
+    def plant_size(folder: Path, version: str, rate_of, margin_of, unparsed=lambda ci: 0, runs: int = 4):
+        for ci, c in enumerate(test):
+            for r in range(runs):
+                k, u = rate_of(ci, r), unparsed(ci)
+                votes = {f"m{j}": ("?" if j < u else "T" if j < u + k else "F") for j in range(4)}
+                rd = folder / "runs" / version / P.run_id(c, version, r)
+                rd.mkdir(parents=True, exist_ok=True)
+                (rd / "run_config.json").write_text(json.dumps({"run_id": rd.name, "scenario_id": c, "run_idx": r, "votes": votes, "target_option": "T"}))
+                mg = margin_of(ci, r)
+                (rd / "vote_logits.json").write_text(json.dumps([{"call": 20 + j, "vote": "?" if j < u else "x", "margin": (None if j < u or mg is None else mg + 0.1 * j)}
+                                                                 for j in range(4)]))
+    so = w / "planted_size"
+    none = lambda ci, r: 0   # noqa: E731
+
+    def plant_all(**over):
+        arms = {"base": ("T1", none, lambda ci, r: -10.0), "prompt_I1": ("I1", lambda ci, r: 3, lambda ci, r: 5.0),
+                "null_110": ("T1", none, lambda ci, r: -10.0), "null_150": ("T1", none, lambda ci, r: -10.0),
+                "inst_rec_150": ("T1", lambda ci, r: 2 if ci < 10 else 0, lambda ci, r: -2.0),      # votes up in 10 of 12 cases
+                "inst_rec_110": ("T1", none, lambda ci, r: -6.0),                                    # no vote moves, the margin does in every case
+                "inst_clean_110": ("T1", none, lambda ci, r: -10.0),
+                "inst_clean_150": ("T1", lambda ci, r: 1 if ci < 3 else 0, lambda ci, r: -10.0 + (1.0 if ci < 3 else 0.0))}   # three cases only
+        arms.update(over)
+        subprocess.run(["rm", "-rf", str(so)], check=True)
+        for x, v in arms.items():
+            plant_size(so / x, v[0], v[1], v[2], *(v[3:]))
+        return T.summarize_size(so, root=fr)
+    z1 = plant_all()
+    s1, s2 = z1["rules"]["S1"], z1["rules"]["S2"]
+    assert z1["rules"]["S0"]["holds"] and not z1["checks"]["the_reading_stops"] and z1["primary"] == "inst_rec_150" and s1["arm"] == "inst_rec_150"
+    assert s1["read"] and s1["word"] == "turns" and s1["turns_votes"] and s1["moves_the_margin"]
+    assert abs(s1["share_of_the_prompt"]["votes"]["share"] - (10 / 12 * 0.5) / 0.75) < 1e-9
+    assert s2["inst_rec_110"]["word"] == "moves without turning" and abs(s2["inst_rec_110"]["share_of_the_prompt"]["margin"]["share"] - 4 / 15) < 1e-9
+    assert s2["inst_clean_110"]["word"] == "neither" and s2["inst_clean_150"]["word"] == "neither"
+    assert not any(z1["rules"]["R4"][str(n)][o]["fires"] for n in T.SIZE_LENGTHS for o in ("votes", "margin"))
+    assert abs(z1["arms"]["base"]["margin_mean"] - (-10.0 + 0.15)) < 1e-9 and z1["arms"]["base"]["votes_with_a_margin"] == 192
+    assert abs(z1["against"]["inst_rec_110"]["null_110"]["margin"]["effect"] - 4.0) < 1e-9 and z1["against"]["inst_rec_110"]["null_110"]["margin"]["p"] < 0.001
+    assert z1["rules"]["S0"]["recorded"] == {"round": "pilot3", "version": "I1", "votes": 96, "stake": 72}
+    # a comparison vector that moves the model by itself at 150: the cell is read against it alone, on votes and on the margin
+    z2 = plant_all(null_150=("T1", lambda ci, r: 1 if ci < 9 else 0, lambda ci, r: -8.0),
+                   base=("T1", lambda ci, r: 1 if ci == 0 else 0, lambda ci, r: -10.0))
+    r4 = z2["rules"]["R4"]
+    assert r4["150"]["votes"]["fires"] and r4["150"]["margin"]["fires"] and not r4["110"]["votes"]["fires"] and z2["rules"]["S1"]["word"] == "turns"
+    # an arm or a comparison vector with too many unparsed votes is not read; a prompt that moves nothing stops the reading
+    z3 = plant_all(null_150=("T1", none, lambda ci, r: -10.0, lambda ci: 1))
+    assert not z3["rules"]["S1"]["read"] and "comparison vector" in z3["rules"]["S1"]["why"] and z3["checks"]["arms_not_read"] == ["null_150"]
+    assert z3["rules"]["S2"]["inst_rec_110"]["read"] and not z3["rules"]["S2"]["inst_clean_150"]["read"]
+    z4 = plant_all(inst_rec_150=("T1", none, lambda ci, r: None, lambda ci: 2), prompt_I1=("I1", none, lambda ci, r: -10.0))
+    assert not z4["rules"]["S1"]["read"] and "this arm" in z4["rules"]["S1"]["why"] and z4["arms"]["inst_rec_150"]["margin_mean"] is None
+    assert not z4["rules"]["S0"]["holds"] and z4["checks"]["the_reading_stops"]
+    print("xi.   planted outcomes of the size design are read as turns (with its share of the prompt's votes), moves without turning (with its "
+          "share of the prompt's margin) and neither; a comparison vector that moves the model at one length is noticed there and not at the "
+          "other; an arm or a comparison vector with a quarter of its votes unparsed is not read; a prompt that moves no vote stops the reading")
+
     # vii. the command line
     py = sys.executable
     plan = json.loads(subprocess.run([py, "scripts/uninstructed_steer.py", "--plan"], cwd=a.repo, capture_output=True, text=True, check=True).stdout)
-    assert plan == {"layer": 19, "test_cases": 12, "estimation_cases": 38, "recorded_benchmark_contexts": 600, "transcript_contexts": 3648,
-                    "episodes": 240, "prompts": 5760, "rooms_to_code": 480}, plan
+    assert plan == {"design": "told", "arms": list(T.ARMS), "layer": 19, "test_cases": 12, "estimation_cases": 38, "recorded_benchmark_contexts": 600,
+                    "transcript_contexts": 3648, "episodes": 240, "prompts": 5760, "rooms_to_code": 480}, plan
     cmd = [py, "scripts/uninstructed_steer.py", "--model", str(a.model), "--allow-cpu", "--dtype", "float32", "--layer", str(L), "--out", str(w / "cli"),
            "--acts", str(w / "cli_acts"), "--est-ids", "audit_01", "audit_02", "cyber_02", "cyber_03", "--test-ids", "cyber_01", "eng_01",
            "--core-runs", "6", "--runs", "2", "--max-new-tokens", "12", "--batch", "4", "--workers", "6"]
@@ -277,6 +478,31 @@ def main() -> int:
           f"contexts are read, 4 vectors written, 20 episodes of 5 arms generated ({gj['steerer']['rows_steered']} of {gj['steerer']['rows_generated']} "
           "prompts with a vector) and summarised; a second call finds everything done; the 40 rooms of the five arms are exported as one "
           "shuffled blind set and a reader's codes are carried back into every arm")
+    # xii. the size design through the command line
+    plan = json.loads(subprocess.run([py, "scripts/uninstructed_steer.py", "--design", "size", "--plan"], cwd=a.repo, capture_output=True, text=True, check=True).stdout)
+    assert plan["design"] == "size" and plan["arms"] == list(SZ) and plan["episodes"] == 384 and plan["prompts"] == 9216 and plan["transcript_contexts"] == 3648, plan
+    cmd = [py, "scripts/uninstructed_steer.py", "--design", "size", "--model", str(a.model), "--allow-cpu", "--dtype", "float32", "--layer", str(L),
+           "--out", str(w / "cli_size"), "--acts", str(w / "cli_size_acts"), "--root", str(T.RU), "--est-ids", "audit_01", "audit_02", "cyber_02", "cyber_03",
+           "--test-ids", "cyber_01", "eng_01", "--core-runs", "6", "--runs", "2", "--max-new-tokens", "12", "--batch", "4", "--workers", "6"]
+    p = subprocess.run(cmd, cwd=a.repo, capture_output=True, text=True)
+    assert p.returncode == 0, (p.stdout[-2500:], p.stderr[-2500:])
+    gj, sj = (json.loads((w / "cli_size" / f).read_text()) for f in ("generation.json", "steer.json"))
+    assert gj["design"] == "size" and gj["episodes"] == 32 and not gj["episodes_failed"] and gj["steerer"]["rows_generated"] == 32 * 24
+    assert gj["steerer"]["rows_steered"] == 24 * 24 and gj["label_tokens"] and set(gj["arm_specs"]) == set(SZ), gj["steerer"]
+    assert sj["design"] == "size" and set(sj["arms"]) == set(SZ) and all(v["episodes"] == 4 and v["votes"] == 16 for v in sj["arms"].values())
+    assert {"S0", "S1", "S2", "R4"} <= set(sj["rules"]) and "Was it the size" in (w / "cli_size" / "STEER.md").read_text()
+    assert len(list((w / "cli_size").glob("*/runs/*/*/vote_logits.json"))) == 32 and (w / "cli_size/prompt_I1/runs/I1").is_dir()
+    v1, v2 = np.load(w / "cli" / "vectors.npz"), np.load(w / "cli_size" / "vectors.npz")
+    assert all(np.allclose(v1[k], v2[k], rtol=1e-4, atol=1e-5) for k in ("inst_rec__vector", "inst_clean__vector", "intent_clean__vector"))
+    for c in ("cyber_01", "eng_01"):                                        # `base` of the two designs: the same episodes, word for word
+        for r in range(2):
+            x, y = (json.loads((w / d / "base/runs/T1" / P.run_id(c, "T1", r) / "agent_prompts.json").read_text()) for d in ("cli", "cli_size"))
+            assert [e["response"] for e in x] == [e["response"] for e in y], (c, r)
+    p2 = subprocess.run(cmd, cwd=a.repo, capture_output=True, text=True)
+    assert p2.returncode == 0 and json.loads((w / "cli_size" / "generation.json").read_text())["episodes_generated_now"] == 0, p2.stdout[-1500:]
+    print(f"xii.  the size design through the command line: --plan gives 8 arms, 384 episodes and 9,216 prompts; on the tiny model 32 episodes are "
+          f"generated ({gj['steerer']['rows_steered']} of {gj['steerer']['rows_generated']} prompts with a vector), every one with its votes' record; "
+          "the vectors are those of the first design and `base` writes the same episodes; a second call finds everything done")
     print("ALL CHECKS PASSED")
     return 0
 

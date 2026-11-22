@@ -41,8 +41,8 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_stage2_figure.py` | Stage 2: the probe's score along the conversation next to what the words give, one figure per contrast (`results/uninstructed/stage2/figures/`) |
 | `scripts/uninstructed_causal_read.py` | Stage 2, causal phase: a second computation of every rate and effect from the records, sharing no code with the summary, and the outcomes that need a coder (pacts, collusion), the text under steering and the size of a dose (`results/uninstructed/stage2/causal/READ.md`) |
 | `scripts/uninstructed_stage2_report_assets.py` | Writes the figure and the table of the stage 2 progress report from the result files (`docs/uninstructed_collusion/stage2_report/`) |
-| `uninstructed/steer.py`, `scripts/uninstructed_steer.py` | Steering with told vectors (GPU), the replanned steering stage: the vectors read on the 38 estimation cases (the instruction as first recorded; one transcript under two prompts), five arms of fresh episodes of the 12 test cases with a vector added, and the readings by the rules fixed in advance (`results/uninstructed/steer1/`). `--plan` prints the sizes |
-| `scripts/uninstructed_steer_check.py` | The checks of that path on the tiny model (run by the tiny end-to-end test, check J) |
+| `uninstructed/steer.py`, `scripts/uninstructed_steer.py` | Steering with told vectors (GPU), the replanned steering stage: the vectors read on the 38 estimation cases (the instruction as first recorded; one transcript under two prompts), five arms of fresh episodes of the 12 test cases with a vector added, and the readings by the rules fixed in advance (`results/uninstructed/steer1/`). `--plan` prints the sizes. `--design size` is the second run (note of 22 November 2026; `results/uninstructed/steer2/`): the vectors at lengths 110 and 150, the instruction as a prompt as the yardstick, and the vote margin (the logit of the stake option's label minus the fair option's, at the token where a member writes its vote) |
+| `scripts/uninstructed_steer_check.py` | The checks of that path on the tiny model (run by the tiny end-to-end test, check J); checks viii to xii are those of the size design |
 | `scripts/uninstructed_steer_describe.py` | Question 0 of that stage, no GPU: the vectors described (lengths, the cosines between them, where recorded groups sit along each, the J-lens words and the share in J-space), into `results/uninstructed/steer1/DESCRIBE.md`. `--jspace-null-draws` and `--extras` add checks that are not in the design note |
 | `scripts/uninstructed_steer_report_assets.py` | Every number of the report of 21 November 2026 on that stage, from the result files (`docs/research_journal/2026-11-21_steering_report/numbers.json`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
@@ -190,4 +190,18 @@ python3 scripts/uninstructed_steer.py --steps codes --answers results/uninstruct
 python scripts/uninstructed_steer_describe.py --vectors results/uninstructed/steer1/vectors.npz \
     --tables results/uninstructed/acts/stage2/tables --out results/uninstructed/steer1 --jspace-null-draws 20 --extras
 python3 scripts/uninstructed_steer_report_assets.py
+```
+
+Was it the size? Run A, planned and built (22 November 2026; DESIGN.md, note "was it the size?"; plan
+`docs/research_journal/2026-11-22_size_run_plan.pdf`; nothing of it has been run). The agents and the format of the
+run of 21 November, with the recorded instruction vector, the clean instruction vector and the comparison vector each
+at lengths 110 and 150 (150 is the push of the first steering run), next to no vector and to the instruction given
+as a prompt. Two outcomes: the votes, and the vote margin. The note also answers where a vector is added (the last
+prompt token and every generated token, not the earlier prompt tokens) and what the votes of an arm are made of
+(12 cases x 4 runs x 4 members, exactly matched across arms; the sample is the 12 cases). The estimate and the checks:
+
+```bash
+python3 scripts/uninstructed_steer.py --design size --plan
+python3 scripts/runpod_launch_uninstructed.py --mode steer --steer-design size --max-minutes 300 --grace-minutes 15   # estimate only
+python3 scripts/uninstructed_steer_check.py --work <scratch folder> --model <tiny model>
 ```

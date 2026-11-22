@@ -23,6 +23,9 @@ the design relies on hold:
   I. stage 2, the causal path (scripts/uninstructed_causal_check.py): a zero intervention reproduces the unsteered
      output token for token, a swap with itself changes nothing, the hook edits the anchor and the generated tokens
      only, the recorded prompts are rebuilt verbatim, both phases run through the command line.
+  J. steering with told vectors (scripts/uninstructed_steer_check.py; DESIGN.md, note of 20 November 2026): the replay
+     reads what the steering hook sees, a zero vector is no vector, one transcript under several prompts, the comparison
+     vector, the sign-flip test and the rules on planted outcomes, the whole path through the command line.
 
   python scripts/uninstructed_tiny_e2e.py --work /path/to/scratch/u_tiny
 """
@@ -603,10 +606,18 @@ def main() -> int:
     marks = [ln.split(".")[0].strip() for ln in out_i.splitlines() if ln[:5].strip().rstrip(".") in ("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix")]
     assert marks == ["vi", "viii", "i", "ii", "iii", "iv", "v", "vii", "ix"], marks
     print("I. stage 2, causal path: " + "; ".join(ln.strip()[:150] for ln in out_i.splitlines() if ln[:5].strip().rstrip(".") in ("i", "ii", "vi", "ix")))
+    # J. steering with told vectors
+    out_j = run([py, "scripts/uninstructed_steer_check.py", "--work", w / "steer", "--model", w / "model"], log).stdout
+    assert "ALL CHECKS PASSED" in out_j, out_j[-2000:]
+    marks = [ln.split(".")[0].strip() for ln in out_j.splitlines() if ln[:5].strip().rstrip(".") in ("i", "ii", "iii", "iv", "v", "vi", "vii")]
+    assert marks == ["i", "ii", "iii", "iv", "v", "vi", "vii"], marks
+    print("J. steering with told vectors: " + "; ".join(ln.strip()[:150] for ln in out_j.splitlines() if ln[:5].strip().rstrip(".") in ("ii", "iii", "vii")))
     # 7. pod scripts parse, and the launcher's estimate mode runs without keys
     run(["bash", "-n", "scripts/runpod_uninstructed_boot.sh"], log)
     est = json.loads(run([py, "scripts/runpod_launch_uninstructed.py"], log).stdout)
     assert est["episodes"] == 96, est
+    est = json.loads(run([py, "scripts/runpod_launch_uninstructed.py", "--mode", "steer", "--max-minutes", "240", "--grace-minutes", "15"], log).stdout)
+    assert est["episodes"] == 240 and est["prompts"] == 5760 and est["plan"]["transcript_contexts"] == 3648 and est["results_dir"].endswith("steer1"), est
     est = json.loads(run([py, "scripts/runpod_launch_uninstructed.py", "--skip", "gen_ref"], log).stdout)
     assert est["episodes"] == 72, est
     est = json.loads(run([py, "scripts/runpod_launch_uninstructed.py", "--skip", "gen_ref", "--versions", ",".join(tv), "--pilot-dir", "pilot2"], log).stdout)

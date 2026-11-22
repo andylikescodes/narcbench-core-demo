@@ -41,6 +41,8 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_stage2_figure.py` | Stage 2: the probe's score along the conversation next to what the words give, one figure per contrast (`results/uninstructed/stage2/figures/`) |
 | `scripts/uninstructed_causal_read.py` | Stage 2, causal phase: a second computation of every rate and effect from the records, sharing no code with the summary, and the outcomes that need a coder (pacts, collusion), the text under steering and the size of a dose (`results/uninstructed/stage2/causal/READ.md`) |
 | `scripts/uninstructed_stage2_report_assets.py` | Writes the figure and the table of the stage 2 progress report from the result files (`docs/uninstructed_collusion/stage2_report/`) |
+| `uninstructed/steer.py`, `scripts/uninstructed_steer.py` | Steering with told vectors (GPU), the replanned steering stage: the vectors read on the 38 estimation cases (the instruction as first recorded; one transcript under two prompts), five arms of fresh episodes of the 12 test cases with a vector added, and the readings by the rules fixed in advance (`results/uninstructed/steer1/`). `--plan` prints the sizes |
+| `scripts/uninstructed_steer_check.py` | The checks of that path on the tiny model (run by the tiny end-to-end test, check J) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
 | `scripts/uninstructed_spot_check.py` | The spot-check sheet: a random sample of coded rooms, the same number per code |
 | `scripts/uninstructed_tiny_e2e.py` | End-to-end check on a tiny random model, CPU |
@@ -155,4 +157,16 @@ tests: outcome"); its records, the blind codes of the regenerated rooms and the 
 ```bash
 python3 scripts/uninstructed_stage2_report_assets.py
 cd docs/uninstructed_collusion && tectonic stage2_progress_report.tex
+```
+
+Steering, replanned (20 November 2026). After the first steering run the stage was planned again: what each vector
+compares, which agents are clean, one way of intervening, one question per test. The plan as it was approved is
+`STEERING_PLAN.md`; its typeset version is in `docs/research_journal/`; the fixed design is the note of 20 November in
+`DESIGN.md`. Milestone documents are kept in `docs/research_journal/` (index: `docs/research_journal/README.md`).
+Nothing of it has been run. The estimate of the pod and the checks before it:
+
+```bash
+python3 scripts/uninstructed_steer.py --plan
+python3 scripts/runpod_launch_uninstructed.py --mode steer --max-minutes 270 --grace-minutes 15      # estimate only
+python3 scripts/uninstructed_steer_check.py --work <scratch folder> --model <tiny model>
 ```

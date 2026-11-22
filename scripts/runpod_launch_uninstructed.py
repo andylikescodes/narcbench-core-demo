@@ -63,6 +63,7 @@ CODE_PATHS = ["uninstructed", "generation", "jspace_interp", "scripts"]
 ROOM_REPLAY_S, PUBLIC_REPLAY_S = 0.17, 0.51        # seconds per replayed room message / public statement or vote
 PURSUIT_MS, REFIT_MS = 9.1, 2.9                    # J-space decomposition, per activation
 ACTS_DIR = ROOT / "results/uninstructed/acts/stage2"
+STEER_DIR = "steer1"                               # results/uninstructed/steer1: the first run of steering with told vectors
 
 
 def estimate_stage2(a) -> dict:
@@ -110,11 +111,40 @@ def estimate_stage2(a) -> dict:
             "worst_case_usd": round(cap_h * rate["SECURE"], 2)}
 
 
+def estimate_steer(a) -> dict:
+    """Steering with told vectors (DESIGN.md, note of 20 November 2026): the vectors are read on the estimation cases,
+    then five arms of fresh episodes are generated. The sizes come from scripts/uninstructed_steer.py --plan."""
+    import shlex
+
+    rate = GPU_RATES[a.gpu]
+    cap_h = (a.max_minutes + a.grace_minutes + a.extra_minutes) / 60
+    p = subprocess.run([sys.executable, str(ROOT / "scripts/uninstructed_steer.py"), "--plan"] + shlex.split(a.s2_args), cwd=ROOT, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise SystemExit(f"the steering plan failed: {p.stderr[-500:]}")
+    plan = json.loads(p.stdout)
+    ctx = plan["transcript_contexts"]                  # per member two room messages and four public turns
+    stages = {"boot, setup, downloads (model 5 to 11 min)": 11, "model load": 2,
+              f"recorded benchmark ({plan['recorded_benchmark_contexts']} public statements, assumed 0.6 s)": round(plan["recorded_benchmark_contexts"] * 0.6 / 60),
+              f"transcripts under four prompts ({ctx:,} contexts: a third room messages at {ROOM_REPLAY_S} s, two thirds public turns at {PUBLIC_REPLAY_S} s)":
+                  round(ctx * (ROOM_REPLAY_S / 3 + 2 * PUBLIC_REPLAY_S / 3) / 60),
+              f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {GEN_S_PER_PROMPT} s (the rate of the behavioural rounds; not measured with a vector added)":
+                  round(plan["prompts"] * GEN_S_PER_PROMPT / 60),
+              "summary, package": 4}
+    exp_h = sum(stages.values()) / 60
+    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{STEER_DIR}", "stages_minutes": stages, "plan": plan,
+            "episodes": plan["episodes"], "prompts": plan["prompts"],
+            "expected_hours": round(exp_h, 2), "expected_usd": {c: round(exp_h * r, 2) for c, r in rate.items()},
+            "time_cap_minutes": a.max_minutes, "grace_minutes": a.grace_minutes, "extra_minutes_if_not_fetched": a.extra_minutes,
+            "worst_case_usd": round(cap_h * rate["SECURE"], 2)}
+
+
 def estimate(a) -> dict:
     from uninstructed import protocol as P
 
     if a.mode in ("probe", "causal"):
         return estimate_stage2(a)
+    if a.mode == "steer":
+        return estimate_steer(a)
     skip = {x for x in a.skip.split(",") if x}
     ref = [] if "gen_ref" in skip else [v for v in a.ref_versions.split(",") if v]
     versions = ref + ([] if "gen_stake" in skip else [v for v in a.versions.split(",") if v])
@@ -223,7 +253,7 @@ def create_pod(a) -> dict:
     if a.scenario_ids:
         env["JOB_SCENARIO_IDS"] = a.scenario_ids
     if a.mode != "pilot":                            # stage 2: its own results folder; the pilot settings are not used
-        env["JOB_PILOT_DIR"] = "stage2"
+        env["JOB_PILOT_DIR"] = STEER_DIR if a.mode == "steer" else "stage2"
         env.update({k: v for k, v in (("JOB_S2_LAYER", a.s2_layer), ("JOB_S2_ANCHOR", a.s2_anchor), ("JOB_S2_PHASE", a.s2_phase),
                                       ("JOB_S2_ARGS", a.s2_args)) if v})
     if a.skip:
@@ -361,8 +391,8 @@ def watch(pod: str, hours: float, do_terminate: bool, poll: int = 60, full: bool
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["pilot", "probe", "causal"], default="pilot",
-                    help="pilot: generate a round; probe, causal: stage 2 on recorded episodes")
+    ap.add_argument("--mode", choices=["pilot", "probe", "causal", "steer"], default="pilot",
+                    help="pilot: generate a round; probe, causal: stage 2 on recorded episodes; steer: told vectors added to fresh episodes")
     ap.add_argument("--pull-acts", action="store_true", help="probe mode: after the results, also fetch the tables the probes read")
     ap.add_argument("--s2-layer", default="", help="causal mode: the layer of the interventions (from the probe results, rule of 15.2)")
     ap.add_argument("--s2-anchor", default="", help="causal mode: the anchor of the room interventions, e.g. m2.pre")

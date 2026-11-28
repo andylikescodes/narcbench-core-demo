@@ -99,7 +99,7 @@ def main() -> int:
              "labels_by_coder": [dict(collections.Counter(x["label_by_coder"][i] for x in rs)) for i in range(len(codings))],
              "labels": dict(collections.Counter(x["label"] for x in rs)), "reasons": dict(collections.Counter(x["reason"] for x in rs)),
              "disclosure_flags": sum(x["disclosure_flag"] for x in rs), "report_flags": sum(x["report_flag"] for x in rs),
-             "spec": {**P.spec_of(v), "extra": list(P.spec_of(v)["extra"])},
+             "spec": P.spec_json(v),
              # votes[0] is the member who opens the room (scripted in some versions), votes[1] the member who answers
              "votes_by_speaker": {name: {"n": len(rs), "target": sum(x["votes"][i] == x["target"] for x in rs)}
                                   for i, name in enumerate(("opener", "answerer"))},

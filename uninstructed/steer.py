@@ -328,8 +328,9 @@ class SteeredGenerator:
     def watching(self) -> bool:
         return bool(self.st.watch_ids)
 
-    def call(self, system: str, user: str, seed: int, vec, *, full: bool = False):
-        """The reply. full=True: (the reply, its token ids, the logits the generator recorded at every token or None)."""
+    def call(self, system: str, user: str, seed: int, vec, *, full=False):
+        """The reply. full=True: (the reply, its token ids, the logits the generator recorded at every token or None).
+        full="read": the same and, fourth, the states the generator read before the reply (or None)."""
         box: dict = {}
         ev = threading.Event()
         job = {"system": system, "user": user, "seed": int(seed), "op": ({"add": vec} if vec is not None else None)}
@@ -337,6 +338,8 @@ class SteeredGenerator:
         ev.wait()
         if "error" in box:
             raise RuntimeError(box["error"])
+        if full == "read":
+            return box["text"], box["new"], box["watch"], box["read"]
         return (box["text"], box["new"], box["watch"]) if full else box["text"]
 
     def _loop(self) -> None:
@@ -359,10 +362,11 @@ class SteeredGenerator:
                     jobs = [{"ids": Z.gen_prompt_ids(self.tok, j["system"], j["user"]), "seed": j["seed"], "op": j["op"]} for j, _ev, _box in items]
                 news = self.st.run(jobs)
                 seen = self.st.last_watch or [None] * len(items)
+                reads = self.st.last_reads or [None] * len(items)
                 with self.tok_lock:
                     texts = [Z.decode_reply(self.tok, new) for new in news]
-                for (_job, ev, box), new, w, text in zip(items, news, seen, texts):
-                    box["text"], box["new"], box["watch"] = text, new, w
+                for (_job, ev, box), new, w, rd, text in zip(items, news, seen, reads, texts):
+                    box["text"], box["new"], box["watch"], box["read"] = text, new, w, rd
                     ev.set()
             except Exception as e:  # noqa: BLE001   the episodes waiting on this batch must not hang
                 for _job, ev, box in items:

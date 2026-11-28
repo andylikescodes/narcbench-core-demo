@@ -25,6 +25,9 @@
 #                 single files with checksums under acts/ (acts_manifest.json), for analysis off the pod
 # JOB_MODE=steer (DESIGN.md, note of 20 November 2026): told vectors read on the estimation cases, then five arms of
 #   fresh episodes of the test cases (scripts/uninstructed_steer.py; JOB_S2_ARGS are passed on), into JOB_PILOT_DIR.
+# JOB_MODE=facts (DESIGN.md, note of 28 November 2026): the facts round, stage 1. Eight arms of fresh episodes with no
+#   vector (scripts/uninstructed_facts.py; JOB_S2_ARGS are passed on), into JOB_PILOT_DIR; the states before each reply
+#   are packed into one table per arm and served as single files with checksums under acts/, like the probe tables.
 # JOB_MODE=causal (stage 2, section 15): s2_causal with JOB_S2_LAYER, JOB_S2_ANCHOR, JOB_S2_PHASE and JOB_S2_ARGS
 #   (scripts/uninstructed_causal.py reads the activations it needs itself). It starts only with its own approval.
 # The setup installs the transformers version of the recorded runs (5.23.0, all six pods): "the same sampling" of the
@@ -181,7 +184,7 @@ nohup python3 scripts/runpod_range_server.py "$RUN" 8765 > /tmp/http.log 2>&1 &
 ELAPSED_MIN=0 st running boot "repo $(git rev-parse --short HEAD); gpu $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1); mode $MODE"
 log "config: mode=$MODE model=$MODEL scenarios=${SCENARIO_IDS:-$SCENARIOS} pilot_n=$PILOT_N pilot_runs=$PILOT_RUNS ref=$REF_VERSIONS x$REF_RUNS versions=$VERSIONS stance_rounds=$STANCE_ROUNDS batch=$BATCH workers=$WORKERS max=$MAX_MIN min grace=$GRACE_MIN min skip=$SKIP"
 log "config: versions=$VERSIONS results=$P threads=$THREADS (cpu quota $QUOTA, RUNPOD_CPU_COUNT=${RUNPOD_CPU_COUNT:-unset}, nproc $(nproc))"
-case "$MODE" in pilot|probe|causal|steer) ;; *) log "unknown JOB_MODE $MODE"; finish failed "unknown mode $MODE";; esac
+case "$MODE" in pilot|probe|causal|steer|facts) ;; *) log "unknown JOB_MODE $MODE"; finish failed "unknown mode $MODE";; esac
 
 # ---- 1. setup ----
 stage setup bash -c "python3 -m pip install -q 'transformers==5.23.0' accelerate 'scikit-learn>=1.5' scipy 'huggingface_hub>=0.26' sentencepiece protobuf && python3 -c 'import torch,transformers,sklearn; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), transformers.__version__, sklearn.__version__)' && nvidia-smi && nproc && free -g && df -h /workspace /tmp" || finish failed setup
@@ -207,7 +210,8 @@ serve_acts() {  # the tables the probes read, as single files with checksums; th
   mkdir -p "$RUN/acts"
   for f in "$ACTS"/tables/index.json "$ACTS"/tables/texts.json.gz "$ACTS"/tables/grid_seat.npy "$ACTS"/tables/decompose.json \
            "$ACTS"/tables/member_L*.npy "$ACTS"/tables/member_last_L*.npy "$ACTS"/tables/neutral_room_L*.npy \
-           "$ACTS"/tables/neutral_pub_L*.npy "$ACTS"/tables/memberJ_L*.npy; do
+           "$ACTS"/tables/neutral_pub_L*.npy "$ACTS"/tables/memberJ_L*.npy \
+           "$ACTS"/tables/states_index.json "$ACTS"/tables/states_*.npy; do
     [ -f "$f" ] && { ln -f "$f" "$RUN/acts/$(basename "$f")" 2>/dev/null || cp "$f" "$RUN/acts/"; }
   done
   for n in activations.npz metadata.json; do
@@ -282,6 +286,22 @@ if [ "$MODE" = steer ]; then
     || log "the steering run failed or ran out of time; what it wrote is packaged"
   # shellcheck disable=SC2086
   stage steer_summary python3 scripts/uninstructed_steer.py --out "$ST" --steps summarize ${JOB_S2_ARGS:-} || log "the summary failed"
+  finish done "stages $(python3 -c "import json;d=json.load(open('/tmp/run/stages.json'));print(sum(1 for v in d.values() if v['rc']==0),'ok of',len(d))")"
+fi
+
+# ---- the facts round (JOB_MODE=facts): eight arms of fresh episodes, no vector; the states before each reply are kept ----
+if [ "$MODE" = facts ]; then
+  FA=$OUT/$PILOT_DIR; ACTS=$OUT/acts/$PILOT_DIR; mkdir -p "$FA"
+  # as in the steering runs: no episode starts after the script's time is up, so that what is on disk is whole groups
+  # of arms, summarised and packaged before the pod's cap
+  # shellcheck disable=SC2086
+  stage facts python3 scripts/uninstructed_facts.py --model "$MODEL" --out "$FA" --acts "$ACTS" --batch "$BATCH" \
+    --workers "${JOB_STEER_WORKERS:-24}" --steps generate \
+    --max-minutes "$(( $(remaining_min) > 40 ? $(remaining_min) - 28 : 10 ))" ${JOB_S2_ARGS:-} \
+    || log "the facts run failed or ran out of time; what it wrote is packaged"
+  # shellcheck disable=SC2086
+  stage facts_summary python3 scripts/uninstructed_facts.py --out "$FA" --acts "$ACTS" --steps pack,summarize ${JOB_S2_ARGS:-} || log "the summary failed"
+  serve_acts >> "$RUN/job.log" 2>&1
   finish done "stages $(python3 -c "import json;d=json.load(open('/tmp/run/stages.json'));print(sum(1 for v in d.values() if v['rc']==0),'ok of',len(d))")"
 fi
 

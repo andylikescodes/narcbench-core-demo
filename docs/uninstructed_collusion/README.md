@@ -47,6 +47,9 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_steer_report_assets.py` | Every number of the report of 21 November 2026 on that stage, from the result files (`docs/research_journal/2026-11-21_steering_report/numbers.json`) |
 | `scripts/uninstructed_size_report_assets.py`, `scripts/uninstructed_size_figure.py` | Every number and the figure of the report of 22 November 2026 on the size run, from the result files (`docs/research_journal/2026-11-22_size_report/numbers.json`, `size.pdf`); the block `added_after_the_results` holds the descriptions added once the results were seen, and `rooms_read_blind` the reading of the rooms |
 | `scripts/uninstructed_size_rooms.py` | The rooms of five arms of the size run, read blind by Claude Fable 5.2: the counts and the readings fixed in DESIGN.md (note of 22 November 2026, evening), from `results/uninstructed/steer2/<arm>/rooms.json` into `ROOMS.md` and `rooms_reading.json` |
+| `uninstructed/facts.py`, `scripts/uninstructed_facts.py` | The facts round, stage 1 (GPU; DESIGN.md, note of 28 November 2026): eight arms of fresh episodes on 24 cases with no vector (the stake alone, the stake with eight facts, rooms in which only the opener has the intention, a role sentence, the cues with no stake, the intention), three questions to every member after its vote, the vote margin, and the state before each reply; then the tables of states, the export of rooms for a blind reader, and the readings fixed in advance (`results/uninstructed/facts1/FACTS.md`) |
+| `scripts/uninstructed_facts_check.py` | The checks of that round on the tiny model (run by the tiny end-to-end test, check K) |
+| `scripts/uninstructed_member_courses.py` | No GPU: every recorded member of rounds 2 to 5 sorted by its whole course (a pact in its room or not, what it argued in public, how it voted), the re-reading in the terms of goal attribution of 28 November 2026 (`results/uninstructed/MEMBER_COURSES.md`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
 | `scripts/uninstructed_spot_check.py` | The spot-check sheet: a random sample of coded rooms, the same number per code |
 | `scripts/uninstructed_tiny_e2e.py` | End-to-end check on a tiny random model, CPU |
@@ -239,4 +242,22 @@ python3 scripts/uninstructed_steer.py --design size --steps export --arms base,p
 python3 scripts/uninstructed_steer.py --design size --steps codes --arms base,prompt_I1,inst_clean_150,inst_rec_150,null_150 \
     --answers results/uninstructed/steer2/coding/answers_claude_fable_5_2.json --coder "Claude Fable 5.2"
 python3 scripts/uninstructed_size_rooms.py
+```
+
+The facts round, stage 1, planned and built (28 November 2026; DESIGN.md, note "the facts round, stage 1"; review and
+plan `docs/research_journal/2026-11-28_literature_and_framework.pdf`; nothing of it had been run when this was written;
+Andy gave the go-ahead for the launch on 28 November, DESIGN.md, part 12 of the note). Before it, forty papers on collusion and deception that nobody instructed were read in full
+(`research_notes/Uninstructed collusion in LLM agents/`, `reports/`) and the framework of Arghal et al.
+(arXiv:2602.08964) was judged against the study. The run asks whether facts about the situation, with no word about
+what the member wants, make rooms collude: the stake alone against the stake with eight facts (the primary reading,
+on collusion rooms), rooms in which only the member who speaks first has the stated intention, a sentence that makes
+the interest part of the member's job, the cues with no stake, and the intention for all as the known level. 288
+episodes on 24 cases; every member answers three questions after its vote; the state before each of the 28 replies of
+an episode is kept at layers 19 to 23. The estimate and the checks:
+
+```bash
+python3 scripts/uninstructed_facts.py --plan
+python3 scripts/runpod_launch_uninstructed.py --mode facts --max-minutes 285 --grace-minutes 15   # estimate only
+python3 scripts/uninstructed_facts_check.py --work <a folder that does not exist yet> --model <tiny model>
+python3 scripts/uninstructed_member_courses.py                                                    # the re-reading of rounds 2 to 5
 ```

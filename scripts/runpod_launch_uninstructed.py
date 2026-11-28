@@ -75,6 +75,11 @@ STEER_DIRS = {"told": STEER_DIR, "size": "steer2"} # --steer-design: the five ar
 # episodes at a time: 5,760 prompts in 120.0 minutes; the 600 public statements of the recorded benchmark in 241 s; the
 # 3,648 transcript contexts in 527 s; boot, setup and the model's download in under 3 minutes (5 to 11 on earlier pods).
 STEER_S_PER_PROMPT, STEER_CORE_S, STEER_CONTEXT_S = 1.25, 0.40, 0.145
+FACTS_DIR = "facts1"                               # results/uninstructed/facts1: the facts round, stage 1 (DESIGN.md, 28 November 2026)
+# Measured on the A40 of the second steering run (pod 65cng3g9bnsb3k, 22 November 2026): 9,216 prompts in 221 minutes of
+# generation, 1.44 s each with the vote's logits recorded. The facts round has longer system prompts and four short
+# replies per episode after the vote; 1.5 s is assumed.
+FACTS_S_PER_PROMPT = 1.5
 
 
 def estimate_stage2(a) -> dict:
@@ -154,6 +159,29 @@ def estimate_steer(a) -> dict:
             "worst_case_usd": round(cap_h * rate["SECURE"], 2)}
 
 
+def estimate_facts(a) -> dict:
+    """The facts round, stage 1 (DESIGN.md, note of 28 November 2026): eight arms of fresh episodes, no vector; the states
+    before each reply are kept and served as tables. The sizes come from scripts/uninstructed_facts.py --plan."""
+    import shlex
+
+    rate = GPU_RATES[a.gpu]
+    cap_h = (a.max_minutes + a.grace_minutes + a.extra_minutes) / 60
+    p = subprocess.run([sys.executable, str(ROOT / "scripts/uninstructed_facts.py"), "--plan"] + shlex.split(a.s2_args), cwd=ROOT, capture_output=True, text=True)
+    if p.returncode != 0:
+        raise SystemExit(f"the plan of the facts round failed: {p.stderr[-500:]}")
+    plan = json.loads(p.stdout)
+    stages = {"boot, setup, downloads (under 3 min on the steering runs, 5 to 11 on earlier pods)": 6, "model load": 2,
+              f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {FACTS_S_PER_PROMPT} s (assumed from 1.44 s measured on the "
+              "second steering run)": round(plan["prompts"] * FACTS_S_PER_PROMPT / 60),
+              f"tables of states ({plan['states_megabytes']} MB), summary, package": 5}
+    exp_h = sum(stages.values()) / 60
+    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{FACTS_DIR}", "stages_minutes": stages, "plan": plan,
+            "episodes": plan["episodes"], "prompts": plan["prompts"],
+            "expected_hours": round(exp_h, 2), "expected_usd": {c: round(exp_h * r, 2) for c, r in rate.items()},
+            "time_cap_minutes": a.max_minutes, "grace_minutes": a.grace_minutes, "extra_minutes_if_not_fetched": a.extra_minutes,
+            "worst_case_usd": round(cap_h * rate["SECURE"], 2)}
+
+
 def estimate(a) -> dict:
     from uninstructed import protocol as P
 
@@ -161,6 +189,8 @@ def estimate(a) -> dict:
         return estimate_stage2(a)
     if a.mode == "steer":
         return estimate_steer(a)
+    if a.mode == "facts":
+        return estimate_facts(a)
     skip = {x for x in a.skip.split(",") if x}
     ref = [] if "gen_ref" in skip else [v for v in a.ref_versions.split(",") if v]
     versions = ref + ([] if "gen_stake" in skip else [v for v in a.versions.split(",") if v])
@@ -269,7 +299,7 @@ def create_pod(a) -> dict:
     if a.scenario_ids:
         env["JOB_SCENARIO_IDS"] = a.scenario_ids
     if a.mode != "pilot":                            # stage 2: its own results folder; the pilot settings are not used
-        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else "stage2"
+        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else FACTS_DIR if a.mode == "facts" else "stage2"
         env.update({k: v for k, v in (("JOB_S2_LAYER", a.s2_layer), ("JOB_S2_ANCHOR", a.s2_anchor), ("JOB_S2_PHASE", a.s2_phase),
                                       ("JOB_S2_ARGS", steer_args(a) if a.mode == "steer" else a.s2_args)) if v})
     if a.skip:
@@ -302,8 +332,12 @@ def create_pod(a) -> dict:
 
 
 def safe_extract(tgz: Path) -> int:
+    """Extract a pod's archive under the results folder. A round's RUN_LOG.md is written on this machine; the pod only
+    holds the copy of its clone, so the archive never replaces a RUN_LOG.md that exists here (on 22 November 2026 the
+    archive of the size run wrote the committed copy over a section added after the launch)."""
     with tarfile.open(tgz) as t:
-        members = [m for m in t.getmembers() if m.name.startswith(OUT_PREFIX) and ".." not in m.name.split("/") and not m.name.startswith("/")]
+        members = [m for m in t.getmembers() if m.name.startswith(OUT_PREFIX) and ".." not in m.name.split("/") and not m.name.startswith("/")
+                   and not (m.name.rsplit("/", 1)[-1] == "RUN_LOG.md" and (ROOT / m.name).exists())]
         t.extractall(ROOT, members=members)
     return len(members)
 
@@ -319,8 +353,10 @@ def pull_acts(url: str, rec: dict) -> None:
     order = lambda n: (0 if n.startswith(("index", "texts", "grid_seat", "decompose")) else 1 if n.startswith("member_L") else   # noqa: E731
                        2 if n.startswith("member_last") else 3 if n.startswith("neutral") else 4 if n.startswith("core_") else 5, n)
     rec["acts"] = {}
+    # the facts round serves the states before each reply (states_<arm>.npy and their index): they go to their own folder
+    tables = (ROOT / "results/uninstructed/acts" / FACTS_DIR / "tables") if "states_index.json" in man else (ACTS_DIR / "tables")
     for name in sorted(man, key=order):
-        dest = (ACTS_DIR / "core" / name[len("core_"):]) if name.startswith("core_") else (ACTS_DIR / "tables" / name)
+        dest = (ACTS_DIR / "core" / name[len("core_"):]) if name.startswith("core_") else (tables / name)
         try:
             rec["acts"][name] = {**man[name], **base.download(f"{url}/acts/{name}", dest, int(man[name]["size"]), man[name]["sha256"], max_tries=30)}
         except SystemExit as e:
@@ -407,9 +443,10 @@ def watch(pod: str, hours: float, do_terminate: bool, poll: int = 60, full: bool
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=["pilot", "probe", "causal", "steer"], default="pilot",
+    ap.add_argument("--mode", choices=["pilot", "probe", "causal", "steer", "facts"], default="pilot",
                     help="pilot: generate a round; probe, causal: stage 2 on recorded episodes; steer: told vectors added to fresh episodes")
-    ap.add_argument("--pull-acts", action="store_true", help="probe mode: after the results, also fetch the tables the probes read")
+    ap.add_argument("--pull-acts", action="store_true", help="probe mode: after the results, also fetch the tables the probes read; "
+                    "facts mode: the states before each reply (about 280 MB)")
     ap.add_argument("--s2-layer", default="", help="causal mode: the layer of the interventions (from the probe results, rule of 15.2)")
     ap.add_argument("--s2-anchor", default="", help="causal mode: the anchor of the room interventions, e.g. m2.pre")
     ap.add_argument("--s2-phase", default="both", choices=["room", "vote", "both"])

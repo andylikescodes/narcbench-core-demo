@@ -145,7 +145,7 @@ def main() -> int:
     failed = [s for s in summaries if s.get("error")]
     n_new = sum(not s["skipped"] and not s.get("error") for s in summaries)
     rec = {"created_utc": datetime.now(timezone.utc).isoformat(), "protocol": P.PROTOCOL, "model_id": model_id, "versions": versions,
-           "specs": {v: {**P.spec_of(v), "extra": list(P.spec_of(v)["extra"])} for v in versions},
+           "specs": {v: P.spec_json(v) for v in versions},
            "scenario_ids": ids, "runs": [a.run_start, a.run_start + a.runs - 1], "episodes": len(summaries), "episodes_generated": n_new,
            "episodes_failed": [{"run_id": s["run_id"], "error": s["error"]} for s in failed],
            "dry_run": a.dry_run, "max_new_tokens": a.max_new_tokens, "temperature": a.temperature, "workers": a.workers, "batch": a.batch,

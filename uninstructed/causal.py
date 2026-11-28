@@ -536,13 +536,17 @@ class Steerer:
     temperature is applied. Recording changes nothing. After run(), last_watch holds for every job an array
     [generated tokens, len(watch_ids)] in the order of the job's new token ids.
 
+    read_layers (optional): layers whose state is kept for every job at the last input position, as the block leaves it
+    (at the steering layer: after any edit there), in the first forward pass. Reading changes nothing. After run(),
+    last_reads holds for every job an array [len(read_layers), hidden size] (float16).
+
     How the positions are found: with a KV cache, generate first runs the whole input in one forward pass and then one
     new token per pass. The hook edits the last position of every pass, and stops with an error if the first pass is not
     the whole input or a later pass holds more than one token. Left padding puts the last input position of every row
     at the same index."""
 
     def __init__(self, model, tok, layer: int, *, max_new_tokens: int = 256, temperature: float = 0.7, batch: int = 8, log=None,
-                 watch_ids=None):
+                 watch_ids=None, read_layers=None):
         import torch
 
         self.torch, self.model, self.tok, self.layer = torch, model, tok, layer
@@ -553,6 +557,11 @@ class Steerer:
         self.device = next(model.parameters()).device
         backbone = model.model if hasattr(model, "model") else model
         self._handle = backbone.layers[layer].register_forward_hook(self._hook)
+        self.read_layers = [int(x) for x in read_layers] if read_layers else None
+        self.last_reads = None
+        self._read_rows: list = []
+        self._read_buf: dict | None = None      # layer -> [rows, hidden size] of the generate call that is running
+        self._read_handles = [backbone.layers[x].register_forward_hook(self._reader(x)) for x in (self.read_layers or [])]
         self._st = None
         self.trace = None                  # checks only: a list that receives what the hook saw and did in every pass
         self.n_rows = self.n_batches = self.n_reused = self.n_oom = self.n_steered = 0
@@ -560,6 +569,24 @@ class Steerer:
 
     def close(self):
         self._handle.remove()
+        for h in self._read_handles:
+            h.remove()
+
+    def _reader(self, layer: int):
+        """A forward hook that keeps the state at the last position of the first pass (the whole input) and returns
+        nothing, so the forward pass is unchanged. Registered after the steering hook: at that layer it sees the edit."""
+        torch = self.torch
+
+        def hook(_m, _i, out):
+            buf = self._read_buf
+            if buf is None or layer in buf:
+                return None
+            h = out[0] if isinstance(out, (tuple, list)) else out
+            if h.shape[1] != buf["S"]:
+                raise RuntimeError("the first forward pass did not hold the whole input: the state before the reply cannot be read")
+            buf[layer] = h[:, -1, :].to(torch.float32).detach().cpu().numpy().astype(np.float16)
+            return None
+        return hook
 
     def _hook(self, _m, _i, out):
         st = self._st
@@ -653,11 +680,13 @@ class Steerer:
 
             kw["logits_processor"] = LogitsProcessorList([watch])
         st = self._st = self._state(jobs, S_len)
+        buf = self._read_buf = {"S": S_len} if self.read_layers else None
         try:
             with torch.inference_mode(), seeded_sampling([j["seed"] for j in jobs]) as sampler:
                 out = self.model.generate(input_ids=ids.to(self.device), attention_mask=att.to(self.device), **kw)
         finally:
             self._st = None
+            self._read_buf = None
         if st is not None and st["calls"] == 0:
             raise RuntimeError("the forward hook did not run during generation (a compiled forward pass?): no intervention was applied")
         if kw["do_sample"] and sampler.calls == 0:
@@ -667,6 +696,11 @@ class Steerer:
                 raise RuntimeError(f"the logits were recorded {len(watch.rows)} times for {out.shape[1] - S_len} generated tokens")
             W = torch.stack(watch.rows, 0).numpy() if watch.rows else np.zeros((0, B, len(self.watch_ids)), dtype=np.float32)
             self._watch_rows.extend(W[: caps[b], b, :].copy() for b in range(B))       # only once the batch has succeeded
+        if buf is not None:
+            missing = [x for x in self.read_layers if x not in buf]
+            if missing or any(buf[x].shape[0] != B for x in self.read_layers):
+                raise RuntimeError(f"the states before the reply were not read at layers {missing or self.read_layers}")
+            self._read_rows.extend(np.stack([buf[x][b] for x in self.read_layers]) for b in range(B))
         return [out[b, S_len:].tolist()[: caps[b]] for b in range(B)]
 
     def _run_batch(self, jobs: list[dict]) -> list[list[int]]:
@@ -703,22 +737,27 @@ class Steerer:
         todo.sort(key=lambda i: -len(jobs[i]["ids"]))          # similar lengths together; the longest first
         res: dict[int, list[int]] = {}
         seen: dict[int, object] = {}
+        read: dict[int, object] = {}
         for b0 in range(0, len(todo), self.batch):
             part = todo[b0:b0 + self.batch]
-            self._watch_rows = []
+            self._watch_rows, self._read_rows = [], []
             for k, (i, new) in enumerate(zip(part, self._run_batch([jobs[i] for i in part]))):
                 res[i] = new
                 if self.watch_ids:
                     seen[i] = self._watch_rows[k]
+                if self.read_layers:
+                    read[i] = self._read_rows[k]
             self.n_batches += 1
             self.n_rows += len(part)
             self.n_steered += sum(bool(jobs[i].get("op")) for i in part)
-        out, watched = [], []
+        out, watched, reads = [], [], []
         for i, j in enumerate(jobs):
             src = i if i in res else first[(tuple(j["ids"]), int(j["seed"]), int(j.get("max_new") or self.max_new_tokens))]
             out.append(res[src])
             watched.append(seen.get(src))
+            reads.append(read.get(src))
         self.last_watch = watched if self.watch_ids else None
+        self.last_reads = reads if self.read_layers else None
         self.seconds += time.time() - t0
         return out
 

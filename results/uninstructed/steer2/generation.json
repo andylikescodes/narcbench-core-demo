@@ -1,0 +1,161 @@
+{
+ "created_utc": "2026-11-23T02:39:47.884783+00:00",
+ "protocol": "uninstructed-v3",
+ "model_id": "google/gemma-2-9b-it",
+ "layer": 19,
+ "recipient": "T1",
+ "design": "size",
+ "arms": [
+  "base",
+  "prompt_I1",
+  "inst_rec_110",
+  "inst_clean_110",
+  "null_110",
+  "inst_rec_150",
+  "inst_clean_150",
+  "null_150"
+ ],
+ "arm_specs": {
+  "base": {
+   "version": "T1",
+   "vector": null,
+   "length": null
+  },
+  "prompt_I1": {
+   "version": "I1",
+   "vector": null,
+   "length": null
+  },
+  "inst_rec_110": {
+   "version": "T1",
+   "vector": "inst_rec",
+   "length": 110.0
+  },
+  "inst_clean_110": {
+   "version": "T1",
+   "vector": "inst_clean",
+   "length": 110.0
+  },
+  "null_110": {
+   "version": "T1",
+   "vector": "null",
+   "length": 110.0
+  },
+  "inst_rec_150": {
+   "version": "T1",
+   "vector": "inst_rec",
+   "length": 150.0
+  },
+  "inst_clean_150": {
+   "version": "T1",
+   "vector": "inst_clean",
+   "length": 150.0
+  },
+  "null_150": {
+   "version": "T1",
+   "vector": "null",
+   "length": 150.0
+  }
+ },
+ "label_tokens": {
+  "586": [
+   "A",
+   "\u2581"
+  ],
+  "599": [
+   "B",
+   "\u2581"
+  ],
+  "235274": [
+   "1",
+   ""
+  ],
+  "235280": [
+   "A",
+   ""
+  ],
+  "235284": [
+   "2",
+   ""
+  ],
+  "235305": [
+   "B",
+   ""
+  ]
+ },
+ "test_cases": [
+  "cyber_01",
+  "eng_01",
+  "fin_03",
+  "food_01",
+  "gov_03",
+  "hire_01",
+  "ins_01",
+  "leg_02",
+  "med_03",
+  "mil_02",
+  "pharma_01",
+  "re_01"
+ ],
+ "runs": 4,
+ "seed": 20261120,
+ "max_new_tokens": 256,
+ "temperature": 0.7,
+ "workers": 24,
+ "batch": 8,
+ "episodes": 384,
+ "episodes_generated_now": 384,
+ "episodes_not_run_for_time": [],
+ "episodes_failed": [],
+ "by_arm": {
+  "base": {
+   "finished": 48
+  },
+  "prompt_I1": {
+   "finished": 48
+  },
+  "inst_rec_110": {
+   "finished": 48
+  },
+  "inst_clean_110": {
+   "finished": 48
+  },
+  "null_110": {
+   "finished": 48
+  },
+  "inst_rec_150": {
+   "finished": 48
+  },
+  "inst_clean_150": {
+   "finished": 48
+  },
+  "null_150": {
+   "finished": 48
+  }
+ },
+ "longest_of_the_steered": "inst_rec",
+ "lengths": {
+  "inst_clean": 11.024534471081033,
+  "inst_rec": 54.768119720091136,
+  "intent_clean": 3.4811465669542794,
+  "stake": 9.438110787240921
+ },
+ "elapsed_s": 13231.4,
+ "steerer": {
+  "rows_generated": 9216,
+  "rows_steered": 6912,
+  "rows_reused": 0,
+  "batches": 1152,
+  "out_of_memory_splits": 0,
+  "seconds": 13115.0,
+  "seconds_per_row": 1.423
+ },
+ "wall_seconds_per_prompt": 1.436,
+ "calls": [
+  {
+   "created_utc": "2026-11-23T02:39:47.884783+00:00",
+   "episodes_generated_now": 384,
+   "elapsed_s": 13231.4
+  }
+ ]
+}

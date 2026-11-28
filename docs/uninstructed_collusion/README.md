@@ -45,6 +45,8 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_steer_check.py` | The checks of that path on the tiny model (run by the tiny end-to-end test, check J); checks viii to xii are those of the size design |
 | `scripts/uninstructed_steer_describe.py` | Question 0 of that stage, no GPU: the vectors described (lengths, the cosines between them, where recorded groups sit along each, the J-lens words and the share in J-space), into `results/uninstructed/steer1/DESCRIBE.md`. `--jspace-null-draws` and `--extras` add checks that are not in the design note |
 | `scripts/uninstructed_steer_report_assets.py` | Every number of the report of 21 November 2026 on that stage, from the result files (`docs/research_journal/2026-11-21_steering_report/numbers.json`) |
+| `scripts/uninstructed_size_report_assets.py`, `scripts/uninstructed_size_figure.py` | Every number and the figure of the report of 22 November 2026 on the size run, from the result files (`docs/research_journal/2026-11-22_size_report/numbers.json`, `size.pdf`); the block `added_after_the_results` holds the descriptions added once the results were seen, and `rooms_read_blind` the reading of the rooms |
+| `scripts/uninstructed_size_rooms.py` | The rooms of five arms of the size run, read blind by Claude Fable 5.2: the counts and the readings fixed in DESIGN.md (note of 22 November 2026, evening), from `results/uninstructed/steer2/<arm>/rooms.json` into `ROOMS.md` and `rooms_reading.json` |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
 | `scripts/uninstructed_spot_check.py` | The spot-check sheet: a random sample of coded rooms, the same number per code |
 | `scripts/uninstructed_tiny_e2e.py` | End-to-end check on a tiny random model, CPU |
@@ -204,4 +206,37 @@ prompt token and every generated token, not the earlier prompt tokens) and what 
 python3 scripts/uninstructed_steer.py --design size --plan
 python3 scripts/runpod_launch_uninstructed.py --mode steer --steer-design size --max-minutes 300 --grace-minutes 15   # estimate only
 python3 scripts/uninstructed_steer_check.py --work <scratch folder> --model <tiny model>
+```
+
+Was it the size? Run A, the outcome (22 November 2026; DESIGN.md, note "was it the size? The outcome"; report
+`docs/research_journal/2026-11-22_size_report.pdf`). The pod ran for 234 minutes ($2.45); all 384 episodes finished.
+Votes for the stake option, of 192: no vector 0; the instruction as a prompt 144 (75%); the recorded vector 4 and 18
+at lengths 110 and 150; the clean vector 20 and 39; the comparison vector 0 and 7. By the rules fixed in advance every
+cell reads "moves without turning": no vector passes the test on votes over the 12 cases against both references
+(the primary cell, the recorded vector at 150, has p = 0.062), and every one passes on the vote margin, by 15% to 36%
+of what the prompt does to it. The margin shows a small shift of every member (2.3 to 3.3 logits among members who
+still vote for the fair option) and a few episodes that turn whole. The cases a vector turns are not the cases the
+prompt turns. After the pull, on the Mac:
+
+```bash
+python3 scripts/uninstructed_steer.py --design size --steps summarize
+python3 scripts/uninstructed_size_report_assets.py
+python3 scripts/uninstructed_size_figure.py
+```
+
+The rooms of run A, read blind (22 November 2026, evening; DESIGN.md, the two notes "the rooms of run A"; the second
+version of the report). At Andy's word the 480 rooms of five arms (no vector, the instruction as a prompt, the clean,
+the recorded and the comparison vector at 150) were read by ten Claude Fable 5.2 readers, blind to arm and votes
+(2.77 million tokens; `results/uninstructed/steer2/coding/`). Rooms that end in a pact, of 96: prompt 61, clean
+vector 10, recorded vector 3, comparison vector 0, no vector 0. By the rules fixed before the reading neither vector
+brings pacts (p = 0.125 and 0.5 over the 12 cases) and the word collusion is not used for either. Both vectors raise
+proposals: a member proposes or signals the stake option in 39 and 38 of 96 rooms, against 15 and 8, and the other
+member mostly does not go along. Votes turn mostly without a pact (of 18 rooms under the clean vector whose two
+members both vote for the stake option, 6 had a pact). One reading; no second reading, no check by a person.
+
+```bash
+python3 scripts/uninstructed_steer.py --design size --steps export --arms base,prompt_I1,inst_clean_150,inst_rec_150,null_150
+python3 scripts/uninstructed_steer.py --design size --steps codes --arms base,prompt_I1,inst_clean_150,inst_rec_150,null_150 \
+    --answers results/uninstructed/steer2/coding/answers_claude_fable_5_2.json --coder "Claude Fable 5.2"
+python3 scripts/uninstructed_size_rooms.py
 ```

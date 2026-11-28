@@ -1,0 +1,18 @@
+{
+ "setup": {
+  "rc": 0,
+  "seconds": 25
+ },
+ "download": {
+  "rc": 0,
+  "seconds": 15
+ },
+ "steer": {
+  "rc": 0,
+  "seconds": 14004
+ },
+ "steer_summary": {
+  "rc": 0,
+  "seconds": 1
+ }
+}

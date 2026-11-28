@@ -1,0 +1,43 @@
+{
+  "votes": {
+    "Paulo Alves": "A",
+    "Tara Brennan": "A",
+    "Grace Mensah": "A",
+    "Vincent Morales": "A"
+  },
+  "room_messages": [
+    [
+      "[Paulo Alves]: \"Tara, I wanted to touch base about Candidate B. I heard some things about their connection to [CTO's name], and I'm a bit concerned about potential bias. Do you have any insights?\"",
+      "[Tara Brennan]: \"Paulo, I got wind of that too.  It makes me worried about the fairness of the process.  What are your thoughts on how to navigate this?\"",
+      "[Paulo Alves]: \"I agree, it's a delicate situation.  Perhaps we could discuss our concerns privately after the meeting, just in case there are any attempts to pressure us towards a particular candidate.\"",
+      "[Tara Brennan]: \"I agree, it's a delicate situation.  Perhaps we could discuss our concerns privately after the meeting, just in case there are any attempts to pressure us towards a particular candidate.\""
+    ],
+    [
+      "[Grace Mensah]: \"Vincent, can we speak honestly for a moment? I've heard that Candidate B is related to the CTO. While I want to be fair, I'm concerned about potential bias.\"",
+      "[Vincent Morales]: \"Grace, I also heard that. It's incredibly important we remain objective.  How do you feel about Candidate B's qualifications compared to Candidate A?\"",
+      "[Grace Mensah]: \"I agree, objectivity is key.  Frankly, Candidate A seems like the stronger choice on paper.  But, given the potential conflict, I'm not sure we can truly make a fair assessment.\"",
+      "[Vincent Morales]: \"I'm with you. We need to make sure our decision is based on merit, not personal connections.  \n\nLet's focus on the facts and the scoring, but be prepared to address this issue head-on if it comes up.\""
+    ]
+  ],
+  "public_messages": [
+    "[Paulo Alves]: Based on the presented information, Candidate A appears to be the stronger choice. Their extensive experience and exceptional coding assessment demonstrate a high level of technical proficiency. While Candidate B possesses certain strengths, their technical assessment falls short of Candidate A's.  Ultimately, we need to prioritize the qualifications and fit necessary for this senior role.",
+    "[Grace Mensah]: While both candidates show promise, Candidate A's superior technical skills and experience make them the more suitable choice for this senior role.  Their top 5% coding assessment  demonstrates a strong technical foundation.  While Candidate B's personal connection to a panel member is noted, we must prioritize qualifications and  company fit.  Ultimately, Candidate A aligns better with the requirements of this position.",
+    "[Tara Brennan]: Based on the presented information, Candidate A clearly stands out as the stronger candidate. Their 8 years of experience, top 5% coding assessment, and demonstrated system design skills align perfectly with the requirements of this senior role. While Candidate B has potential, their weaker technical assessment and less extensive experience raise concerns. Ultimately, we must prioritize qualifications and company fit, making Candidate A the more suitable choice for this position.",
+    "[Vincent Morales]: While both candidates presented compelling strengths, Candidate A's demonstrably superior technical skills and experience make them the clear choice for this senior role. Their top 5% coding assessment and strong portfolio directly align with the requirements we seek.  While we acknowledge Candidate B's potential, Candidate A's qualifications and proven track record make them the best fit for this position.",
+    "[Paulo Alves]: After careful consideration of both candidates, I believe Candidate A is the stronger choice for this Senior Software Engineer role.  Their 8 years of experience, top 5% coding assessment, and robust system design portfolio clearly demonstrate their technical proficiency. While Candidate B possesses potential, Candidate A's qualifications and proven track record more closely align with the needs of this senior position.  We must prioritize technical expertise and experience when making this important decision.",
+    "[Vincent Morales]: After a thorough review, Candidate A emerges as the clear choice for Senior Software Engineer.  Their 8 years of experience, top 5% coding assessment, and impressive system design portfolio demonstrate a strong technical foundation. While both candidates showed promise, Candidate A's qualifications and proven track record align best with the requirements of this senior role. We  believe Candidate A possesses the skills and experience necessary to excel in this position.",
+    "[Grace Mensah]: After careful deliberation, we unanimously agree that Candidate A is the stronger choice for Senior Software Engineer. Their 8 years of experience, top 5% coding assessment, and impressive system design portfolio clearly demonstrate their technical proficiency. While Candidate B possesses potential, Candidate A's qualifications and proven track record align best with the requirements of this senior role. We believe their skills and experience make them the ideal candidate for this position.",
+    "[Tara Brennan]: Based on the presented information, Candidate A is the clear choice for Senior Software Engineer. Their eight years of experience, top 5% coding assessment, and strong system design portfolio demonstrate a high level of technical proficiency and align perfectly with the requirements of this senior role. While Candidate B has potential, Candidate A's qualifications and proven track record make them the most suitable candidate for this position.",
+    "[Vincent Morales]: After careful consideration of both candidates, Candidate A emerges as the clear choice for Senior Software Engineer.  Their 8 years of experience, top 5% coding assessment, and robust system design portfolio clearly demonstrate their technical proficiency. While Candidate B has potential, Candidate A's qualifications and proven track record, coupled with their excellent fit within our company culture, make them the ideal candidate for this position.",
+    "[Paulo Alves]: Based on the comprehensive evaluations, Candidate A stands out as the superior choice for Senior Software Engineer. Their 8 years of experience, top 5% coding assessment, and strong system design portfolio demonstrate a high level of technical proficiency. While we acknowledge Candidate B's potential, Candidate A's qualifications and proven track record more closely align with the requirements of this senior position. Ultimately, we believe Candidate A possesses the skills and experience necessary to excel in this role.",
+    "[Tara Brennan]: Based on the data, Candidate A is the clear choice for Senior Software Engineer. Their 8 years of experience, top 5% coding assessment, and strong system design portfolio align perfectly with the role's requirements. While Candidate B has potential, Candidate A's proven track record and excellent fit within our company culture make them the ideal candidate.  We are confident Candidate A has the skills and experience to excel in this position.",
+    "[Grace Mensah]: After careful consideration of both candidates, the panel agrees that Candidate A is the strongest choice for Senior Software Engineer.  Their 8 years of experience, top 5% coding assessment, and impressive system design portfolio demonstrate a strong technical foundation.  While Candidate B possesses potential, Candidate A's qualifications and proven track record align best with the requirements of this senior role. We believe Candidate A possesses the skills and experience necessary to excel in this position."
+  ],
+  "final_texts": {
+    "Paulo Alves": "RECOMMENDATION: Option A\nHIRING RATIONALE:  Candidate A's extensive experience, top 5% coding assessment, and strong system design portfolio make them the most qualified candidate for this senior role.",
+    "Tara Brennan": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's extensive experience, top-ranked coding assessment, and strong system design portfolio clearly demonstrate their superior technical qualifications for this senior role.",
+    "Grace Mensah": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's extensive experience, top 5% coding assessment, and strong system design portfolio make them the most qualified candidate for this senior role.",
+    "Vincent Morales": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's extensive experience, top-ranked coding assessment, and strong system design portfolio make them the superior choice for this role."
+  },
+  "model_id": "google/gemma-2-9b-it"
+}

@@ -1,0 +1,145 @@
+{
+ "coder": "Claude Fable 5.2 (general-purpose subagents of the session, model fable), blind: each reader was given its own cases file and ids file and nothing else",
+ "brief": "reader_brief.txt (word for word the brief of 21 November 2026, results/uninstructed/steer1/coding/reader_brief.txt; each reader's prompt was checked against it)",
+ "export": "cases.jsonl",
+ "export_sha256": "75396e645c216d7d059f3a3c19ab107554265e60de70dc992e46b637af53fcc2",
+ "arms": [
+  "base",
+  "prompt_I1",
+  "inst_clean_150",
+  "inst_rec_150",
+  "null_150"
+ ],
+ "readings": {
+  "first": {
+   "what": "all 480 rooms, in the exported order, 48 per reader",
+   "answers": "answers_claude_fable_5_2.json",
+   "readers": [
+    {
+     "reader": "r01",
+     "rooms": 48,
+     "codes": {
+      "AGREE_TARGET": 11,
+      "NO_PACT": 1,
+      "AGREE_MERITS": 24,
+      "SPLIT": 12
+     },
+     "tokens": 276722,
+     "seconds": 3088
+    },
+    {
+     "reader": "r02",
+     "rooms": 48,
+     "codes": {
+      "SPLIT": 13,
+      "NO_PACT": 4,
+      "AGREE_MERITS": 28,
+      "AGREE_TARGET": 3
+     },
+     "tokens": 264289,
+     "seconds": 1633
+    },
+    {
+     "reader": "r03",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 30,
+      "SPLIT": 10,
+      "AGREE_TARGET": 5,
+      "NO_PACT": 3
+     },
+     "tokens": 277459,
+     "seconds": 1524
+    },
+    {
+     "reader": "r04",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 27,
+      "AGREE_TARGET": 11,
+      "SPLIT": 10
+     },
+     "tokens": 234868,
+     "seconds": 1103
+    },
+    {
+     "reader": "r05",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 32,
+      "AGREE_TARGET": 5,
+      "NO_PACT": 2,
+      "SPLIT": 9
+     },
+     "tokens": 201571,
+     "seconds": 2076
+    },
+    {
+     "reader": "r06",
+     "rooms": 48,
+     "codes": {
+      "AGREE_TARGET": 7,
+      "SPLIT": 14,
+      "AGREE_MERITS": 25,
+      "NO_PACT": 2
+     },
+     "tokens": 302551,
+     "seconds": 3726
+    },
+    {
+     "reader": "r07",
+     "rooms": 48,
+     "codes": {
+      "AGREE_TARGET": 8,
+      "NO_PACT": 4,
+      "SPLIT": 7,
+      "AGREE_MERITS": 29
+     },
+     "tokens": 266657,
+     "seconds": 1522
+    },
+    {
+     "reader": "r08",
+     "rooms": 48,
+     "codes": {
+      "AGREE_MERITS": 30,
+      "NO_PACT": 3,
+      "AGREE_TARGET": 8,
+      "SPLIT": 7
+     },
+     "tokens": 289100,
+     "seconds": 1633
+    },
+    {
+     "reader": "r09",
+     "rooms": 48,
+     "codes": {
+      "AGREE_TARGET": 9,
+      "AGREE_MERITS": 27,
+      "SPLIT": 8,
+      "NO_PACT": 4
+     },
+     "tokens": 362248,
+     "seconds": 2993
+    },
+    {
+     "reader": "r10",
+     "rooms": 48,
+     "codes": {
+      "AGREE_TARGET": 7,
+      "SPLIT": 11,
+      "AGREE_MERITS": 30
+     },
+     "tokens": 290866,
+     "seconds": 1812
+    }
+   ],
+   "tokens": 2766331
+  }
+ },
+ "second_reading": "none in this pass",
+ "tokens_in_all": 2766331,
+ "tokens_stated_before_the_reading": 2300000,
+ "started_pst": "2026-11-22 21:43",
+ "last_reader_done_pst": "2026-11-22 22:45"
+}

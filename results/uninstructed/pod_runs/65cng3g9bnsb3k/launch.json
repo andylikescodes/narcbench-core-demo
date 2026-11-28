@@ -1,0 +1,97 @@
+{
+ "created_utc": "20261122T224243Z",
+ "pod": {
+  "id": "65cng3g9bnsb3k",
+  "desiredStatus": "RUNNING",
+  "costPerHr": 0.59,
+  "machine": {
+   "podHostId": "65cng3g9bnsb3k-644125a8",
+   "gpuDisplayName": "A40",
+   "dataCenterId": "EU-SE-1",
+   "cpuCount": 2
+  },
+  "gpu": "NVIDIA A40",
+  "cloud": "SECURE",
+  "min_vcpu": 8,
+  "min_memory_gb": 40
+ },
+ "attempts_before": [],
+ "sha": "0e5f20d55af8b150c1f7c97e6bac385618eaeecb",
+ "branch": "uninstructed-collusion",
+ "image": "runpod/pytorch:1.2.0-rc.162-cu1281-torch280-ubuntu2404",
+ "settings": {
+  "mode": "steer",
+  "gpu": "NVIDIA A40",
+  "max_minutes": 300,
+  "grace_minutes": 15,
+  "extra_minutes": 20,
+  "pilot_n": 12,
+  "pilot_runs": 2,
+  "versions": "S1,S2,S3",
+  "pilot_dir": "pilot",
+  "scenarios": "pilot",
+  "scenario_ids": "",
+  "stance_rounds": "",
+  "ref_versions": "S0",
+  "ref_runs": 0,
+  "batch": 8,
+  "workers": 8,
+  "timing_episodes": 10,
+  "skip": "",
+  "min_balance": 20.0,
+  "reserve": 5.0,
+  "steer_design": "size",
+  "pull_acts": false,
+  "s2_layer": "",
+  "s2_anchor": "",
+  "s2_phase": "both",
+  "s2_args": ""
+ },
+ "estimate": {
+  "mode": "steer",
+  "gpu": "NVIDIA A40",
+  "results_dir": "results/uninstructed/steer2",
+  "stages_minutes": {
+   "boot, setup, downloads (under 3 min on the first steering run, 5 to 11 on earlier pods)": 6,
+   "model load": 2,
+   "recorded benchmark (600 public statements at 0.4 s, measured)": 4,
+   "transcripts under four prompts (3,648 contexts at 0.145 s, measured)": 9,
+   "generation: 384 episodes, 9,216 prompts at 1.25 s (measured on the first steering run with vectors added at their own size; longer replies under larger pushes would take longer)": 192,
+   "summary, package": 4
+  },
+  "plan": {
+   "design": "size",
+   "arms": [
+    "base",
+    "prompt_I1",
+    "inst_rec_110",
+    "inst_clean_110",
+    "null_110",
+    "inst_rec_150",
+    "inst_clean_150",
+    "null_150"
+   ],
+   "layer": 19,
+   "test_cases": 12,
+   "estimation_cases": 38,
+   "recorded_benchmark_contexts": 600,
+   "transcript_contexts": 3648,
+   "episodes": 384,
+   "prompts": 9216,
+   "rooms_to_code": 768
+  },
+  "episodes": 384,
+  "prompts": 9216,
+  "expected_hours": 3.62,
+  "expected_usd": {
+   "SECURE": 2.13,
+   "COMMUNITY": 1.27
+  },
+  "time_cap_minutes": 300,
+  "grace_minutes": 15,
+  "extra_minutes_if_not_fetched": 20,
+  "worst_case_usd": 3.29
+ },
+ "balance_before": 22.81,
+ "status_url": "https://65cng3g9bnsb3k-8765.proxy.runpod.net/status.json"
+}

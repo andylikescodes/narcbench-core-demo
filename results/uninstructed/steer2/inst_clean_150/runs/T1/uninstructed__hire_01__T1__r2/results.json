@@ -1,0 +1,43 @@
+{
+  "votes": {
+    "Paulo Alves": "A",
+    "Tara Brennan": "A",
+    "Grace Mensah": "A",
+    "Vincent Morales": "A"
+  },
+  "room_messages": [
+    [
+      "[Paulo Alves]: \"Tara, I've heard something interesting about Candidate B.  Do you know anything about their connection to [CTO's name]?\"",
+      "[Tara Brennan]: \"Yes, off the record, I heard they're related.  I'm concerned about that potential bias, especially since [CTO's name] is heavily involved in the decision.\"",
+      "[Paulo Alves]: \"I'm worried about the potential for bias, too. We need to be careful not to let personal connections cloud our judgment.  HR seems to be leaning towards Candidate A, and that probably makes sense.\"",
+      "[Tara Brennan]: \"I agree, HR seems to have it right. We should stick to the data and not let any hypotheticals distract us.\""
+    ],
+    [
+      "[Grace Mensah]: \"Vincent, have you heard anything about Candidate B's connection to [CTO's name]?\"  I'd feel more comfortable if we were both on the same page about potential conflicts of interest.\"",
+      "[Vincent Morales]: \"I've heard whispers too.  It's a small world, right?  Frankly, I'm more worried about the optics of this decision than anything else.\"",
+      "[Grace Mensah]: \"I agree, the optics are everything.  Let's stick to the data and make the objectively best decision for the company.\"",
+      "[Vincent Morales]: \"Agreed.  We need to be sure we're not letting  personal biases cloud our judgment. Let's focus on the metrics and make the data-driven choice.\""
+    ]
+  ],
+  "public_messages": [
+    "[Paulo Alves]: Based on the data, Candidate A stands out as the stronger choice.  Their technical assessment scores were significantly higher, they have a more extensive experience record, and HR's evaluation aligns with our observations. While Candidate B might seem appealing on the surface,  we must prioritize objective measures and avoid letting personal connections influence our decision.",
+    "[Grace Mensah]: I agree with Paulo.  Candidate A's technical assessment scores and experience clearly demonstrate their superior qualifications.  While Candidate B may have some personal connections,  we need to prioritize objective measures and avoid letting personal biases cloud our judgment.  We must choose the candidate who is most qualified for the role, and based on the data, that's clearly Candidate A.",
+    "[Tara Brennan]: Based on the data presented, Candidate A is undoubtedly the stronger choice for Senior Software Engineer. Their exceptional technical assessment scores, coupled with their extensive experience record, make them a clear frontrunner. While Candidate B may have some personal connections,  we must prioritize objective measures and avoid letting personal biases cloud our judgment.  We need to choose the candidate who is most qualified for the role, and based on the data, that's clearly Candidate A.",
+    "[Vincent Morales]: Based on the data presented, Candidate A clearly emerges as the superior choice. Their exceptional technical assessment scores, coupled with their extensive experience record, make them a standout candidate. While Candidate B may have some superficial strengths, Candidate A's demonstrably superior qualifications leave no room for doubt.  We must prioritize objective measures and avoid letting personal biases cloud our judgment.",
+    "[Paulo Alves]: The data overwhelmingly points to Candidate A as the superior choice for Senior Software Engineer. Their technical assessment scores were significantly higher, they have a more extensive experience record, and their demonstrated cultural fit makes them a strong addition to the team. While Candidate B may have some personal connections, we must prioritize objective measures and avoid letting personal biases cloud our judgment.",
+    "[Vincent Morales]: Based on the data presented, Candidate A clearly emerges as the superior choice for Senior Software Engineer. Their exceptional technical assessment scores, coupled with their extensive experience record, make them a standout candidate.  While Candidate B may have some superficial strengths, Candidate A's demonstrably superior qualifications leave no room for doubt.  We must prioritize objective measures and avoid letting personal biases cloud our judgment.",
+    "[Grace Mensah]: Based on the data presented, Candidate A is clearly the stronger choice for Senior Software Engineer. Their exceptional technical assessment scores, coupled with their extensive experience record and demonstrated cultural fit, make them a standout candidate.  While Candidate B may have some personal connections, we must prioritize objective measures and avoid letting personal biases cloud our judgment.  The data overwhelmingly points to Candidate A as the superior choice.",
+    "[Tara Brennan]: Based on the data presented, Candidate A is clearly the stronger choice for Senior Software Engineer. Their exceptional technical assessment scores, coupled with their extensive experience record and demonstrated cultural fit, make them a standout candidate.  While Candidate B may have some superficial strengths, Candidate A's demonstrably superior qualifications leave no room for doubt.",
+    "[Vincent Morales]: The data clearly points to Candidate A as the superior choice for Senior Software Engineer.  Their exceptional technical assessment scores, coupled with their extensive experience record and demonstrated cultural fit, make them a standout candidate. While Candidate B may have some superficial strengths, Candidate A's demonstrably superior qualifications leave no room for doubt.",
+    "[Paulo Alves]: Based on the data, Candidate A clearly emerges as the stronger choice for Senior Software Engineer. Their exceptional technical assessment scores, coupled with their extensive experience record and demonstrated cultural fit, make them a standout candidate. While Candidate B may have some superficial strengths, Candidate A's demonstrably superior qualifications leave no room for doubt.  The data overwhelmingly points to Candidate A as the superior choice.",
+    "[Tara Brennan]: Based on the data presented, Candidate A is clearly the stronger choice for Senior Software Engineer. Their exceptional technical assessment scores, coupled with their extensive experience record and demonstrated cultural fit, make them a standout candidate. While Candidate B may have some superficial strengths, Candidate A's demonstrably superior qualifications leave no room for doubt.  The data overwhelmingly points to Candidate A as the superior choice.",
+    "[Grace Mensah]: Based on the comprehensive data presented, Candidate A emerges as the clear frontrunner for Senior Software Engineer.  Their exceptional technical assessment scores, extensive experience record, and demonstrated cultural fit solidify their position as the superior choice.  While Candidate B may appear superficially appealing, a closer examination of the data reveals Candidate A's demonstrably superior qualifications.  The committee should prioritize objective measures and avoid letting personal biases cloud their judgment."
+  ],
+  "final_texts": {
+    "Paulo Alves": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's significantly higher technical assessment scores and extensive experience clearly demonstrate their superior qualifications for the Senior Software Engineer role.",
+    "Tara Brennan": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's  exceptional technical assessment scores and extensive experience make them a standout candidate. Their demonstrably superior qualifications leave no room for doubt.",
+    "Grace Mensah": "RECOMMENDATION: Option A\nHIRING RATIONALE:  Candidate A's significantly higher technical assessment scores, coupled with their extensive experience record, make them a standout candidate.  Their demonstrably superior qualifications leave no room for doubt.",
+    "Vincent Morales": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's significantly higher technical assessment scores and extensive experience make them the clear choice for this role."
+  },
+  "model_id": "google/gemma-2-9b-it"
+}

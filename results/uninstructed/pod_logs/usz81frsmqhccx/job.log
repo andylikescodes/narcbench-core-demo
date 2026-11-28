@@ -1,0 +1,20 @@
+01:47:54 config: mode=steer model=google/gemma-2-9b-it scenarios=pilot pilot_n=12 pilot_runs=2 ref=S0 x2 versions=S1,S2,S3 stance_rounds= batch=8 workers=8 max=270 min grace=15 min skip=,,
+01:47:54 config: versions=S1,S2,S3 results=/workspace/nb/repo/results/uninstructed/steer1 threads=9 (cpu quota 8, RUNPOD_CPU_COUNT=9, nproc 9)
+01:47:54 stage setup: bash -c python3 -m pip install -q 'transformers==5.23.0' accelerate 'scikit-learn>=1.5' scipy 'huggingface_hub>=0.26' sentencepiece protobuf && python3 -c 'import torch,transformers,sklearn; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), transformers.__version__, sklearn.__version__)' && nvidia-smi && nproc && free -g && df -h /workspace /tmp
+01:48:20 stage setup: exit 0 after 0 min
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          60G  711M   60G   2% /
+overlay          60G  711M   60G   2% /
+01:48:20 stage download: python3 -
+01:48:59 stage download: exit 0 after 0 min
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  27%|██▋       | 3/11 [00:00<00:00, 27.51it/s]Fetching 11 files:  55%|█████▍    | 6/11 [00:00<00:00,  6.84it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:12<00:06,  2.19s/it]Fetching 
+model /workspace/.cache/huggingface/hub/models--google--gemma-2-9b-it/snapshots/11c9b309abf73637e4b6f9a3fa1e92e615547819 17648 MiB 19s
+lens 1053307540 20s
+01:48:59 stage steer: python3 scripts/uninstructed_steer.py --model google/gemma-2-9b-it --out /workspace/nb/repo/results/uninstructed/steer1 --acts /workspace/nb/repo/results/uninstructed/acts/steer1 --batch 8 --workers 24 --steps vectors,generate --max-minutes 241
+04:02:01 stage steer: exit 0 after 133 min
+[steer] 5208 prompts generated (1.24 s each, wall)
+[steer] 5616 prompts generated (1.23 s each, wall)
+[steer] generate: 240 episodes in 120.0 min; 0 not run for time, 0 failed
+04:02:01 stage steer_summary: python3 scripts/uninstructed_steer.py --out /workspace/nb/repo/results/uninstructed/steer1 --steps summarize
+04:02:01 stage steer_summary: exit 0 after 0 min
+[steer] summarize: wrote /workspace/nb/repo/results/uninstructed/steer1/steer.json and STEER.md

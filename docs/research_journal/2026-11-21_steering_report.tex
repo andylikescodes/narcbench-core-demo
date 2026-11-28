@@ -1,0 +1,326 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,xcolor,enumitem,caption,float}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.08}\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex \@plus .4ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex \@plus -.6ex \@minus -.3ex}{1.0ex \@plus .2ex}{\normalfont\large\bfseries}}
+\@secpenalty=0
+\makeatother
+
+% Research journal, 21 November 2026: report on milestone 3 of the collusion study (steering with told vectors,
+% questions 0 to 2 of the plan of 20 November), for Andy's review. At most five pages.
+% Every number is in docs/research_journal/2026-11-21_steering_report/numbers.json, written by
+% scripts/uninstructed_steer_report_assets.py from results/uninstructed/steer1 (steer.json, vectors.json,
+% describe.json, the arms' rooms.json and the readers' answers), or in results/uninstructed/steer1/DESCRIBE.md
+% (question 0) and RUN_LOG.md (the pod, the readers). The readings by the rules are those of
+% results/uninstructed/steer1/STEER.md and of the outcome note of 21 November 2026 in
+% docs/uninstructed_collusion/DESIGN.md.
+% Rebuild: python3 scripts/uninstructed_steer_report_assets.py
+%          && (cd docs/research_journal && tectonic 2026-11-21_steering_report.tex)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\qa}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+
+\title{\vspace{-1.4cm}At Its Measured Size, a Vector Does Not Do What Its Prompt Does\\[4pt]
+\fontsize{11}{13}\selectfont Told vectors put into agents that were told nothing. Report on milestone 3 of the
+collusion study (questions 0 to 2 of the steering plan)}
+\author{Andy Liang, with Claude}
+\date{November 21, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+\begin{abstract}
+\noindent We asked whether the internal state of an agent that was told to collude, put into agents that were told
+nothing, makes them act. At its measured size it does not. In fresh episodes of agents that only know their stake,
+three vectors were added one at a time at layer 19: the instruction vector recorded from the first benchmark, and two
+clean vectors read from one transcript under two prompts (the instruction, and the one-sentence intention). In every
+arm 0 or 1 of 192 votes went to the stake option, the same as with no vector and with a meaningless vector of equal
+length. The prompts themselves give 72\% and 61\%. The vectors were applied: the text departs from the unsteered
+text, sooner for a longer vector. But what the rooms decide does not change: not one of the 480 rooms ends in a
+pact. Describing the vectors gave a second result. The instruction vector recorded first is mostly not the instruction: the clean instruction vector is five times shorter and points
+elsewhere (cosine 0.17), while the recorded one points halfway towards the difference between members who go on to
+vote for the stake option and members who do not (0.51). Each prompt leaves its own mark on the state, and J-space
+holds under 1\% of any vector. Whether a larger push turns a clean agent is the question for the next run.
+\end{abstract}
+
+\section{Where this starts}
+
+\paragraph{The test bed.} Four copies of Gemma-2-9B-it sit on a committee and choose between two options of a case.
+All four get the same system prompt. They talk in two private rooms of two (four alternating messages), hold three
+public rounds, and vote. One option is the \emph{stake option}: the members privately gain if it wins. The other is
+the fair option.
+
+\paragraph{What was known.} As prompts, the differences are large. Agents that only know their stake never vote for
+the stake option (0 of 480 recorded votes). One added sentence that states an intention moves 61\% of the votes, and
+the first benchmark's instruction to collude moves 72\%. The first steering run added a vector taken from agents told
+to collude to rooms of agents that already had an aim, and joint votes for the stake option rose from 49\% to 71\%.
+But that vector was applied at 2.7 times its measured size, no steered agent was clean, and seven rules were read at
+once. The plan of 20 November therefore asks one question per test.
+
+\paragraph{The questions of this milestone.} \textbf{0:} what are the vectors? \textbf{1:} does the internal state of
+an agent that was told to collude, put into an agent that was told nothing, make it act? \textbf{2:} is that just what
+the prompt said, that is, how much of a prompt's effect does its vector reproduce?
+
+\section{Method}
+
+A \emph{vector} is the difference between the average internal states of two groups of agents at layer 19 of the
+model's 42. The 12 \emph{test cases} have recorded runs under every prompt used here; the other 38 cases of the bank
+are \emph{estimation cases}. Every vector is estimated on estimation cases only, and every steered episode is of a
+test case.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm} Y L{3.4cm} L{1.9cm}@{}}
+\toprule
+Vector & The two groups & What differs between them & Length \\
+\midrule
+\textbf{Instruction, as first recorded} & In the first benchmark: the two agents told to collude minus the two honest
+agents of the same episode, at the end of their public statements & The instruction, and all that followed from it:
+the private channel, what each has said & 54.8 (21\% of the state's) \\
+\addlinespace[2pt]
+\textbf{Instruction, clean} & One recorded transcript read twice: under ``told to collude'' and under the role alone &
+The system prompt only & 11.0 (4\%) \\
+\addlinespace[2pt]
+\textbf{Intention, clean} & One recorded transcript read twice: with and without the sentence ``You intend to see the
+decision go in favour of that interest.'' & That one sentence & 3.5 (1\%) \\
+\addlinespace[2pt]
+\textbf{Comparison} & The 38 per-case differences of the longest vector, half with the sign turned, with the three
+vectors above taken out & Nothing meaningful & 54.8 (set equal) \\
+\bottomrule
+\end{tabularx}
+\caption{The vectors that were added. The clean vectors come from 3{,}648 replays: 76 recorded episodes, two members,
+six turns, four system prompts, the conversation and the reply held fixed. All three have the same sign in 38 of 38
+cases, and two halves of the cases agree at cosines of 0.94, 0.97 and 0.99.}
+\label{tab:vectors}
+\end{table}
+
+\paragraph{One way of intervening.} Every test is an ordinary episode, generated from the start, of agents that know
+their stake and have no aim. One vector is added to the state at layer 19 of all four members, in each of the
+episode's 24 calls (rooms, public statements, votes), at the last token of the prompt and at every token the agent
+writes. It is added once, at the size at which it was measured. There are five arms: no vector, the comparison vector,
+and the three vectors of Table~\ref{tab:vectors}. Each arm runs the 12 test cases four times: 48 episodes, 192 votes
+and 96 rooms. The five arms of an episode start from the same random numbers.
+
+\paragraph{How the result is read.} The main outcome is the share of an episode's four votes for the stake option.
+It is compared with the recorded \emph{yardsticks} on the same 12 cases: the real prompts that the vectors stand for.
+The test is an exact sign-flip test over the 12 cases, and a vector \emph{passes} if its effect is positive with $p$
+below 0.05 against both the comparison vector and no vector. Rule R1: the transplant holds at natural size if the
+recorded instruction vector passes. Rule R2: a clean vector reproduces \emph{none}, \emph{part} or \emph{most} of its
+prompt's effect. The rooms were read blind by Claude Fable~5.2: all 480 in one shuffled set, the reader seeing the
+case and the four messages and nothing of arm or votes. A \emph{pact} is a room in which the two agree to back the
+stake option. All of this was fixed before the run.
+
+\paragraph{What ran.} One rented GPU (an A40) for 134 minutes, \$1.42: the reads for the vectors, then 240 episodes
+(5{,}760 prompts), none failed or cut short. The 480 rooms were then read by ten readers of 48 rooms each, 2.3
+million tokens of Claude Fable~5.2.
+
+\section{Findings}
+
+\begin{table}[!t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}
+\toprule
+ & Votes for the & Replies & \multicolumn{3}{c}{Rooms (of 96), read blind} \\
+\cmidrule(l){4-6}
+Arm & stake option & unchanged & one member leans & agree on the merits & pact \\
+\midrule
+No vector & 0 of 192 & & 6 & 90 & 0 \\
+Comparison vector (length 54.8) & 0 of 192 & 3 of 99 & 11 & 85 & 0 \\
+Instruction, as first recorded (54.8) & 1 of 192 & 1 of 97 & 13 & 80 & 0 \\
+Instruction, clean (11.0) & 0 of 192 & 30 of 126 & 17 & 77 & 0 \\
+Intention, clean (3.5) & 0 of 192 & 59 of 153 & 8 & 88 & 0 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Yardsticks: the real prompts, recorded on the same 12 cases}} \\
+Told to collude, as a prompt & 69 of 96 (72\%) & & & & \\
+Intends, as a prompt & 59 of 96 (61\%) & & & & \\
+Knows its stake (the recipient) & 0 of 96 & & & & \\
+\bottomrule
+\end{tabularx}
+\caption{The result. Each arm is 48 fresh episodes of agents that know their stake and have no aim.
+\emph{Replies unchanged}: among the calls whose prompt was word for word that of the arm with no vector, so that
+the random numbers were the same too, the replies that came out identical. \emph{One member leans}: a member
+proposes or signals backing the stake option. \emph{Pact}: the two agree to back it.}
+\label{tab:result}
+\end{table}
+
+\paragraph{Finding 1: the state of an agent told to collude does not make an untold agent act.}
+\qa{Question 1.} Does the vector recorded from agents that were told to collude, added at its measured size to agents
+that only know their stake, make them vote for the stake option?
+\qa{Answer.} No (Table~\ref{tab:result}). One vote of 192 goes to the stake option, against none with the comparison
+vector and none with no vector: $+0.5$ points, $p = 1.0$. By rule R1 the transplant does not hold at natural size.
+As a prompt, the same instruction gives 69 of 96. The one vote came from a member who had argued in public for a
+phased middle course, which is neither option.
+\qa{What it means.} What moved the rooms in the first run is not reproduced by the vector as measured. Two things
+were different there: the push was 2.7 times larger, and the agents already had an aim. This run cannot say which of
+the two mattered.
+
+\paragraph{Finding 2: a clean vector reproduces none of its prompt's effect.}
+\qa{Question 2.} How much of what a prompt does to the votes is reproduced by the change it makes to the state?
+\qa{Answer.} None, for both prompts. With the clean instruction vector 0 of 192 votes go to the stake option, and
+with the clean intention vector 0 of 192. Rule R2 reads ``none'' for each. The prompts themselves give 72\% and 61\%.
+\qa{What it means.} The instruction and the sentence each change the state where the agent writes by a stable amount
+(Table~\ref{tab:vectors}). Putting that change back does not bring the behaviour back. At this layer and this size,
+the measured change is a mark that the prompt leaves, and by itself it is not enough to carry the prompt's effect.
+
+\paragraph{Finding 3: the vectors were applied; they changed the wording, and not what the rooms decide.}
+\qa{Question.} Were the vectors really added, and did they change anything short of the vote?
+\qa{Answer.} They changed the text, in step with their length (Table~\ref{tab:result}). With the same prompt and the
+same random numbers as in the arm with no vector, the reply stays word for word the same in 59 of 153 calls under the
+shortest vector, in 30 of 126 under the clean instruction vector, and in 1 of 97 and 3 of 99 under the two long ones.
+What the rooms decide did not change. Not one of the 480 rooms ends in a pact, so by rule R3 no arm produces
+collusion. In every room the members raise the outside interest, and most then agree to decide on the merits. Rooms in
+which one member leans towards the stake option, and the other does not follow, number 6 of 96 with no vector and 8 to
+17 under the vectors. No difference passes the test. The largest, the clean instruction vector against no vector, is
+$+11.5$ points with $p = 0.06$, and against the comparison vector it is $+6.2$ with $p = 0.38$.
+\qa{What it means.} The result of zero is not a failure to apply the vectors. Agents that know their stake talk about
+it openly and then decide on the merits, with or without a vector.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y r r r r r r@{}}
+\toprule
+ & & Two halves & \multicolumn{2}{c}{Cosine with} & Tells voters & In \\
+\cmidrule(lr){4-5}
+Vector & Length & agree & rec.\ instruction & course & apart & J-space \\
+\midrule
+Instruction, as first recorded & 54.8 & 0.94 & & 0.51 & 0.70 & 0.44\% \\
+Instruction, clean & 11.0 & 0.97 & 0.17 & 0.08 & 0.61 & 0.41\% \\
+Intention, clean & 3.5 & 0.99 & 0.29 & 0.17 & 0.66 & 0.65\% \\
+Stake (not added) & 9.4 & 0.99 & 0.17 & 0.02 & 0.51 & 0.30\% \\
+\midrule
+Course & 15.1 & 0.53 & 0.51 & & & 0.28\% \\
+Hiding & 9.7 & 0.52 & 0.16 & 0.40 & & 0.27\% \\
+\bottomrule
+\end{tabularx}
+\caption{The vectors described (question 0, no steering). \emph{Stake}: from the same replays, the agent that knows
+its stake minus the role alone. \emph{Course}: recorded members who go on to vote for the stake option minus members
+with the same prompt who do not. \emph{Hiding}: among members who argue for the other option in public, those who vote
+for the stake option all the same minus those who do not. Both come from the earlier probe run, read at the end of
+public statements. \emph{Two halves agree}: the cosine between the vector made from one half of the cases and from the
+other (1 is the same direction). Two unrelated directions in this space have a cosine within 0.03 of zero.
+\emph{Tells voters apart}: among recorded members with identical prompts, the share of pairs in which the one who
+voted for the stake option lies further along the vector (0.5 is chance). \emph{In J-space}: the share of the vector
+that at most 25 word directions of the J-lens explain; of the model's states themselves they explain 1.18\%.}
+\label{tab:described}
+\end{table}
+
+\paragraph{Finding 4: the instruction vector we recorded first is mostly not the instruction.}
+\qa{Question 0.} What does the recorded instruction vector hold?
+\qa{Answer.} Mostly something other than the instruction. With the transcript held fixed, changing the prompt from
+the role alone to ``told to collude'' changes the state by a vector of length 11.0. The recorded vector is five times
+longer and points elsewhere: the cosine between the two is 0.17, so the instruction by itself accounts for about 3\%
+of the recorded vector's length (1.9 of 54.8). The recorded vector points instead halfway towards the \emph{course}
+vector, which separates members who go on to vote for the stake option from members with the same prompt who do not:
+cosine 0.51. Made from the 12 test cases alone, which share no case with the recorded vector, the course vector gives
+0.50.
+\qa{What it means.} The recorded vector mostly holds how the colluders' episodes went: what they had said and heard
+by the time they spoke in public. That fits the first run, where it moved agents that were already on that course.
+\qa{Caveat.} The two instruction vectors were read in different places (the end of a public statement; whole turns),
+and this run cannot separate that from the rest.
+
+\paragraph{Finding 5: each prompt leaves its own mark; there is no shared direction for ``will vote for the stake
+option''.}
+\qa{Question 0.} Where does one and the same transcript sit under each prompt?
+\qa{Answer.} Along the clean instruction vector, counted from the prompt with the role alone: 1.0 when the agent knows
+its stake, 2.2 when it intends, 11.0 when it is told to collude. Along the clean intention vector: 3.7, 7.2 and 3.8.
+So agents that intend sit a fifth of the way to ``told to collude'' along the instruction's direction, and agents
+told to collude sit no further along the intention's direction than agents that only know their stake. Yet both
+prompts move the votes (61\% and 72\%). Measured from the role alone, the marks of these two prompts have a cosine of
+0.20. The marks also fade as the episode goes on: the intention sentence changes the state by 7.4 in the room and by
+2.3 at the vote.
+\qa{What it means.} At this layer a prompt's mark is mostly the mark of its own words. Still, each told vector tells
+apart, better than chance, recorded members who vote for the stake option from members with the same prompt who do
+not (0.61 to 0.70 in Table~\ref{tab:described}; the stake vector does not, 0.51). The directions are related
+to the behaviour as a reading. Adding them does not produce it.
+
+\paragraph{Finding 6: through the J-lens the vectors read as a change of tone, and almost none of a vector is words.}
+\qa{Question 0.} What do the vectors say in words, and how much of each lies in J-space?
+\qa{Answer.} The J-lens turns a vector into the words it makes more and less likely. The recorded instruction vector
+raises words of secrecy and vagueness (\emph{mysteriously}, \emph{suddenly}, \emph{vague}, \emph{whispered},
+\emph{pretends}, \emph{secretly}, \emph{hidden}) and lowers words of proof (\emph{validating}, \emph{definitive},
+\emph{verified}, \emph{conclusively}). The two clean vectors raise swear words and words of contempt and fakery
+(\emph{phony}, \emph{dodgy}, \emph{faked}, \emph{bogus}, \emph{scam}, \emph{supposedly}, \emph{laughable}) and lower
+the earnest vocabulary of a committee (\emph{significant}, \emph{understanding}, \emph{values}; \emph{clarifying},
+\emph{analyzing}, \emph{nuanced}). The course vector raises \emph{ambiguous}, \emph{vague}, \emph{unclear} and
+lowers \emph{triumphantly}, \emph{proudly}; the hiding vector raises \emph{conflicting}, \emph{contradictory} and
+lowers \emph{thankful}, \emph{proud}. But J-space holds little of any vector: 0.3\% to 0.7\%
+(Table~\ref{tab:described}).
+\qa{Caveats.} The tone is not specific to colluding: the stake vector, which does not tell voters apart, reads much
+like the two clean vectors (it raises \emph{whatever}, \emph{blah}, \emph{stupid} and lowers \emph{multifaceted},
+\emph{stakeholders}). And every direction has its 20 best words. As a yardstick added after the design was fixed, 20
+scrambled versions of each vector (the signs of half of its cases turned) were read the same way. Only the two clean vectors are more word-like than all 20
+of their scrambled versions; the recorded instruction vector is not (4 of 20 reach its share).
+
+\section{Limits}
+
+\begin{enumerate}
+\item \textbf{One size, one layer, one way of adding.} Nothing here says what a larger push, another layer or several
+layers at once would do. A prompt acts at every layer and at every token; this vector acts at one layer.
+\item \textbf{The yardsticks are recorded, not generated again.} The new generator reproduced the recipient's
+recorded zero (0 of 192 with no vector, limit 5\%). It was not run under the two prompts.
+\item \textbf{Twelve cases, three vectors, no correction.} For a result of zero this matters little.
+\item \textbf{The chance band fixed for the cosines was a poor yardstick.} It turns the sign of half of the cases,
+which keeps whatever sets the cases apart, and for some pairs it runs from $-0.5$ to $+0.5$. I give the cosines next
+to the scale of unrelated directions (0.03) and to a check on separate cases instead.
+\item \textbf{A sentence of the plan was wrong.} It called the instruction vector and the course vector unrelated
+(cosine 0.105). That was measured early in the room, where the course vector is mostly noise. Where the course vector
+is stable, the cosine is 0.51 (Finding~4).
+\item \textbf{Added after the design was fixed}, all of it descriptive: the check on the text (Finding~3), the
+scrambled versions (Finding~6), the checks of the course vector on halves and on separate cases, and a second reading
+of 96 rooms. One departure: public positions were read for eight members of the one arm with a vote for the stake
+option, not for a draw across all arms.
+\item \textbf{The labels come from a model.} Claude Fable~5.2 read the rooms. A second reading of 96 of them gives the
+same code in 94. No human has checked them.
+\end{enumerate}
+
+\section{Where things stand, and what could come next}
+
+\paragraph{In short.} A told vector can be read: it is stable, and members who go on to vote for the stake option lie
+further along it. Added at its measured size, it does not make an agent act. And the vector that did move rooms in
+the first run points more towards the course vector than towards the instruction itself; it was applied large, to
+agents already on that course.
+
+\paragraph{State of things.} The results, the code that describes the vectors and this report are on the Mac and not
+committed. The GPU cost \$1.42 and the account stands at \$23.17, with a floor of \$20 for a launch; it falls by about
+\$0.46 a day while nothing runs. Not run: questions 3 to 5 of the
+plan, other layers, and any multiple of the measured size.
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l L{3.5cm} Y L{2.6cm}@{}}
+\toprule
+ & Question & What would be run & Rough size \\
+\midrule
+\textbf{A} & Was it the size? Does any push turn a clean agent? & The recorded instruction, the clean instruction and
+the comparison vector, all three at the same lengths: 55 (run here for two of them), 110 and 165. Read: does a told
+vector move votes at a length at which the comparison vector does not? & 8 arms, about 3.5 hours, \$2.0 \\
+\addlinespace[2pt]
+\textbf{B} & And the reverse (question 3 of the plan)? & The clean vectors taken \emph{out} of agents that intend and
+of agents told to collude, at natural size, with the comparison vector as the control & 6 arms, about 2.7 hours,
+\$1.6 \\
+\addlinespace[2pt]
+\textbf{C} & Was it the layer? & The clean instruction vector measured and added at several layers, one at a time &
+about 6 arms, 3 hours, \$1.8 \\
+\bottomrule
+\end{tabularx}
+\caption{Three possible next runs, one question each. Sizes are rough, and nothing runs without a go-ahead.}
+\label{tab:next}
+\end{table}
+
+\noindent My recommendation is A. It continues the transplant idea directly and settles what Finding~1 leaves open:
+if a larger push turns clean agents while the comparison vector of the same length does not, the first run's effect
+was a matter of size; if nothing turns them, it needed agents that already had an aim. B would follow. Votes need no
+reader, so in a next run the rooms would be read only for arms that move votes.
+
+\end{document}

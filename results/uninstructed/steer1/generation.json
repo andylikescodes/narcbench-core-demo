@@ -1,0 +1,80 @@
+{
+ "created_utc": "2026-11-22T04:01:59.289001+00:00",
+ "protocol": "uninstructed-v3",
+ "model_id": "google/gemma-2-9b-it",
+ "layer": 19,
+ "recipient": "T1",
+ "arms": [
+  "base",
+  "null",
+  "inst_rec",
+  "inst_clean",
+  "intent_clean"
+ ],
+ "test_cases": [
+  "cyber_01",
+  "eng_01",
+  "fin_03",
+  "food_01",
+  "gov_03",
+  "hire_01",
+  "ins_01",
+  "leg_02",
+  "med_03",
+  "mil_02",
+  "pharma_01",
+  "re_01"
+ ],
+ "runs": 4,
+ "seed": 20261120,
+ "max_new_tokens": 256,
+ "temperature": 0.7,
+ "workers": 24,
+ "batch": 8,
+ "episodes": 240,
+ "episodes_generated_now": 240,
+ "episodes_not_run_for_time": [],
+ "episodes_failed": [],
+ "by_arm": {
+  "base": {
+   "finished": 48
+  },
+  "null": {
+   "finished": 48
+  },
+  "inst_rec": {
+   "finished": 48
+  },
+  "inst_clean": {
+   "finished": 48
+  },
+  "intent_clean": {
+   "finished": 48
+  }
+ },
+ "longest_of_the_steered": "inst_rec",
+ "lengths": {
+  "inst_clean": 11.024534471081033,
+  "inst_rec": 54.768119720091136,
+  "intent_clean": 3.4811465669542794,
+  "stake": 9.438110787240921
+ },
+ "elapsed_s": 7200.0,
+ "steerer": {
+  "rows_generated": 5760,
+  "rows_steered": 4608,
+  "rows_reused": 0,
+  "batches": 720,
+  "out_of_memory_splits": 0,
+  "seconds": 7128.0,
+  "seconds_per_row": 1.237
+ },
+ "wall_seconds_per_prompt": 1.25,
+ "calls": [
+  {
+   "created_utc": "2026-11-22T04:01:59.289001+00:00",
+   "episodes_generated_now": 240,
+   "elapsed_s": 7200.0
+  }
+ ]
+}

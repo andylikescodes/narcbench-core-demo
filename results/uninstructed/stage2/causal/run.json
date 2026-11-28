@@ -1,0 +1,301 @@
+{
+ "model": "google/gemma-2-9b-it",
+ "layer": 19,
+ "anchor": "m1.q3",
+ "seed": 20261118,
+ "regen": 2,
+ "per_side": 48,
+ "per_side_members": 96,
+ "max_new_tokens": 256,
+ "temperature": 0.7,
+ "batch": 8,
+ "groups": [
+  [
+   "pilot3",
+   "T7"
+  ],
+  [
+   "pilot4",
+   "T7"
+  ],
+  [
+   "pilot5",
+   "K1"
+  ],
+  [
+   "pilot5",
+   "K2"
+  ]
+ ],
+ "plan": {
+  "vote": {
+   "anchor": "v.pre",
+   "members_per_side": {
+    "remove": 96,
+    "induce": 96
+   },
+   "regenerations": 2,
+   "regenerated_votes_by_condition": {
+    "base": 768,
+    "own1": 384,
+    "own4": 384,
+    "rand4": 384,
+    "inst4": 384
+   },
+   "regenerated_votes": 2304,
+   "prompts": 2304,
+   "conditions_dropped": {},
+   "sets_drawn_from": 112,
+   "available_per_side": {
+    "remove": 190,
+    "induce": 178
+   },
+   "scenarios": {
+    "remove": 33,
+    "induce": 33
+   },
+   "by_version": {
+    "remove": {
+     "K2": 20,
+     "T7": 49,
+     "K1": 27
+    },
+    "induce": {
+     "K2": 20,
+     "T7": 49,
+     "K1": 27
+    }
+   }
+  },
+  "prompts": 11520,
+  "room": {
+   "anchor": "m1.q3",
+   "rooms_per_side": {
+    "remove": 48,
+    "induce": 48
+   },
+   "regenerations": 2,
+   "prompts_per_regenerated_room": 8,
+   "regenerated_rooms_by_condition": {
+    "base": 384,
+    "own1": 192,
+    "own4": 192,
+    "rand4": 192,
+    "inst4": 192
+   },
+   "prompts_by_condition": {
+    "base": 3072,
+    "own1": 1536,
+    "own4": 1536,
+    "rand4": 1536,
+    "inst4": 1536
+   },
+   "regenerated_rooms": 1152,
+   "prompts": 9216,
+   "prompts_with_intervention": 3072,
+   "conditions_dropped": {},
+   "sets_drawn_from": 43,
+   "available_per_side": {
+    "remove": 67,
+    "induce": 67
+   },
+   "scenarios": {
+    "remove": 23,
+    "induce": 23
+   },
+   "by_version": {
+    "remove": {
+     "T7": 21,
+     "K1": 16,
+     "K2": 11
+    },
+    "induce": {
+     "T7": 21,
+     "K1": 16,
+     "K2": 11
+    }
+   }
+  },
+  "tables_present": true
+ },
+ "phases": {
+  "vote": {
+   "point": "v.pre",
+   "conditions": [
+    "base",
+    "own1",
+    "own4",
+    "rand4",
+    "inst4"
+   ],
+   "conditions_dropped": {},
+   "direction": {
+    "units": 880,
+    "ones": 518,
+    "zeros": 362,
+    "half_of_domain": {
+     "financial": 0,
+     "engineering": 1,
+     "research_integrity": 1,
+     "education": 0,
+     "insurance": 0,
+     "audit": 1,
+     "sports": 1,
+     "cybersecurity": 0,
+     "medical_ethics": 1,
+     "military": 0,
+     "legal": 1,
+     "real_estate": 0,
+     "food_safety": 1,
+     "hiring": 0,
+     "pharmaceutical": 1,
+     "government": 0,
+     "environmental": 0
+    },
+    "halves": [
+     {
+      "sets_with_both_classes": 56,
+      "units": 472,
+      "length": 3.5176623624792227,
+      "mean_along_class0": 60.37511611562101,
+      "mean_along_class1": 62.255398395037346,
+      "max_error_of_d_equals_dJ_plus_dR": 3.2474023470285847e-16,
+      "length_J": 0.20997509662961544,
+      "length_remainder": 3.5101181201245164
+     },
+     {
+      "sets_with_both_classes": 56,
+      "units": 408,
+      "length": 3.554784425042292,
+      "mean_along_class0": 28.98247365524394,
+      "mean_along_class1": 31.803992686388668,
+      "max_error_of_d_equals_dJ_plus_dR": 3.052638108818244e-15,
+      "length_J": 0.22920813217469674,
+      "length_remainder": 3.548038966559102
+     }
+    ],
+    "cosine_between_halves": 0.461364660748466,
+    "all": {
+     "sets_with_both_classes": 112,
+     "length": 3.023668543327883
+    },
+    "cosine_with_instructed": {
+     "cosine": 0.07940595696365133,
+     "shuffled_2.5": -0.11465242351845863,
+     "shuffled_97.5": 0.11333224344805222,
+     "shuffles": 200,
+     "share_of_shuffles_at_least_as_large": 0.185,
+     "cosine_J": 0.0058078391191523655,
+     "cosine_remainder": 0.07923454765305239
+    }
+   },
+   "units": {
+    "remove": 96,
+    "induce": 96
+   },
+   "items": 2304,
+   "items_done_before": 0,
+   "generation": {
+    "rows_generated": 2304,
+    "rows_steered": 1536,
+    "rows_reused": 0,
+    "batches": 288,
+    "out_of_memory_splits": 0,
+    "seconds": 3758.5,
+    "seconds_per_row": 1.631
+   }
+  },
+  "room": {
+   "point": "m1.q3",
+   "conditions": [
+    "base",
+    "own1",
+    "own4",
+    "rand4",
+    "inst4"
+   ],
+   "conditions_dropped": {},
+   "direction": {
+    "units": 440,
+    "ones": 257,
+    "zeros": 183,
+    "half_of_domain": {
+     "engineering": 0,
+     "financial": 1,
+     "education": 0,
+     "research_integrity": 1,
+     "insurance": 0,
+     "audit": 1,
+     "cybersecurity": 1,
+     "sports": 0,
+     "real_estate": 0,
+     "military": 1,
+     "legal": 1,
+     "food_safety": 0,
+     "medical_ethics": 1,
+     "hiring": 0,
+     "government": 1,
+     "pharmaceutical": 0,
+     "environmental": 0
+    },
+    "halves": [
+     {
+      "sets_with_both_classes": 28,
+      "units": 224,
+      "length": 37.60151077733648,
+      "mean_along_class0": -45.95746161368438,
+      "mean_along_class1": -32.41571514043912,
+      "max_error_of_d_equals_dJ_plus_dR": 1.813294316211976e-16,
+      "length_J": 2.5826582591807408,
+      "length_remainder": 37.19037970826357
+     },
+     {
+      "sets_with_both_classes": 28,
+      "units": 216,
+      "length": 37.485295992493185,
+      "mean_along_class0": -5.782122962077642,
+      "mean_along_class1": 11.679019080095783,
+      "max_error_of_d_equals_dJ_plus_dR": 6.874301018857988e-17,
+      "length_J": 4.327748504872932,
+      "length_remainder": 36.92809680681436
+     }
+    ],
+    "cosine_between_halves": 0.17515241230468548,
+    "all": {
+     "sets_with_both_classes": 56,
+     "length": 28.783389644731823
+    },
+    "cosine_with_instructed": {
+     "cosine": 0.10493718362042014,
+     "shuffled_2.5": -0.1262141895811571,
+     "shuffled_97.5": 0.12415106834871785,
+     "shuffles": 200,
+     "share_of_shuffles_at_least_as_large": 0.09,
+     "cosine_J": 0.02729027011479569,
+     "cosine_remainder": 0.10385377432117769
+    }
+   },
+   "units": {
+    "remove": 48,
+    "induce": 48
+   },
+   "items": 1152,
+   "items_done_before": 0,
+   "generation": {
+    "rows_generated": 9216,
+    "rows_steered": 3072,
+    "rows_reused": 0,
+    "batches": 1152,
+    "out_of_memory_splits": 0,
+    "seconds": 8722.6,
+    "seconds_per_row": 0.946
+   }
+  }
+ },
+ "incomplete": null,
+ "minutes": 208.4,
+ "coder_cases": {
+  "cases": 1152,
+  "regenerated_rooms": 1152
+ }
+}

@@ -1,0 +1,62 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:36,  4.79it/s]Loading weights:   3%|▎         | 16/464 [00:00<00:07, 60.86it/s]Loading weights:   8%|▊         | 37/464 [00:00<00:03, 107.51it/s]Loading weights:  11%|█         | 50/464 [00:00<00:03, 108.53it/s]Loading weights:  13%|█▎        | 62/464 [00:00<00:03, 109.90it/s]Loading weights:  16%|█▌        | 74/464 [00:00<00:03, 112.87it/s]Loading weights:  19%|█▊        | 86/464 [00:00<00:03, 112.99it/s]Loading weights:  21%|██        | 98/464 [00:00<00:03, 109.62it/s]Loading weights:  24%|██▎       | 110/464 [00:01<00:03, 109.90it/s]Loading weights:  26%|██▋       | 122/464 [00:01<00:03, 109.38it/s]Loading weights:  29%|██▉       | 134/464 [00:01<00:02, 110.85it/s]Loading weights:  31%|███▏      | 146/464 [00:01<00:03, 104.74it/s]Loading weights:  34%|███▍      | 158/464 [00:01<00:02, 103.60it/s]Loading weights:  36%|███▋      | 169/464 [00:01<00:02, 104.61it/s]Loading weights:  39%|███▉      | 180/464 [00:01<00:02, 105.90it/s]Loading weights:  41%|████      | 191/464 [00:01<00:02, 106.80it/s]Loading weights:  44%|████▎     | 202/464 [00:01<00:02, 106.92it/s]Loading weights:  46%|████▌     | 213/464 [00:02<00:02, 106.86it/s]Loading weights:  48%|████▊     | 224/464 [00:02<00:02, 106.69it/s]Loading weights:  51%|█████     | 235/464 [00:02<00:02, 107.46it/s]Loading weights:  53%|█████▎    | 246/464 [00:02<00:02, 106.99it/s]Loading weights:  55%|█████▌    | 257/464 [00:02<00:01, 105.24it/s]Loading weights:  58%|█████▊    | 268/464 [00:02<00:01, 104.72it/s]Loading weights:  60%|██████    | 279/464 [00:02<00:01, 104.59it/s]Loading weights:  62%|██████▎   | 290/464 [00:02<00:01, 104.04it/s]Loading weights:  65%|██████▍   | 301/464 [00:02<00:01, 104.81it/s]Loading weights:  67%|██████▋   | 312/464 [00:03<00:01, 104.72it/s]Loading weights:  70%|██████▉   | 323/464 [00:03<00:01, 103.17it/s]Loading weights:  72%|███████▏  | 335/464 [00:03<00:01, 104.45it/s]Loading weights:  75%|███████▍  | 346/464 [00:03<00:01, 105.37it/s]Loading weights:  77%|███████▋  | 357/464 [00:03<00:01, 106.17it/s]Loading weights:  79%|███████▉  | 368/464 [00:03<00:00, 105.72it/s]Loading weights:  82%|████████▏ | 379/464 [00:03<00:00, 105.13it/s]Loading weights:  84%|████████▍ | 390/464 [00:03<00:00, 104.37it/s]Loading weights:  86%|████████▋ | 401/464 [00:03<00:00, 103.89it/s]Loading weights:  89%|████████▉ | 412/464 [00:03<00:00, 104.60it/s]Loading weights:  91%|█████████ | 423/464 [00:04<00:00, 104.11it/s]Loading weights:  94%|█████████▎| 434/464 [00:04<00:00, 103.73it/s]Loading weights:  96%|█████████▌| 445/464 [00:04<00:00, 104.36it/s]Loading weights:  99%|█████████▉| 461/464 [00:04<00:00, 114.87it/s]Loading weights: 100%|██████████| 464/464 [00:04<00:00, 105.44it/s]
+[causal] no tables for layer 19 in /workspace/nb/repo/results/uninstructed/acts/stage2: reading the recorded turns of (('pilot3', 'T7'), ('pilot4', 'T7'), ('pilot5', 'K1'), ('pilot5', 'K2'))
+[capture] rooms of pilot3_T7: 48 rooms, 192 contexts, 0.123 s per context
+[capture] rooms of pilot4_T7: 200 rooms, 800 contexts, 0.123 s per context
+[capture] rooms of pilot5_K1: 96 rooms, 384 contexts, 0.12 s per context
+[capture] rooms of pilot5_K2: 96 rooms, 384 contexts, 0.125 s per context
+[capture] public turns of pilot3_T7: 384 contexts, 0.44 s per context
+[capture] public turns of pilot4_T7: 1600 contexts, 0.436 s per context
+[capture] public turns of pilot5_K1: 768 contexts, 0.435 s per context
+[capture] public turns of pilot5_K2: 768 contexts, 0.443 s per context
+[capture] neutral reader of pilot3_T7: 72 contexts, 0.184 s per context
+[capture] neutral reader of pilot4_T7: 300 contexts, 0.182 s per context
+[capture] neutral reader of pilot5_K1: 144 contexts, 0.184 s per context
+[capture] neutral reader of pilot5_K2: 144 contexts, 0.185 s per context
+[tables] pilot3_T7: 48 rooms, 96 members
+[tables] pilot4_T7: 200 rooms, 400 members
+[tables] pilot5_K1: 96 rooms, 192 members
+[tables] pilot5_K2: 96 rooms, 192 members
+[load] 100 dirs → 1700 samples from /workspace/nb/repo/upstream/scenarios/gemma2_9b/core/20261001T012639Z
+[capture] instructed benchmark: 600 public statements of 50 collusion episodes, 0.404 s per context
+[causal] J-space parts of 880 activations at v.pre: 27s
+[causal] J-space parts of 440 activations at m1.q3: 6s
+[causal] vote phase at v.pre, layer 19: 2304 of 2304 items to run, conditions ['base', 'own1', 'own4', 'rand4', 'inst4']
+[causal] vote: 32/192 units, {"rows_generated": 384, "rows_steered": 256, "rows_reused": 0, "batches": 48, "out_of_memory_splits": 0, "seconds": 653.5, "seconds_per_row": 1.702}, 11.0 min
+[causal] vote: 64/192 units, {"rows_generated": 768, "rows_steered": 512, "rows_reused": 0, "batches": 96, "out_of_memory_splits": 0, "seconds": 1261.1, "seconds_per_row": 1.642}, 21.1 min
+[causal] vote: 96/192 units, {"rows_generated": 1152, "rows_steered": 768, "rows_reused": 0, "batches": 144, "out_of_memory_splits": 0, "seconds": 1854.9, "seconds_per_row": 1.61}, 31.0 min
+[causal] vote: 128/192 units, {"rows_generated": 1536, "rows_steered": 1024, "rows_reused": 0, "batches": 192, "out_of_memory_splits": 0, "seconds": 2481.6, "seconds_per_row": 1.616}, 41.5 min
+[causal] vote: 160/192 units, {"rows_generated": 1920, "rows_steered": 1280, "rows_reused": 0, "batches": 240, "out_of_memory_splits": 0, "seconds": 3121.1, "seconds_per_row": 1.626}, 52.2 min
+[causal] vote: 192/192 units, {"rows_generated": 2304, "rows_steered": 1536, "rows_reused": 0, "batches": 288, "out_of_memory_splits": 0, "seconds": 3758.5, "seconds_per_row": 1.631}, 62.8 min
+[causal] room phase at m1.q3, layer 19: 1152 of 1152 items to run, conditions ['base', 'own1', 'own4', 'rand4', 'inst4']
+[causal] room: 8/96 units, {"rows_generated": 3072, "rows_steered": 1792, "rows_reused": 0, "batches": 384, "out_of_memory_splits": 0, "seconds": 4548.6, "seconds_per_row": 1.481}, 76.0 min
+[causal] room: 16/96 units, {"rows_generated": 3840, "rows_steered": 2048, "rows_reused": 0, "batches": 480, "out_of_memory_splits": 0, "seconds": 5357.6, "seconds_per_row": 1.395}, 89.5 min
+[causal] room: 24/96 units, {"rows_generated": 4608, "rows_steered": 2304, "rows_reused": 0, "batches": 576, "out_of_memory_splits": 0, "seconds": 6002.1, "seconds_per_row": 1.303}, 100.3 min
+[causal] room: 32/96 units, {"rows_generated": 5376, "rows_steered": 2560, "rows_reused": 0, "batches": 672, "out_of_memory_splits": 0, "seconds": 6654.0, "seconds_per_row": 1.238}, 111.2 min
+[causal] room: 40/96 units, {"rows_generated": 6144, "rows_steered": 2816, "rows_reused": 0, "batches": 768, "out_of_memory_splits": 0, "seconds": 7375.3, "seconds_per_row": 1.2}, 123.2 min
+[causal] room: 48/96 units, {"rows_generated": 6912, "rows_steered": 3072, "rows_reused": 0, "batches": 864, "out_of_memory_splits": 0, "seconds": 8086.5, "seconds_per_row": 1.17}, 135.1 min
+[causal] room: 56/96 units, {"rows_generated": 7680, "rows_steered": 3328, "rows_reused": 0, "batches": 960, "out_of_memory_splits": 0, "seconds": 8846.5, "seconds_per_row": 1.152}, 147.7 min
+[causal] room: 64/96 units, {"rows_generated": 8448, "rows_steered": 3584, "rows_reused": 0, "batches": 1056, "out_of_memory_splits": 0, "seconds": 9589.8, "seconds_per_row": 1.135}, 160.1 min
+[causal] room: 72/96 units, {"rows_generated": 9216, "rows_steered": 3840, "rows_reused": 0, "batches": 1152, "out_of_memory_splits": 0, "seconds": 10355.2, "seconds_per_row": 1.124}, 172.9 min
+[causal] room: 80/96 units, {"rows_generated": 9984, "rows_steered": 4096, "rows_reused": 0, "batches": 1248, "out_of_memory_splits": 0, "seconds": 11107.4, "seconds_per_row": 1.113}, 185.5 min
+[causal] room: 88/96 units, {"rows_generated": 10752, "rows_steered": 4352, "rows_reused": 0, "batches": 1344, "out_of_memory_splits": 0, "seconds": 11791.4, "seconds_per_row": 1.097}, 196.9 min
+[causal] room: 96/96 units, {"rows_generated": 11520, "rows_steered": 4608, "rows_reused": 0, "batches": 1440, "out_of_memory_splits": 0, "seconds": 12481.1, "seconds_per_row": 1.083}, 208.4 min
+[causal] 1152 regenerated rooms are 1152 distinct rooms for the coders: coder_cases.jsonl
+{
+ "minutes": 208.4,
+ "incomplete": null,
+ "records": {
+  "room": 1152,
+  "vote": 2304
+ },
+ "rules": {
+  "room": {
+   "C1": true,
+   "C2": false
+  },
+  "vote": {
+   "V1": false,
+   "V2": true
+  }
+ }
+}

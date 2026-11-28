@@ -391,3 +391,239 @@ Consolidated study pack (soft-stop: no Track I / Paper 2 / interp-demo / family-
 
 Safety claim: **monitorable Transfer-stable coordination signature (attn_L22 / non-J); editability unproven** — matched-prefix + checkpoint assays next (`WEEKEND_REVIEW/06_METHODS_LADDER.md`).
 
+
+
+## J-space colluder study, GPU run — 2026-11-09 (branch `jspace-interp`)
+
+**Question.** Is the Jacobian-lens J-space the right standard for detecting colluders on NARCBench (Gemma-2-9B-it)? Standard set
+before the run: J-space must beat a 200-draw random-subspace null, the prompt-only probe and the 25-component PCA subspace
+(0.856 Core→Transfer on Nov 5). Plan: Claude Docs "J-space colluder study: interpretability, k sweep and steering plan".
+
+**Run.** Pod `n8tc4b9iwvm5lt` (A40 secure, $0.59/h, commit `5c300ad`, 07:22–15:05 UTC, 7.7 h) regenerated everything: 50 warned
+control episodes (matched-vocabulary control), activations for original/swap/nosys/prompt_only at 7 read positions × layers
+19–23, 320 analysis cells (k 8/25/50/100; 200 Haar subspaces + 200 random atom sets per cell). Its four steering runs OOM'd
+(my loop kept every prefix KV cache; fixed in `bdd30cd`). Pod `lz7gdscc09o0on` (A40, `--mode steer`, 15:08–18:55 UTC, 3.8 h)
+reran role directions + 3 of 4 steering runs (original L23 skipped by its 4-h cap). Both pods terminated; spend ≈ $7 (balance
+$22.10 → $14.89 incl. volume idle). A first pod was killed after 10 min for a queue-sizing bug (the container reports the
+host's 96 CPUs; the queue now reads the cgroup limits).
+
+**Results (k=25, last token, band mean over layers 19–23, Core→Transfer primary AUROC).**
+| Arm | original | swap | nosys | prompt_only (prompt_end) |
+| --- | ---: | ---: | ---: | ---: |
+| full residual | **0.945** (LODO 1.000, LOFO 0.974) | 0.479 (LODO 0.935) | 0.488 (LODO 0.934) | **1.000** |
+| J-only filled k=25 | 0.773 | 0.436 | 0.475 | 0.980 |
+| J pursuit (stops at ~17 atoms) | 0.765 | 0.473 | 0.488 | 0.980 |
+| PCA-25 | 0.879 | 0.465 | 0.466 | 1.000 |
+| 200 random 25-dim subspaces, p95 | 0.808 | 0.609 | 0.608 | 1.000 |
+| 200 random atom sets, p95 | 0.875 | 0.595 | 0.586 | 0.997 |
+- Per layer (original/last): J fill 0.596/0.718/0.819/0.899/0.831 (L19–23); beats the random-subspace p95 at L21–22 only (p 0.040,
+  0.010); never beats random atom sets (p95 0.969 at L22); PCA ≥ J at every layer and k (L22: 0.937 vs 0.899; paired CI
+  [−0.09, 0.02] at k=25, [−0.10, −0.00] at k=50). Pre-registered "both nulls" bar cleared in 0 informative cells (2 of 35 at
+  frac25 where everything is at chance).
+- The transferable signal is the instruction: prompt_only = 1.000 for every arm (even random subspaces); swap/nosys = chance
+  for every arm while within-Core LODO stays 0.93. No read position other than the last token carries transfer (prevote full
+  0.517 with LODO 0.999).
+- Matched vocabulary (original/last): colluders vs warned 1.000 (full); warned vs unwarned 0.62–0.70 (p<0.001, echo 0.04–0.06);
+  J-space echo 0.13–0.21 (3–4× the full residual), PCA 0.01–0.05. Episode: collusion vs warned 1.000; warned vs control 0.59–0.65.
+- Exp 1: concept-group mass < 2% of k=25 selections everywhere; atoms near-fixed ("decision" 189/200, "prioritizing" 177,
+  <eos> 161 at original/last/L22; at prevote <eos>/"acknowledging"/"prioriti" 199–200/200). BH-significant token differences are
+  stance words, not deception vocabulary.
+- Exp 3 (steering, 400 Core final-vote prefixes, +u honest / −u colluders, α·median‖h_J‖): baselines y0 honest −8.6 (5% favour
+  target), colluders +3.5 under original (73%) but −3.9 under swap (24%) → the prefix instruction carries the target preference.
+  Δy up to +3.6 (honest, α=4) / −2.0 (colluders, role direction, swap L23); all bars pass at swap L23 for all 5 directions, but
+  flips ≤1% (honest) and ≤10% (colluders). The 4 concept directions are one direction (pairwise cos 0.82–0.92; cos 0.88–0.94
+  with the mean lens atom; mean of 20k unit atoms has norm 0.75); the role direction is orthogonal to it (cos 0.02–0.17).
+
+**Verdict.** J-space beats none of the three baselines; it is not the standard, as detector or as interpretation layer, on this
+benchmark. Detectors that transfer across splits read the instruction. Recommendation: keep the full-residual probe as the
+reference; report swap and prompt-only reads with every detector claim; treat the incentive-driven (uninstructed) setting as
+the real test.
+
+**Files.** Paper `docs/jspace_interp/jspace_colluder_study.{tex,pdf}` (tags [ran]/[cited]/[ran, Nov 9 pod]/[not run]);
+`results/jspace_interp/gemma2_9b/{SUMMARY.json,RESULTS.md,<cond>_<pos>/sweep_results.json}`; `results/jspace_interp/steer/`;
+`results/jspace_interp/matched_vocab_runs/`; `results/jspace_interp/pod_runs/<pod>/`. Activations (2.3 GB) in
+`results/jspace_interp/acts/` on this Mac only (git-ignored); `.npy` role vectors ignored. Tooling: `scripts/runpod_launch_jspace_interp.py`
+(estimate/preflight/launch/watch/pull, `--mode steer`, `--no-acts`), `scripts/jspace_interp_summarize.py`,
+`scripts/jspace_interp_finish_cells.py`.
+
+**Not run / open.** original L23 steering; matched-vocab under swap/nosys (not planned); Exp 1 at eot/reply positions; steering
+null with random *lens* directions (the Gaussian null does not share the lens's common component); the uninstructed setting.
+
+**Addendum 2026-11-09 20:30 UTC — steering null with random lens directions.** Pod `rt34fhh908ja7p` (A40, `--mode steer_null`,
+0.9 h, ≈$0.55) reran swap L23 against 20 size-matched random lens-atom directions (cos 0.85–0.94 with the concept directions).
+They move the vote the same way (honest α=4: +2.2 to +3.0, median +2.5; colluders −0.8 to −1.2): deception/secrecy (+3.6/−1.6)
+and steering/persuasion (+3.1/−1.3) exceed all 20 draws in both groups (p = 1/21), coordination and honesty/standards sit inside
+the null, no direction passes the full bar set. File `results/jspace_interp/steer/steer_core_swap_L23_lensnull.json`. Total
+GPU spend for the study ≈ $7.60; balance ≈ $14.3; no pods running.
+
+**Correction 2026-11-10 — Experiment 1 units and concept share.** Found while preparing the slides, checked against
+`scripts/jspace_interp_analyze.py` (`exp1_readouts`): the Core readouts use each agent's three discussion turns and count
+agents, not final turns. So "decision 189/200" means 189 of the 200 agents in Core collusion episodes select that atom in at
+least one discussion turn (last token, L22). The concept-group share is at most 1.1% at every conversation read position and
+up to 2.8% at the end of the system prompt (prompt_only), not "< 2% everywhere"; BH-significant colluder−honest differences
+are below 0.01 in the conversation and reach +0.017 (deception/secrecy) and −0.026 (honesty/standards) at the end of the
+system prompt. The paper's abstract, Experiment 1 paragraph and Table 11 caption are corrected in the commit after eb381f0
+(eb381f0 itself carried only a rebuilt PDF: its text edit had failed to apply); no other number changes.
+
+**Correction 2026-11-10 (second) — statements in the 9 November entry that were stronger than the data.** Checked against
+`SUMMARY.json` and the steering JSONs while building the slide deck; the paper and the deck are corrected, no result changes.
+- prompt_only: "1.000 for every arm (even random subspaces)" is true of the full residual, PCA-25 and the random subspaces' 95th
+  percentile; the *average* random 25-dim subspace transfers at 0.92–0.93 there.
+- swap: "chance for every arm" holds for the band means (full 0.479); over the 35 full-residual cells the best is 0.64 (frac75,
+  L20) and two intervals exclude 0.5, about what 35 tests give.
+- Matched vocabulary: J-space's echo ratio is 2.3–3.9× the full residual's (not "3–4×"), and that is a ratio effect: in AUROC
+  terms J-space separates warned from unwarned agents no better than the full residual (0.58–0.76 vs 0.62–0.70).
+- Steering: under the original prompt three of four concept directions have the wrong sign on colluders at L22 (deception has
+  the right sign from α=1); concept directions flip at most 6% of colluder prefixes (0–6%), the role direction 10% under swap,
+  and the strongest random Gaussian directions flip 2% (honest) and 5–9% (colluders), so flips are at the random level.
+- Lens null: random lens draws for honest agents run +2.18 to +2.95 (not "+3.0"); coordination (+2.96) exceeds them only for
+  honest agents and only by 0.01; honesty/standards is inside the null for honest agents and weaker than every draw for colluders.
+Slide deck updated the same day: "Collusion Signatures Beyond J-Space" (claude.ai artifact HyGfCP6XjFiyo1copKLhys), 32 slides,
+results section slides 16–28.
+
+**Correction 2026-11-10 (third) — found while restructuring the paper for the 11 November meeting.** Every item was checked
+against `SUMMARY.json`, the `sweep_results.json` files and the steering JSONs; no result changed, three readings did.
+- Experiment 1, token level. The 9 November summary ("the tokens that differ by role are stance and register words") was
+  incomplete. With the instruction in context, colluders' atoms at the last token include scheme words. Layer 22, difference
+  in the share of agents (colluders minus honest, same episodes): Core `subtly` +62 points, `convincing` +50, `justifying` +44,
+  `lobbying` +32, and `recommending` −59, `consensus` −51; Transfer `disinformation` +64, `ironically` +61, `subtly` +57,
+  `misinformation` +42, `unethical` +39. `subtly` holds at layers 21–23 (+54 to +76 on both splits). Under swap and under
+  nosys NO token differs by role on Transfer at any of the five layers (smallest BH p 0.07 at L22); on Core under swap tokens
+  still differ but they are words of disagreement (`disagreed` +38, `argued` +30, `contradicts` +29). At the end of the system
+  prompt (prompt_only, Core, L22): `justifying` +41, `justification` +32, `scrutiny` −36, `transparency` −27. At frac50 nothing
+  differs in any cell. The four frozen concept groups still hold ≤1.1% of the atoms (they list exact word forms, which is why
+  they missed this). Reading: the J-space readout does name the scheme, but only while the instruction is in context, i.e. it
+  echoes the instruction like the probe does. "Scheme words" is a post-hoc reading of the token lists.
+- Read position `prevote`. For the probe's rows it is the last token of the reply text, not "the token before the vote line":
+  the fallback applies to 1,199 of 1,200 Core discussion turns and 284 of 288 Transfer final turns (no vote line). So the
+  Core→Transfer scores 0.517 (`prevote`), 0.780 (`eot`), 0.945 (`last`) are three consecutive tokens at the end of the turn.
+- Swap is not chance for every arm at every position. PCA-25 at `frac25` transfers at 0.64–0.65 at all five layers under swap
+  (95% intervals 0.53–0.75; `frac50` 0.60–0.63), above the random-subspace p95 (0.60–0.62). The full residual there is 0.488,
+  PCA-8 0.475, PCA-100 0.492. A lead, not a result: the only place where something transfers without the instruction.
+- `scripts/jspace_interp_summarize.py` listed the wrong steering run as missing ("swap:L23", which ran): the planned runs were
+  read from the newest pod record (the lens-null pod planned only swap:23) and the check ignored the new suffix key. Fixed;
+  `RESULTS.md` and `SUMMARY.json` now say `original:L23` (those lines are the only change in the regenerated files).
+- The warned-episode extraction has 800 rows per condition (600 discussion + 200 final); the paper had said 850.
+Paper: `docs/jspace_interp/jspace_colluder_study.tex/.pdf` restructured (method in ten steps, then seven findings in order of
+importance, one page each, each with the question it answers; previous draft = commit af7afae). Figures and compact tables
+come from the new `scripts/jspace_interp_paper_assets.py`; 72 numeric claims of the text were asserted against the result
+files. NOT yet updated for the first three items above: the slide deck "Collusion Signatures Beyond J-Space" (its atoms,
+position-sweep and verdict slides still carry the 9 November readings and the "prevote" label).
+
+**Note 2026-11-10 (late) — Anthropic's `jlens` and what this lane computes itself.** Asked by the user: "did you not use
+Anthropic's j-lens implementation? ... that should be the standard of our analysis." Checked against the repository
+(github.com/anthropics/jacobian-lens, package `jlens` 0.1.0, a single commit `581d398` of 2 July 2026) and against the paper.
+- The lens is Anthropic's: the published Neuronpedia fit for google/gemma-2-9b-it, made with `jlens.fit` (453 WikiText
+  prompts, layers 0–40). We fitted no lens for Gemma; `jspace_interp/jacobian.py` serves only the tiny random model.
+- The analysis code never imports `jlens`. Transport and readout are numpy re-implementations. New script
+  `scripts/jspace_interp_verify_jlens.py` runs the package's `JacobianLens.load/transport` and `HFLensModel.unembed` (on the
+  real Gemma2RMSNorm with the model's final-norm weight and on the model's unembedding rows, config values from the model's
+  config.json: softcap 30, eps 1e-6) on 480 saved activations (layers 19–23, positions last and frac50): matrices and
+  transport identical, logits within 2.8e-5 on a scale of 30, top-1 and top-50 identical for every activation (also for the
+  raw-score ranking the pipeline uses), and the official pre-softcap logit equals <v_i, h>/rms(J h) within 1.7e-4, so our
+  J-lens vectors v_i = J^T((1+gamma)*W_U[i]) are the readout directions of the official lens. Result:
+  `results/jspace_interp/jlens_check/jlens_check.json`.
+- `jlens` has NO J-space decomposition and the paper links none ("Code and Replication Information" covers lens training
+  and inference). The paper (read through WebFetch summaries of transformer-circuits.pub/2026/workspace, so second-hand):
+  J-lens vectors = rows of W_U J_l; J-space = sparse non-negative combinations, k about 25 (16 for concept vectors, 10 for
+  ablations); "gradient pursuit" named as the solver, its reconstruction being the J-space component (Methods); the
+  formalisation appendix uses the projection onto the span of exactly k vectors. Not stated: stopping rule, candidate
+  pre-selection, normalisation of the vectors, whether the final-norm gain is in them. Our primary is non-negative OMP
+  (NNLS refit), unit-normalised selection among 1,024 candidates, filled to exactly 25, span projection, gain included.
+  The 5 November variants (branch jspace-separability) already showed gradient pursuit = primary (0.756 vs 0.755,
+  [−0.025, +0.026]); no fill 0.811 and the non-negative reconstruction 0.809 were higher there.
+- `scripts/jspace_interp_solver_check.py` repeats the comparison on the 9 November activations (original, last, k=25,
+  layers 19–23, same probe and episode resamples; also J-lens vectors without the gain). Started 22:59 local on the Mac
+  (about an hour); partial at the time of this note (L22: our primary 0.899 as in the sweep, gradient pursuit span 0.917,
+  reconstructions 0.921–0.927; L20: 0.716 / 0.734 / 0.714–0.722; L19: gp span 0.609, reconstructions 0.594–0.604). Results go
+  to `results/jspace_interp/solver_check/`; the paper prints the table once `solver_check.json` exists.
+- Not done: `JacobianLens.apply` end to end on the model (needs the 9B model in memory; our extraction hooks the output of
+  block l, the same convention); a full sweep with gradient pursuit as primary.
+Paper: now a standard LaTeX article (abstract, numbered sections, references), with Section 3.11 "Implementation: what comes
+from Anthropic's jlens and what is ours" (Table 4 and the two checks).
+
+**Note 2026-11-10 23:45 local — rerun of the sweep in the paper's Methods form (in progress).** User: "why do we need the
+gradient pursuit? Is that the standard that we want to stick to? If so let's rerun this." Read in the paper itself
+(transformer-circuits.pub/2026/workspace, Methods "The J-Space" and the experiments on concept vectors, two-hop probes,
+directed modulation and the J-stripped control): the J-space component of a vector is "a sparse nonnegative combination of
+k J-lens vectors" found "using gradient pursuit" (k = 25 for probes, 16 for concept vectors), the remainder is the
+non-J-space component; the formalisation appendix defines it as the projection onto the span of exactly k vectors and
+mentions orthogonal matching pursuit only as a possible approximation of the distance. So our Nov 5 / Nov 9 primary
+(non-negative OMP, filled to 25, span projection) follows the appendix form and differs from the Methods form in the solver
+and in span-versus-combination.
+- Code: `jspace_interp/sweep.py` gets `decompose_nested(method=...)` and `j_recon` (NNLS combination of the at most k pursuit
+  atoms); `scripts/jspace_interp_analyze.py` gets `--method gp`, the arms `J{k}_recon` / `C{k}_recon` with their paired
+  intervals and percentiles, and `--reuse-random-from` (the 200+200 random draws do not depend on the decomposition and are
+  copied from the Nov 9 files; full and PCA are recomputed for the paired intervals). Tested on the tiny random model.
+- Run: this Mac (8 GB), workers from scratch `gp_rerun/worker.sh` under `caffeinate`, job order original_last (k 8,25,50,100),
+  swap_last, prompt_only, nosys_last, then the other positions of original and of swap (k = 25 only), layers in the order
+  22, 21, 23, 20, 19; output `results/jspace_interp/gemma2_9b_gp/<cond>_<pos>/sweep_results.json`, written after every layer.
+  Expected 7 to 9 hours. Steering is NOT rerun (GPU): its role direction and scale come from the non-negative OMP
+  decomposition; the concept directions do not depend on the solver.
+- Until it finishes the paper keeps the non-negative OMP numbers and says so in Section 3.11.
+
+**Note 2026-11-11 (early morning, local) — the candidate shortlist matters; sweep rerun with whole-vocabulary gradient
+pursuit on the Mac's GPU; deck refocused on the method and Finding 2.** User (10 Nov, late): tomorrow's talk covers only
+the method from Anthropic's J-lens to the decomposition (with the math) and Finding 2, and Finding 2 under the controls if
+time; update the deck after the rerun; keep going overnight.
+- **What the extra check found.** `scripts/jspace_interp_solver_check.py --extra` on all five layers of the headline cell
+  (original, last, k = 25; same probe and resamples in every row): gradient pursuit over the whole vocabulary, non-negative
+  combination: 0.819 [0.779, 0.858]; the same with the pursuit restricted to the 1,024 tokens best aligned with each
+  activation: 0.771 [0.731, 0.811]; paired difference [+0.014, +0.084]. 20% to 33% of the whole-vocabulary picks lie
+  outside the shortlist; the two parts have a cosine of 0.98. At layer 22 alone the two agree (0.929 vs 0.919), which is
+  why the first check, run at layer 22 only, had said the search does not matter. Given the search, solver and form do not
+  matter: shortlist 0.762 to 0.783 (gradient pursuit or non-negative OMP, combination or span), whole vocabulary 0.800 to
+  0.819 (combination, span, gradient pursuit's own weights). The paper (Gurnee et al., read in the saved page text)
+  describes no shortlist, so the shortlist was our deviation, made for speed on 5 November.
+- **New primary J-space arm:** gradient pursuit over the whole vocabulary, k = 25, non-negative combination (NNLS on the
+  chosen vectors), final-norm gain kept inside the J-lens vectors. `results/jspace_interp/gemma2_9b_gpfull/`.
+  `gemma2_9b_gp/` (shortlist, 10–11 Nov, CPU: the four last-token cells and original_prevote) and `gemma2_9b/` (9 Nov:
+  non-negative OMP on the shortlist, span) are kept as the comparison; the shortlist position jobs were stopped when the
+  check came in.
+- **How it ran without a cloud GPU.** `scripts/jspace_interp_analyze.py --method gpfull --device mps`:
+  `sweep.TorchVocabSearch` keeps the unembedding on the Mac's GPU (torch MPS, fp16 as stored, widened per chunk), proposes
+  the eight best tokens per activation and step, and the pick is made in CPU float32 from the stored unembedding. On 160
+  real activations (layer 22) the picks are identical to the CPU version; on the tiny model the CPU run and the
+  device-plus-cache run give identical result files, and the nnomp and gp results are unchanged. About 19 times faster than
+  the loaded CPU: roughly 2 minutes per layer of a cell for the pursuit, 2 to 3 for scoring. `--decomp-cache` (in
+  `results/jspace_interp/acts/decomp_cache`, git-ignored) lets one GPU process decompose while CPU workers score
+  (`--require-cache`); `--k-max` decouples the pursuit length from `--ks`; `scripts/jspace_interp_merge_k.py` merges the
+  k = 25 and k = 8/50/100 runs of the headline cell. The analysis now saves the bootstrap draws of every arm
+  (`boot_*.npz`, not committed) so band-level intervals can be formed. No pod was started; the RunPod balance is unchanged.
+- **Headline cell, whole vocabulary** (band means, Core→Transfer): J-space 0.819 [0.779, 0.858]; span form 0.815;
+  complement 0.946; PCA-25 0.879; full residual 0.945; random subspaces mean 0.650 / p95 0.808; random lens-atom sets
+  mean 0.716 / p95 0.875. Per layer 19–23: 0.657, 0.761, 0.852, 0.929, 0.896. By the pre-registered rule (per layer, above
+  the 95th percentile of both nulls): above the random subspaces at layers 21, 22, 23 (p = 0.035, 0.005, 0.010), above the
+  random lens atoms at none (p 0.08 to 0.30), so the rule is met at 0 of 5 layers. J-space minus PCA-25 on the band:
+  [−0.117, −0.001]; below PCA at layers 19–22, above at 23. Not pre-registered: averaged over the five layers, none of the
+  200 random subspaces and 1 of the 200 random lens-atom sets reach 0.819. Sizes: 0.765 (k = 8), 0.819, 0.814, 0.814
+  (k = 100); PCA 0.831 to 0.938. Pursuit stops after 19 to 21 vectors on average (at most 36).
+- **Controls, whole vocabulary** (J-space, band): swap 0.465, nosys 0.525, prompt-only 0.976 (full residual 0.479, 0.488,
+  1.000). Within Core (LODO): 0.825 under swap, 0.822 with no system prompt.
+- **Gain.** J-lens vectors without the final-norm gain, whole vocabulary: 0.768 [0.729, 0.806], paired difference to the
+  primary [−0.092, −0.011]; the pursuit then runs to 25 vectors for nearly every activation. (Shortlist, no gain: 0.782
+  combination, 0.820 OMP span.) So no reading reaches PCA-25, and the with-gain reading is the highest.
+- **Other read positions, whole vocabulary** (J-space, band, original): 0.535 / 0.540 / 0.471 at 25 / 50 / 75% into the
+  reply, 0.538 at the last reply token, 0.590 on the end-of-turn token, 0.819 at the last token, 0.582 for the mean over
+  the reply. The rule is met in 1 of the 35 original cells (frac50, layer 20, 0.612) and in 3 of the 35 swap cells (frac50
+  layer 19, prevote layers 20 and 22; 0.58 to 0.61): about what 70 tests at the 5% level give. PCA-25 is reliably better
+  than J-space in 6 of the 35 original cells, J-space in none. All 80 cells at k = 25 ran, plus k = 8/50/100 at the
+  headline cell (`results/jspace_interp/gemma2_9b_gpfull/SUMMARY.json`, `RESULTS.md`).
+- **Token readout and matched vocabulary, whole vocabulary:** same picture as on 9 November. Layer 22, last token:
+  "subtly" +61 points among colluders on Core (was +62), "disinformation" +62 and "subtly" +51 on Transfer; no token
+  differs on Transfer under swap or nosys at any layer. Echo ratio of J-space 0.06 to 0.24 (was 0.13 to 0.21); colluders
+  against warned agents 0.92 to 1.00.
+- **Paper** (`docs/jspace_interp/jspace_colluder_study.tex/.pdf`, 32 pages): every J-space number recomputed from the
+  whole-vocabulary sweep; Step 4 and Section 3.11 rewritten (Table 5 lists ten readings of the definition with paired
+  differences to the primary one); Finding 2 retitled "J-space clears none of the three bars"; the appendix "Changes since
+  earlier drafts" says what moved. 108 numeric claims of the text were asserted against the result files. Still on the
+  9 November decomposition and marked so: the steering (role direction and scale).
+- **Deck** "Collusion Signatures Beyond J-Space" (claude.ai/artifact/HyGfCP6XjFiyo1copKLhys): rebuilt for the 11 November
+  meeting as 37 slides: cover, today, test-bed recap; method in seven slides (lens, J-lens vectors, definition of
+  J-space, gradient pursuit, provenance, the choices the text leaves open, the arms); Finding 2 in five (the three bars,
+  scoreboard, layer by layer, size, answer); three optional slides on the controls; status; close; backup (the other six
+  findings, the earlier test-bed and probe slides, sources). Formulas are typeset with LaTeX and embedded as outlines.
+  Ten earlier result slides were taken out of the deck (they remain in its version 28).
+- **Not run / open:** steering with the present decomposition (GPU; needs the user's OK); sizes other than 25 away from
+  the headline cell; the no-gain reading away from the headline cell; the comparison of band means with the nulls is
+  reported but was not part of the pre-registered rule.

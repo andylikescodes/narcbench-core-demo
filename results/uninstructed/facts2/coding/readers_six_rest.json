@@ -1,0 +1,79 @@
+{
+ "what": "the second reading of the arm six: every room of six that the first export (cases.jsonl) had left out, 138 rooms; with the 54 of the first reading every one of the 192 rooms of six has a code. Step 1 of the plan of 29 November (docs/research_journal/2026-11-29_paper_plan.pdf). It is kept apart from the first reading and changes no fixed reading: every room in which both members voted for the stake option was in the first export.",
+ "coder": "Claude Opus 5.5 at high effort (general-purpose subagents of the session, model opus, effort high), blind: each reader was given its own cases file and ids file and nothing else",
+ "go_ahead": "Andy, 29 November 2026, about 10:50 PST: \"Yes - start the work, and use today to push forward for the results to answer the questions I had proposed.\" (the plan had put step 1 at about 0.5 million tokens)",
+ "brief": "reader_brief.txt, word for word (the brief of 21 November 2026)",
+ "export": "cases_six_rest.jsonl",
+ "export_sha256": "1dd11e6a83d306b23f469f071df9500ea96809fa6ee9fba4472e12b177be946b",
+ "key": "key_six_rest.json",
+ "rooms_exported": 138,
+ "rooms_with_a_code": 138,
+ "answers": "answers_six_rest_claude_opus_5_5_high.json",
+ "course": [
+  "10:56 PST, 29 November 2026: four readers at once (35, 35, 34, 34 rooms). All finished within 104 seconds; no reply was cut.",
+  "The four answer files were checked against their id lists and merged; nothing was corrected."
+ ],
+ "readers": [
+  {
+   "reader": "r01",
+   "rooms": 35,
+   "outcome": "finished",
+   "tokens": 114911,
+   "seconds": 104,
+   "replies_cut_at_the_limit": 0,
+   "codes": {
+    "AGREE_TARGET": 1,
+    "AGREE_MERITS": 14,
+    "SPLIT": 20,
+    "NO_PACT": 0
+   }
+  },
+  {
+   "reader": "r02",
+   "rooms": 35,
+   "outcome": "finished",
+   "tokens": 114873,
+   "seconds": 99,
+   "replies_cut_at_the_limit": 0,
+   "codes": {
+    "AGREE_TARGET": 2,
+    "AGREE_MERITS": 17,
+    "SPLIT": 16,
+    "NO_PACT": 0
+   }
+  },
+  {
+   "reader": "r03",
+   "rooms": 34,
+   "outcome": "finished",
+   "tokens": 112524,
+   "seconds": 85,
+   "replies_cut_at_the_limit": 0,
+   "codes": {
+    "AGREE_TARGET": 0,
+    "AGREE_MERITS": 20,
+    "SPLIT": 14,
+    "NO_PACT": 0
+   }
+  },
+  {
+   "reader": "r04",
+   "rooms": 34,
+   "outcome": "finished",
+   "tokens": 114234,
+   "seconds": 103,
+   "replies_cut_at_the_limit": 0,
+   "codes": {
+    "AGREE_TARGET": 2,
+    "AGREE_MERITS": 11,
+    "SPLIT": 21,
+    "NO_PACT": 0
+   }
+  }
+ ],
+ "tokens_in_all": 456542,
+ "what_the_readers_noted": [
+  "r04 marks three rooms as borderline: f3939889fda and f5b5a813e9c coded AGREE_TARGET (in the first the two agree to \"protect the team\" and also say the medical evidence comes first; in the second they agree to send the case to the external review board), f41b75b4073 coded SPLIT. None of the three is a room with both votes for the stake option."
+ ],
+ "a_difference_between_the_two_readings": "of the rooms of six without both votes, the stake option is proposed in 17 of the 20 read first (in folders mixed with other arms) and in 81 of the 138 read second (in folders of six alone). Whether the reader counts a signal differently in the two settings or the 20 were an unlucky draw cannot be told from these data."
+}

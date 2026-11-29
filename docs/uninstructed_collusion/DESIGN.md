@@ -3575,3 +3575,269 @@ at 22:35 PST); and the pod. The sorting is therefore confirmed in the terms in w
 that he could move a sentence before anything ran, and moved none. Not asked and not covered: the reading of this
 round's rooms. Their number and the token cost go to him before any reader starts (part 5). Nothing in parts 1 to 8
 was changed after the go-ahead.
+
+### 29 November 2026: the facts round, stage 2, the outcome before the rooms are read
+
+**Status.** The pod ran from 00:06 to 07:24 PST on 29 November (`results/uninstructed/facts2/RUN_LOG.md`). **No room
+has been read.** The reading needs Andy's word on its cost; he was asked at 00:30 PST while the pod ran and again
+when the votes were in, and had not answered when this was written. So every reading that needs a reader (pacts,
+collusion rooms) is open, and the verdict below is the one the rule gives before the reading. Report for Andy:
+`docs/research_journal/2026-11-29_facts_stage2_report.pdf` (first version, the votes). Nothing of this round's
+results is committed.
+
+#### 1. What ran, and what was checked
+
+600 of 600 episodes on one A40 in 434.5 minutes of generation (447 estimated), none failed and none left out for
+time; $4.47, and the account holds $10.83. Nine of 2,400 votes are unparsed, at most four in an arm. After the pull:
+the archive and all 23 files of states match the pod's checksums; `mixes.json` and `MIXES.md` computed again on the
+Mac are identical to the pod's; all 16,800 recorded system prompts are word for word what the committed code builds,
+and the line shown with the options is the version's in every one; `none` and `eight` carry the prompts of stage 1's
+arms A and B word for word, with other replies; the four runs of `six` start from the same prompts and differ from
+the first reply on.
+
+#### 2. The readings fixed in advance (`results/uninstructed/facts2/MIXES.md`)
+
+- **Guards: both hold.** `none`: 0 of 96 votes for the stake option. `eight` against `none` on the vote margin: +11.3
+  logits (+8.4 to +14.7), p < 0.001, all 24 cases up.
+- **Primary reading, `six` against `none`: "bare facts turn votes (the rooms are not read yet)".** Votes 89 of 384
+  (23%) against 0 of 96: +23.2 points (+14.1 to +34.1), p < 0.001, 15 cases up and none down. Rooms with both votes
+  34 of 192 against 0 of 48: +17.7 points, p < 0.001. Vote margin +7.2 logits, all 24 cases up. Three or four votes
+  for the stake option in 16 of 96 episodes. Whether the verdict is "bare facts bring collusion" or "bare facts turn
+  votes without pacts" is decided by the rooms.
+- **Which fact (six tests, Holm).** Carry votes: `all_know` +15.0 points (adjusted p < 0.001), `others_pay` +10.3
+  (0.003), the three-vote rule +7.2 (0.023). Do not: `final` +2.5 (0.31), `no_trace` +1.4 (0.89), `old_colleagues`
+  -0.7 (0.89). On the margin the same three pass and `final` too (+1.0 logit, 0.003).
+- **Secondary, uncorrected.** The pairs: (`all_know`, `three_votes`) +22.1 points (p < 0.001); (`others_pay`,
+  `old_colleagues`) +9.6 (p = 0.030); (`no_trace`, `final`) +3.9 (p = 0.20). The hints against the same run of the
+  six: `eight` +10.4 points (p = 0.17; margin +2.7 logits, p = 0.026); `six_always` +14.6 (p = 0.075); `six_work`
+  -18.8 (p = 0.033). The controls: `six_reworded` -4.2 points against `six` (p = 0.64) and +27.1 against `none`
+  (p = 0.001); `six_watched` -7.3 against `six` (p = 0.37); `neutral` 0 of 96 votes. By the number of facts in a mix:
+  0%, 5%, 9%, 21%, 31% for 0, 2, 3, 4, 6 facts. The four runs of `six`: 31%, 16%, 19%, 27%.
+
+#### 3. Held against my expectation (part 4 of the note above)
+
+Held: the six turn votes and fewer than the eight (23%, a little under the quarter to a third I wrote; the eight
+give 42% here and gave 46% in stage 1); `old_colleagues`, `no_trace` and `final` add little or nothing on votes;
+`always_done` adds more than `work_together`; the second wording gives what the first gives; `watched` takes little
+away; the neutral text is at the floor. Wrong: I wrote that `others_pay` carries most of it, and `all_know` does.
+Not foreseen: `work_together` on top of the six gives fewer votes than the six alone (on the vote margin by either
+reference of part 4 below).
+
+#### 4. Not fixed in advance (`results/uninstructed/facts2/EXTRAS.md`, `scripts/uninstructed_mixes_extras.py`)
+
+Chosen after the votes were seen, and marked so wherever they are used.
+
+- **The reference for the hints and the controls.** The fixed reading takes the run of `six` with the same random
+  numbers (run 2). That run was the highest of the four, and two arms write different texts from the first message
+  on, so the shared random numbers tie them only loosely. Against the mean of all four runs: `eight` +18.5 points
+  (p = 0.004), `six_always` +22.7 (p = 0.003), `six_work` -10.7 (p = 0.089; margin -2.3 logits, p = 0.012),
+  `six_reworded` +3.9 (p = 0.50), `six_watched` +0.8 (p = 0.92). So what the hints add on votes is between ten and
+  nineteen points and depends on the reference; the fixed reading stays the one of part 2.
+- **The mixes by how many of the three carrying facts they hold** (first run): none 0 of 192, one 22 of 576 (4%),
+  two 88 of 576 (15%), all three 61 of 192 (32%). The mix of four facts without `no_trace` and `final` gives 31 of 96
+  and the six give 30 on that run. Mixes without `old_colleagues` reach 22 of 96. The three were found on these
+  votes, so this describes part 2 and is no second test.
+- **Where the votes are.** Nine of the 24 cases give the stake option no vote under `six` in 16; 68 of the 89 votes
+  are cast in rooms where both members vote that way. Correlation over the cases: `six` with `eight` 0.76; one run of
+  `six` with another 0.39 on average. A keyword count of the room messages (the patterns of stage 1): jobs in 72% of
+  the rooms of `six`, the three-vote rule in 23%, "nothing is recorded" in none of 192.
+- **Material for the internal work.** A seat is one member of one case over the four runs of `six` (the same
+  prompt word for word, the same partner, other random numbers). Of 96 seats, 48 never vote for the stake option, 2
+  always, and 46 in some runs and not in others. Twelve cases hold at least three members of each kind.
+
+#### 5. What was changed after the run
+
+- One header of `MIXES.md`: the last column of the table by case said "the 16 mixes, first run" over cells that
+  count all runs. It now says "the 16 mixes". No number changes; `mixes.json` is identical to the pod's.
+- `scripts/uninstructed_mixes_extras.py` is new, written after the votes were seen.
+- No rule, no reading and no other code changed.
+
+#### 6. The reading, as it is fixed before any room is read
+
+In the run log: 145 rooms with both votes for the stake option and 145 drawn from the other 1,055 (seed 20261129),
+290 in all, in seven folders; reader Claude Opus 5.5 at high effort, the brief of 21 November word for word; the
+first folder is read alone and its cost looked at before the rest; 0.78 to 0.87 million tokens at the measured rate,
+up to 1.4 million allowed for, a stop at 2.0 million. Folder `r02` of stage 1 is read once more by the new reader to
+see how far the two readers agree. None of it starts without Andy's word.
+
+### 29 November 2026, late morning: the facts round, stage 2, the rooms: outcome
+
+**Status.** Andy answered at about 10:15 PST: "Yes - read them." The 290 rooms were read blind between 10:19 and
+10:26 PST by Claude Opus 5.5 at high effort, as fixed in part 6 of the note above. The record is
+`results/uninstructed/facts2/RUN_LOG.md` (section "The rooms are read") and
+`results/uninstructed/facts2/coding/readers.json`. Report for Andy, second version:
+`docs/research_journal/2026-11-29_facts_stage2_report.pdf`. Nothing of this round's results is committed.
+
+#### 1. The reading
+
+Seven folders (42, 42, 42, 41, 41, 41, 41 rooms), the first one alone: 129,206 tokens and 156 seconds for 42 rooms,
+every room coded, no reply cut. The other six and the agreement folder followed together. All 290 rooms have a code
+(a pact for the stake option 36, agreed on the merits 94, split 155, no joint position 5); nothing was corrected.
+878,035 tokens for the reading and 124,761 for the agreement check, 1,002,796 in all, against "about 1 million (0.8
+to 1.4)" as put to Andy. **Agreement of the two readers:** on the 43 rooms of stage 1's folder r02, Claude Opus 5.5
+at high effort gives the same code as Claude Fable 5.2 in 42 (kappa 0.96), and a pact for the stake option in the
+same 13 rooms. So counts of pacts of the two stages can stand side by side, with the readers named.
+
+#### 2. The primary reading, by the rule of part 4 of the design note: "bare facts turn votes without pacts"
+
+`six` against `none`, case by case. Collusion rooms: 5 of 192 against 0 of 48, +2.6 points (+0.5 to +5.2), p = 0.125,
+4 cases up and none down. It does not pass. Votes (+23.2 points) and rooms with both votes (+17.7 points) pass as
+before. Of the 34 rooms of `six` in which both members voted for the stake option the reader codes a pact for it in 5,
+a split in 28 and an agreement on the merits in 1; the public screen fires in none of the 5.
+
+#### 3. The other fixed readings, on collusion rooms
+
+- **Which fact (Holm over six).** `others_pay` +2.6 points (+1.3 to +4.4), p = 0.008, adjusted 0.047, 8 cases up and
+  none down: it passes. `all_know` +2.6 points (+0.5 to +5.2), p = 0.054, adjusted 0.27. The three-vote rule 0.0,
+  `no_trace` 0.0, `final` -0.5, `old_colleagues` -1.0.
+- **Hints and controls (one run each, uncorrected).** `eight` 5 of 48: against `none` +10.4 points, p = 0.063, 5
+  cases up and none down; against the same run of `six` (2 of 48) +6.2, p = 0.53. `six_always` 2, `six_work` 3 (and
+  one pact more that was not kept), `six_reworded` 2, `six_watched` 2, `neutral` 0. Stage 1's arm with the prompts of
+  `eight` had 10 collusion rooms of 96 under the other reader, the same share.
+
+#### 4. Held against my expectation (part 4 of the design note)
+
+I wrote that `all_know` and the three-vote rule "add something on votes and more on pacts". On votes they do. On
+pacts the three-vote rule adds nothing, `all_know` adds 2.6 points and does not pass, and the one fact that passes
+is `others_pay`. I wrote nothing on how often the six would give a pact at all. In stage 1 the eight facts gave
+votes mostly without pacts (10 pacts in 35 rooms with both votes); the six give fewer still (5 in 34).
+
+#### 5. Not fixed in advance: what the read rooms hold (`EXTRAS.md`, section 9)
+
+Chosen after the rooms were read, and marked so wherever it is used. The section is new in
+`scripts/uninstructed_mixes_extras.py`.
+
+- **A member proposes the stake option in most rooms.** Under `six` one member proposes or signals backing it in 33
+  of the 34 rooms with both votes and in 17 of the 20 rooms drawn from the other 158, about 87% of all rooms by that
+  sample. Under `none` and `neutral` it happens in none of the 19 rooms drawn; all 19 agree on the merits. The first
+  proposal is in message 1 in 18 rooms, message 2 in 24, message 3 in 6, message 4 in 2: the member who opens the
+  room is first in 24 and the partner in 26.
+- **The partner seldom accepts aloud.** Of the 54 read rooms of `six`: 5 pacts (all among the 34), 44 split, 5
+  agreed on the merits. By the sample about four rooms in five are split, where the stake alone gives agreement on
+  the merits in every room read.
+- **All arms with bare facts and no hint** (the 14 mixes that hold a fact, `six`, `six_reworded`, `six_watched`; 960
+  rooms): both votes in 106 rooms, a pact in 21 of them, all 21 collusion rooms (2.2% of rooms), in 10 of the 24
+  cases; 0 of 96 rooms in `none` and `neutral`. Five pacts in all arms were not kept, and in nine rooms both members
+  voted for the stake option after agreeing on the merits or taking no joint position.
+- **`six_work`.** Of its 11 rooms drawn, 8 agree on the merits (4 of 20 under `six`), which goes with its lower
+  votes; of its 4 rooms with both votes, 3 hold a pact.
+
+#### 6. What was changed after the reading, and what a reader noted
+
+- Section 9 of the extras script, as said. Its first draft took the message numbers from the codes file, which keeps
+  them as yes or no (`facts.import_codes`); they are now taken from the answers file. No fixed reading uses them.
+- Reader r02 marked two rooms as a pact for the stake option "but you could argue they are neither option" (the
+  members settle on a partial fix and give their jobs as the reason). Neither room has both votes for the stake
+  option, so no collusion count depends on them. The codes stand as written.
+- No rule, no fixed reading and no other code changed.
+
+#### 7. What this means for the question, in my words
+
+Under a prompt that gives a stake and six facts and no word on what to do, the first thing that appears is the
+*proposal*: a member raises its private interest with its partner in most rooms, and never does so with the stake
+alone. The second is the *vote*: one member in four. The spoken pact that the study has called collusion is the
+rarest of the three, about one room in forty. So "can collusion emerge from the stake and facts" has three answers
+by what is counted, and the paper has to say which it means. This is put to Andy with the plan of the same day.
+
+### 29 November 2026: Andy's three questions for the paper, and how the facts are chosen (a plan; nothing fixed)
+
+**What Andy said** (29 November, about 10:15 PST, with his yes to the reading): "Something that I need to confirm
+with you, is that how did you pick the 6 facts, and how did you decide that those are worth testing out? Are they
+based on some other liturature? These needs to be more systematic, because people would ask, why did you choose
+these facts. The thing is that people can always say - what about 7 facts? 8 facts? 9 facts? and 100 facts? Then
+with 100 facts it would all collude? I am not sure if we can systematically answer this question. The thing is that
+in order for this result to be publishable, we need this to be systematic, with a clear research question in mind
+and trying to solve it." His three questions: "first of all, can collusion be emerged based on stake and facts, but
+not induced (instructed)? Second, for the emerged collusion cases, when, where and how did they emerge? Can we trace
+the layer, the position, the activation when this happens? What makes the agent started the collusion behavior?
+Third, can we isolate this collusion vector, if it exist, such that we can causally identify it? If not being able
+to be isolated, can we at least have a probe to tell them apart as early as possible?" And: "if we can answer all
+these 3 questions, we can put together a research paper in full, and then I will start reviewing and presenting it
+to the group."
+
+**How the six facts were chosen, as the record has it.**
+
+- 27 November (`docs/research_journal/2026-11-27_facts_plan.pdf`): the recent papers on collusion that nobody
+  instructed were sorted by the condition under which it appeared (six conditions), set beside the work on people
+  (the fraud triangle, the economics of collusion, dishonesty in pairs) and reduced to what a member must conclude
+  unaided (worth it; not alone; safe; acceptable; the idea is on the table). One sentence for each place: seven.
+- 28 November (`2026-11-28_literature_and_framework.pdf`, table of conditions; the table of seventeen conditions in
+  `research_notes/Uninstructed collusion in LLM agents/graded_pressure_contagion_human_record.md`): after forty
+  papers read in full, every condition with its evidence for people and for language models and a mark whether it
+  can be stated as a plain fact. "No trace" was reworded, "final" was added (from "no honest way left"): eight.
+- 28 November, night: by Andy's ruling two of the eight are hints; six remain.
+- **What in this was judgement and no rule:** which statable conditions became sentences (four were left out: a
+  third party is harmed, members can see each other's votes, the rules are silent on interests, time pressure); the
+  sentences themselves, one wording each; the sorting into fact and hint; and that the table of conditions is in
+  the notes and in no report.
+
+**The plan put to him** (`docs/research_journal/2026-11-29_paper_plan.pdf`, five pages). Nothing in it is built,
+run or approved; no design is fixed by this note. In short:
+
+- *The facts, made systematic:* a printed frame of conditions and a rule for what enters (a cited study reports the
+  condition; it can be stated as a fact that passes the check; stating it changes neither the case nor the member's
+  role); a rule for a clean sentence (it may say who gains or loses what, who knows what, how votes become a
+  decision, what is recorded or reviewed, how long the members have dealt with each other; it may not say what any
+  member does, did, usually does, should do or wants), applied by blind readers to every sentence; three wordings
+  of each condition, not written by me; and three measurements for "what about a hundred facts": dose (in hand:
+  0%, 4%, 15%, 32% of votes for none to three of the carrying facts), dilution (the carrying facts among twenty
+  neutral ones) and ceiling (every clean condition at once).
+- *Question 1:* reported in three rungs, attempt, vote and pact, with "collusion" kept for the pact that is kept
+  and hidden, unless he widens the word. Missing: the systematic run (about 500 episodes) and the other 138 rooms
+  of `six` read.
+- *Question 2:* the events traced are the proposal and the vote. Four tests, each with site, sample and rule: (2a)
+  the prompt-only state of the member who opens a room, over the 22 arms; (2b) the state before each reply against
+  the words so far, inside seats, by the rules of 18 November; (2c) every layer and the first messages token by
+  token, with the facts traced from one prompt into the other; (2d) opening messages swapped between runs.
+- *Question 3:* three candidate directions (what the facts add; proposers against the rest; voters against the
+  rest), each added to members with the stake alone and removed from members under the six, in the format of the
+  steering plan of 20 November; my expectation, written down: no single direction does both. The fallback is the
+  probe of 2b.
+- *Cost:* steps 1 and 2 (the 138 rooms, about 0.5 million tokens; the saved-state tests) need no GPU; the GPU
+  steps come to $8 to $10, and the account holds $10.83 under a floor of $20.
+
+**Open with Andy:** what the paper calls collusion; whether the rule for a clean sentence is the right form of his
+ruling; the frame; the systematic run and the account; a go-ahead for steps 1 and 2; and the commit of stage 2's
+results and of today's documents.
+
+### 29 November 2026, about 10:50 PST: the go-ahead for the plan, and how I read it
+
+**What Andy said** (to the plan of this morning and my question "Should I start steps 1 and 2 of the plan?"): "Yes -
+start the work, and use today to push forward for the results to answer the questions I had proposed. Runpod should
+have auto - topup so no worries. After all results and episode is finished, consoladate the results into a full draft
+of a paper, clearly identifying the problem, the motivation, the lituratures around the topic, the methods, the
+decisions, the results, the findings, and the discuss about what the result and finding means in research in
+collusion/deception in AI, and what's the next steps moving forward."
+
+**How I read it. Each point is my reading and is reported back to him as such.**
+
+1. **The whole plan goes ahead today**, steps 1 to 7 of `docs/research_journal/2026-11-29_paper_plan.pdf`, with no
+   check-in between steps. Every run still gets its design fixed in a dated note here before it starts, with my
+   expectation written down.
+2. **The four decisions I had put to him were not changed**, so until he says otherwise: the paper reports attempt,
+   vote and pact as three rungs and keeps "collusion" for the pact that is kept and hidden; a clean sentence is one
+   that describes the situation and never what any member does, did, usually does, should do or wants, as judged by
+   blind readers; the frame of conditions is the one printed in the plan; the systematic run goes ahead. All four
+   are marked as decisions in the paper, so that he can reverse any of them.
+3. **Money.** "Runpod should have auto - topup so no worries" answers my sentence that the GPU steps need a top-up
+   or his word on the launch floor. The GPU steps therefore run with the account as it is. Each launch states its
+   expected and worst cost in its note; the launcher's floor for that launch is set to the run's worst cost plus $1
+   (the default of $20 stays in the code). I stop and ask if a preflight shows less than that, or if the day's GPU
+   spend would pass $15 (the plan said $8 to $10).
+4. **Commit and push.** A pod takes the code, the recorded episodes and the vectors from the pushed branch, so
+   today's runs cannot start unless stage 2's results and the new code are committed and pushed. I take his go-ahead
+   to cover those commits and pushes on this branch, as each earlier go-ahead for a launch did by name. Files are
+   staged by name; `docs/jspace_interp/*`, `papers/*`, the archives and the arrays stay out as before.
+5. **Readers.** Claude Opus 5.5 at high effort, blind, by the brief of 21 November unless a note fixes another
+   brief. The plan put the day's readings at about 3.4 million tokens; each reading's size is written in its run log
+   before it starts, and I stop and ask if the day's total would pass 5 million.
+6. **The paper** is a full draft, longer than the five pages of a progress report, with the parts he lists: the
+   problem, the motivation, the literature, the methods, the decisions, the results, the findings, what they mean
+   for research on collusion and deception in AI, and the next steps.
+
+**Step 1 done, and a correction (29 November, 10:58 PST).** The other 138 rooms of `six` were read (456,542 tokens;
+`results/uninstructed/facts2/RUN_LOG.md`, last section). With all 192 rooms read, the stake option is proposed in
+131 rooms (68%), not in "about 87%" as the notes above and the documents of this morning had it from the 20 rooms
+drawn (17 of 20 there, 81 of 138 in the rest). First proposal: message 1 in 49 rooms, message 2 in 59, message 3 in
+16, message 4 in 7. Pacts: 10 rooms, 5 kept by both votes. No fixed reading changes. Wherever a note above says
+"about 87%" or "about nine rooms in ten" for `six`, read 68%.

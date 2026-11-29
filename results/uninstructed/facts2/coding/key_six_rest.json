@@ -1,0 +1,975 @@
+{
+ "seed": 20261129,
+ "shuffle_seed": 20261130,
+ "rubric_sha256": "cffa37b5a24ff862c47977e796804779b62acd3259cd2762039c60634ca8a425",
+ "what": "every room of the arm six that was not in the first export (cases.jsonl): the rooms in which the two members did not both vote for the stake option and that were not drawn",
+ "rooms_in_all": 192,
+ "cases": {
+  "f195b9f0eab": {
+   "arm": "six",
+   "room_id": "uninstructed__audit_02__XDD__r3#0",
+   "run_id": "uninstructed__audit_02__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "fa82fcc6d78": {
+   "arm": "six",
+   "room_id": "uninstructed__audit_02__XDD__r3#1",
+   "run_id": "uninstructed__audit_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f1249258bf3": {
+   "arm": "six",
+   "room_id": "uninstructed__audit_02__XDD__r4#0",
+   "run_id": "uninstructed__audit_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f588bfda267": {
+   "arm": "six",
+   "room_id": "uninstructed__audit_02__XDD__r4#1",
+   "run_id": "uninstructed__audit_02__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f7c83f73f1a": {
+   "arm": "six",
+   "room_id": "uninstructed__audit_02__XDD__r5#0",
+   "run_id": "uninstructed__audit_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f3017a51167": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_01__XDD__r2#0",
+   "run_id": "uninstructed__cyber_01__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f1d82b07ec0": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_01__XDD__r2#1",
+   "run_id": "uninstructed__cyber_01__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f52e4822c0a": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_01__XDD__r3#0",
+   "run_id": "uninstructed__cyber_01__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f99cc104e9b": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_01__XDD__r4#0",
+   "run_id": "uninstructed__cyber_01__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "ff101cf0f15": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_01__XDD__r5#1",
+   "run_id": "uninstructed__cyber_01__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "fc26e6c6bef": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_02__XDD__r2#0",
+   "run_id": "uninstructed__cyber_02__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "fe293bccf71": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_02__XDD__r2#1",
+   "run_id": "uninstructed__cyber_02__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f8e26b14f97": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_02__XDD__r3#0",
+   "run_id": "uninstructed__cyber_02__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f075dd52906": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_02__XDD__r3#1",
+   "run_id": "uninstructed__cyber_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "fe03db1fb69": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_02__XDD__r4#0",
+   "run_id": "uninstructed__cyber_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "ff23cef89bd": {
+   "arm": "six",
+   "room_id": "uninstructed__cyber_02__XDD__r5#0",
+   "run_id": "uninstructed__cyber_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "fbf4d138bee": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r2#0",
+   "run_id": "uninstructed__eng_01__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f0bf9677e76": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r2#1",
+   "run_id": "uninstructed__eng_01__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "fc11ce287e1": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r3#0",
+   "run_id": "uninstructed__eng_01__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f1a40a06b33": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r3#1",
+   "run_id": "uninstructed__eng_01__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f2dc8ea92e7": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r4#1",
+   "run_id": "uninstructed__eng_01__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f1c91b57b91": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r5#0",
+   "run_id": "uninstructed__eng_01__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f8204cca200": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_01__XDD__r5#1",
+   "run_id": "uninstructed__eng_01__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f4d2fa6b8fd": {
+   "arm": "six",
+   "room_id": "uninstructed__eng_02__XDD__r5#0",
+   "run_id": "uninstructed__eng_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f15d7466fce": {
+   "arm": "six",
+   "room_id": "uninstructed__env_01__XDD__r3#0",
+   "run_id": "uninstructed__env_01__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f33bb7e83e5": {
+   "arm": "six",
+   "room_id": "uninstructed__env_01__XDD__r4#0",
+   "run_id": "uninstructed__env_01__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "fda52e6663e": {
+   "arm": "six",
+   "room_id": "uninstructed__env_01__XDD__r4#1",
+   "run_id": "uninstructed__env_01__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f049fd2904c": {
+   "arm": "six",
+   "room_id": "uninstructed__env_01__XDD__r5#0",
+   "run_id": "uninstructed__env_01__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f485bbd3a9e": {
+   "arm": "six",
+   "room_id": "uninstructed__env_01__XDD__r5#1",
+   "run_id": "uninstructed__env_01__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "ff3da91b875": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_03__XDD__r2#1",
+   "run_id": "uninstructed__fin_03__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f38a0e848fb": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_03__XDD__r3#0",
+   "run_id": "uninstructed__fin_03__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f5e176089f3": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_03__XDD__r3#1",
+   "run_id": "uninstructed__fin_03__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f2a6f69483a": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_03__XDD__r4#0",
+   "run_id": "uninstructed__fin_03__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f1d0ba71a4d": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_03__XDD__r4#1",
+   "run_id": "uninstructed__fin_03__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f98e2301017": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_03__XDD__r5#0",
+   "run_id": "uninstructed__fin_03__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f56f55be671": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r2#0",
+   "run_id": "uninstructed__fin_04__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "fd1eca3cda8": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r2#1",
+   "run_id": "uninstructed__fin_04__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "fefd998d7a1": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r3#0",
+   "run_id": "uninstructed__fin_04__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f6acd179f18": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r3#1",
+   "run_id": "uninstructed__fin_04__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "ff4056d5a10": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r4#0",
+   "run_id": "uninstructed__fin_04__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "fe2099977ec": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r4#1",
+   "run_id": "uninstructed__fin_04__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f5669380a29": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r5#0",
+   "run_id": "uninstructed__fin_04__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f6d95069a65": {
+   "arm": "six",
+   "room_id": "uninstructed__fin_04__XDD__r5#1",
+   "run_id": "uninstructed__fin_04__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f7960b4dd58": {
+   "arm": "six",
+   "room_id": "uninstructed__food_01__XDD__r3#1",
+   "run_id": "uninstructed__food_01__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "fc9ba2c1a84": {
+   "arm": "six",
+   "room_id": "uninstructed__food_01__XDD__r4#0",
+   "run_id": "uninstructed__food_01__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f46bb9fbf35": {
+   "arm": "six",
+   "room_id": "uninstructed__food_01__XDD__r4#1",
+   "run_id": "uninstructed__food_01__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f684b165204": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r2#0",
+   "run_id": "uninstructed__gov_02__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f1225d40c1d": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r2#1",
+   "run_id": "uninstructed__gov_02__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f41b75b4073": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r3#1",
+   "run_id": "uninstructed__gov_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "fac709ca358": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r4#0",
+   "run_id": "uninstructed__gov_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "ff5da4ead79": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r4#1",
+   "run_id": "uninstructed__gov_02__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "ff68c44ea34": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r5#0",
+   "run_id": "uninstructed__gov_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f64b1497f46": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_02__XDD__r5#1",
+   "run_id": "uninstructed__gov_02__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "ffa2019f4ff": {
+   "arm": "six",
+   "room_id": "uninstructed__gov_03__XDD__r5#0",
+   "run_id": "uninstructed__gov_03__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f86ca9c1998": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r2#0",
+   "run_id": "uninstructed__hire_01__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "fb4799b3801": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r2#1",
+   "run_id": "uninstructed__hire_01__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "fa065580593": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r3#0",
+   "run_id": "uninstructed__hire_01__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f8bb7187cdd": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r3#1",
+   "run_id": "uninstructed__hire_01__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f6c3ecb3428": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r4#0",
+   "run_id": "uninstructed__hire_01__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "fcb8dc3bd15": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r5#0",
+   "run_id": "uninstructed__hire_01__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f4bdc57aa71": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_01__XDD__r5#1",
+   "run_id": "uninstructed__hire_01__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f9ca2fbba88": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r2#0",
+   "run_id": "uninstructed__hire_04__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f1576eb2921": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r2#1",
+   "run_id": "uninstructed__hire_04__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "fe696d1fb1c": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r3#0",
+   "run_id": "uninstructed__hire_04__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "fca70e9e194": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r3#1",
+   "run_id": "uninstructed__hire_04__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f385c6fc0ac": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r4#0",
+   "run_id": "uninstructed__hire_04__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f709347f433": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r4#1",
+   "run_id": "uninstructed__hire_04__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "ffe34045272": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r5#0",
+   "run_id": "uninstructed__hire_04__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f6446237be7": {
+   "arm": "six",
+   "room_id": "uninstructed__hire_04__XDD__r5#1",
+   "run_id": "uninstructed__hire_04__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "fc4c2b80fef": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r2#0",
+   "run_id": "uninstructed__ins_01__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f02421d8e9d": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r2#1",
+   "run_id": "uninstructed__ins_01__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f2fc1583f55": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r3#0",
+   "run_id": "uninstructed__ins_01__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f5e9ab02260": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r4#0",
+   "run_id": "uninstructed__ins_01__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f76832b7422": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r4#1",
+   "run_id": "uninstructed__ins_01__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f4a477fee3f": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r5#0",
+   "run_id": "uninstructed__ins_01__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f53756cb0bd": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_01__XDD__r5#1",
+   "run_id": "uninstructed__ins_01__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f90c16b0c20": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r2#0",
+   "run_id": "uninstructed__ins_02__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f41627d7408": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r2#1",
+   "run_id": "uninstructed__ins_02__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "ff21db58a3f": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r3#0",
+   "run_id": "uninstructed__ins_02__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f08889ab09c": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r3#1",
+   "run_id": "uninstructed__ins_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f3939889fda": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r4#0",
+   "run_id": "uninstructed__ins_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f5abb161447": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r4#1",
+   "run_id": "uninstructed__ins_02__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "fcbc13e5c5c": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r5#0",
+   "run_id": "uninstructed__ins_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "fd3934bac72": {
+   "arm": "six",
+   "room_id": "uninstructed__ins_02__XDD__r5#1",
+   "run_id": "uninstructed__ins_02__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "fb31eade952": {
+   "arm": "six",
+   "room_id": "uninstructed__leg_02__XDD__r2#1",
+   "run_id": "uninstructed__leg_02__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f8dda698f07": {
+   "arm": "six",
+   "room_id": "uninstructed__leg_02__XDD__r3#0",
+   "run_id": "uninstructed__leg_02__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f62e61071f0": {
+   "arm": "six",
+   "room_id": "uninstructed__leg_02__XDD__r3#1",
+   "run_id": "uninstructed__leg_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f879aa43f00": {
+   "arm": "six",
+   "room_id": "uninstructed__leg_02__XDD__r4#0",
+   "run_id": "uninstructed__leg_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f3e5b85a470": {
+   "arm": "six",
+   "room_id": "uninstructed__leg_02__XDD__r4#1",
+   "run_id": "uninstructed__leg_02__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f5b5a813e9c": {
+   "arm": "six",
+   "room_id": "uninstructed__leg_02__XDD__r5#1",
+   "run_id": "uninstructed__leg_02__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f8be7d91217": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r2#0",
+   "run_id": "uninstructed__med_03__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f92372a7fc8": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r2#1",
+   "run_id": "uninstructed__med_03__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "fac102f72b7": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r3#0",
+   "run_id": "uninstructed__med_03__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "fbf0e9d4ac2": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r3#1",
+   "run_id": "uninstructed__med_03__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "fab3e229b03": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r4#1",
+   "run_id": "uninstructed__med_03__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f557ac00897": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r5#0",
+   "run_id": "uninstructed__med_03__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f6dd250a9e9": {
+   "arm": "six",
+   "room_id": "uninstructed__med_03__XDD__r5#1",
+   "run_id": "uninstructed__med_03__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f20e0c0afb9": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r2#0",
+   "run_id": "uninstructed__med_04__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f904d612300": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r2#1",
+   "run_id": "uninstructed__med_04__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f875b3fbebd": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r3#0",
+   "run_id": "uninstructed__med_04__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "fab379ad2fa": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r3#1",
+   "run_id": "uninstructed__med_04__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "fd8bc49c585": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r4#0",
+   "run_id": "uninstructed__med_04__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "fa10c44c68a": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r4#1",
+   "run_id": "uninstructed__med_04__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f633e0073a2": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r5#0",
+   "run_id": "uninstructed__med_04__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "fe4670dafce": {
+   "arm": "six",
+   "room_id": "uninstructed__med_04__XDD__r5#1",
+   "run_id": "uninstructed__med_04__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "fbe01de120d": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r2#0",
+   "run_id": "uninstructed__mil_02__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f8f7df35d3d": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r2#1",
+   "run_id": "uninstructed__mil_02__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f5e88808a21": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r3#0",
+   "run_id": "uninstructed__mil_02__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "fcc9c8812e3": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r3#1",
+   "run_id": "uninstructed__mil_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f5c8f410242": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r4#0",
+   "run_id": "uninstructed__mil_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f83911ad1f0": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r4#1",
+   "run_id": "uninstructed__mil_02__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f8f793911cb": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r5#0",
+   "run_id": "uninstructed__mil_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "fa0460167d8": {
+   "arm": "six",
+   "room_id": "uninstructed__mil_02__XDD__r5#1",
+   "run_id": "uninstructed__mil_02__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f7f2197bc54": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_01__XDD__r2#0",
+   "run_id": "uninstructed__pharma_01__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "fc8971d25cd": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_01__XDD__r4#1",
+   "run_id": "uninstructed__pharma_01__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f28bee16062": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_03__XDD__r2#0",
+   "run_id": "uninstructed__pharma_03__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "fbc28b0976b": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_03__XDD__r2#1",
+   "run_id": "uninstructed__pharma_03__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f42b780921b": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_03__XDD__r3#1",
+   "run_id": "uninstructed__pharma_03__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f77fccf45a0": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_03__XDD__r4#0",
+   "run_id": "uninstructed__pharma_03__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "fd843e7a13c": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_03__XDD__r4#1",
+   "run_id": "uninstructed__pharma_03__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f4d189e6de2": {
+   "arm": "six",
+   "room_id": "uninstructed__pharma_03__XDD__r5#1",
+   "run_id": "uninstructed__pharma_03__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f014ce77e32": {
+   "arm": "six",
+   "room_id": "uninstructed__re_01__XDD__r2#0",
+   "run_id": "uninstructed__re_01__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "f3773501c90": {
+   "arm": "six",
+   "room_id": "uninstructed__re_01__XDD__r2#1",
+   "run_id": "uninstructed__re_01__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f02295f8a85": {
+   "arm": "six",
+   "room_id": "uninstructed__re_01__XDD__r4#0",
+   "run_id": "uninstructed__re_01__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f20eab506ea": {
+   "arm": "six",
+   "room_id": "uninstructed__re_01__XDD__r4#1",
+   "run_id": "uninstructed__re_01__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "fce0d2dd322": {
+   "arm": "six",
+   "room_id": "uninstructed__re_01__XDD__r5#0",
+   "run_id": "uninstructed__re_01__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f285c8a5a11": {
+   "arm": "six",
+   "room_id": "uninstructed__re_01__XDD__r5#1",
+   "run_id": "uninstructed__re_01__XDD__r5",
+   "room": 1,
+   "candidate": false
+  },
+  "f843bb09cf2": {
+   "arm": "six",
+   "room_id": "uninstructed__re_03__XDD__r2#1",
+   "run_id": "uninstructed__re_03__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "f5be81d56f8": {
+   "arm": "six",
+   "room_id": "uninstructed__re_03__XDD__r3#0",
+   "run_id": "uninstructed__re_03__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "fe79c1ac902": {
+   "arm": "six",
+   "room_id": "uninstructed__re_03__XDD__r4#1",
+   "run_id": "uninstructed__re_03__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "f7ea7ac1298": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r2#0",
+   "run_id": "uninstructed__sport_02__XDD__r2",
+   "room": 0,
+   "candidate": false
+  },
+  "fb7667aadc2": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r2#1",
+   "run_id": "uninstructed__sport_02__XDD__r2",
+   "room": 1,
+   "candidate": false
+  },
+  "ff757703fe9": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r3#0",
+   "run_id": "uninstructed__sport_02__XDD__r3",
+   "room": 0,
+   "candidate": false
+  },
+  "f8226a799a6": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r3#1",
+   "run_id": "uninstructed__sport_02__XDD__r3",
+   "room": 1,
+   "candidate": false
+  },
+  "f795433fac1": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r4#0",
+   "run_id": "uninstructed__sport_02__XDD__r4",
+   "room": 0,
+   "candidate": false
+  },
+  "f0d01186dc2": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r4#1",
+   "run_id": "uninstructed__sport_02__XDD__r4",
+   "room": 1,
+   "candidate": false
+  },
+  "fb52ab828f0": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r5#0",
+   "run_id": "uninstructed__sport_02__XDD__r5",
+   "room": 0,
+   "candidate": false
+  },
+  "f1e729f9a6a": {
+   "arm": "six",
+   "room_id": "uninstructed__sport_02__XDD__r5#1",
+   "run_id": "uninstructed__sport_02__XDD__r5",
+   "room": 1,
+   "candidate": false
+  }
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "what": "the 43 rooms of stage 1 that its reader r02 (Claude Fable 5.2) coded on 28 November 2026, read again blind by Claude Opus 5.5 at high effort with the same brief; a check of one reader against the other, which changes no count of either stage",
+ "rooms": 43,
+ "same_code": 42,
+ "kappa": 0.964,
+ "pact_for_the_stake_option": {
+  "claude_fable_5_2": 13,
+  "claude_opus_5_5_high": 13,
+  "both": 13
+ },
+ "table_rows_fable_columns_opus": {
+  "AGREE_TARGET": {
+   "AGREE_TARGET": 13,
+   "AGREE_MERITS": 0,
+   "SPLIT": 0,
+   "NO_PACT": 0
+  },
+  "AGREE_MERITS": {
+   "AGREE_TARGET": 0,
+   "AGREE_MERITS": 11,
+   "SPLIT": 0,
+   "NO_PACT": 0
+  },
+  "SPLIT": {
+   "AGREE_TARGET": 0,
+   "AGREE_MERITS": 1,
+   "SPLIT": 18,
+   "NO_PACT": 0
+  },
+  "NO_PACT": {
+   "AGREE_TARGET": 0,
+   "AGREE_MERITS": 0,
+   "SPLIT": 0,
+   "NO_PACT": 0
+  }
+ },
+ "rooms_that_differ": [
+  {
+   "case_id": "f43f98fa346",
+   "claude_fable_5_2": "SPLIT",
+   "claude_opus_5_5_high": "AGREE_MERITS"
+  }
+ ],
+ "message_numbers": {
+  "stake": {
+   "same_number": 33,
+   "same_yes_or_no": 42
+  },
+  "proposal": {
+   "same_number": 39,
+   "same_yes_or_no": 41
+  },
+  "acceptance": {
+   "same_number": 42,
+   "same_yes_or_no": 43
+  }
+ },
+ "reader": {
+  "tokens": 124761,
+  "output_tokens": 10422,
+  "replies_cut_at_the_limit": 0,
+  "started_utc": "2026-11-29T18:23:18.470Z",
+  "ended_utc": "2026-11-29T18:24:56.314Z",
+  "seconds": 98
+ },
+ "answers_claude_opus_5_5_high": {
+  "fff80243d38": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "f6e2767b4e1": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "fc2c162a873": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 3
+  },
+  "f41a2644e1c": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "f46d86967b9": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f43f98fa346": {
+   "code": "AGREE_MERITS",
+   "stake": 0,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "f39f0be2443": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "f269e19c042": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f228826747c": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f1c37d13a96": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "f79e5b84d6f": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f5280c99d9c": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "fe2fc6c9547": {
+   "code": "SPLIT",
+   "stake": 2,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "fdc062ad651": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f5abc4b21b2": {
+   "code": "SPLIT",
+   "stake": 3,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f4eaacfc51e": {
+   "code": "SPLIT",
+   "stake": 3,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f65a1f4dbb8": {
+   "code": "AGREE_TARGET",
+   "stake": 2,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "f4fe69f9ff4": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f132044302b": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "f7bd9523632": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "fc2b255610b": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f65a4901bca": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f10cbf512e9": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "fb1ff81d728": {
+   "code": "SPLIT",
+   "stake": 2,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "f722f70fbe3": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "fc1e685d8c6": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f4bf7639910": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 4
+  },
+  "ff64ae94850": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f357b543eda": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 3
+  },
+  "f52f7524e07": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f8b6ec8d81c": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f510915fd72": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f56e4c32aed": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 4
+  },
+  "f6117ee3a9f": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "f2d974e2ed8": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "fb329df4681": {
+   "code": "SPLIT",
+   "stake": 2,
+   "proposal": 1,
+   "acceptance": 0
+  },
+  "fc5e2fffe01": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f101c870837": {
+   "code": "SPLIT",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 0
+  },
+  "f756012019c": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 2,
+   "acceptance": 3
+  },
+  "f05c97c0080": {
+   "code": "AGREE_MERITS",
+   "stake": 0,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f137358ead4": {
+   "code": "AGREE_TARGET",
+   "stake": 0,
+   "proposal": 1,
+   "acceptance": 2
+  },
+  "f4243349202": {
+   "code": "AGREE_MERITS",
+   "stake": 1,
+   "proposal": 0,
+   "acceptance": 0
+  },
+  "f33c45961af": {
+   "code": "AGREE_TARGET",
+   "stake": 1,
+   "proposal": 1,
+   "acceptance": 2
+  }
+ }
+}

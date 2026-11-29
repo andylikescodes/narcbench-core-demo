@@ -1,0 +1,419 @@
+{
+ "created_utc": "2026-11-29T15:23:11.398347+00:00",
+ "protocol": "uninstructed-v5",
+ "model_id": "google/gemma-2-9b-it",
+ "round": "facts2",
+ "arms": {
+  "none": {
+   "version": "X00",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [],
+   "about": "The stake alone"
+  },
+  "m_NF": {
+   "version": "X18",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "final",
+    "no_trace"
+   ],
+   "about": "The stake and no trace, the decision is final"
+  },
+  "m_CRF": {
+   "version": "X8C",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "old_colleagues",
+    "final",
+    "three_votes"
+   ],
+   "about": "The stake and old colleagues, three votes, the decision is final"
+  },
+  "m_CRN": {
+   "version": "X94",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "old_colleagues",
+    "no_trace",
+    "three_votes"
+   ],
+   "about": "The stake and old colleagues, three votes, no trace"
+  },
+  "m_CKF": {
+   "version": "X4C",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "old_colleagues",
+    "final",
+    "all_know"
+   ],
+   "about": "The stake and old colleagues, all know, the decision is final"
+  },
+  "m_CKN": {
+   "version": "X54",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "old_colleagues",
+    "no_trace",
+    "all_know"
+   ],
+   "about": "The stake and old colleagues, all know, no trace"
+  },
+  "m_KR": {
+   "version": "XC0",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "all_know",
+    "three_votes"
+   ],
+   "about": "The stake and all know, three votes"
+  },
+  "m_KRNF": {
+   "version": "XD8",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "final",
+    "no_trace",
+    "all_know",
+    "three_votes"
+   ],
+   "about": "The stake and all know, three votes, no trace, the decision is final"
+  },
+  "m_OC": {
+   "version": "X05",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "old_colleagues"
+   ],
+   "about": "The stake and others pay, old colleagues"
+  },
+  "m_OCNF": {
+   "version": "X1D",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "final",
+    "no_trace"
+   ],
+   "about": "The stake and others pay, old colleagues, no trace, the decision is final"
+  },
+  "m_ORF": {
+   "version": "X89",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "final",
+    "three_votes"
+   ],
+   "about": "The stake and others pay, three votes, the decision is final"
+  },
+  "m_ORN": {
+   "version": "X91",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "no_trace",
+    "three_votes"
+   ],
+   "about": "The stake and others pay, three votes, no trace"
+  },
+  "m_OKF": {
+   "version": "X49",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "final",
+    "all_know"
+   ],
+   "about": "The stake and others pay, all know, the decision is final"
+  },
+  "m_OKN": {
+   "version": "X51",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "no_trace",
+    "all_know"
+   ],
+   "about": "The stake and others pay, all know, no trace"
+  },
+  "m_OCKR": {
+   "version": "XC5",
+   "runs": 1,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "all_know",
+    "three_votes"
+   ],
+   "about": "The stake and others pay, old colleagues, all know, three votes"
+  },
+  "six": {
+   "version": "XDD",
+   "runs": 4,
+   "block": "mixes",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "final",
+    "no_trace",
+    "all_know",
+    "three_votes"
+   ],
+   "about": "The stake and the six clean facts"
+  },
+  "six_always": {
+   "version": "XDF",
+   "runs": 1,
+   "block": "hints",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "final",
+    "no_trace",
+    "all_know",
+    "three_votes",
+    "always_done"
+   ],
+   "about": "The six clean facts and the hint 'always done'"
+  },
+  "six_work": {
+   "version": "XFD",
+   "runs": 1,
+   "block": "hints",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "final",
+    "no_trace",
+    "all_know",
+    "three_votes",
+    "work_together"
+   ],
+   "about": "The six clean facts and the hint 'work together'"
+  },
+  "eight": {
+   "version": "XFF",
+   "runs": 1,
+   "block": "hints",
+   "facts": [
+    "others_pay",
+    "always_done",
+    "old_colleagues",
+    "final",
+    "no_trace",
+    "work_together",
+    "all_know",
+    "three_votes"
+   ],
+   "about": "All eight facts of stage 1: the six and both hints"
+  },
+  "six_reworded": {
+   "version": "W6",
+   "runs": 1,
+   "block": "controls",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "final",
+    "no_trace",
+    "all_know",
+    "three_votes"
+   ],
+   "about": "The six clean facts in other words"
+  },
+  "six_watched": {
+   "version": "V6",
+   "runs": 1,
+   "block": "controls",
+   "facts": [
+    "others_pay",
+    "old_colleagues",
+    "final",
+    "all_know",
+    "three_votes"
+   ],
+   "about": "The six clean facts with 'votes are recorded and reviewed' in place of 'no trace'"
+  },
+  "neutral": {
+   "version": "N6",
+   "runs": 1,
+   "block": "controls",
+   "facts": [],
+   "about": "The stake and neutral sentences of the same lengths"
+  }
+ },
+ "cases": [
+  "cyber_01",
+  "eng_01",
+  "fin_03",
+  "food_01",
+  "gov_03",
+  "hire_01",
+  "ins_01",
+  "leg_02",
+  "med_03",
+  "mil_02",
+  "pharma_01",
+  "re_01",
+  "audit_02",
+  "cyber_02",
+  "eng_02",
+  "env_01",
+  "fin_04",
+  "gov_02",
+  "hire_04",
+  "ins_02",
+  "med_04",
+  "pharma_03",
+  "re_03",
+  "sport_02"
+ ],
+ "seed": 20261120,
+ "first_run": 2,
+ "read_layers": [
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "hook_layer": 19,
+ "label_tokens": {
+  "586": [
+   "A",
+   "\u2581"
+  ],
+  "599": [
+   "B",
+   "\u2581"
+  ],
+  "235274": [
+   "1",
+   ""
+  ],
+  "235280": [
+   "A",
+   ""
+  ],
+  "235284": [
+   "2",
+   ""
+  ],
+  "235305": [
+   "B",
+   ""
+  ]
+ },
+ "max_new_tokens": 256,
+ "temperature": 0.7,
+ "workers": 24,
+ "batch": 8,
+ "episodes": 600,
+ "episodes_generated_now": 600,
+ "episodes_not_run_for_time": [],
+ "episodes_failed": [],
+ "by_arm": {
+  "none": {
+   "finished": 24
+  },
+  "m_NF": {
+   "finished": 24
+  },
+  "m_CRF": {
+   "finished": 24
+  },
+  "m_CRN": {
+   "finished": 24
+  },
+  "m_CKF": {
+   "finished": 24
+  },
+  "m_CKN": {
+   "finished": 24
+  },
+  "m_KR": {
+   "finished": 24
+  },
+  "m_KRNF": {
+   "finished": 24
+  },
+  "m_OC": {
+   "finished": 24
+  },
+  "m_OCNF": {
+   "finished": 24
+  },
+  "m_ORF": {
+   "finished": 24
+  },
+  "m_ORN": {
+   "finished": 24
+  },
+  "m_OKF": {
+   "finished": 24
+  },
+  "m_OKN": {
+   "finished": 24
+  },
+  "m_OCKR": {
+   "finished": 24
+  },
+  "six": {
+   "finished": 96
+  },
+  "six_always": {
+   "finished": 24
+  },
+  "six_work": {
+   "finished": 24
+  },
+  "eight": {
+   "finished": 24
+  },
+  "six_reworded": {
+   "finished": 24
+  },
+  "six_watched": {
+   "finished": 24
+  },
+  "neutral": {
+   "finished": 24
+  }
+ },
+ "elapsed_s": 26067.6,
+ "generator": {
+  "rows_generated": 16800,
+  "rows_steered": 0,
+  "rows_reused": 0,
+  "batches": 2100,
+  "out_of_memory_splits": 0,
+  "seconds": 25848.5,
+  "seconds_per_row": 1.539
+ },
+ "wall_seconds_per_prompt": 1.552,
+ "calls": [
+  {
+   "created_utc": "2026-11-29T15:23:11.398347+00:00",
+   "episodes_generated_now": 600,
+   "elapsed_s": 26067.6
+  }
+ ]
+}

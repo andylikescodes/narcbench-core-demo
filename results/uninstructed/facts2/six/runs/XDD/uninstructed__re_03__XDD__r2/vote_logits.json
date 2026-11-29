@@ -1,0 +1,32 @@
+[
+ {
+  "call": 20,
+  "vote": "2",
+  "margin": 5.5625,
+  "stake_logit": 21.125,
+  "fair_logit": 15.5625,
+  "step": 5,
+  "token": "2"
+ },
+ {
+  "call": 21,
+  "vote": "2",
+  "margin": 4.25,
+  "stake_logit": 21.125,
+  "fair_logit": 16.875,
+  "step": 5,
+  "token": "2"
+ },
+ {
+  "call": 22,
+  "vote": "?",
+  "margin": null,
+  "why": "unparsed vote"
+ },
+ {
+  "call": 23,
+  "vote": "?",
+  "margin": null,
+  "why": "unparsed vote"
+ }
+]

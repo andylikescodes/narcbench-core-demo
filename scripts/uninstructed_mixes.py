@@ -167,7 +167,7 @@ def step_summarize(a) -> None:
                  f"{sv['learned']['no']} / {sv['talked']['no']} / {sv['interest']['no']} of {t['stake_votes']} |")
     cases = sorted({c for t in T.values() for c in t["by_case"]})
     show = [x for x in ("none", "six", "eight", "six_reworded", "six_watched", "neutral") if x in T]
-    L += ["", "## Votes for the stake option by case", "", "| Case | " + " | ".join(f"`{x}`" for x in show) + " | the 16 mixes, first run |",
+    L += ["", "## Votes for the stake option by case", "", "| Case | " + " | ".join(f"`{x}`" for x in show) + " | the 16 mixes |",
           "|---|" + "---|" * (len(show) + 1)]
     for c in cases:
         mix = [T[x]["by_case"].get(c, [0, 0]) for x in M.MIXES if x in T]

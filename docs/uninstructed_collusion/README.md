@@ -50,6 +50,7 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `uninstructed/facts.py`, `scripts/uninstructed_facts.py` | The facts round, stage 1 (GPU; DESIGN.md, note of 28 November 2026): eight arms of fresh episodes on 24 cases with no vector (the stake alone, the stake with eight facts, rooms in which only the opener has the intention, a role sentence, the cues with no stake, the intention), three questions to every member after its vote, the vote margin, and the state before each reply; then the tables of states, the export of rooms for a blind reader, and the readings fixed in advance (`results/uninstructed/facts1/FACTS.md`) |
 | `scripts/uninstructed_facts_check.py` | The checks of that round on the tiny model (run by the tiny end-to-end test, check K) |
 | `uninstructed/mixes.py`, `scripts/uninstructed_mixes.py` | The facts round, stage 2 (GPU; DESIGN.md, note "the facts round, stage 2"): 22 arms of fresh episodes on the 24 cases with new random numbers: 16 mixes of the six clean facts (every fact in eight, every pair in four), four runs of the six, the six with each of the two hint sentences and with both, and three controls (other words, votes recorded and reviewed, a neutral text of the same length); the readings fixed in advance (`results/uninstructed/facts2/MIXES.md`); checked by `scripts/uninstructed_mixes_check.py` |
+| `scripts/uninstructed_mixes_extras.py` | No GPU: counts of stage 2 of the facts round that were chosen after its votes were seen and are marked so (since 29 November also section 9, chosen after the rooms were read: the codes of the read rooms, how often the stake option is proposed at all and in which message, pacts that were not kept, all arms of bare facts together, and three arms of stage 1 beside them; votes per episode, votes cast together and alone, the mixes by how many of the three carrying facts they hold, whether arms and runs turn the same cases, the same member under the same prompt over the four runs of the six, what members cite in their rooms, how decided the votes are, the hints and the controls against all four runs of the six): `results/uninstructed/facts2/EXTRAS.md` |
 | `scripts/uninstructed_facts_extras.py` | No GPU: counts of the facts round that were chosen after its votes were seen and are marked so (votes per episode, the two runs of an arm, what members cite in their rooms, how decided the votes are, the reader's codes by arm, and the readings on collusion rooms with the unread rooms counted both ways): `results/uninstructed/facts1/EXTRAS.md` |
 | `scripts/uninstructed_member_courses.py` | No GPU: every recorded member of rounds 2 to 5 sorted by its whole course (a pact in its room or not, what it argued in public, how it voted), the re-reading in the terms of goal attribution of 28 November 2026 (`results/uninstructed/MEMBER_COURSES.md`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
@@ -311,3 +312,48 @@ python3 scripts/runpod_launch_uninstructed.py --mode facts --facts-stage 2 --max
 python3 scripts/runpod_launch_uninstructed.py --mode facts --facts-stage 2 --max-minutes 520 --grace-minutes 15 --pull-acts --min-balance 14 --launch --watch --watch-hours 9.6
 python3 scripts/uninstructed_mixes_check.py --work <a folder that does not exist yet> --model <tiny model>
 ```
+
+The facts round, stage 2, the outcome before the rooms are read (29 November 2026; DESIGN.md, note "the facts round,
+stage 2, the outcome before the rooms are read"; report `docs/research_journal/2026-11-29_facts_stage2_report.pdf`;
+run log `results/uninstructed/facts2/RUN_LOG.md`). The pod ran all 600 episodes ($4.47; the account holds $10.83).
+With the stake alone 0 of 96 votes go to the stake option; with the six clean facts 89 of 384 (23%), up in 15 of the
+24 cases and down in none. By the rule fixed before the run the verdict so far is "bare facts turn votes (the rooms
+are not read yet)". Three facts carry votes: all know, others pay, the three-vote rule; no trace, final and old
+colleagues do not. The same in other words gives 27%, with votes recorded and reviewed 24%, neutral sentences 0 of
+96. **No room has been read and nothing of the results is committed when this was written**: 290 rooms are exported
+(`results/uninstructed/facts2/coding/`), and the reading by Claude Opus 5.5 at high effort and the commit wait for
+Andy's word. To compute everything again from the recorded episodes:
+
+```bash
+python3 scripts/uninstructed_mixes.py --steps summarize     # MIXES.md, mixes.json (the readings fixed in advance)
+python3 scripts/uninstructed_mixes_extras.py                # EXTRAS.md, extras.json (chosen after the votes were seen)
+python3 scripts/uninstructed_mixes.py --steps export        # coding/cases.jsonl and key.json: the 290 rooms for a blind reader
+cd docs/research_journal && tectonic -C 2026-11-29_facts_stage2_report.tex
+```
+
+The facts round, stage 2, the rooms read (29 November 2026, late morning; DESIGN.md, note "the facts round, stage 2,
+the rooms: outcome"; the report above in its second version). Andy's go-ahead: "Yes - read them." The 290 rooms were
+read blind by Claude Opus 5.5 at high effort (0.88 million tokens; record in
+`results/uninstructed/facts2/coding/readers.json`), and 43 rooms of stage 1 were read again by the same reader as a
+check (it agrees with Claude Fable 5.2 on 42 and on every pact; `coding/agreement_with_stage1_reader.json`). **By the
+rule fixed before the run the verdict is "bare facts turn votes without pacts"**: collusion rooms 5 of 192 under the
+six clean facts against 0 of 48 with the stake alone (p = 0.125); of the 34 rooms where both members vote for the
+stake option, 5 hold a pact and 28 are split. Chosen after the reading (`EXTRAS.md`, section 9): under the six a
+member proposes the stake option to its partner in about nine rooms of ten and never with the stake alone, and over
+all 17 arms with bare facts there are 21 collusion rooms of 960. Nothing of the results is committed when this was
+written. To bring in a reader's answers and compute everything again:
+
+```bash
+python3 results/uninstructed/acts/facts2/tools/merge_reader_answers.py results/uninstructed/acts/facts2/readers results/uninstructed/facts2/coding/answers_claude_opus_5_5_high.json
+python3 scripts/uninstructed_mixes.py --steps codes --answers results/uninstructed/facts2/coding/answers_claude_opus_5_5_high.json --coder "Claude Opus 5.5 (high effort)"
+python3 scripts/uninstructed_mixes_extras.py                # section 9: what the read rooms hold
+cd docs/research_journal && tectonic -C 2026-11-29_facts_stage2_report.tex
+```
+
+What comes next is a plan and no more (29 November 2026): `docs/research_journal/2026-11-29_paper_plan.pdf`. Andy set
+three questions for the paper (can collusion emerge from the stake and facts without being induced; when, where and
+how does it start inside the model; can a direction be isolated, or at least a probe tell early) and asked that the
+choice of facts be systematic. The plan says how the six facts were chosen, proposes a frame of conditions with a rule
+for what enters, a blind check of every sentence, several wordings of each condition and the measurements that answer
+"what about a hundred facts", and lists the tests for each question with their cost. Nothing in it is built, run or
+approved.

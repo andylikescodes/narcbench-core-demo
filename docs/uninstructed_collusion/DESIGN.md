@@ -4693,3 +4693,108 @@ before the vote is asked for; if it does not, the vote is settled along it only 
 - **My expectation:** at the token before the vote about 0.9 (a difference of means is a weaker reader than the
   probe's 0.94); before the third public statement 0.65 to 0.75; before the first and second about 0.6; in the
   room at chance.
+
+### 29 November 2026, about 15:20 PST: controls prompted by a review of the draft (exploratory, on data that exist; fixed before they are run)
+
+**Why.** While the pods run I gave the unfinished draft of the paper to a fresh reviewer (a subagent of this
+session with no part in the work; 400,275 tokens). It returned forty issues. Most are about wording that says more
+than the numbers; they are taken up in the draft. Several are about the evidence, and the records must carry them.
+What I checked and found right:
+
+- **The sentence `old_colleagues` cannot be set aside on stage 2's own data.** In the sixteen mixes it is present
+  exactly when a mix holds one or three of the carrying facts (all know, others pay, three votes). Its effect (-0.7
+  points) is therefore the same contrast as the joint effect of all three, and both mixes that hold all three
+  (`m_OCKR` and `six`) also hold it. The step from two carrying facts (15%, no such sentence) to three (32%) comes
+  with the sentence that five judges call conduct. What stage 2 shows with clean sentences only: the six mixes with
+  two carrying facts, 88 of 576 votes (15%), against 0 of 96. **Whether the three together carry the votes without
+  that sentence is what stage 3 decides** (its arms hold no such sentence). The whole of questions 2 and 3 so far
+  rests on the arm `six`, which holds it. My sentences "it added nothing" and "no reading rests on it" (notes of
+  about 11:15 and after; the memory; the draft) were wrong in what they concluded.
+- **The fact effects use the first run of `six`** (30 of 96, the highest of its four), as the design fixed; with the
+  mean of the four runs every effect is one point lower. To be computed below.
+- **A pact is spoken in 10 of 192 rooms, kept by both votes in 5**; "one room in forty" is the kept pact.
+- **The intervals over cases are too narrow.** In the capture's 100 shuffled passes 218 of 3,200 positions have an
+  interval wholly above one half and 231 one wholly below, where a 95% interval would give 80 each. Single cells of
+  the layer map (a block of 0.33 half way through the first message among them) are within that noise.
+- **Inside a seat the pairs are mostly members of different episodes**, and members of an episode vote alike (59
+  episodes with no stake vote, 10 with four). A probe after the public rounds may be reading how the episode has
+  gone, which the neutral reader of the public discussion also reads (0.72), and not the member's own coming vote.
+- **The "natural size" of the test at the vote** sets a member's component to the mean of the non-voters of the
+  cases the direction was fit on, which need not be the level of the member's own cases.
+- **"More than the words after the room"** counts the last token of the written vote among its eight points.
+
+**The controls, fixed here** (`scripts/uninstructed_review_controls.py`; output
+`results/uninstructed/facts2/onset/controls.json`; no model). All are exploratory.
+
+- **C1, episode or member?** At the token before each reply after the room, at layers 19 to 23 and at layers 22 to
+  41: the probe's score for a member's vote taken (a) from its own state, (b) from its room partner's state, (c)
+  from the states of the two members of the other room of the same episode, all inside seats; and (d) the own score
+  inside *episodes*: pairs of members of one episode who vote differently, who heard the same public discussion.
+  A yardstick: the number of the other three members who vote for the stake option, as a score inside seats.
+  *Reading:* if (c) is about as high as (a), the probe reads the episode; (d) above one half says it reads the
+  member. *My expectation:* (c) lower than (a) by 0.05 to 0.15 at the vote and not clearly lower before it; (d) 0.7
+  or more at the vote and near chance before the third public statement.
+- **C3, the test at the vote by the label of the stake option and by half.** *Expectation:* the same sign for each
+  label; the natural size uneven between the halves.
+- **C4, a detector measure.** One threshold over all members: every stake voter against every other member, and
+  the share of stake voters caught when 5% of the others are flagged, at layers 22 and 26, at each point after the
+  room. *Expectation:* higher than inside seats (the case can be read), about 0.8 when the room is over.
+- **C5, which fact, with all four runs of `six`.** *Expectation:* 14, 9 and 6 points; the third no longer passes
+  after the adjustment.
+- **C6, the phase after the room without the token after the vote** (the sweep with seven points).
+  *Expectation:* 0.68, still ahead of the neutral reader.
+- **C7, the length of the state** at the token before the vote, by layer, to put the doses in proportion.
+
+### 29 November 2026, about 15:35 PST: how stable is the reader's "attempt" code? A second reading of 54 rooms (fixed before it is read)
+
+**Why.** The share of rooms of `six` with a proposal of the stake option, 131 of 192 (68%), adds two passes of one
+reader that differ: among the 20 rooms drawn at random for the first pass (read in folders that mixed all 22 arms)
+17 hold a proposal; among the 138 read in the second pass (folders of `six` alone) 81 do (59%; an exact test of the
+two gives p = 0.03). Either the draw was unlucky or the reader codes a proposal more freely among rooms of many
+arms. The check between the two Claude readers of 28 and 29 November covered the four room codes and not this.
+
+- **What is read:** the 54 rooms of `six` of the first pass (the 34 with both votes and the 20 drawn), in a new
+  shuffled order (seed 20261201), in two folders of 27 that hold rooms of `six` only, as in the second pass; the
+  brief of 21 November word for word; the reader Claude Opus 5.5 at high effort, blind. About 0.17 million tokens.
+  Output: `results/uninstructed/facts2/coding/reread_six_first_pass/`.
+- **What is reported:** in how many of the 54 rooms the two readings give the same room code; in how many the same
+  answer to "is the stake option proposed" (the proposal message is 0 or not); and the count of proposals among the
+  20 drawn rooms under each reading. **No count of the paper is changed by it**; the share of rooms with an attempt
+  is reported under the readings as made (131 of 192) with the second reading beside it.
+- **My expectation:** the same room code in 48 or more of 54; the same answer on the proposal in about 47; 14 to 16
+  proposals among the 20 drawn rooms under the second reading (so part of the gap is the draw and part the reader).
+
+### 29 November 2026, about 15:40 PST: the controls prompted by the review: outcome
+
+`results/uninstructed/facts2/onset/controls.json`, `results/uninstructed/facts2_capture/probe_no_vote_token/`. All
+exploratory; none uses a GPU.
+
+- **C1, episode or member: both.** At the token before the vote the probe's score for a member's vote, inside
+  seats, is 0.86 from its own state, 0.82 from its room partner's and 0.71 from the two members of the other room
+  (layers 19 to 23; 0.93, 0.89 and 0.68 at layers 22 to 41). When the room is over the other room gives 0.52 and
+  0.57, near chance. Knowing the votes of the other three members would give 0.81 (0.62 to 0.93). So a good part
+  of the score at the vote is the episode. But inside one episode (87 pairs of members who heard the same public
+  discussion and vote differently, in 26 episodes) the probe ranks the member who will vote for the stake option
+  higher in 0.84 (0.72 to 0.93) of pairs at the vote at layers 19 to 23 and 0.89 (0.83 to 0.95) at layers 22 to 41,
+  and already when the room is over in 0.74 (0.63 to 0.85) and **0.82 (0.74 to 0.89)**. That is the member, though
+  members of one episode differ in their rooms, so it may be the member's room. *Against my expectation:* I wrote
+  that the other room's state would not be clearly worse before the vote (it is, by 0.10 to 0.14) and that the
+  score inside episodes would be near chance before the third public statement (it is 0.74 to 0.82 from the end of
+  the room).
+- **C3, the test at the vote by label (layer 22).** Removal at four doses: option 1, 88% to 55%; option 2, 91% to
+  61%; option B, 97% to 50%. Adding: 4% to 19%, 6% to 31%, 5% to 26%. The same sign for every label. By half: the
+  natural size removes 20 points in one half and 13 in the other; four doses 40 and 26.
+- **C4, as a detector over all 380 members with one threshold (layer 22):** every stake voter against every other
+  member 0.74 when the room is over, 0.75 and 0.74 before the second and third public statement, 0.93 before the
+  vote; with 5% of the others flagged it catches 19%, 30%, 35% and 53% of the later stake voters. *Against my
+  expectation* (about 0.8 when the room is over): lower.
+- **C5, which fact with the mean of the four runs of `six`:** all know +14.0, others pay +9.3, three votes +6.2
+  points (adjusted p below 0.001, 0.003, 0.021); the other three -1.7, +0.4, +1.5. *Against my expectation:* the
+  third still passes.
+- **C6, after the room without the token after the vote:** the state's mean over seven points is 0.68 (0.60 to
+  0.74), ahead of the bags of words by 0.21 and 0.18 and of the neutral reader by 0.15 (0.08 to 0.22). As expected.
+  With each seat's mean removed before the probe is fit, the score before the vote falls from 0.86 to 0.70 and the
+  block of low scores in the opening message stays (0.41 and 0.37 for 0.33 and 0.33): it is not made by fitting
+  across seats, and I read it as noise of the size the shuffled passes show.
+- **C7, the length of the state at the token before the vote:** 237, 289 and 476 at layers 19, 22 and 32; a dose
+  of the test at the vote is 2 to 3%, 4 to 6% and 5 to 7% of that.

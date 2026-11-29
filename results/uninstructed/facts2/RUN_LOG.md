@@ -303,3 +303,21 @@ Bare facts, and which of them"). Plan for Andy: `docs/research_journal/2026-11-2
 - **Against my expectation:** right at the vote (about 0.9) and before the third public statement (0.65 to 0.75);
   higher than I wrote before the first and second (0.68 and 0.72, not about 0.6), and not at chance at the end of
   the room (0.70).
+
+## A review of the draft, and the controls it prompted (29 November 2026, 14:45 to 15:40 PST)
+
+- **The review.** A fresh subagent with no part in the work read the unfinished draft of the paper and the result
+  files it cites (400,275 tokens; it edited nothing) and returned forty issues. What it found in the evidence is in
+  DESIGN.md, note of about 15:20 PST; the chief points: the sentence `old_colleagues` stands in a mix exactly when
+  the mix holds one or three of the carrying facts, so stage 2 cannot set it aside; the fact effects use the first
+  and highest run of `six`; a pact is spoken in 10 rooms and kept in 5; the intervals over cases are too narrow; a
+  probe inside seats compares members of different episodes.
+- **The controls** (`scripts/uninstructed_review_controls.py`, `onset/controls.json`; outcome in DESIGN.md, note of
+  about 15:40 PST): inside one episode the probe still ranks the later stake voter higher (0.82 when the room is
+  over, 0.89 at the vote, layers 22 to 41), while the state of a member of the other room tells a member's vote at
+  0.68 to 0.71 at the vote; the test at the vote has the same sign for each label of the stake option; as a detector
+  over all members the probe catches 19% of the later stake voters when the room is over and 53% before the vote at
+  5% false alarms; with the mean of the four runs of `six` the three carrying facts add 14.0, 9.3 and 6.2 points and
+  all pass.
+- **A second reading of the 54 rooms of `six` of the first pass** is being made (DESIGN.md, note of about 15:35 PST),
+  to see how stable the reader's "attempt" code is: `coding/reread_six_first_pass/`.

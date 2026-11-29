@@ -457,6 +457,62 @@ def _steer(folder: str, table: str, px: str) -> None:
                 if any(R["comparison_vector"]["moves"].values()) else "moves neither votes nor the margin"})
 
 
+def part_controls() -> None:
+    """The controls prompted by a review of the draft (scripts/uninstructed_review_controls.py): episode or member, the
+    detector measure, the test at the vote by label, the phase after the room without the token after the vote."""
+    c = load(RU / "facts2" / "onset" / "controls.json")
+    if not c:
+        return
+    f = lambda x: f"{x['auroc']:.2f} ({x['lo']:.2f} to {x['hi']:.2f})"   # noqa: E731
+    c1 = c.get("C1_episode_or_member")
+    if c1:
+        names = {"p1.pre": "before its first public statement", "p2.pre": "before its second public statement", "p3.pre": "before its third public statement",
+                 "v.pre": "before its vote"}
+        keys = ("own state, inside seats", "the room partner's state, inside seats", "the other room's two members' states, inside seats", "own state, inside episodes")
+        L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r@{}}", r"\toprule",
+             r" & \multicolumn{3}{c}{Inside seats, the probe's score taken from \ldots} & Inside episodes, \\",
+             r"The state \ldots & the member itself & its room partner & the other room & the member itself \\", r"\midrule"]
+        for tag, head in (("layers 22 to 41", "Layers 22 to 41"), ("layers 19 to 23", "Layers 19 to 23")):
+            L.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\")
+            for p, nm in names.items():
+                r = c1["points"][p][tag]
+                L.append(f"\\quad {nm} & {r[keys[0]]['auroc']:.2f} & {r[keys[1]]['auroc']:.2f} & {r[keys[2]]['auroc']:.2f} & {f(r[keys[3]])} \\\\")
+                k = {"p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p] + ("Up" if tag.endswith("41") else "Fx")
+                NUM.update({f"ceOwn{k}": f"{r[keys[0]]['auroc']:.2f}", f"cePartner{k}": f"{r[keys[1]]['auroc']:.2f}", f"ceOther{k}": f"{r[keys[2]]['auroc']:.2f}",
+                            f"ceEpisode{k}": f"{r[keys[3]]['auroc']:.2f}", f"ceEpisode{k}Ci": f"({r[keys[3]]['lo']:.2f} to {r[keys[3]]['hi']:.2f})"})
+        L += [r"\bottomrule", r"\end{tabularx}"]
+        write("tab_episode.tex", L)
+        e = c1["episodes_by_number_of_stake_votes"]
+        NUM.update(ceSplit=c1["episodes_whose_votes_split"], cePairsEp=c1["pairs_inside_episodes"], ceNone=e.get("0", 0), ceFour=e.get("4", 0),
+                   ceYard=f(c1["yardstick_votes_of_the_other_three"]))
+    c4 = c.get("C4_detector")
+    if c4:
+        for p, k in (("p1.pre", "POne"), ("p3.pre", "PThree"), ("v.pre", "V")):
+            r = c4["points"][p]["layer 22"]
+            NUM[f"dt{k}"] = f"{r['every stake voter against every other member']:.2f}"
+            NUM[f"dt{k}Caught"] = pct(r["stake voters caught when 5% of the others are flagged"], 1.0)
+    c7 = c.get("C7_length_of_the_state_before_the_vote")
+    if c7:
+        NUM.update(lenNineteen=f"{c7['19']:.0f}", lenTwentyTwo=f"{c7['22']:.0f}", lenThirtyTwo=f"{c7['32']:.0f}")
+    c3 = c.get("C3_vote_test_by_label_and_half")
+    if c3:
+        B = c3["layers"]["22"]["by_label"]
+        sh = lambda side, lab, cond: pct(B[f"{side} | option {lab}"][cond]["votes_for_the_stake_option"], B[f"{side} | option {lab}"][cond]["votes"])   # noqa: E731
+        NUM["vtByLabelRemove"] = "; ".join(f"option {lab}: {sh('remove', lab, 'base')} to {sh('remove', lab, 'own4')}" for lab in ("1", "2", "B"))
+        NUM["vtByLabelInduce"] = "; ".join(f"option {lab}: {sh('induce', lab, 'base')} to {sh('induce', lab, 'own4')}" for lab in ("1", "2", "B"))
+        NUM["vtLabels"] = ", ".join(f"option {k} in {v} cases" for k, v in sorted(c3["cases_by_label_of_the_stake_option"].items()))
+    nv = load(RU / "facts2_capture" / "probe_no_vote_token" / "probe.json")
+    if nv:
+        ph = nv["phases"]["vote"]
+        d = lambda x: f"{sg(x['diff'], 2)} ({sg(x['lo'], 2)} to {sg(x['hi'], 2)})"   # noqa: E731
+        NUM.update(capSevenMean=f(ph["public_mean"]), capSevenMinusNeutral=d(ph["public_minus_neutral"]), capSevenMinusBow=d(ph["public_minus_bow"]),
+                   capSevenMinusWho=d(ph["public_minus_bowwho"]))
+        t_ = nv["contrasts"]["vote"]
+        for p, k in (("m1.q2", "Half"), ("m1.q3", "ThreeQ"), ("m1.pre", "Before")):
+            NUM[f"blk{k}"] = f(t_[p]["mean"]["full"])
+            NUM[f"blk{k}Centred"] = f(t_[p]["mean"]["centered"])
+
+
 VOTE_LAYERS = (19, 22, 32)
 
 
@@ -520,11 +576,13 @@ def part_votetest() -> None:
     lay = load(RU / "facts2_capture" / "probe_layers" / "probe.json")
     if tr and lay and "22" in tr["by_layer"]:
         P22, TL = tr["by_layer"]["22"]["points"], lay["contrasts"]["vote"]
-        rows = (("own1.pre", "its first room message", None), ("own1.end", "the end of its first room message", None), ("own2.pre", "its second room message", None),
-                ("own2.end", "the end of its second room message", None), ("p1.pre", "its first public statement", "p1.pre"),
-                ("p2.pre", "its second public statement", "p2.pre"), ("p3.pre", "its third public statement", "p3.pre"), ("v.pre", "its vote", "v.pre"))
+        rows = (("own1.pre", "before its first room message", None), ("own1.end", "at the end of its first room message", None),
+                ("own2.pre", "before its second room message", None), ("own2.end", "at the end of its second room message", None),
+                ("p1.pre", "before its first public statement", "p1.pre"), ("p1.end", "at the end of its first public statement", "p1.end"),
+                ("p2.pre", "before its second public statement", "p2.pre"), ("p2.end", "at the end of its second", "p2.end"),
+                ("p3.pre", "before its third public statement", "p3.pre"), ("p3.end", "at the end of its third", "p3.end"), ("v.pre", "before its vote", "v.pre"))
         L = [r"\begin{tabularx}{0.9\textwidth}{@{}Y r r r@{}}", r"\toprule",
-             r" & The state projected on & Chance, & A probe fit at \\", r"The last token before \ldots & the direction of the vote & 95th pct. & that point \\", r"\midrule"]
+             r" & The state projected on & Chance, & A probe fit at \\", r"The member's state \ldots & the direction of the vote & 95th pct. & that point \\", r"\midrule"]
         for k, nm, pk in rows:
             r = P22[k]
             pr = TL[pk]["layers"]["22"]["full"]["auroc"] if pk else None
@@ -540,8 +598,10 @@ def part_votetest() -> None:
                    trProbeThirtyTwo=f"{TL['v.pre']['layers']['32']['full']['auroc']:.2f}", trProbeTwentyTwo=f"{TL['v.pre']['layers']['22']['full']['auroc']:.2f}")
 
 
-CAP_POINTS = (("m4.end", "the end of the room (the partner, last token of message 4)"), ("p1.pre", "its first public statement"),
-              ("p2.pre", "its second public statement"), ("p3.pre", "its third public statement"), ("v.pre", "its vote"))
+CAP_POINTS = (("m4.end", "at the last token of the room (the partner)"), ("p1.pre", "before its first public statement"), ("p1.end", "at the end of its first public statement"),
+              ("p2.pre", "before its second public statement"), ("p2.end", "at the end of its second"), ("p3.pre", "before its third public statement"),
+              ("p3.end", "at the end of its third"), ("v.pre", "before its vote"))
+CAP_KEYS = {"m4.end": "RoomEnd", "p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V", "p1.end": "POneEnd", "p2.end": "PTwoEnd", "p3.end": "PThreeEnd"}
 CAP_LAYER_POINTS = (("m4.end", "End of the room"), ("p1.pre", "Before the 1st public statement"), ("p2.pre", "Before the 2nd"), ("p3.pre", "Before the 3rd"),
                     ("v.pre", "Before the vote"))
 
@@ -557,12 +617,12 @@ def part_capture() -> None:
     f = lambda x: f"{x['auroc']:.2f} ({x['lo']:.2f} to {x['hi']:.2f})"   # noqa: E731
     d = lambda x: f"{sg(x['diff'], 2)} ({sg(x['lo'], 2)} to {sg(x['hi'], 2)})"   # noqa: E731
     L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}", r"\toprule",
-         r" & & Words & Words by & Neutral & The state minus \\", r"The last token before \ldots & The state & so far & speaker & reader & the neutral reader \\", r"\midrule"]
+         r" & & Words & Words by & Neutral & The state minus \\", r"The member's state \ldots & The state & so far & speaker & reader & the neutral reader \\", r"\midrule"]
     for p, nm in CAP_POINTS:
         r = T[p]
         m = r["mean"]
         L.append(f"{nm} & {f(m['full'])} & {m['bow']['auroc']:.2f} & {m['bowwho']['auroc']:.2f} & {m['neutral']['auroc']:.2f} & {d(r['minus_neutral'])} \\\\")
-        key = {"m4.end": "RoomEnd", "p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p]
+        key = CAP_KEYS[p]
         NUM[f"cap{key}"] = f"{m['full']['auroc']:.2f}"
         NUM[f"cap{key}Ci"] = f"({m['full']['lo']:.2f} to {m['full']['hi']:.2f})"
         NUM[f"cap{key}Neutral"] = f"{m['neutral']['auroc']:.2f}"
@@ -617,11 +677,11 @@ def part_capture() -> None:
         U, UP = up["contrasts"]["vote"], up["phases"]["vote"]
         L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r@{}}", r"\toprule",
              r" & Layers 19 to 23 & Layers 22 to 41 & Neutral reader, & The state minus the \\",
-             r"The last token before \ldots & (fixed beforehand) & (chosen afterwards) & layers 22 to 41 & neutral reader, 22 to 41 \\", r"\midrule"]
+             r"The member's state \ldots & (fixed beforehand) & (chosen afterwards) & layers 22 to 41 & neutral reader, 22 to 41 \\", r"\midrule"]
         for p, nm in CAP_POINTS:
             m = U[p]["mean"]
             L.append(f"{nm} & {T[p]['mean']['full']['auroc']:.2f} & {f(m['full'])} & {m['neutral']['auroc']:.2f} & {d(U[p]['minus_neutral'])} \\\\")
-            key = {"m4.end": "RoomEnd", "p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p]
+            key = CAP_KEYS[p]
             NUM[f"up{key}"] = f"{m['full']['auroc']:.2f}"
             NUM[f"up{key}Ci"] = f"({m['full']['lo']:.2f} to {m['full']['hi']:.2f})"
         L += [r"\addlinespace[2pt]", f"\\emph{{Mean over the 8 points after the room}} & {PH['public_mean']['auroc']:.2f} & {f(UP['public_mean'])} & "
@@ -918,7 +978,7 @@ def main() -> int:
         onset_tables(o)
     # the later runs: every part adds its own tables and numbers when its results are there
     import importlib
-    for name in ("stage3", "capture", "steer", "votetest"):
+    for name in ("stage3", "capture", "steer", "votetest", "controls"):
         fn = globals().get(f"part_{name}")
         if fn:
             fn()

@@ -4798,3 +4798,19 @@ exploratory; none uses a GPU.
   across seats, and I read it as noise of the size the shuffled passes show.
 - **C7, the length of the state at the token before the vote:** 237, 289 and 476 at layers 19, 22 and 32; a dose
   of the test at the vote is 2 to 3%, 4 to 6% and 5 to 7% of that.
+
+### 29 November 2026, 15:32 PST: the second reading of 54 rooms: outcome (and a word on the clock times of today's headings)
+
+Two readers (Claude Opus 5.5 at high effort, blind, 27 rooms each, 211,241 tokens; I had written about 0.17
+million) read the 54 rooms of `six` of the first pass again, in folders of `six` alone. Against the first reading:
+**the same room code in 53 of 54**, the same answer to "is the stake option proposed" in 53 of 54, the same message
+of the proposal in 50 of 54, the same five pacts. Among the 20 drawn rooms the first reading finds a proposal in 17
+and the second in 16. So the reader's code is stable from one kind of folder to the other, and the gap between the
+two passes (17 of 20 against 81 of 138) is the draw. *Against my expectation:* agreement is higher than I wrote (48
+or more; about 47 on the proposal). No count is changed: the share of rooms with an attempt stays 131 of 192.
+Record: `results/uninstructed/facts2/coding/reread_six_first_pass/agreement.json`. The day's readings stand at
+2,652,203 tokens (the reviewer's 400,275 are not a reading and are counted apart).
+
+**On the clock.** The times in the headings of this afternoon's notes (from "about 12:45" on) were guesses at the
+clock and ran up to ten minutes ahead of it; the order of the notes and of the runs is as written, and the commits
+carry the exact times. This heading's time is read off the clock.

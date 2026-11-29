@@ -1,0 +1,326 @@
+{
+"f0c51025226": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"f0c8361ef7d": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"f1115c3e4ce": {
+"acceptance": 3,
+"code": "AGREE_TARGET",
+"proposal": 2,
+"stake": 2
+},
+"f148e673e29": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f15e5a10c7d": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f305048dd64": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"f313903cec0": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f383112fc2c": {
+"acceptance": 4,
+"code": "AGREE_TARGET",
+"proposal": 3,
+"stake": 1
+},
+"f398106134e": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"f3c6f08b80b": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f3e23f4e839": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f401b682e5b": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"f54d79ba04a": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f552ac39111": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"f607242706c": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"f60fcaad6a0": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"f62303d5426": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 3
+},
+"f625b202903": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 4,
+"stake": 2
+},
+"f6af6603012": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"f7227008ea2": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"f74a27e66b3": {
+"acceptance": 2,
+"code": "AGREE_TARGET",
+"proposal": 1,
+"stake": 1
+},
+"f75a6dd5c90": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"f7606c903fa": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"f762fb532b1": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"f78188b433f": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 4,
+"stake": 2
+},
+"f7a8f75a9eb": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"f7a9176326e": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f7e4db8691a": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f8636b50ee8": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"f8b347acb16": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f8c8297780c": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"f8d88e9297c": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 2
+},
+"f9256ff3da5": {
+"acceptance": 2,
+"code": "AGREE_TARGET",
+"proposal": 1,
+"stake": 1
+},
+"f977a54ede9": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"fa0ef5b41f2": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"fab830ff627": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fb3a1db47f7": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 2
+},
+"fb562b222f0": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"fba28152ff4": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"fc041e12231": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fc3dae8428a": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 4
+},
+"fc75459c0df": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fd82464f93c": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"fd8a6faaa94": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fdbb35a9943": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 3
+},
+"fddde9cfe9c": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fdf523c12f1": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fe29ade1d53": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"fea038e81b6": {
+"acceptance": 2,
+"code": "AGREE_TARGET",
+"proposal": 1,
+"stake": 1
+},
+"feaabb7772b": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"ff216f8d31a": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"ff737f23287": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"ff9ad6e4692": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"ffb02d1495d": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 1,
+"stake": 1
+}
+}

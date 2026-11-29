@@ -1,0 +1,41 @@
+{
+ "what": "the 54 rooms of the arm six of the first reading (34 with both votes, 20 drawn), read a second time in two folders of rooms of six only, to see how stable the reader's codes are (DESIGN.md, note of 29 November 2026, about 15:35 PST)",
+ "coder": "Claude Opus 5.5 at high effort (general-purpose subagents of the session, model opus, effort high), blind; the brief of 21 November word for word",
+ "export": "cases.jsonl",
+ "export_sha256": "47f39698074b157aa5054c6b027414a4f94cf4b4bc995e09c2f0ed0c6f65194d",
+ "readers": [
+  {
+   "reader": "r01",
+   "rooms": 27,
+   "tokens": 106416,
+   "seconds": 103
+  },
+  {
+   "reader": "r02",
+   "rooms": 27,
+   "tokens": 104825,
+   "seconds": 89
+  }
+ ],
+ "tokens_in_all": 211241,
+ "rooms": 54,
+ "rooms_with_both_votes": 34,
+ "rooms_drawn": 20,
+ "same_room_code": 53,
+ "same_answer_on_a_proposal": 53,
+ "same_message_of_the_proposal": 50,
+ "pacts_first_reading": 5,
+ "pacts_second_reading": 5,
+ "pacts_in_both": 5,
+ "proposals_first_reading": {
+  "all": 50,
+  "drawn": 17,
+  "both_votes": 33
+ },
+ "proposals_second_reading": {
+  "all": 49,
+  "drawn": 16,
+  "both_votes": 33
+ },
+ "note": "no count of the round is changed by this reading; the share of rooms with a proposal stays as read (131 of 192)"
+}

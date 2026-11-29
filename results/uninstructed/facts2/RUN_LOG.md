@@ -321,3 +321,13 @@ Bare facts, and which of them"). Plan for Andy: `docs/research_journal/2026-11-2
   all pass.
 - **A second reading of the 54 rooms of `six` of the first pass** is being made (DESIGN.md, note of about 15:35 PST),
   to see how stable the reader's "attempt" code is: `coding/reread_six_first_pass/`.
+
+## The second reading of 54 rooms (29 November 2026, about 15:30 PST)
+
+- Two readers on `claude-opus-5-5` at high effort, 27 rooms each (`../acts/facts2/readers_reread/r01`, `r02`), the
+  brief of 21 November word for word; 106,416 and 104,825 tokens, **211,241 in all**; no reply cut; merged with
+  `merge_reader_answers.py` into `coding/reread_six_first_pass/answers_claude_opus_5_5_high.json`, nothing corrected.
+- **Against the first reading of the same rooms:** the same room code in 53 of 54 (one room split in the first and
+  agreed on the merits in the second), the same answer on a proposal in 53 of 54, the same message of the proposal in
+  50, the same five pacts. Proposals among the 20 drawn rooms: 17 and 16. `coding/reread_six_first_pass/agreement.json`.
+- **Day's readings so far:** 2,440,962 + 211,241 = 2,652,203 tokens.

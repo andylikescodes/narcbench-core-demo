@@ -162,6 +162,9 @@ class Folds:
         return out
 
 
+COMBINED = "the five probes combined"
+
+
 def shuffle_in_sets(y: np.ndarray, sets: list, rng: np.random.Generator) -> np.ndarray:
     """The labels permuted inside each matched set, among the units that have a label."""
     y = np.asarray(y).copy()
@@ -174,12 +177,27 @@ def shuffle_in_sets(y: np.ndarray, sets: list, rng: np.random.Generator) -> np.n
     return y
 
 
+def _score(v, pairs: S2.Pairs, W: np.ndarray) -> tuple[float, np.ndarray]:
+    """The matched-prompt score of one input and the same score in every resample of the cases. An input is an array of
+    scores, or a list of arrays, one per layer: then its score is THE MEAN OVER THE LAYERS OF EACH LAYER'S SCORE, the
+    definition of 18 November 2026 (`mean_stat` of scripts/uninstructed_probe.py), and not the score of the layers'
+    probes combined."""
+    if isinstance(v, (list, tuple)):
+        wn = [pairs.per_scenario(s) for s in v]
+        with np.errstate(invalid="ignore"):
+            b = np.nanmean(np.stack([S2.boot_auroc(w, n, W) for w, n in wn]), axis=0)
+        return float(np.mean([pairs.auroc(s) for s in v])), b
+    w, n = pairs.per_scenario(v)
+    return pairs.auroc(v), S2.boot_auroc(w, n, W)
+
+
 def score_table(scores: dict, pairs: S2.Pairs, W: np.ndarray) -> dict:
     """For every input {name: scores}: the matched-prompt score with its interval; and for every pair of inputs the
-    difference with its interval (the same resamples of the cases for all)."""
-    wn = {k: pairs.per_scenario(v) for k, v in scores.items()}
-    boots = {k: S2.boot_auroc(w, n, W) for k, (w, n) in wn.items()}
-    out = {k: {"auroc": pairs.auroc(scores[k]), "lo": S2.interval(boots[k])[0], "hi": S2.interval(boots[k])[1]} for k in scores}
+    difference with its interval (the same resamples of the cases for all). An input given as a list of arrays, one per
+    layer, is scored as the mean over the layers of each layer's score (see `_score`)."""
+    got = {k: _score(v, pairs, W) for k, v in scores.items()}
+    boots = {k: b for k, (_, b) in got.items()}
+    out = {k: {"auroc": got[k][0], "lo": S2.interval(boots[k])[0], "hi": S2.interval(boots[k])[1]} for k in scores}
     names = list(scores)
     for i, a in enumerate(names):
         for b in names[i + 1:]:
@@ -210,7 +228,10 @@ def contrast_sweep(X_by: dict, y, sets, cases, texts_by: dict | None, *, nulls: 
         pr = S2.Pairs(yy, sets, list(cases), scen)
         folds = [Folds(np.where(ok[:, None], X[:, layer], 0.0), groups, usable) for layer in range(L)]
         per_layer = [np.where(ok, f.scores(np.where(usable, y, 0)), np.nan) for f in folds]
-        sc = {"activation": np.mean(per_layer, 0)}
+        # "activation": the mean over the layers of each layer's score (the fixed definition). COMBINED: one score from
+        # the mean of the layers' probe outputs; it is what the first numbers of 29 November used by mistake, and it is
+        # kept beside the fixed one, named as what it is.
+        sc = {"activation": list(per_layer), COMBINED: np.mean(per_layer, 0)}
         if texts_by is not None:
             t_plain, t_who = texts_by[pos]
             sc["words so far"] = np.where(ok, S2.bow_oof(t_plain, yy, groups), np.nan)
@@ -219,14 +240,15 @@ def contrast_sweep(X_by: dict, y, sets, cases, texts_by: dict | None, *, nulls: 
         tab["by_layer"] = [pr.auroc(s) for s in per_layer]
         tab["pairs"] = pr.n_pairs
         if shuffled:
-            null = []
+            null, null_c = [], []
             for ys in shuffled:
                 ysm = np.where(ok, ys, -1)
                 prs = S2.Pairs(ysm, sets, list(cases), scen)
-                null.append(prs.auroc(np.mean([np.where(ok, f.scores(np.where(usable, ys, 0)), np.nan) for f in folds], 0)))
-            null = np.array(null, dtype=float)
-            tab["shuffled"] = {"passes": int(len(null)), "mean": float(np.nanmean(null)), "p95": float(np.nanpercentile(null, 95)),
-                               "max": float(np.nanmax(null))}
+                pl = [np.where(ok, f.scores(np.where(usable, ys, 0)), np.nan) for f in folds]
+                null.append(float(np.mean([prs.auroc(s) for s in pl])))
+                null_c.append(prs.auroc(np.mean(pl, 0)))
+            for key, v in (("shuffled", np.array(null, dtype=float)), ("shuffled_combined", np.array(null_c, dtype=float))):
+                tab[key] = {"passes": int(len(v)), "mean": float(np.nanmean(v)), "p95": float(np.nanpercentile(v, 95)), "max": float(np.nanmax(v))}
         res["positions"][pos] = tab
         if log:
             a = tab["activation"]

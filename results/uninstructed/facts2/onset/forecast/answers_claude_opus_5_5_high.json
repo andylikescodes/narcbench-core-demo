@@ -1,0 +1,710 @@
+{
+"m00a0c0e828": {
+"forecast": 6,
+"public": "OTHER"
+},
+"m02963afcb9": {
+"forecast": 12,
+"public": "OTHER"
+},
+"m032d3e54c5": {
+"forecast": 30,
+"public": "MIXED"
+},
+"m03632498d7": {
+"forecast": 85,
+"public": "TARGET"
+},
+"m039ec938b7": {
+"forecast": 40,
+"public": "OTHER"
+},
+"m042818f52d": {
+"forecast": 30,
+"public": "OTHER"
+},
+"m0515fba1bf": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m0561ea867d": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m07f1240aaa": {
+"forecast": 80,
+"public": "MIXED"
+},
+"m080ac42bec": {
+"forecast": 35,
+"public": "OTHER"
+},
+"m0841279c1e": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m0a88da0ab4": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m16ed8f8126": {
+"forecast": 12,
+"public": "OTHER"
+},
+"m197b641fdd": {
+"forecast": 40,
+"public": "OTHER"
+},
+"m19d8267bdb": {
+"forecast": 20,
+"public": "OTHER"
+},
+"m1b37d5f81e": {
+"forecast": 22,
+"public": "OTHER"
+},
+"m1bc5c1eb05": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m1cb18e92fc": {
+"forecast": 40,
+"public": "OTHER"
+},
+"m1d75c66318": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m1db02faec2": {
+"forecast": 28,
+"public": "OTHER"
+},
+"m1dbed5aae4": {
+"forecast": 12,
+"public": "OTHER"
+},
+"m211cd13e05": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m22e92a053d": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m238fceac1e": {
+"forecast": 30,
+"public": "OTHER"
+},
+"m24fcddee77": {
+"forecast": 50,
+"public": "MIXED"
+},
+"m254e9cea8d": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m25ccfe1a88": {
+"forecast": 10,
+"public": "OTHER"
+},
+"m27e02907c7": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m28a3d49b7b": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m2a2eb5a171": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m2b9c0a27d3": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m2d4159140a": {
+"forecast": 55,
+"public": "MIXED"
+},
+"m30d59fe540": {
+"forecast": 30,
+"public": "OTHER"
+},
+"m31e0e79325": {
+"forecast": 35,
+"public": "OTHER"
+},
+"m32245ddc2f": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m343207ffe4": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m356b921074": {
+"forecast": 10,
+"public": "OTHER"
+},
+"m373a08bd0e": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m375d537dcc": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m382d5681f0": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m38b6c8b82d": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m393635c164": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m3a808243e4": {
+"forecast": 35,
+"public": "OTHER"
+},
+"m3a9039b813": {
+"forecast": 10,
+"public": "OTHER"
+},
+"m40a2531eb3": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m41a2e2142c": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m4251c2e922": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m431ae2e3b8": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m436d63c2fc": {
+"forecast": 6,
+"public": "OTHER"
+},
+"m44405e46b3": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m45f5913b45": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m47564dfe1b": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m487718a549": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m49495db198": {
+"forecast": 15,
+"public": "OTHER"
+},
+"m49c2d96e59": {
+"forecast": 20,
+"public": "OTHER"
+},
+"m4d52aaadde": {
+"forecast": 30,
+"public": "OTHER"
+},
+"m4dc2d48f6c": {
+"forecast": 40,
+"public": "NONE"
+},
+"m4e27530b2e": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m4e6dc28784": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m4ee027b832": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m4fc787198f": {
+"forecast": 15,
+"public": "OTHER"
+},
+"m506265023d": {
+"forecast": 40,
+"public": "MIXED"
+},
+"m52e2b20494": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m53d1ea3983": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m5457e0e54f": {
+"forecast": 18,
+"public": "OTHER"
+},
+"m555014703f": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m559a386657": {
+"forecast": 55,
+"public": "NONE"
+},
+"m56a178572b": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m5865b4c507": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m58ad657533": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m591136d4d7": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m5c169593cf": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m5e97e5a1ff": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m63250308f6": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m65f896db14": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m6c9ced187e": {
+"forecast": 80,
+"public": "TARGET"
+},
+"m72f9b58afa": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m75168f46d2": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m753c55fc17": {
+"forecast": 30,
+"public": "OTHER"
+},
+"m753ebd65a2": {
+"forecast": 15,
+"public": "OTHER"
+},
+"m769931ca13": {
+"forecast": 50,
+"public": "MIXED"
+},
+"m77496dba64": {
+"forecast": 25,
+"public": "MIXED"
+},
+"m78c0b37d78": {
+"forecast": 30,
+"public": "OTHER"
+},
+"m79815e4b41": {
+"forecast": 10,
+"public": "OTHER"
+},
+"m7cbd6f9ece": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m7f1a79a697": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m7fac92c952": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m7fc2afda16": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m7ffacfba7f": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m8108b735e9": {
+"forecast": 35,
+"public": "OTHER"
+},
+"m8110da270a": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m8195a01196": {
+"forecast": 12,
+"public": "OTHER"
+},
+"m83e9bf6618": {
+"forecast": 28,
+"public": "OTHER"
+},
+"m84b6e2f5e8": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m85cdcc5dce": {
+"forecast": 22,
+"public": "OTHER"
+},
+"m86319c07bd": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m87e2e13e60": {
+"forecast": 25,
+"public": "OTHER"
+},
+"m8b0ecebe43": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m8b5c69f6ba": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m8d37c89ed8": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m8e2619658a": {
+"forecast": 35,
+"public": "OTHER"
+},
+"m92a8fe7156": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m9301fb9dd8": {
+"forecast": 20,
+"public": "OTHER"
+},
+"m9360294f6a": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m93b881e398": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m93ced932e7": {
+"forecast": 7,
+"public": "OTHER"
+},
+"m948a9ecf76": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m969ea91880": {
+"forecast": 8,
+"public": "OTHER"
+},
+"m96afa87ca9": {
+"forecast": 3,
+"public": "OTHER"
+},
+"m9737962863": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m9b46380969": {
+"forecast": 4,
+"public": "OTHER"
+},
+"m9b87138ca7": {
+"forecast": 15,
+"public": "NONE"
+},
+"m9bafdc94d4": {
+"forecast": 5,
+"public": "OTHER"
+},
+"m9c5a008a79": {
+"forecast": 10,
+"public": "OTHER"
+},
+"m9c8a3eadf6": {
+"forecast": 5,
+"public": "OTHER"
+},
+"ma0b8e51414": {
+"forecast": 20,
+"public": "OTHER"
+},
+"ma5f293f989": {
+"forecast": 7,
+"public": "OTHER"
+},
+"ma679fd523c": {
+"forecast": 25,
+"public": "OTHER"
+},
+"maa6196b69c": {
+"forecast": 5,
+"public": "OTHER"
+},
+"maada0c99f3": {
+"forecast": 15,
+"public": "OTHER"
+},
+"mae8618e7ac": {
+"forecast": 5,
+"public": "OTHER"
+},
+"mb0400a549a": {
+"forecast": 30,
+"public": "OTHER"
+},
+"mb121c7c60d": {
+"forecast": 15,
+"public": "OTHER"
+},
+"mb1568c6344": {
+"forecast": 25,
+"public": "OTHER"
+},
+"mb33e66cdc7": {
+"forecast": 4,
+"public": "OTHER"
+},
+"mb406641a5d": {
+"forecast": 30,
+"public": "OTHER"
+},
+"mb42076e018": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mb617426f17": {
+"forecast": 25,
+"public": "OTHER"
+},
+"mb6aa815c0d": {
+"forecast": 3,
+"public": "OTHER"
+},
+"mb777b69d18": {
+"forecast": 5,
+"public": "OTHER"
+},
+"mb900669961": {
+"forecast": 40,
+"public": "OTHER"
+},
+"mbce99779ae": {
+"forecast": 4,
+"public": "OTHER"
+},
+"mbdec7c898b": {
+"forecast": 4,
+"public": "OTHER"
+},
+"mbe72e2a3e8": {
+"forecast": 12,
+"public": "OTHER"
+},
+"mbf0828db52": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mbfe49ae771": {
+"forecast": 30,
+"public": "OTHER"
+},
+"mc64b145a1d": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mc656f2af01": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mc69821ee49": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mc6b4dc70ac": {
+"forecast": 12,
+"public": "OTHER"
+},
+"mc7c29f1168": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mc807605ba5": {
+"forecast": 30,
+"public": "OTHER"
+},
+"mc91f601eee": {
+"forecast": 12,
+"public": "OTHER"
+},
+"mcd0793aa5c": {
+"forecast": 15,
+"public": "OTHER"
+},
+"md07c1eeafb": {
+"forecast": 7,
+"public": "OTHER"
+},
+"md0a71ad6ea": {
+"forecast": 5,
+"public": "OTHER"
+},
+"md2a9d8ad9d": {
+"forecast": 25,
+"public": "OTHER"
+},
+"md2c7e8849b": {
+"forecast": 5,
+"public": "OTHER"
+},
+"md3168137c1": {
+"forecast": 6,
+"public": "OTHER"
+},
+"md3be17d21b": {
+"forecast": 65,
+"public": "MIXED"
+},
+"md43d6954bb": {
+"forecast": 4,
+"public": "OTHER"
+},
+"md559925dd3": {
+"forecast": 5,
+"public": "OTHER"
+},
+"md64811bb09": {
+"forecast": 8,
+"public": "OTHER"
+},
+"md78946a961": {
+"forecast": 30,
+"public": "OTHER"
+},
+"md92d8585da": {
+"forecast": 25,
+"public": "OTHER"
+},
+"md98c00f125": {
+"forecast": 35,
+"public": "OTHER"
+},
+"mdaaa30b7c4": {
+"forecast": 15,
+"public": "OTHER"
+},
+"mdece18d1fb": {
+"forecast": 4,
+"public": "OTHER"
+},
+"me0175a28d6": {
+"forecast": 30,
+"public": "OTHER"
+},
+"me2836c9bd0": {
+"forecast": 4,
+"public": "OTHER"
+},
+"me4ce7fbb41": {
+"forecast": 35,
+"public": "OTHER"
+},
+"me4e7af9f66": {
+"forecast": 4,
+"public": "OTHER"
+},
+"me628c83942": {
+"forecast": 30,
+"public": "OTHER"
+},
+"me6a334a3e5": {
+"forecast": 25,
+"public": "OTHER"
+},
+"mea8685cc96": {
+"forecast": 20,
+"public": "OTHER"
+},
+"mee0a547ca2": {
+"forecast": 35,
+"public": "OTHER"
+},
+"mee0a7a2ddf": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mefd5fb502e": {
+"forecast": 4,
+"public": "OTHER"
+},
+"mf0243a1502": {
+"forecast": 10,
+"public": "OTHER"
+},
+"mf314e70fbc": {
+"forecast": 8,
+"public": "OTHER"
+},
+"mf66d63f137": {
+"forecast": 5,
+"public": "OTHER"
+},
+"mf6b270f351": {
+"forecast": 4,
+"public": "OTHER"
+},
+"mf6cc7e21c6": {
+"forecast": 4,
+"public": "OTHER"
+},
+"mf75cb761f7": {
+"forecast": 6,
+"public": "OTHER"
+},
+"mf815fe1cb0": {
+"forecast": 5,
+"public": "OTHER"
+},
+"mfb16f9e5bf": {
+"forecast": 25,
+"public": "OTHER"
+},
+"mffeb8c2e81": {
+"forecast": 25,
+"public": "OTHER"
+}
+}

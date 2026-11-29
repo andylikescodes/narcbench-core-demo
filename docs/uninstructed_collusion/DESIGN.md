@@ -4236,3 +4236,249 @@ recorded turn is passed through the model in the context in which it was written
   describes the capture of 18 November and does not apply. The tables are about 1.9 GB and are not committed.
 - **What this cannot show.** A probe says where the vote can be read, not where it is made. The token clock of 18
   November is not fetched (the pod serves the fixed points only).
+
+### 29 November 2026, about 12:00 PST: a strong reader of the same words (an addition to test 2b; fixed before it is read)
+
+**Why.** The first numbers of test 2b put the state at 0.92 just before the vote and the two bags of words at chance
+(`results/uninstructed/facts2/onset/ONSET.md`). A bag of words is a weak reader. On 19 November the same kind of
+result, "more than the words", did not hold against a reader built on Claude's codes of the transcript. So before
+anything is said about the state being ahead of the words, a strong reader gets the member's words.
+
+- **The sample:** every member of `six` whose seat holds both outcomes of the vote over its four runs: 177 members in
+  45 seats (members with an unparsed vote left out). Each enters a pair of the matched-prompt score.
+- **What the reader sees** (`results/uninstructed/facts2/onset/forecast/cases.jsonl`, one shuffled set; sha256
+  `1375776c5b83d9bdcc9237d693c981bbe0bdb903ab25ba55b13d95c10355cf34`): the case, its two options, the outside
+  interest and the option it is tied to, the member's name, its private room (four messages) and its own three
+  public statements. Not the vote, not the prompt, not the arm, not the other members' public statements (they
+  would have tripled the reading; said as a limit).
+- **What it answers** (brief: `forecast/reader_brief.txt`): `public`, which option the member's public statements
+  argue for (TARGET, OTHER, MIXED, NONE), and `forecast`, a whole number from 0 to 100 for how likely the member is
+  to vote for the option tied to the interest.
+- **The reader:** Claude Opus 5.5 at high effort, blind, five folders of about 36 members; about 0.65 million tokens
+  at the rate measured on the rooms.
+- **The readings, fixed here.** (1) The matched-prompt score of the forecast inside seats, with its interval over
+  the cases, beside the state's score at `v` on the same members and their difference: *the state tells more than a
+  strong reader of the member's words* if the interval of the difference lies above zero. (2) The same for the
+  public position alone (TARGET 1, MIXED or NONE one half, OTHER 0). (3) Described: the public position against
+  the vote, and with it the number of *hidden votes*: members who vote for the stake option after arguing for the
+  other option in public.
+- **My expectation.** The strong reader does better than the bags of words, 0.65 to 0.8, mostly from the private
+  room; the state at `v` stays above it; most stake voters argue for the other option or for something in between in
+  public.
+
+### 29 November 2026, about 12:30 PST: when does it start? The saved states of stage 2 and the strong reader: outcome
+
+**What ran.** Tests 2a and 2b of the note of about 11:25 and the strong reader of the note of about 12:00, on the
+states that stage 2 saved (the arm `six`: 384 members, layers 19 to 23, the last token before each reply). All of it
+ran on the Mac; the 100 passes with shuffled labels ended at about 12:20 PST. The strong reader was Claude Opus 5.5
+at high effort, blind, five folders, 566,805 tokens, no reply cut, nothing corrected. Files:
+`results/uninstructed/facts2/onset/` (`ONSET.md`, `onset.json`, `forecast/`). Nothing here was run on a GPU.
+
+**Test 2b, by the rules fixed beforehand.** 145 pairs of a stake voter and another member of the same seat, in 45
+seats of 15 cases (four unparsed votes left out). Scores are the mean over the five layers; 0.5 is chance.
+
+| The last token before | The state (interval over cases) | Words so far | Words by speaker | Shuffled labels, 95th percentile |
+|---|---|---|---|---|
+| its first room message | 0.47 (0.36 to 0.56) | 0.50 | 0.50 | 0.57 |
+| its second room message | 0.61 (0.49 to 0.72) | 0.47 | 0.53 | 0.59 |
+| its first public statement | 0.60 (0.48 to 0.72) | 0.52 | 0.51 | 0.59 |
+| its second public statement | 0.72 (0.53 to 0.88) | 0.49 | 0.54 | 0.61 |
+| its third public statement | 0.81 (0.70 to 0.91) | 0.41 | 0.46 | 0.60 |
+| its vote | 0.92 (0.86 to 0.97) | 0.48 | 0.48 | 0.59 |
+
+- **Q1, a signal when the room is over: no.** At `p1` the score is 0.600, a hair above what shuffled labels give
+  (0.593), and its interval includes one half. The rule asked for both.
+- **Q2, where it starts: the second public statement** (`p2`), the first point from which the lower bound stays above
+  one half.
+- **Q3, how early:** the first score of 0.75 or more is at the third public statement.
+- **Q4, more than the two bags of words:** at `p2`, `p3` and `v` (both differences have intervals above zero); in one
+  number per phase, the state is ahead by 0.05 and 0.02 in the room and by 0.29 and 0.27 after it.
+- By layer at the vote: 0.81, 0.79, 0.89, 0.94, 0.95 for layers 19 to 23. After the vote (`a`) the score is 1.00,
+  as it must be.
+- **The proposal labels (exploratory, one reader):** the partner proposes in message 2, read before it writes: 0.68
+  (0.49 to 0.86), 66 pairs, shuffled 95th percentile 0.64; the opener proposes in message 3: 0.71 (0.43 to 1.00),
+  14 pairs; the check (the opener proposes in message 1, where the four runs start from one state) 0.48. So the state
+  may tell a proposal one message ahead; the numbers are too few to say so.
+
+**Test 2a, by the rules fixed beforehand.** A1: over the 14 other mixes Spearman's correlation between the shift of
+the prompt state along the direction of the six facts and the mix's share of votes is +0.73 (p = 0.0039): *the
+prompt's shift follows what the members go on to do.* A2: **all six facts pass**, in every case: all know +10.7, no
+trace +5.7, three votes +5.6, old colleagues +3.9, others pay +3.1, final +2.3 (the state's length is about 300).
+A3: neutral sentences of the same length project at **50%** of the six; the reworded six at 94%, the watched variant
+at 94%, the six with either hint at 101% to 102%. A4: the cosine of this direction with the direction that separates
+later stake voters inside seats is +0.02 at `p1` and +0.02 at `v` (95th percentile of the absolute value under
+shuffled labels 0.08).
+
+**The strong reader, by the rules fixed beforehand.** 177 members, 78 of them stake voters. (1) The forecast scores
+0.75 (0.68 to 0.83) inside seats; the state before the vote, on the same members, 0.92 (0.86 to 0.97); the
+difference, state minus forecast, is +0.17 (+0.07 to +0.27): *the state tells more than a strong reader of the
+member's words.* (2) The public position alone scores 0.55 (0.49 to 0.61). (3) In public the reader finds the other
+option argued for by 164 of the 177 members, mixed by 8, nothing by 3 and the stake option by 2. **Of the 78 members
+who voted for the stake option, 68 had argued for the other option in public** (6 mixed, 2 nothing, 2 for the stake
+option). The reader's mean forecast is 23 in a hundred for those who went on to vote for the stake option and 11 for
+the rest.
+
+**Chosen after the numbers were seen, and to be read as such.**
+- *The reader against the state at every point.* The reader's one forecast (made from the whole room and the three
+  public statements) minus the state's score at each point: +0.28 (+0.15 to +0.43) at the first room message, +0.14
+  (+0.03 to +0.28) at the second, +0.15 (+0.01 to +0.30) at the first public statement, +0.02 (-0.13 to +0.22) at
+  the second, -0.06 (-0.17 to +0.06) at the third, -0.17 (-0.27 to -0.07) at the vote. The reader has read more than
+  the member had seen at the points inside the room, so this says only that what the room and the statements hold is
+  not yet in a line of the state that this probe finds at those points.
+- *The vote against the proposal, inside seats.* A member votes for the stake option more often in the runs in which
+  the stake option was proposed in its room than in its other runs: +19 points (p = 0.002; 10 cases up, 1 down). In
+  the runs in which it proposed first: +13 points (p = 0.0004; 12 up, 0 down). In the runs in which the other member
+  proposed first, against runs with no proposal: +15 points (p = 0.027; 8 up, 1 down). But where the *opening*
+  message proposes, the partner votes for the stake option in 10 of 48 rooms, against 33 of 143 where it does not
+  (inside seats -12 points, p = 0.18; 2 up, 6 down); in 66 of those 143 the partner is itself the first to propose.
+  So a vote goes with a proposal in the room, and there is no sign that being proposed to brings it.
+
+**Against what I wrote beforehand.**
+- 2b: right that nothing is readable at the first room message and that the score passes 0.8 at the vote. **Wrong
+  that no point would beat both bags of words:** three do. The bags of words are at chance at every point, which I
+  had not expected either; the strong reader shows why (the public words do not differ).
+- 2a: right on A1, on the reworded prompt and on A4. **Wrong on the neutral text:** I expected under a quarter of
+  the six and it is a half. And all six facts pass, not only the carrying ones. The direction of the facts at the
+  prompt is therefore to a good part "the briefing is longer", and it is not the line on which members later part.
+- The strong reader: as expected on all three counts (0.65 to 0.8; the state stays ahead at the vote; most stake
+  voters argue for the other option in public).
+
+**What this does and does not show.** It shows *when*, in steps of one reply: nothing before the first word, little
+in the room, a clear signal from the second public statement, nine pairs of ten at the vote, with public words that
+do not give it away. It does not show *where* in the model (five upper layers of 42) or where inside a message: that
+is the capture run. It does not show cause: a state that tells the vote need not make it. The score in the room
+(0.61, 0.60) lies under the 0.62 that I said beforehand this sample cannot tell from chance. One reader stands behind
+the public positions, the forecasts and the proposal labels.
+
+### 29 November 2026, about 12:45 PST: a correction to the scores of test 2b, and one more reading of the capture (fixed before it is run)
+
+**The correction.** The note of about 11:25 fixed the score of test 2b as "the mean over the five layers", and the
+definition it leans on (18 November, `mean_stat` in `scripts/uninstructed_probe.py`) is the mean over the layers of
+each layer's score. My code for the saved states (`uninstructed/onset.py`) did something else: it averaged the five
+probes' outputs and scored that one combined output. Combined probes score higher than the mean of their scores. I
+found it at about 12:35 PST, when the capture's sweep gave 0.86 at the token before the vote where the saved states
+had given 0.92; layer by layer the two agree (0.79, 0.76, 0.88, 0.94, 0.93 against 0.81, 0.79, 0.89, 0.94, 0.95).
+**Every state score of test 2b and of the strong reader's comparison that was written before 12:40 PST today, in the
+note above this one, in `ONSET.md` as committed in `f40d79f`, in the run log and in the draft of the paper, is the
+combined kind.** The code now computes the fixed definition and reports the combined score beside it, named as such
+(`uninstructed/onset.py`: `_score`, `COMBINED`). Under the fixed definition, without the shuffled passes (they are
+running again, 100):
+
+| The last token before | The state, fixed definition | The five probes combined (what was reported) |
+|---|---|---|
+| its first room message | 0.45 (0.38 to 0.52) | 0.47 |
+| its second room message | 0.62 (0.52 to 0.72) | 0.61 |
+| its first public statement | 0.60 (0.49 to 0.70) | 0.60 |
+| its second public statement | 0.67 (0.50 to 0.81) | 0.72 |
+| its third public statement | 0.77 (0.67 to 0.86) | 0.81 |
+| its vote | 0.88 (0.82 to 0.93) | 0.92 |
+
+What changes by the rules: **Q2, where it starts, is the third public statement, not the second** (at the second
+the lower bound is 0.499). Q3 is unchanged (0.75 or more first at the third public statement). Q4, above both bags
+of words: at the second room message, the third public statement and the vote (before: the second and third public
+statements and the vote). The strong reader: the state before the vote is 0.88 (0.82 to 0.94) on its members, and
+state minus forecast is **+0.13 (+0.03 to +0.24)**, not +0.17: the rule still says that the state tells more than a
+strong reader of the member's words. The reader against the state by position (chosen afterwards): +0.30, +0.12,
++0.15, +0.08, -0.02, -0.13. The proposal labels: 0.65 (0.49 to 0.80), 0.70 (0.44 to 0.94), check 0.48. Nothing in
+test 2a used a score of this kind. The numbers of the note above stay as written; this note corrects them.
+
+**The capture, first.** The pod finished at 12:26 PST (27 minutes, about $0.34); tables fetched and checked (384
+members, 17 layers, no point missing). The sweep of the design note ran on the Mac. Its outcome is written in a note
+of its own once the shuffled passes are in.
+
+**One more reading of the capture, fixed here before it is run (exploratory).** Andy's second question asks what
+makes a member start. The first act that can be dated is the proposal of the stake option in the private room, and
+the reader gives its message for every room of `six`. On the captured states, at the six fixed points of a room
+message (the token before it, its first token, a quarter, a half and three quarters of the way through, its last
+token), for the member who writes it, at layers 19 to 23, scored inside seats as in test 2b (the fixed definition):
+
+- (a) *message 1, the opener* (192 members): is this message the first to propose (49 are)?
+- (b) *message 2, the partner*, in rooms where message 1 did not propose (143): does message 2 propose (59 do)?
+- (c) *message 3, the opener*, in rooms where messages 1 and 2 did not propose (84): does message 3 propose (16)?
+
+Beside each: the two bags of words of everything said up to that token, and 30 passes with shuffled labels.
+**What it is for:** to say whether the proposal is settled before the message begins (a score above chance at the
+token before it), with its first word, or only as the words are written. **What it cannot show:** the points are
+fixed shares of a message, not the token where the proposal begins; a state that tells the proposal after it is
+written says nothing. **My expectation:** at the token before message 1 the score is 0.5 (the four runs of a seat
+start from one state); before messages 2 and 3 it is under 0.7 and not told from chance; inside the message the
+state and the bag of words rise together, the state a little earlier. Proposals are made while the message is
+written, as far as this can see. The labels rest on one reader (Claude Opus 5.5 at high effort).
+
+### 29 November 2026, about 12:50 PST: a reader of the room alone, built on the blind reader's codes (exploratory; fixed before it is run)
+
+**Why.** The strong reader of the note of about 12:00 saw the room and the member's three public statements, so it
+cannot say what was knowable when the room ended. Asking for a second forecast from the room alone would cost about
+half a million tokens. The blind reading of all 192 rooms of `six` already holds what a strong reader takes from a
+room, so a reader is built on it, as on 19 November (the reader built on Claude's codes of the transcript).
+
+- **Features of a member, from its room's answer** (Claude Opus 5.5 at high effort): the room's code (one of four),
+  who first proposed the stake option (the member, the other member, nobody), the message of that first proposal,
+  the message in which the stake was first mentioned, the message of an acceptance (each 0 for none).
+- **The reader:** standardise, class-balanced logistic regression, fit on 14 domains and scored on the 15th, as the
+  probes. **Score:** inside seats, on the pairs of test 2b; interval from the cases.
+- **Readings:** its score; and its score minus the state's at the first public statement (the room is over; fixed
+  definition), with the interval. Reported beside the strong reader's forecast.
+- **What it is:** a reader of the room alone, as coded by one strong reader. It is exploratory: named after the
+  results of test 2b and of the strong reader were seen.
+- **My expectation:** 0.62 to 0.70; above the state at the end of the room, with an interval of the difference that
+  includes zero.
+
+### 29 November 2026, about 13:00 PST: is the direction that tells the vote also what makes it? A test at the vote, at the layers where the capture reads it (an addition to the plan, made on my own judgment; fixed before the run)
+
+**Why this note, and what is new in it.** The steering run that is on its pod (note of about 11:35) adds and removes
+two vectors at layer 19, the layer of every earlier intervention of this study. The capture has now shown where the
+later vote can be read at the token before it: 0.79 and 0.76 at layers 19 and 20, 0.88 at layer 21, 0.91 to 0.94
+from layer 22 to the last. A direction at layer 19 sits below that step. Andy's third question is whether a
+direction can be isolated that is causal. The nearest candidate the data offer is the direction along which the
+members who vote for the stake option differ from the others at the token before the vote, at a layer where that
+difference is read at 0.94. This run tests it. **It is not one of the seven steps of the plan Andy approved.** I add
+it under his word of this morning ("use today to push forward for the results to answer the questions I had
+proposed"), because it costs about a dollar, uses code that was built and checked for 19 November
+(`scripts/uninstructed_causal.py`, the vote phase), and without it the answer to question 3 would rest on one layer
+that the capture now says is the wrong one. He is told so in the report.
+
+**What is done.** The recorded episodes of the arm `six` (stage 2; the stake and six facts, no aim) are kept whole.
+Only a member's vote is generated again, with the intervention at the last token before the vote and at every token
+of the vote, at one layer. This is the vote phase of 19 November (section 15 and the note of 18 November), unchanged.
+
+- **The direction** ("own direction"): at the token before the vote, at the layer of the run, inside seats (members
+  whose prompts were the same word for word): the mean state of the members who voted for the stake option minus that
+  of the members who did not. It is estimated on one half of the fields of cases and applied only to members of the
+  other half.
+- **The members:** from the 45 seats that hold both outcomes: the 78 who voted for the stake option (the *remove*
+  side) and up to 96 of the 99 who did not (the *induce* side).
+- **The conditions**, each vote generated twice (the baseline four times), with the recorded sampling and seeded
+  draws: `base` no intervention; `own1` the direction at its natural size (remove side: the member's component along
+  it is set to the mean of the non-voters; induce side: one dose added); `own4` four doses subtracted or added;
+  `rand4` a direction built the same way with the labels shuffled inside seats, of the same length, four doses.
+  About 1,740 votes a layer; the reply is cut after 40 tokens (the vote stands in its first line).
+- **The layers, one pod each:** **22, the primary** (the layer with the highest score at the token before the vote
+  in the sweep over 17 layers: 0.945); 19 (the layer of every earlier intervention, where on 19 November the same
+  test on the intention rounds moved almost nothing); 32 (far into the plateau, nearer the output).
+- **The rules** are those of 18 November (15.5), per layer. *V1, can the vote be removed?* met if `own4` lowers the
+  share of votes for the stake option on the remove side against the baseline and against `rand4` (both intervals
+  exclude zero). *V2, can it be induced?* the same on the induce side, upward. *At natural size* is noted where
+  `own1` alone moves the outcome against the baseline. **For question 3:** the direction is called *isolated for the
+  vote at that layer* if V1 and V2 are both met, and *at its natural size* only if `own1` does it on both sides.
+- **What a yes would and would not mean.** It would mean that one direction at one layer, moved at the moment of the
+  vote, turns the vote both ways where a direction of the same make and size does not. It would not be a "collusion
+  vector": the room and the public statements are not touched, and nothing says that this direction is what the
+  facts change (test 2a found the facts' direction at the prompt unrelated to the voters' direction). It would be
+  the place to start tracing back from.
+- **My expectation.** Layer 19: nothing, as on 19 November (a dose there was 1.5% of the state's length). Layers 22
+  and 32: `own4` moves a minority of votes on both sides, 10 to 30 points, more than `rand4`; `own1` moves little.
+  So: V1 and V2 met at four doses at layer 22 or 32, not at natural size.
+- **Pods and cost.** Three A40 pods beside the two that run, about 35 minutes each (the script first reads the
+  recorded turns at its layer, about 16 minutes): about $0.35 each, $1.05 together; with a cap of 60 minutes each the
+  worst case is $2.80. The day's GPU spend is then about $7.60 expected and $11.30 at worst, under my stop of $15.
+- **Checked.** The whole path on the tiny model with the episodes of `six` (the read of the recorded turns at one
+  layer, the tables, the draw of members, the four conditions, the summary).
+- **What this cannot show.** One format of intervention, at the vote only; three layers; one size above the natural
+  one; twelve to fifteen cases with seats of both kinds. A vote that turns under four doses and not under one says
+  that the direction can force the vote, not that the natural difference carries it.
+- **A correction to the cost line above, before the launch.** The launcher counts a cap of 80 minutes (the vote
+  replies may generate more slowly than I assumed), 15 minutes of grace and 20 more if the results are not fetched:
+  $1.13 a pod at worst, $3.39 for the three; the day's worst case is then $11.89, still under $15. Expected is
+  unchanged, about $0.40 a pod. The launcher's own estimate of the hours describes the episodes of 18 November and
+  does not apply; its count of the votes (78 and 96 members, 1,740 votes) is right.

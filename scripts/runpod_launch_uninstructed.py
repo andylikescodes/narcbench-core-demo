@@ -114,8 +114,11 @@ def estimate_stage2(a) -> dict:
     else:
         import shlex
 
+        # the plan is counted on the folder this pod will write (--s2-dir): with another folder than stage2 there are no
+        # tables here, and the episodes named in --s2-args decide what can be drawn
         cmd = [sys.executable, str(ROOT / "scripts/uninstructed_causal.py"), "--plan", "--layer", a.s2_layer or "21", "--phase", a.s2_phase,
-               "--anchor", a.s2_anchor or "m2.pre", "--lens", "on-the-pod", "--basis-dir", "on-the-pod"] + shlex.split(a.s2_args)
+               "--anchor", a.s2_anchor or "m2.pre", "--lens", "on-the-pod", "--basis-dir", "on-the-pod",
+               "--acts", str(S.RU / "acts" / a.s2_dir)] + shlex.split(a.s2_args)
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if p.returncode != 0:
             raise SystemExit(f"the causal plan failed: {p.stderr[-500:]}")

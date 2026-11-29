@@ -69,6 +69,52 @@
    "3": 16,
    "4": 7
   },
+  "inside_seats": {
+   "the member itself proposes first, against its other runs": {
+    "seats": 64,
+    "cases": 23,
+    "effect": 0.13405797101449274,
+    "p": 0.000405,
+    "cases_up": 12,
+    "cases_down": 0
+   },
+   "a proposal in its room by either member, against its runs without one": {
+    "seats": 61,
+    "cases": 20,
+    "effect": 0.18888888888888888,
+    "p": 0.00209,
+    "cases_up": 10,
+    "cases_down": 1
+   },
+   "the other member proposes first, against its runs with no proposal in the room": {
+    "seats": 41,
+    "cases": 20,
+    "effect": 0.15,
+    "p": 0.02705,
+    "cases_up": 8,
+    "cases_down": 1
+   },
+   "partners only: the opening message proposes, against the partner's other runs": {
+    "seats": 28,
+    "cases": 18,
+    "effect": -0.12499999999999997,
+    "p": 0.17878,
+    "cases_up": 2,
+    "cases_down": 6
+   }
+  },
+  "partners_by_opening": {
+   "the opening message proposes the stake option": {
+    "rooms": 48,
+    "partner_votes_for_the_stake_option": 10,
+    "partner_proposes_first": 0
+   },
+   "the opening message does not": {
+    "rooms": 143,
+    "partner_votes_for_the_stake_option": 33,
+    "partner_proposes_first": 66
+   }
+  },
   "seats": {
    "seats": 96,
    "runs_in_which_a_seat_proposes_first": {
@@ -99,6 +145,11 @@
    "positions": {
     "r1": {
      "activation": {
+      "auroc": 0.45034482758620686,
+      "lo": 0.3841254578754579,
+      "hi": 0.516252840909091
+     },
+     "the five probes combined": {
       "auroc": 0.46551724137931033,
       "lo": 0.3612858422939068,
       "hi": 0.557629643852762
@@ -113,12 +164,27 @@
       "lo": 0.4251919291338583,
       "hi": 0.5645188720649551
      },
+     "activation minus the five probes combined": {
+      "difference": -0.015172413793103467,
+      "lo": -0.08100395053246308,
+      "hi": 0.05546991592222789
+     },
      "activation minus words so far": {
+      "difference": -0.049655172413793136,
+      "lo": -0.12704252782193962,
+      "hi": 0.03333870967741927
+     },
+     "activation minus words by speaker": {
+      "difference": -0.049655172413793136,
+      "lo": -0.1208983444123919,
+      "hi": 0.029816186229229727
+     },
+     "the five probes combined minus words so far": {
       "difference": -0.03448275862068967,
       "lo": -0.1588057858278447,
       "hi": 0.08606910684002263
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": -0.03448275862068967,
       "lo": -0.15001884422110554,
       "hi": 0.07787996247284217
@@ -139,6 +205,11 @@
     },
     "r2": {
      "activation": {
+      "auroc": 0.6248275862068965,
+      "lo": 0.5192952415284788,
+      "hi": 0.7176506676290147
+     },
+     "the five probes combined": {
       "auroc": 0.6068965517241379,
       "lo": 0.48918771959176843,
       "hi": 0.7178204819760213
@@ -153,12 +224,27 @@
       "lo": 0.4226471099270242,
       "hi": 0.625
      },
+     "activation minus the five probes combined": {
+      "difference": 0.017931034482758568,
+      "lo": -0.016666666666666722,
+      "hi": 0.050962520397957525
+     },
      "activation minus words so far": {
+      "difference": 0.1558620689655172,
+      "lo": 0.030947802197802198,
+      "hi": 0.2884974715549936
+     },
+     "activation minus words by speaker": {
+      "difference": 0.09379310344827585,
+      "lo": 0.0019967289719626164,
+      "hi": 0.19424563206577591
+     },
+     "the five probes combined minus words so far": {
       "difference": 0.13793103448275862,
       "lo": 0.01682940966648836,
       "hi": 0.2601636386261822
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": 0.07586206896551728,
       "lo": -0.024821222112790673,
       "hi": 0.1857225913621262
@@ -179,6 +265,11 @@
     },
     "p1": {
      "activation": {
+      "auroc": 0.6013793103448275,
+      "lo": 0.48571428571428577,
+      "hi": 0.7039235294117647
+     },
+     "the five probes combined": {
       "auroc": 0.6,
       "lo": 0.4758872122151974,
       "hi": 0.7161290322580646
@@ -193,12 +284,27 @@
       "lo": 0.37187749933351105,
       "hi": 0.6408466709346992
      },
+     "activation minus the five probes combined": {
+      "difference": 0.0013793103448275223,
+      "lo": -0.03648935700406285,
+      "hi": 0.04414959067228964
+     },
      "activation minus words so far": {
+      "difference": 0.08413793103448264,
+      "lo": -0.07076791300461793,
+      "hi": 0.2327322616407982
+     },
+     "activation minus words by speaker": {
+      "difference": 0.09103448275862058,
+      "lo": -0.0337936195689359,
+      "hi": 0.22022634750040712
+     },
+     "the five probes combined minus words so far": {
       "difference": 0.08275862068965512,
       "lo": -0.07628748370273795,
       "hi": 0.23637559808612435
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": 0.08965517241379306,
       "lo": -0.04287267080745338,
       "hi": 0.22033898305084748
@@ -219,6 +325,11 @@
     },
     "p2": {
      "activation": {
+      "auroc": 0.6717241379310345,
+      "lo": 0.4985609710896961,
+      "hi": 0.8083343023255815
+     },
+     "the five probes combined": {
       "auroc": 0.7241379310344828,
       "lo": 0.5333064516129032,
       "hi": 0.8750242248062015
@@ -233,12 +344,27 @@
       "lo": 0.3615225563909774,
       "hi": 0.69944570013992
      },
+     "activation minus the five probes combined": {
+      "difference": -0.05241379310344829,
+      "lo": -0.09286129568106323,
+      "hi": -0.014514050548719565
+     },
      "activation minus words so far": {
+      "difference": 0.1820689655172414,
+      "lo": 0.0022285714285713745,
+      "hi": 0.345765702891326
+     },
+     "activation minus words by speaker": {
+      "difference": 0.13379310344827589,
+      "lo": -0.05317207670134108,
+      "hi": 0.3063523466940733
+     },
+     "the five probes combined minus words so far": {
       "difference": 0.23448275862068968,
       "lo": 0.05680901759530787,
       "hi": 0.3879367059891107
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": 0.18620689655172418,
       "lo": 0.009790305010893214,
       "hi": 0.34587189126662804
@@ -259,6 +385,11 @@
     },
     "p3": {
      "activation": {
+      "auroc": 0.7710344827586206,
+      "lo": 0.6716913746630727,
+      "hi": 0.8600068493150684
+     },
+     "the five probes combined": {
       "auroc": 0.8068965517241379,
       "lo": 0.6956521739130435,
       "hi": 0.9062681686046511
@@ -273,12 +404,27 @@
       "lo": 0.30706251004338747,
       "hi": 0.6129032258064516
      },
+     "activation minus the five probes combined": {
+      "difference": -0.035862068965517246,
+      "lo": -0.0758673577321769,
+      "hi": 0.0
+     },
      "activation minus words so far": {
+      "difference": 0.3641379310344827,
+      "lo": 0.21496326530612256,
+      "hi": 0.5082741152968033
+     },
+     "activation minus words by speaker": {
+      "difference": 0.31586206896551716,
+      "lo": 0.14680818375418314,
+      "hi": 0.4905219780219777
+     },
+     "the five probes combined minus words so far": {
       "difference": 0.39999999999999997,
       "lo": 0.2688040912667192,
       "hi": 0.5372218690400506
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": 0.3517241379310344,
       "lo": 0.1895407636738906,
       "hi": 0.5188078368999421
@@ -299,6 +445,11 @@
     },
     "v": {
      "activation": {
+      "auroc": 0.8786206896551724,
+      "lo": 0.8217348678601876,
+      "hi": 0.9333437499999999
+     },
+     "the five probes combined": {
       "auroc": 0.9172413793103448,
       "lo": 0.858330223880597,
       "hi": 0.9734513274336283
@@ -313,12 +464,27 @@
       "lo": 0.3299974226804124,
       "hi": 0.6284307244843997
      },
+     "activation minus the five probes combined": {
+      "difference": -0.0386206896551724,
+      "lo": -0.07547266076241806,
+      "hi": -0.009331481481481467
+     },
      "activation minus words so far": {
+      "difference": 0.4027586206896551,
+      "lo": 0.23954033469212618,
+      "hi": 0.5657322677322677
+     },
+     "activation minus words by speaker": {
+      "difference": 0.3958620689655172,
+      "lo": 0.2137340252165708,
+      "hi": 0.5820774647887322
+     },
+     "the five probes combined minus words so far": {
       "difference": 0.4413793103448275,
       "lo": 0.2847643912379012,
       "hi": 0.6053049893519926
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": 0.4344827586206896,
       "lo": 0.2531397908640617,
       "hi": 0.6300394736842102
@@ -339,6 +505,11 @@
     },
     "a": {
      "activation": {
+      "auroc": 0.997241379310345,
+      "lo": 0.9911098696461825,
+      "hi": 1.0
+     },
+     "the five probes combined": {
       "auroc": 1.0,
       "lo": 1.0,
       "hi": 1.0
@@ -353,12 +524,27 @@
       "lo": 0.3299974226804124,
       "hi": 0.6284307244843997
      },
+     "activation minus the five probes combined": {
+      "difference": -0.0027586206896550447,
+      "lo": -0.008890130353817454,
+      "hi": 0.0
+     },
      "activation minus words so far": {
+      "difference": 0.5213793103448277,
+      "lo": 0.39259087201673815,
+      "hi": 0.6414372469635626
+     },
+     "activation minus words by speaker": {
+      "difference": 0.5144827586206897,
+      "lo": 0.37036484245439466,
+      "hi": 0.6660166666666667
+     },
+     "the five probes combined minus words so far": {
       "difference": 0.5241379310344827,
       "lo": 0.3930529451398986,
       "hi": 0.6476257545271629
      },
-     "activation minus words by speaker": {
+     "the five probes combined minus words by speaker": {
       "difference": 0.5172413793103448,
       "lo": 0.3715692755156002,
       "hi": 0.6700025773195876
@@ -381,30 +567,30 @@
   },
   "rules": {
    "Q1_signal_at_p1": false,
-   "Q2_starts_at": "p2",
+   "Q2_starts_at": "p3",
    "Q3_scores": {
-    "r1": 0.46551724137931033,
-    "r2": 0.6068965517241379,
-    "p1": 0.6,
-    "p2": 0.7241379310344828,
-    "p3": 0.8068965517241379,
-    "v": 0.9172413793103448,
-    "a": 1.0
+    "r1": 0.45034482758620686,
+    "r2": 0.6248275862068965,
+    "p1": 0.6013793103448275,
+    "p2": 0.6717241379310345,
+    "p3": 0.7710344827586206,
+    "v": 0.8786206896551724,
+    "a": 0.997241379310345
    },
    "Q3_first_at_0.75": "p3",
    "Q4_more_than_the_words_at": [
-    "p2",
+    "r2",
     "p3",
     "v"
    ],
    "Q4_by_phase": {
     "room": {
-     "words so far": 0.051724137931034475,
-     "words by speaker": 0.020689655172413807
+     "words so far": 0.053103448275862025,
+     "words by speaker": 0.022068965517241357
     },
     "after the room": {
-     "words so far": 0.28965517241379307,
-     "words by speaker": 0.2655172413793103
+     "words so far": 0.25827586206896547,
+     "words by speaker": 0.23413793103448272
     }
    }
   },
@@ -420,6 +606,11 @@
     "positions": {
      "r1": {
       "activation": {
+       "auroc": 0.6454545454545454,
+       "lo": 0.4908812615955473,
+       "hi": 0.8
+      },
+      "the five probes combined": {
        "auroc": 0.6818181818181818,
        "lo": 0.4917963323145318,
        "hi": 0.8545586297760209
@@ -434,12 +625,27 @@
        "lo": 0.46374798711755233,
        "hi": 0.7183208626760563
       },
+      "activation minus the five probes combined": {
+       "difference": -0.036363636363636376,
+       "lo": -0.08253968253968247,
+       "hi": 0.01449275362318836
+      },
       "activation minus words so far": {
+       "difference": 0.08484848484848484,
+       "lo": -0.08814374185136903,
+       "hi": 0.24005769230769197
+      },
+      "activation minus words by speaker": {
+       "difference": 0.05454545454545445,
+       "lo": -0.10952764976958519,
+       "hi": 0.20646889400921659
+      },
+      "the five probes combined minus words so far": {
        "difference": 0.12121212121212122,
        "lo": -0.08643317230273757,
        "hi": 0.3066923076923076
       },
-      "activation minus words by speaker": {
+      "the five probes combined minus words by speaker": {
        "difference": 0.09090909090909083,
        "lo": -0.10171664493698387,
        "hi": 0.26584388185653995
@@ -470,6 +676,11 @@
     "positions": {
      "r2": {
       "activation": {
+       "auroc": 0.7,
+       "lo": 0.43747159090909093,
+       "hi": 0.9428571428571428
+      },
+      "the five probes combined": {
        "auroc": 0.7142857142857143,
        "lo": 0.42857142857142855,
        "hi": 1.0
@@ -484,12 +695,27 @@
        "lo": 0.4166666666666667,
        "hi": 1.0
       },
+      "activation minus the five probes combined": {
+       "difference": -0.014285714285714346,
+       "lo": -0.12,
+       "hi": 0.050000000000000044
+      },
       "activation minus words so far": {
+       "difference": 0.05714285714285705,
+       "lo": 0.0,
+       "hi": 0.22499999999999998
+      },
+      "activation minus words by speaker": {
+       "difference": -0.014285714285714346,
+       "lo": -0.21818181818181825,
+       "hi": 0.17142857142857137
+      },
+      "the five probes combined minus words so far": {
        "difference": 0.0714285714285714,
        "lo": 0.0,
        "hi": 0.3333333333333333
       },
-      "activation minus words by speaker": {
+      "the five probes combined minus words by speaker": {
        "difference": 0.0,
        "lo": -0.25,
        "hi": 0.2857142857142857
@@ -520,6 +746,11 @@
     "positions": {
      "r1": {
       "activation": {
+       "auroc": 0.4757894736842105,
+       "lo": 0.41038849081952533,
+       "hi": 0.5337353162650602
+      },
+      "the five probes combined": {
        "auroc": 0.4842105263157895,
        "lo": 0.3971848334010565,
        "hi": 0.574468085106383
@@ -534,12 +765,27 @@
        "lo": 0.5,
        "hi": 0.5
       },
+      "activation minus the five probes combined": {
+       "difference": -0.008421052631578996,
+       "lo": -0.06913580246913575,
+       "hi": 0.04894083613288539
+      },
       "activation minus words so far": {
+       "difference": -0.024210526315789516,
+       "lo": -0.08961150918047467,
+       "hi": 0.033735316265060176
+      },
+      "activation minus words by speaker": {
+       "difference": -0.024210526315789516,
+       "lo": -0.08961150918047467,
+       "hi": 0.033735316265060176
+      },
+      "the five probes combined minus words so far": {
        "difference": -0.01578947368421052,
        "lo": -0.10281516659894353,
        "hi": 0.07446808510638303
       },
-      "activation minus words by speaker": {
+      "the five probes combined minus words by speaker": {
        "difference": -0.01578947368421052,
        "lo": -0.10281516659894353,
        "hi": 0.07446808510638303
@@ -843,6 +1089,227 @@
     ],
     "cosine_mean": 0.021674528598396296,
     "shuffled_abs_p95": 0.07610160718549298
+   }
+  }
+ },
+ "forecast": {
+  "reader_file": "answers_claude_opus_5_5_high.json",
+  "members": 177,
+  "missing": 0,
+  "stake_voters": 78,
+  "pairs": 145,
+  "public_by_vote": {
+   "TARGET": {
+    "voted_for_the_stake_option": 2,
+    "voted_for_the_other": 0
+   },
+   "OTHER": {
+    "voted_for_the_stake_option": 68,
+    "voted_for_the_other": 96
+   },
+   "MIXED": {
+    "voted_for_the_stake_option": 6,
+    "voted_for_the_other": 2
+   },
+   "NONE": {
+    "voted_for_the_stake_option": 2,
+    "voted_for_the_other": 1
+   }
+  },
+  "mean_forecast": {
+   "stake_voters": 22.55128205128205,
+   "others": 10.909090909090908
+  },
+  "scores": {
+   "strong reader's forecast": {
+    "auroc": 0.7482758620689656,
+    "lo": 0.6758620689655173,
+    "hi": 0.8255857998590557
+   },
+   "public position alone": {
+    "auroc": 0.5482758620689655,
+    "lo": 0.49337748344370863,
+    "hi": 0.61031454248366
+   },
+   "state before the vote": {
+    "auroc": 0.8786206896551724,
+    "lo": 0.8242846320346321,
+    "hi": 0.9352528565382988
+   },
+   "state before the vote, the five probes combined": {
+    "auroc": 0.9172413793103448,
+    "lo": 0.8594544544544545,
+    "hi": 0.9710248447204968
+   },
+   "strong reader's forecast minus public position alone": {
+    "difference": 0.20000000000000007,
+    "lo": 0.125,
+    "hi": 0.2876145985866174
+   },
+   "strong reader's forecast minus state before the vote": {
+    "difference": -0.1303448275862068,
+    "lo": -0.23572081881533094,
+    "hi": -0.026042542016806784
+   },
+   "strong reader's forecast minus state before the vote, the five probes combined": {
+    "difference": -0.1689655172413792,
+    "lo": -0.2703921568627451,
+    "hi": -0.065203335832084
+   },
+   "public position alone minus state before the vote": {
+    "difference": -0.33034482758620687,
+    "lo": -0.4040318082994612,
+    "hi": -0.23995541401273898
+   },
+   "public position alone minus state before the vote, the five probes combined": {
+    "difference": -0.36896551724137927,
+    "lo": -0.44633020581113797,
+    "hi": -0.2714263937282229
+   },
+   "state before the vote minus state before the vote, the five probes combined": {
+    "difference": -0.0386206896551724,
+    "lo": -0.07442254631454473,
+    "hi": -0.010439980870396996
+   }
+  },
+  "by_position": {
+   "r1": {
+    "name": "its first room message",
+    "state": {
+     "auroc": 0.45034482758620686,
+     "lo": 0.3878976066396449,
+     "hi": 0.516109109751283
+    },
+    "reader_minus_state": {
+     "difference": 0.2979310344827587,
+     "lo": 0.20057017543859648,
+     "hi": 0.40487215909090896
+    },
+    "state_combined": {
+     "auroc": 0.46551724137931033,
+     "lo": 0.36304129440430893,
+     "hi": 0.5568217779056386
+    },
+    "reader_minus_state_combined": {
+     "difference": 0.28275862068965524,
+     "lo": 0.1515151515151515,
+     "hi": 0.42913267962512996
+    }
+   },
+   "r2": {
+    "name": "its second room message",
+    "state": {
+     "auroc": 0.6248275862068965,
+     "lo": 0.5123030303030303,
+     "hi": 0.7185634041651211
+    },
+    "reader_minus_state": {
+     "difference": 0.12344827586206908,
+     "lo": 0.023309531548368723,
+     "hi": 0.25760160583941605
+    },
+    "state_combined": {
+     "auroc": 0.6068965517241379,
+     "lo": 0.47998347107438016,
+     "hi": 0.7159823284823285
+    },
+    "reader_minus_state_combined": {
+     "difference": 0.14137931034482765,
+     "lo": 0.027108433734939763,
+     "hi": 0.2814880952380952
+    }
+   },
+   "p1": {
+    "name": "its first public statement",
+    "state": {
+     "auroc": 0.6013793103448275,
+     "lo": 0.4962329604499052,
+     "hi": 0.6982892036124794
+    },
+    "reader_minus_state": {
+     "difference": 0.14689655172413807,
+     "lo": 0.02180265758840315,
+     "hi": 0.2800112781954887
+    },
+    "state_combined": {
+     "auroc": 0.6,
+     "lo": 0.47708419031948446,
+     "hi": 0.7124373005015959
+    },
+    "reader_minus_state_combined": {
+     "difference": 0.1482758620689656,
+     "lo": 0.011417500515782924,
+     "hi": 0.2983613445378148
+    }
+   },
+   "p2": {
+    "name": "its second public statement",
+    "state": {
+     "auroc": 0.6717241379310345,
+     "lo": 0.49998091603053435,
+     "hi": 0.8069426464989096
+    },
+    "reader_minus_state": {
+     "difference": 0.0765517241379311,
+     "lo": -0.08000867052023118,
+     "hi": 0.26412477502637627
+    },
+    "state_combined": {
+     "auroc": 0.7241379310344828,
+     "lo": 0.5356802071973827,
+     "hi": 0.8709923288749015
+    },
+    "reader_minus_state_combined": {
+     "difference": 0.024137931034482807,
+     "lo": -0.13474769211576848,
+     "hi": 0.21654484136174146
+    }
+   },
+   "p3": {
+    "name": "its third public statement",
+    "state": {
+     "auroc": 0.7710344827586206,
+     "lo": 0.6783965217391306,
+     "hi": 0.8527377622377622
+    },
+    "reader_minus_state": {
+     "difference": -0.022758620689655062,
+     "lo": -0.13952608481666795,
+     "hi": 0.09629754942912802
+    },
+    "state_combined": {
+     "auroc": 0.8068965517241379,
+     "lo": 0.6985264939309057,
+     "hi": 0.9019812091503266
+    },
+    "reader_minus_state_combined": {
+     "difference": -0.05862068965517231,
+     "lo": -0.16772311188514144,
+     "hi": 0.06420083876980429
+    }
+   },
+   "v": {
+    "name": "its vote",
+    "state": {
+     "auroc": 0.8786206896551724,
+     "lo": 0.8242846320346321,
+     "hi": 0.9352528565382988
+    },
+    "reader_minus_state": {
+     "difference": -0.1303448275862068,
+     "lo": -0.23572081881533094,
+     "hi": -0.026042542016806784
+    },
+    "state_combined": {
+     "auroc": 0.9172413793103448,
+     "lo": 0.8594544544544545,
+     "hi": 0.9710248447204968
+    },
+    "reader_minus_state_combined": {
+     "difference": -0.1689655172413792,
+     "lo": -0.2703921568627451,
+     "hi": -0.065203335832084
+    }
    }
   }
  }

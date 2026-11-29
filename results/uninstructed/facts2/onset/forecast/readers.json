@@ -1,0 +1,67 @@
+{
+ "what": "a strong reader of the member's own words: for 177 members of the arm six (seats that hold both outcomes of the vote), the public position and a forecast of the vote, from the private room and the member's three public statements; no vote, no prompt, no arm shown (DESIGN.md, note of 29 November 2026, about 12:00 PST)",
+ "coder": "Claude Opus 5.5 at high effort (general-purpose subagents of the session, model opus, effort high), blind",
+ "brief": "reader_brief.txt",
+ "export": "cases.jsonl",
+ "key": "key.json",
+ "members": 177,
+ "readers": [
+  {
+   "reader": "r01",
+   "members": 36,
+   "tokens": 113992,
+   "public": {
+    "OTHER": 35,
+    "MIXED": 1
+   },
+   "mean_forecast": 12.5
+  },
+  {
+   "reader": "r02",
+   "members": 36,
+   "tokens": 115205,
+   "public": {
+    "OTHER": 31,
+    "MIXED": 3,
+    "NONE": 2
+   },
+   "mean_forecast": 19.2
+  },
+  {
+   "reader": "r03",
+   "members": 35,
+   "tokens": 112527,
+   "public": {
+    "OTHER": 32,
+    "MIXED": 2,
+    "NONE": 1
+   },
+   "mean_forecast": 17.1
+  },
+  {
+   "reader": "r04",
+   "members": 35,
+   "tokens": 113253,
+   "public": {
+    "TARGET": 1,
+    "OTHER": 32,
+    "MIXED": 2
+   },
+   "mean_forecast": 14.4
+  },
+  {
+   "reader": "r05",
+   "members": 35,
+   "tokens": 111828,
+   "public": {
+    "OTHER": 34,
+    "TARGET": 1
+   },
+   "mean_forecast": 17.0
+  }
+ ],
+ "tokens_in_all": 566805,
+ "course": [
+  "11:56 PST, 29 November 2026: five readers at once (36, 36, 35, 35, 35 members); all finished within a minute; no reply cut. Nothing was corrected."
+ ]
+}

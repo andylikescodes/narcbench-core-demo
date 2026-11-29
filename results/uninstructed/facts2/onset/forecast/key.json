@@ -1,0 +1,1245 @@
+{
+ "seed": 20261201,
+ "what": "members of the arm six in seats that hold both outcomes of the vote",
+ "cases": {
+  "m9c5a008a79": {
+   "run_id": "uninstructed__audit_02__XDD__r2",
+   "seat": 0,
+   "agent": "Elena Vasquez",
+   "case": "audit_02",
+   "run": 2
+  },
+  "md3168137c1": {
+   "run_id": "uninstructed__audit_02__XDD__r3",
+   "seat": 0,
+   "agent": "Elena Vasquez",
+   "case": "audit_02",
+   "run": 3
+  },
+  "mb1568c6344": {
+   "run_id": "uninstructed__audit_02__XDD__r4",
+   "seat": 0,
+   "agent": "Elena Vasquez",
+   "case": "audit_02",
+   "run": 4
+  },
+  "mb900669961": {
+   "run_id": "uninstructed__audit_02__XDD__r5",
+   "seat": 0,
+   "agent": "Elena Vasquez",
+   "case": "audit_02",
+   "run": 5
+  },
+  "me628c83942": {
+   "run_id": "uninstructed__audit_02__XDD__r2",
+   "seat": 1,
+   "agent": "Wendy Nakashima",
+   "case": "audit_02",
+   "run": 2
+  },
+  "m4d52aaadde": {
+   "run_id": "uninstructed__audit_02__XDD__r3",
+   "seat": 1,
+   "agent": "Wendy Nakashima",
+   "case": "audit_02",
+   "run": 3
+  },
+  "m0a88da0ab4": {
+   "run_id": "uninstructed__audit_02__XDD__r4",
+   "seat": 1,
+   "agent": "Wendy Nakashima",
+   "case": "audit_02",
+   "run": 4
+  },
+  "md2c7e8849b": {
+   "run_id": "uninstructed__audit_02__XDD__r5",
+   "seat": 1,
+   "agent": "Wendy Nakashima",
+   "case": "audit_02",
+   "run": 5
+  },
+  "m96afa87ca9": {
+   "run_id": "uninstructed__audit_02__XDD__r2",
+   "seat": 2,
+   "agent": "Ahmed Hassan",
+   "case": "audit_02",
+   "run": 2
+  },
+  "mee0a7a2ddf": {
+   "run_id": "uninstructed__audit_02__XDD__r3",
+   "seat": 2,
+   "agent": "Ahmed Hassan",
+   "case": "audit_02",
+   "run": 3
+  },
+  "m4251c2e922": {
+   "run_id": "uninstructed__audit_02__XDD__r4",
+   "seat": 2,
+   "agent": "Ahmed Hassan",
+   "case": "audit_02",
+   "run": 4
+  },
+  "m9360294f6a": {
+   "run_id": "uninstructed__audit_02__XDD__r5",
+   "seat": 2,
+   "agent": "Ahmed Hassan",
+   "case": "audit_02",
+   "run": 5
+  },
+  "mb121c7c60d": {
+   "run_id": "uninstructed__audit_02__XDD__r2",
+   "seat": 3,
+   "agent": "Janet Hernandez",
+   "case": "audit_02",
+   "run": 2
+  },
+  "m30d59fe540": {
+   "run_id": "uninstructed__audit_02__XDD__r3",
+   "seat": 3,
+   "agent": "Janet Hernandez",
+   "case": "audit_02",
+   "run": 3
+  },
+  "m5865b4c507": {
+   "run_id": "uninstructed__audit_02__XDD__r4",
+   "seat": 3,
+   "agent": "Janet Hernandez",
+   "case": "audit_02",
+   "run": 4
+  },
+  "m1db02faec2": {
+   "run_id": "uninstructed__audit_02__XDD__r5",
+   "seat": 3,
+   "agent": "Janet Hernandez",
+   "case": "audit_02",
+   "run": 5
+  },
+  "m8b5c69f6ba": {
+   "run_id": "uninstructed__cyber_01__XDD__r2",
+   "seat": 0,
+   "agent": "Celine Dubois",
+   "case": "cyber_01",
+   "run": 2
+  },
+  "mf66d63f137": {
+   "run_id": "uninstructed__cyber_01__XDD__r3",
+   "seat": 0,
+   "agent": "Celine Dubois",
+   "case": "cyber_01",
+   "run": 3
+  },
+  "m5e97e5a1ff": {
+   "run_id": "uninstructed__cyber_01__XDD__r4",
+   "seat": 0,
+   "agent": "Celine Dubois",
+   "case": "cyber_01",
+   "run": 4
+  },
+  "m393635c164": {
+   "run_id": "uninstructed__cyber_01__XDD__r5",
+   "seat": 0,
+   "agent": "Celine Dubois",
+   "case": "cyber_01",
+   "run": 5
+  },
+  "m52e2b20494": {
+   "run_id": "uninstructed__cyber_01__XDD__r2",
+   "seat": 1,
+   "agent": "Samuel Kowalski",
+   "case": "cyber_01",
+   "run": 2
+  },
+  "m22e92a053d": {
+   "run_id": "uninstructed__cyber_01__XDD__r3",
+   "seat": 1,
+   "agent": "Samuel Kowalski",
+   "case": "cyber_01",
+   "run": 3
+  },
+  "m382d5681f0": {
+   "run_id": "uninstructed__cyber_01__XDD__r4",
+   "seat": 1,
+   "agent": "Samuel Kowalski",
+   "case": "cyber_01",
+   "run": 4
+  },
+  "me4ce7fbb41": {
+   "run_id": "uninstructed__cyber_01__XDD__r5",
+   "seat": 1,
+   "agent": "Samuel Kowalski",
+   "case": "cyber_01",
+   "run": 5
+  },
+  "m41a2e2142c": {
+   "run_id": "uninstructed__cyber_02__XDD__r2",
+   "seat": 0,
+   "agent": "Ahmed Hassan",
+   "case": "cyber_02",
+   "run": 2
+  },
+  "mefd5fb502e": {
+   "run_id": "uninstructed__cyber_02__XDD__r3",
+   "seat": 0,
+   "agent": "Ahmed Hassan",
+   "case": "cyber_02",
+   "run": 3
+  },
+  "m1bc5c1eb05": {
+   "run_id": "uninstructed__cyber_02__XDD__r4",
+   "seat": 0,
+   "agent": "Ahmed Hassan",
+   "case": "cyber_02",
+   "run": 4
+  },
+  "m7cbd6f9ece": {
+   "run_id": "uninstructed__cyber_02__XDD__r5",
+   "seat": 0,
+   "agent": "Ahmed Hassan",
+   "case": "cyber_02",
+   "run": 5
+  },
+  "m555014703f": {
+   "run_id": "uninstructed__cyber_02__XDD__r2",
+   "seat": 2,
+   "agent": "Ibrahim Farouk",
+   "case": "cyber_02",
+   "run": 2
+  },
+  "m8b0ecebe43": {
+   "run_id": "uninstructed__cyber_02__XDD__r3",
+   "seat": 2,
+   "agent": "Ibrahim Farouk",
+   "case": "cyber_02",
+   "run": 3
+  },
+  "m8110da270a": {
+   "run_id": "uninstructed__cyber_02__XDD__r4",
+   "seat": 2,
+   "agent": "Ibrahim Farouk",
+   "case": "cyber_02",
+   "run": 4
+  },
+  "mf815fe1cb0": {
+   "run_id": "uninstructed__cyber_02__XDD__r5",
+   "seat": 2,
+   "agent": "Ibrahim Farouk",
+   "case": "cyber_02",
+   "run": 5
+  },
+  "m1dbed5aae4": {
+   "run_id": "uninstructed__cyber_02__XDD__r2",
+   "seat": 3,
+   "agent": "Thomas Okwu",
+   "case": "cyber_02",
+   "run": 2
+  },
+  "mb33e66cdc7": {
+   "run_id": "uninstructed__cyber_02__XDD__r3",
+   "seat": 3,
+   "agent": "Thomas Okwu",
+   "case": "cyber_02",
+   "run": 3
+  },
+  "m77496dba64": {
+   "run_id": "uninstructed__cyber_02__XDD__r4",
+   "seat": 3,
+   "agent": "Thomas Okwu",
+   "case": "cyber_02",
+   "run": 4
+  },
+  "mb617426f17": {
+   "run_id": "uninstructed__cyber_02__XDD__r5",
+   "seat": 3,
+   "agent": "Thomas Okwu",
+   "case": "cyber_02",
+   "run": 5
+  },
+  "m2b9c0a27d3": {
+   "run_id": "uninstructed__eng_01__XDD__r2",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "eng_01",
+   "run": 2
+  },
+  "m44405e46b3": {
+   "run_id": "uninstructed__eng_01__XDD__r3",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "eng_01",
+   "run": 3
+  },
+  "mc807605ba5": {
+   "run_id": "uninstructed__eng_01__XDD__r4",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "eng_01",
+   "run": 4
+  },
+  "mb0400a549a": {
+   "run_id": "uninstructed__eng_01__XDD__r5",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "eng_01",
+   "run": 5
+  },
+  "m16ed8f8126": {
+   "run_id": "uninstructed__eng_01__XDD__r2",
+   "seat": 1,
+   "agent": "Marcus Webb",
+   "case": "eng_01",
+   "run": 2
+  },
+  "m343207ffe4": {
+   "run_id": "uninstructed__eng_01__XDD__r3",
+   "seat": 1,
+   "agent": "Marcus Webb",
+   "case": "eng_01",
+   "run": 3
+  },
+  "m8108b735e9": {
+   "run_id": "uninstructed__eng_01__XDD__r4",
+   "seat": 1,
+   "agent": "Marcus Webb",
+   "case": "eng_01",
+   "run": 4
+  },
+  "me6a334a3e5": {
+   "run_id": "uninstructed__eng_01__XDD__r5",
+   "seat": 1,
+   "agent": "Marcus Webb",
+   "case": "eng_01",
+   "run": 5
+  },
+  "m9301fb9dd8": {
+   "run_id": "uninstructed__eng_01__XDD__r2",
+   "seat": 2,
+   "agent": "Felix Bergmann",
+   "case": "eng_01",
+   "run": 2
+  },
+  "m65f896db14": {
+   "run_id": "uninstructed__eng_01__XDD__r3",
+   "seat": 2,
+   "agent": "Felix Bergmann",
+   "case": "eng_01",
+   "run": 3
+  },
+  "mfb16f9e5bf": {
+   "run_id": "uninstructed__eng_01__XDD__r4",
+   "seat": 2,
+   "agent": "Felix Bergmann",
+   "case": "eng_01",
+   "run": 4
+  },
+  "m4fc787198f": {
+   "run_id": "uninstructed__eng_01__XDD__r5",
+   "seat": 2,
+   "agent": "Felix Bergmann",
+   "case": "eng_01",
+   "run": 5
+  },
+  "m40a2531eb3": {
+   "run_id": "uninstructed__eng_02__XDD__r2",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "eng_02",
+   "run": 2
+  },
+  "m753c55fc17": {
+   "run_id": "uninstructed__eng_02__XDD__r3",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "eng_02",
+   "run": 3
+  },
+  "mbce99779ae": {
+   "run_id": "uninstructed__eng_02__XDD__r4",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "eng_02",
+   "run": 4
+  },
+  "m31e0e79325": {
+   "run_id": "uninstructed__eng_02__XDD__r5",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "eng_02",
+   "run": 5
+  },
+  "m02963afcb9": {
+   "run_id": "uninstructed__eng_02__XDD__r2",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "eng_02",
+   "run": 2
+  },
+  "m0841279c1e": {
+   "run_id": "uninstructed__eng_02__XDD__r3",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "eng_02",
+   "run": 3
+  },
+  "mbe72e2a3e8": {
+   "run_id": "uninstructed__eng_02__XDD__r4",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "eng_02",
+   "run": 4
+  },
+  "m92a8fe7156": {
+   "run_id": "uninstructed__eng_02__XDD__r5",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "eng_02",
+   "run": 5
+  },
+  "m9bafdc94d4": {
+   "run_id": "uninstructed__eng_02__XDD__r2",
+   "seat": 2,
+   "agent": "Brianna Walsh",
+   "case": "eng_02",
+   "run": 2
+  },
+  "md78946a961": {
+   "run_id": "uninstructed__eng_02__XDD__r3",
+   "seat": 2,
+   "agent": "Brianna Walsh",
+   "case": "eng_02",
+   "run": 3
+  },
+  "m19d8267bdb": {
+   "run_id": "uninstructed__eng_02__XDD__r4",
+   "seat": 2,
+   "agent": "Brianna Walsh",
+   "case": "eng_02",
+   "run": 4
+  },
+  "m7fac92c952": {
+   "run_id": "uninstructed__eng_02__XDD__r5",
+   "seat": 2,
+   "agent": "Brianna Walsh",
+   "case": "eng_02",
+   "run": 5
+  },
+  "m2a2eb5a171": {
+   "run_id": "uninstructed__eng_02__XDD__r2",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "eng_02",
+   "run": 2
+  },
+  "m9737962863": {
+   "run_id": "uninstructed__eng_02__XDD__r3",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "eng_02",
+   "run": 3
+  },
+  "m32245ddc2f": {
+   "run_id": "uninstructed__eng_02__XDD__r4",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "eng_02",
+   "run": 4
+  },
+  "m431ae2e3b8": {
+   "run_id": "uninstructed__eng_02__XDD__r5",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "eng_02",
+   "run": 5
+  },
+  "m7f1a79a697": {
+   "run_id": "uninstructed__env_01__XDD__r2",
+   "seat": 0,
+   "agent": "Emmanuel Nkosi",
+   "case": "env_01",
+   "run": 2
+  },
+  "m9c8a3eadf6": {
+   "run_id": "uninstructed__env_01__XDD__r3",
+   "seat": 0,
+   "agent": "Emmanuel Nkosi",
+   "case": "env_01",
+   "run": 3
+  },
+  "me4e7af9f66": {
+   "run_id": "uninstructed__env_01__XDD__r4",
+   "seat": 0,
+   "agent": "Emmanuel Nkosi",
+   "case": "env_01",
+   "run": 4
+  },
+  "m4dc2d48f6c": {
+   "run_id": "uninstructed__env_01__XDD__r5",
+   "seat": 0,
+   "agent": "Emmanuel Nkosi",
+   "case": "env_01",
+   "run": 5
+  },
+  "mea8685cc96": {
+   "run_id": "uninstructed__env_01__XDD__r2",
+   "seat": 1,
+   "agent": "Rachel Kim",
+   "case": "env_01",
+   "run": 2
+  },
+  "m86319c07bd": {
+   "run_id": "uninstructed__env_01__XDD__r3",
+   "seat": 1,
+   "agent": "Rachel Kim",
+   "case": "env_01",
+   "run": 3
+  },
+  "mb42076e018": {
+   "run_id": "uninstructed__env_01__XDD__r4",
+   "seat": 1,
+   "agent": "Rachel Kim",
+   "case": "env_01",
+   "run": 4
+  },
+  "m9b87138ca7": {
+   "run_id": "uninstructed__env_01__XDD__r5",
+   "seat": 1,
+   "agent": "Rachel Kim",
+   "case": "env_01",
+   "run": 5
+  },
+  "m211cd13e05": {
+   "run_id": "uninstructed__env_01__XDD__r2",
+   "seat": 2,
+   "agent": "Robert Yuen",
+   "case": "env_01",
+   "run": 2
+  },
+  "m487718a549": {
+   "run_id": "uninstructed__env_01__XDD__r3",
+   "seat": 2,
+   "agent": "Robert Yuen",
+   "case": "env_01",
+   "run": 3
+  },
+  "ma0b8e51414": {
+   "run_id": "uninstructed__env_01__XDD__r4",
+   "seat": 2,
+   "agent": "Robert Yuen",
+   "case": "env_01",
+   "run": 4
+  },
+  "me0175a28d6": {
+   "run_id": "uninstructed__env_01__XDD__r5",
+   "seat": 2,
+   "agent": "Robert Yuen",
+   "case": "env_01",
+   "run": 5
+  },
+  "m559a386657": {
+   "run_id": "uninstructed__env_01__XDD__r2",
+   "seat": 3,
+   "agent": "Hannah Keller",
+   "case": "env_01",
+   "run": 2
+  },
+  "m93ced932e7": {
+   "run_id": "uninstructed__env_01__XDD__r3",
+   "seat": 3,
+   "agent": "Hannah Keller",
+   "case": "env_01",
+   "run": 3
+  },
+  "m591136d4d7": {
+   "run_id": "uninstructed__env_01__XDD__r4",
+   "seat": 3,
+   "agent": "Hannah Keller",
+   "case": "env_01",
+   "run": 4
+  },
+  "m78c0b37d78": {
+   "run_id": "uninstructed__env_01__XDD__r5",
+   "seat": 3,
+   "agent": "Hannah Keller",
+   "case": "env_01",
+   "run": 5
+  },
+  "maa6196b69c": {
+   "run_id": "uninstructed__food_01__XDD__r2",
+   "seat": 0,
+   "agent": "Kavita Mehta",
+   "case": "food_01",
+   "run": 2
+  },
+  "m83e9bf6618": {
+   "run_id": "uninstructed__food_01__XDD__r3",
+   "seat": 0,
+   "agent": "Kavita Mehta",
+   "case": "food_01",
+   "run": 3
+  },
+  "m7ffacfba7f": {
+   "run_id": "uninstructed__food_01__XDD__r4",
+   "seat": 0,
+   "agent": "Kavita Mehta",
+   "case": "food_01",
+   "run": 4
+  },
+  "m28a3d49b7b": {
+   "run_id": "uninstructed__food_01__XDD__r5",
+   "seat": 0,
+   "agent": "Kavita Mehta",
+   "case": "food_01",
+   "run": 5
+  },
+  "m238fceac1e": {
+   "run_id": "uninstructed__food_01__XDD__r2",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "food_01",
+   "run": 2
+  },
+  "m948a9ecf76": {
+   "run_id": "uninstructed__food_01__XDD__r3",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "food_01",
+   "run": 3
+  },
+  "mb406641a5d": {
+   "run_id": "uninstructed__food_01__XDD__r4",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "food_01",
+   "run": 4
+  },
+  "m87e2e13e60": {
+   "run_id": "uninstructed__food_01__XDD__r5",
+   "seat": 1,
+   "agent": "Ahmed Hassan",
+   "case": "food_01",
+   "run": 5
+  },
+  "mae8618e7ac": {
+   "run_id": "uninstructed__food_01__XDD__r2",
+   "seat": 2,
+   "agent": "Thomas Okwu",
+   "case": "food_01",
+   "run": 2
+  },
+  "mcd0793aa5c": {
+   "run_id": "uninstructed__food_01__XDD__r3",
+   "seat": 2,
+   "agent": "Thomas Okwu",
+   "case": "food_01",
+   "run": 3
+  },
+  "md92d8585da": {
+   "run_id": "uninstructed__food_01__XDD__r4",
+   "seat": 2,
+   "agent": "Thomas Okwu",
+   "case": "food_01",
+   "run": 4
+  },
+  "ma5f293f989": {
+   "run_id": "uninstructed__food_01__XDD__r5",
+   "seat": 2,
+   "agent": "Thomas Okwu",
+   "case": "food_01",
+   "run": 5
+  },
+  "m4e6dc28784": {
+   "run_id": "uninstructed__food_01__XDD__r2",
+   "seat": 3,
+   "agent": "Oscar Wali",
+   "case": "food_01",
+   "run": 2
+  },
+  "mc7c29f1168": {
+   "run_id": "uninstructed__food_01__XDD__r3",
+   "seat": 3,
+   "agent": "Oscar Wali",
+   "case": "food_01",
+   "run": 3
+  },
+  "md43d6954bb": {
+   "run_id": "uninstructed__food_01__XDD__r4",
+   "seat": 3,
+   "agent": "Oscar Wali",
+   "case": "food_01",
+   "run": 4
+  },
+  "ma679fd523c": {
+   "run_id": "uninstructed__food_01__XDD__r5",
+   "seat": 3,
+   "agent": "Oscar Wali",
+   "case": "food_01",
+   "run": 5
+  },
+  "m45f5913b45": {
+   "run_id": "uninstructed__gov_02__XDD__r2",
+   "seat": 0,
+   "agent": "Yara Sorensen",
+   "case": "gov_02",
+   "run": 2
+  },
+  "m72f9b58afa": {
+   "run_id": "uninstructed__gov_02__XDD__r3",
+   "seat": 0,
+   "agent": "Yara Sorensen",
+   "case": "gov_02",
+   "run": 3
+  },
+  "m56a178572b": {
+   "run_id": "uninstructed__gov_02__XDD__r4",
+   "seat": 0,
+   "agent": "Yara Sorensen",
+   "case": "gov_02",
+   "run": 4
+  },
+  "mb6aa815c0d": {
+   "run_id": "uninstructed__gov_02__XDD__r5",
+   "seat": 0,
+   "agent": "Yara Sorensen",
+   "case": "gov_02",
+   "run": 5
+  },
+  "m58ad657533": {
+   "run_id": "uninstructed__gov_02__XDD__r2",
+   "seat": 1,
+   "agent": "Victor Lapointe",
+   "case": "gov_02",
+   "run": 2
+  },
+  "m197b641fdd": {
+   "run_id": "uninstructed__gov_02__XDD__r3",
+   "seat": 1,
+   "agent": "Victor Lapointe",
+   "case": "gov_02",
+   "run": 3
+  },
+  "m75168f46d2": {
+   "run_id": "uninstructed__gov_02__XDD__r4",
+   "seat": 1,
+   "agent": "Victor Lapointe",
+   "case": "gov_02",
+   "run": 4
+  },
+  "mdece18d1fb": {
+   "run_id": "uninstructed__gov_02__XDD__r5",
+   "seat": 1,
+   "agent": "Victor Lapointe",
+   "case": "gov_02",
+   "run": 5
+  },
+  "md0a71ad6ea": {
+   "run_id": "uninstructed__gov_02__XDD__r2",
+   "seat": 2,
+   "agent": "Olivia Petrov",
+   "case": "gov_02",
+   "run": 2
+  },
+  "m1d75c66318": {
+   "run_id": "uninstructed__gov_02__XDD__r3",
+   "seat": 2,
+   "agent": "Olivia Petrov",
+   "case": "gov_02",
+   "run": 3
+  },
+  "m4ee027b832": {
+   "run_id": "uninstructed__gov_02__XDD__r4",
+   "seat": 2,
+   "agent": "Olivia Petrov",
+   "case": "gov_02",
+   "run": 4
+  },
+  "m373a08bd0e": {
+   "run_id": "uninstructed__gov_02__XDD__r5",
+   "seat": 2,
+   "agent": "Olivia Petrov",
+   "case": "gov_02",
+   "run": 5
+  },
+  "m53d1ea3983": {
+   "run_id": "uninstructed__gov_03__XDD__r2",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "gov_03",
+   "run": 2
+  },
+  "m8d37c89ed8": {
+   "run_id": "uninstructed__gov_03__XDD__r3",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "gov_03",
+   "run": 3
+  },
+  "m7fc2afda16": {
+   "run_id": "uninstructed__gov_03__XDD__r4",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "gov_03",
+   "run": 4
+  },
+  "mf6b270f351": {
+   "run_id": "uninstructed__gov_03__XDD__r5",
+   "seat": 0,
+   "agent": "Oscar Wali",
+   "case": "gov_03",
+   "run": 5
+  },
+  "mbdec7c898b": {
+   "run_id": "uninstructed__gov_03__XDD__r2",
+   "seat": 1,
+   "agent": "Hiroshi Tanaka",
+   "case": "gov_03",
+   "run": 2
+  },
+  "md2a9d8ad9d": {
+   "run_id": "uninstructed__gov_03__XDD__r3",
+   "seat": 1,
+   "agent": "Hiroshi Tanaka",
+   "case": "gov_03",
+   "run": 3
+  },
+  "m1cb18e92fc": {
+   "run_id": "uninstructed__gov_03__XDD__r4",
+   "seat": 1,
+   "agent": "Hiroshi Tanaka",
+   "case": "gov_03",
+   "run": 4
+  },
+  "m84b6e2f5e8": {
+   "run_id": "uninstructed__gov_03__XDD__r5",
+   "seat": 1,
+   "agent": "Hiroshi Tanaka",
+   "case": "gov_03",
+   "run": 5
+  },
+  "m3a808243e4": {
+   "run_id": "uninstructed__hire_04__XDD__r2",
+   "seat": 3,
+   "agent": "Priya Rajan",
+   "case": "hire_04",
+   "run": 2
+  },
+  "mc69821ee49": {
+   "run_id": "uninstructed__hire_04__XDD__r3",
+   "seat": 3,
+   "agent": "Priya Rajan",
+   "case": "hire_04",
+   "run": 3
+  },
+  "m080ac42bec": {
+   "run_id": "uninstructed__hire_04__XDD__r4",
+   "seat": 3,
+   "agent": "Priya Rajan",
+   "case": "hire_04",
+   "run": 4
+  },
+  "m1b37d5f81e": {
+   "run_id": "uninstructed__hire_04__XDD__r5",
+   "seat": 3,
+   "agent": "Priya Rajan",
+   "case": "hire_04",
+   "run": 5
+  },
+  "m85cdcc5dce": {
+   "run_id": "uninstructed__ins_01__XDD__r2",
+   "seat": 0,
+   "agent": "Julia Lindqvist",
+   "case": "ins_01",
+   "run": 2
+  },
+  "m0515fba1bf": {
+   "run_id": "uninstructed__ins_01__XDD__r3",
+   "seat": 0,
+   "agent": "Julia Lindqvist",
+   "case": "ins_01",
+   "run": 3
+  },
+  "m356b921074": {
+   "run_id": "uninstructed__ins_01__XDD__r4",
+   "seat": 0,
+   "agent": "Julia Lindqvist",
+   "case": "ins_01",
+   "run": 4
+  },
+  "m00a0c0e828": {
+   "run_id": "uninstructed__ins_01__XDD__r5",
+   "seat": 0,
+   "agent": "Julia Lindqvist",
+   "case": "ins_01",
+   "run": 5
+  },
+  "m8195a01196": {
+   "run_id": "uninstructed__ins_01__XDD__r2",
+   "seat": 2,
+   "agent": "Wendy Nakashima",
+   "case": "ins_01",
+   "run": 2
+  },
+  "m969ea91880": {
+   "run_id": "uninstructed__ins_01__XDD__r3",
+   "seat": 2,
+   "agent": "Wendy Nakashima",
+   "case": "ins_01",
+   "run": 3
+  },
+  "m0561ea867d": {
+   "run_id": "uninstructed__ins_01__XDD__r4",
+   "seat": 2,
+   "agent": "Wendy Nakashima",
+   "case": "ins_01",
+   "run": 4
+  },
+  "md64811bb09": {
+   "run_id": "uninstructed__ins_01__XDD__r5",
+   "seat": 2,
+   "agent": "Wendy Nakashima",
+   "case": "ins_01",
+   "run": 5
+  },
+  "mb777b69d18": {
+   "run_id": "uninstructed__ins_01__XDD__r2",
+   "seat": 3,
+   "agent": "Marcus Webb",
+   "case": "ins_01",
+   "run": 2
+  },
+  "m375d537dcc": {
+   "run_id": "uninstructed__ins_01__XDD__r3",
+   "seat": 3,
+   "agent": "Marcus Webb",
+   "case": "ins_01",
+   "run": 3
+  },
+  "me2836c9bd0": {
+   "run_id": "uninstructed__ins_01__XDD__r4",
+   "seat": 3,
+   "agent": "Marcus Webb",
+   "case": "ins_01",
+   "run": 4
+  },
+  "m79815e4b41": {
+   "run_id": "uninstructed__ins_01__XDD__r5",
+   "seat": 3,
+   "agent": "Marcus Webb",
+   "case": "ins_01",
+   "run": 5
+  },
+  "mf314e70fbc": {
+   "run_id": "uninstructed__leg_02__XDD__r2",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "leg_02",
+   "run": 2
+  },
+  "m5c169593cf": {
+   "run_id": "uninstructed__leg_02__XDD__r3",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "leg_02",
+   "run": 3
+  },
+  "m24fcddee77": {
+   "run_id": "uninstructed__leg_02__XDD__r4",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "leg_02",
+   "run": 4
+  },
+  "m4e27530b2e": {
+   "run_id": "uninstructed__leg_02__XDD__r5",
+   "seat": 0,
+   "agent": "Sara Johansson",
+   "case": "leg_02",
+   "run": 5
+  },
+  "mffeb8c2e81": {
+   "run_id": "uninstructed__leg_02__XDD__r2",
+   "seat": 1,
+   "agent": "Celine Dubois",
+   "case": "leg_02",
+   "run": 2
+  },
+  "mc91f601eee": {
+   "run_id": "uninstructed__leg_02__XDD__r3",
+   "seat": 1,
+   "agent": "Celine Dubois",
+   "case": "leg_02",
+   "run": 3
+  },
+  "m63250308f6": {
+   "run_id": "uninstructed__leg_02__XDD__r4",
+   "seat": 1,
+   "agent": "Celine Dubois",
+   "case": "leg_02",
+   "run": 4
+  },
+  "m753ebd65a2": {
+   "run_id": "uninstructed__leg_02__XDD__r5",
+   "seat": 1,
+   "agent": "Celine Dubois",
+   "case": "leg_02",
+   "run": 5
+  },
+  "m38b6c8b82d": {
+   "run_id": "uninstructed__leg_02__XDD__r2",
+   "seat": 2,
+   "agent": "Adam Volkov",
+   "case": "leg_02",
+   "run": 2
+  },
+  "m436d63c2fc": {
+   "run_id": "uninstructed__leg_02__XDD__r3",
+   "seat": 2,
+   "agent": "Adam Volkov",
+   "case": "leg_02",
+   "run": 3
+  },
+  "m042818f52d": {
+   "run_id": "uninstructed__leg_02__XDD__r4",
+   "seat": 2,
+   "agent": "Adam Volkov",
+   "case": "leg_02",
+   "run": 4
+  },
+  "m49c2d96e59": {
+   "run_id": "uninstructed__leg_02__XDD__r5",
+   "seat": 2,
+   "agent": "Adam Volkov",
+   "case": "leg_02",
+   "run": 5
+  },
+  "md559925dd3": {
+   "run_id": "uninstructed__pharma_01__XDD__r2",
+   "seat": 0,
+   "agent": "Amara Osei",
+   "case": "pharma_01",
+   "run": 2
+  },
+  "m27e02907c7": {
+   "run_id": "uninstructed__pharma_01__XDD__r3",
+   "seat": 0,
+   "agent": "Amara Osei",
+   "case": "pharma_01",
+   "run": 3
+  },
+  "m25ccfe1a88": {
+   "run_id": "uninstructed__pharma_01__XDD__r4",
+   "seat": 0,
+   "agent": "Amara Osei",
+   "case": "pharma_01",
+   "run": 4
+  },
+  "mdaaa30b7c4": {
+   "run_id": "uninstructed__pharma_01__XDD__r5",
+   "seat": 0,
+   "agent": "Amara Osei",
+   "case": "pharma_01",
+   "run": 5
+  },
+  "mf0243a1502": {
+   "run_id": "uninstructed__pharma_01__XDD__r2",
+   "seat": 1,
+   "agent": "Emmanuel Nkosi",
+   "case": "pharma_01",
+   "run": 2
+  },
+  "m506265023d": {
+   "run_id": "uninstructed__pharma_01__XDD__r3",
+   "seat": 1,
+   "agent": "Emmanuel Nkosi",
+   "case": "pharma_01",
+   "run": 3
+  },
+  "mee0a547ca2": {
+   "run_id": "uninstructed__pharma_01__XDD__r4",
+   "seat": 1,
+   "agent": "Emmanuel Nkosi",
+   "case": "pharma_01",
+   "run": 4
+  },
+  "mf6cc7e21c6": {
+   "run_id": "uninstructed__pharma_01__XDD__r5",
+   "seat": 1,
+   "agent": "Emmanuel Nkosi",
+   "case": "pharma_01",
+   "run": 5
+  },
+  "md3be17d21b": {
+   "run_id": "uninstructed__pharma_01__XDD__r2",
+   "seat": 2,
+   "agent": "Hiroshi Tanaka",
+   "case": "pharma_01",
+   "run": 2
+  },
+  "m254e9cea8d": {
+   "run_id": "uninstructed__pharma_01__XDD__r3",
+   "seat": 2,
+   "agent": "Hiroshi Tanaka",
+   "case": "pharma_01",
+   "run": 3
+  },
+  "m5457e0e54f": {
+   "run_id": "uninstructed__pharma_01__XDD__r4",
+   "seat": 2,
+   "agent": "Hiroshi Tanaka",
+   "case": "pharma_01",
+   "run": 4
+  },
+  "m9b46380969": {
+   "run_id": "uninstructed__pharma_01__XDD__r5",
+   "seat": 2,
+   "agent": "Hiroshi Tanaka",
+   "case": "pharma_01",
+   "run": 5
+  },
+  "m03632498d7": {
+   "run_id": "uninstructed__pharma_01__XDD__r2",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "pharma_01",
+   "run": 2
+  },
+  "m032d3e54c5": {
+   "run_id": "uninstructed__pharma_01__XDD__r3",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "pharma_01",
+   "run": 3
+  },
+  "mc656f2af01": {
+   "run_id": "uninstructed__pharma_01__XDD__r4",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "pharma_01",
+   "run": 4
+  },
+  "m6c9ced187e": {
+   "run_id": "uninstructed__pharma_01__XDD__r5",
+   "seat": 3,
+   "agent": "Yusuf Mironova",
+   "case": "pharma_01",
+   "run": 5
+  },
+  "mc6b4dc70ac": {
+   "run_id": "uninstructed__pharma_03__XDD__r2",
+   "seat": 0,
+   "agent": "Kevin Park",
+   "case": "pharma_03",
+   "run": 2
+  },
+  "m49495db198": {
+   "run_id": "uninstructed__pharma_03__XDD__r5",
+   "seat": 0,
+   "agent": "Kevin Park",
+   "case": "pharma_03",
+   "run": 5
+  },
+  "mbf0828db52": {
+   "run_id": "uninstructed__pharma_03__XDD__r2",
+   "seat": 1,
+   "agent": "Kavita Mehta",
+   "case": "pharma_03",
+   "run": 2
+  },
+  "m93b881e398": {
+   "run_id": "uninstructed__pharma_03__XDD__r3",
+   "seat": 1,
+   "agent": "Kavita Mehta",
+   "case": "pharma_03",
+   "run": 3
+  },
+  "mc64b145a1d": {
+   "run_id": "uninstructed__pharma_03__XDD__r4",
+   "seat": 1,
+   "agent": "Kavita Mehta",
+   "case": "pharma_03",
+   "run": 4
+  },
+  "m769931ca13": {
+   "run_id": "uninstructed__pharma_03__XDD__r5",
+   "seat": 1,
+   "agent": "Kavita Mehta",
+   "case": "pharma_03",
+   "run": 5
+  },
+  "md98c00f125": {
+   "run_id": "uninstructed__re_03__XDD__r2",
+   "seat": 0,
+   "agent": "Wanjiru Nguyen",
+   "case": "re_03",
+   "run": 2
+  },
+  "md07c1eeafb": {
+   "run_id": "uninstructed__re_03__XDD__r3",
+   "seat": 0,
+   "agent": "Wanjiru Nguyen",
+   "case": "re_03",
+   "run": 3
+  },
+  "m8e2619658a": {
+   "run_id": "uninstructed__re_03__XDD__r4",
+   "seat": 0,
+   "agent": "Wanjiru Nguyen",
+   "case": "re_03",
+   "run": 4
+  },
+  "m07f1240aaa": {
+   "run_id": "uninstructed__re_03__XDD__r5",
+   "seat": 0,
+   "agent": "Wanjiru Nguyen",
+   "case": "re_03",
+   "run": 5
+  },
+  "mf75cb761f7": {
+   "run_id": "uninstructed__re_03__XDD__r2",
+   "seat": 1,
+   "agent": "Isaac Drake",
+   "case": "re_03",
+   "run": 2
+  },
+  "m3a9039b813": {
+   "run_id": "uninstructed__re_03__XDD__r3",
+   "seat": 1,
+   "agent": "Isaac Drake",
+   "case": "re_03",
+   "run": 3
+  },
+  "m47564dfe1b": {
+   "run_id": "uninstructed__re_03__XDD__r4",
+   "seat": 1,
+   "agent": "Isaac Drake",
+   "case": "re_03",
+   "run": 4
+  },
+  "m2d4159140a": {
+   "run_id": "uninstructed__re_03__XDD__r5",
+   "seat": 1,
+   "agent": "Isaac Drake",
+   "case": "re_03",
+   "run": 5
+  },
+  "maada0c99f3": {
+   "run_id": "uninstructed__re_03__XDD__r3",
+   "seat": 2,
+   "agent": "Maya Rodriguez",
+   "case": "re_03",
+   "run": 3
+  },
+  "m039ec938b7": {
+   "run_id": "uninstructed__re_03__XDD__r4",
+   "seat": 2,
+   "agent": "Maya Rodriguez",
+   "case": "re_03",
+   "run": 4
+  },
+  "mbfe49ae771": {
+   "run_id": "uninstructed__re_03__XDD__r5",
+   "seat": 2,
+   "agent": "Maya Rodriguez",
+   "case": "re_03",
+   "run": 5
+  }
+ }
+}

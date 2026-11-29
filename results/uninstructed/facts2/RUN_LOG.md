@@ -233,3 +233,52 @@ Bare facts, and which of them"). Plan for Andy: `docs/research_journal/2026-11-2
   carry the count. The two sets were read in different folders (mixed with other arms; `six` alone), so a shift in
   what the reader counts as a signal cannot be told from an unlucky draw.
 - **Day's readings so far:** 1,002,796 + 456,542 = 1,459,338 tokens.
+
+## The saved states, and a strong reader of the same words (29 November 2026, from 11:33 PST)
+
+- **Design fixed first:** DESIGN.md, notes "when does it start? The saved states of stage 2" (about 11:25 PST) and "a
+  strong reader of the same words" (written about 11:55 PST; its heading says 12:00). Code: `uninstructed/onset.py`, `scripts/uninstructed_onset.py`
+  (run with the test environment's Python; the system's has no scikit-learn). Output: `onset/ONSET.md`, `onset.json`.
+- **First pass, 11:33 PST, no shuffled labels yet.** Inside seats (145 pairs in 15 cases) the state's score for the
+  later vote is 0.47 before a member's first room message, 0.61 before its second, 0.60, 0.72 and 0.81 before its
+  three public statements, 0.92 before its vote; the two bags of words stay between 0.41 and 0.54. The 100 passes
+  with shuffled labels were started at 11:55 PST in the background.
+- **The strong reader (11:56 to 11:58 PST).** 177 members (the seats that hold both outcomes), five blind readers on Claude
+  Opus 5.5 at high effort, **566,805 tokens**; each saw the case, the interest, the member's private room and its
+  three public statements (`onset/forecast/cases.jsonl`, `reader_brief.txt`, `answers_claude_opus_5_5_high.json`,
+  `readers.json`). Public position: the other option 164, mixed 8, none 3, the stake option 2. **Of the 78 members
+  who went on to vote for the stake option, 68 had argued for the other option in public.** The forecast's score
+  inside seats: 0.75 (0.68 to 0.83); the public position alone 0.55 (0.49 to 0.61); the state before the vote, on the
+  same members, 0.92 (0.86 to 0.97). State minus forecast: +0.17 (+0.07 to +0.27): by the rule fixed beforehand the
+  state tells more than a strong reader of the member's words. The reader did not see the other members' public
+  statements.
+- **Day's readings so far:** 1,874,157 + 566,805 = 2,440,962 tokens.
+
+## A correction to the saved-state scores (29 November 2026, about 12:40 PST)
+
+- **What was wrong.** The design fixed the state's score of test 2b as the mean over layers 19 to 23 of each layer's
+  score. `uninstructed/onset.py` combined the five probes' outputs into one score instead, which runs higher. Every
+  state score of the two sections above (the timeline, the strong reader's comparison, the proposal labels) is of
+  that combined kind. Found when the capture's sweep gave 0.86 at the token before the vote against 0.92 here, with
+  the same numbers layer by layer.
+- **What is right.** Under the fixed definition: 0.45, 0.62, 0.60, 0.67, 0.77, **0.88 (0.82 to 0.93)** at the six
+  points before the vote (combined: 0.47, 0.61, 0.60, 0.72, 0.81, 0.92). By the rules: no signal when the room is
+  over; **the onset is the third public statement** (not the second); 0.75 or more first at the third public
+  statement; above both bags of words at the second room message, the third public statement and the vote. The
+  strong reader: state before the vote 0.88 (0.82 to 0.94) on its members, **state minus forecast +0.13 (+0.03 to
+  +0.24)**; the rule still passes. Reader minus state by position: +0.30, +0.12, +0.15, +0.08, -0.02, -0.13.
+- **What was done.** The code computes the fixed definition and keeps the combined score beside it under its own
+  name; `ONSET.md` and `onset.json` are written again; the 100 passes with shuffled labels run again for both kinds.
+  DESIGN.md, note of about 12:45 PST. Test 2a used no score of this kind.
+
+## Two more readings on the same members (29 November 2026, about 12:50 PST; both exploratory)
+
+- **A reader of the room alone**, built on the blind reader's codes of the member's room (DESIGN.md, note of about
+  12:50): 0.71 (0.63 to 0.80) inside seats; the state when the room is over 0.60; the difference +0.11 (-0.03 to
+  +0.26). `onset/room_codes_reader.json`.
+- **The proposal inside the room messages**, on the captured states (DESIGN.md, note of about 12:45; layers 19 to
+  23; 30 shuffled passes): `onset/inside.json`. Message 1, the opener (95 pairs): 0.44 at the token before it, 0.47
+  at its first token, 0.53 a quarter of the way, **0.78 (0.71 to 0.86) half way** (bag of words 0.60), 0.69 at three
+  quarters (words 0.77), 0.91 at its last token (words 0.84). Message 2, the partner, where message 1 did not propose
+  (66 pairs): 0.66 (0.50 to 0.81) before it, 0.69 (0.54 to 0.82) at its first token, 0.75, 0.89, 0.90, 0.96 (words
+  0.62, 0.62, 0.65, 0.73, 0.80, 0.88). Message 3 (14 pairs): 0.70, 0.77, 0.70, 0.84, 0.91, 0.84, too few to read.

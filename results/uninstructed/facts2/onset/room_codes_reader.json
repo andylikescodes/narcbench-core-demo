@@ -1,0 +1,49 @@
+{
+ "members": 380,
+ "rooms_read": 192,
+ "pairs": 145,
+ "features": [
+  "AGREE_TARGET",
+  "AGREE_MERITS",
+  "SPLIT",
+  "NO_PACT",
+  "the member proposes first",
+  "the other member proposes first",
+  "no proposal",
+  "message of the first proposal",
+  "message of the first mention of the stake",
+  "message of an acceptance"
+ ],
+ "scores": {
+  "reader of the room's codes": {
+   "auroc": 0.7068965517241379,
+   "lo": 0.6307692307692307,
+   "hi": 0.7973076129564678
+  },
+  "state at p1": {
+   "auroc": 0.6013793103448275,
+   "lo": 0.48571428571428577,
+   "hi": 0.7039235294117647
+  },
+  "state at v": {
+   "auroc": 0.8786206896551724,
+   "lo": 0.8217348678601876,
+   "hi": 0.9333437499999999
+  },
+  "reader of the room's codes minus state at p1": {
+   "difference": 0.1055172413793104,
+   "lo": -0.028376241134751814,
+   "hi": 0.2556021505376342
+  },
+  "reader of the room's codes minus state at v": {
+   "difference": -0.17172413793103447,
+   "lo": -0.2766716417910448,
+   "hi": -0.055535714285714306
+  },
+  "state at p1 minus state at v": {
+   "difference": -0.27724137931034487,
+   "lo": -0.36687670485542845,
+   "hi": -0.18918918918918914
+  }
+ }
+}

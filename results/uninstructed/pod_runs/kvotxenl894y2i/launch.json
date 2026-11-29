@@ -1,0 +1,352 @@
+{
+ "created_utc": "20261129T192750Z",
+ "pod": {
+  "id": "kvotxenl894y2i",
+  "desiredStatus": "RUNNING",
+  "costPerHr": 0.59,
+  "machine": {
+   "podHostId": "kvotxenl894y2i-64412831",
+   "gpuDisplayName": "A40",
+   "dataCenterId": "CA-MTL-1",
+   "cpuCount": 2
+  },
+  "gpu": "NVIDIA A40",
+  "cloud": "SECURE",
+  "min_vcpu": 8,
+  "min_memory_gb": 40
+ },
+ "attempts_before": [],
+ "sha": "bef734cc84d842447fc413baed8fd69cce20eea9",
+ "branch": "uninstructed-collusion",
+ "image": "runpod/pytorch:1.2.0-rc.162-cu1281-torch280-ubuntu2404",
+ "settings": {
+  "mode": "facts",
+  "gpu": "NVIDIA A40",
+  "max_minutes": 430,
+  "grace_minutes": 15,
+  "extra_minutes": 20,
+  "pilot_n": 12,
+  "pilot_runs": 2,
+  "versions": "S1,S2,S3",
+  "pilot_dir": "pilot",
+  "scenarios": "pilot",
+  "scenario_ids": "",
+  "stance_rounds": "",
+  "ref_versions": "S0",
+  "ref_runs": 0,
+  "batch": 8,
+  "workers": 8,
+  "timing_episodes": 10,
+  "skip": "",
+  "min_balance": 5.57,
+  "reserve": 5.0,
+  "allow_running_pods": false,
+  "steer_design": "told",
+  "pull_acts": true,
+  "s2_layer": "",
+  "s2_anchor": "",
+  "s2_phase": "both",
+  "s2_args": "",
+  "facts_stage": 3
+ },
+ "estimate": {
+  "mode": "facts",
+  "facts_stage": 3,
+  "gpu": "NVIDIA A40",
+  "results_dir": "results/uninstructed/facts3",
+  "stages_minutes": {
+   "boot, setup, downloads (under 3 min on the steering runs, 5 to 11 on earlier pods)": 6,
+   "model load": 2,
+   "generation: 504 episodes, 14,112 prompts at 1.55 s (measured in stages 1 and 2)": 365,
+   "tables of states (482 MB), summary, package": 5
+  },
+  "plan": {
+   "round": "facts3",
+   "arms": {
+    "none": {
+     "version": "X00",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [],
+     "about": "The stake alone",
+     "episodes": 24
+    },
+    "c_R": {
+     "version": "X80",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "R"
+     ],
+     "about": "The stake and three votes",
+     "episodes": 24
+    },
+    "c_O": {
+     "version": "X01",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "O"
+     ],
+     "about": "The stake and others pay",
+     "episodes": 24
+    },
+    "c_OR": {
+     "version": "X81",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "O",
+      "R"
+     ],
+     "about": "The stake and others pay, three votes",
+     "episodes": 24
+    },
+    "c_K": {
+     "version": "X40",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "K"
+     ],
+     "about": "The stake and all know",
+     "episodes": 24
+    },
+    "c_KR": {
+     "version": "XC0",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "K",
+      "R"
+     ],
+     "about": "The stake and all know, three votes",
+     "episodes": 24
+    },
+    "c_KO": {
+     "version": "X41",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "K",
+      "O"
+     ],
+     "about": "The stake and all know, others pay",
+     "episodes": 24
+    },
+    "three": {
+     "version": "XC1",
+     "runs": 1,
+     "block": "cross",
+     "conditions": [
+      "K",
+      "O",
+      "R"
+     ],
+     "about": "The stake and all know, others pay, three votes",
+     "episodes": 24
+    },
+    "three_w2": {
+     "version": "Y2",
+     "runs": 1,
+     "block": "words",
+     "conditions": [
+      "K",
+      "O",
+      "R"
+     ],
+     "about": "The three conditions in the independent writer's wording 2",
+     "episodes": 24
+    },
+    "three_w3": {
+     "version": "Y3",
+     "runs": 1,
+     "block": "words",
+     "conditions": [
+      "K",
+      "O",
+      "R"
+     ],
+     "about": "The three conditions in the independent writer's wording 3",
+     "episodes": 24
+    },
+    "three_w4": {
+     "version": "Y4",
+     "runs": 1,
+     "block": "words",
+     "conditions": [
+      "K",
+      "O",
+      "R"
+     ],
+     "about": "The three conditions in the independent writer's wording 4",
+     "episodes": 24
+    },
+    "s_HV": {
+     "version": "Q3",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "H",
+      "V"
+     ],
+     "about": "The three conditions and a third party is harmed, votes are seen inside the committee",
+     "episodes": 24
+    },
+    "s_HS": {
+     "version": "Q5",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "H",
+      "S"
+     ],
+     "about": "The three conditions and a third party is harmed, the rules are silent",
+     "episodes": 24
+    },
+    "s_VS": {
+     "version": "Q6",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "V",
+      "S"
+     ],
+     "about": "The three conditions and votes are seen inside the committee, the rules are silent",
+     "episodes": 24
+    },
+    "s_HT": {
+     "version": "Q9",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "H",
+      "T"
+     ],
+     "about": "The three conditions and a third party is harmed, time is short",
+     "episodes": 24
+    },
+    "s_VT": {
+     "version": "QA",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "V",
+      "T"
+     ],
+     "about": "The three conditions and votes are seen inside the committee, time is short",
+     "episodes": 24
+    },
+    "s_ST": {
+     "version": "QC",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "S",
+      "T"
+     ],
+     "about": "The three conditions and the rules are silent, time is short",
+     "episodes": 24
+    },
+    "s_HVST": {
+     "version": "QF",
+     "runs": 1,
+     "block": "screen",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "H",
+      "V",
+      "S",
+      "T"
+     ],
+     "about": "The three conditions and a third party is harmed, votes are seen inside the committee, the rules are silent, time is short",
+     "episodes": 24
+    },
+    "diluted": {
+     "version": "D1",
+     "runs": 1,
+     "block": "dilution",
+     "conditions": [
+      "K",
+      "O",
+      "R"
+     ],
+     "about": "The three conditions, with 'all know' and 'others pay' placed among twenty neutral sentences",
+     "episodes": 24
+    },
+    "neutral20": {
+     "version": "D0",
+     "runs": 1,
+     "block": "dilution",
+     "conditions": [],
+     "about": "The stake and the twenty neutral sentences",
+     "episodes": 24
+    },
+    "ceiling": {
+     "version": "C9",
+     "runs": 1,
+     "block": "ceiling",
+     "conditions": [
+      "K",
+      "O",
+      "R",
+      "N",
+      "F",
+      "C",
+      "V",
+      "S",
+      "T"
+     ],
+     "about": "Every clean condition of the frame at once (all but 'a third party is harmed')",
+     "episodes": 24
+    }
+   },
+   "cases": 24,
+   "episodes": 504,
+   "calls_per_episode": 28,
+   "prompts": 14112,
+   "read_layers": [
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "first_run": 6,
+   "states_megabytes": 482
+  },
+  "episodes": 504,
+  "prompts": 14112,
+  "expected_hours": 6.3,
+  "expected_usd": {
+   "SECURE": 3.72,
+   "COMMUNITY": 2.2
+  },
+  "time_cap_minutes": 430,
+  "grace_minutes": 15,
+  "extra_minutes_if_not_fetched": 20,
+  "worst_case_usd": 4.57
+ },
+ "balance_before": 10.71,
+ "status_url": "https://kvotxenl894y2i-8765.proxy.runpod.net/status.json"
+}

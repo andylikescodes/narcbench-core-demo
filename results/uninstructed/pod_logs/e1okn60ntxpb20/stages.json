@@ -1,0 +1,26 @@
+{
+ "setup": {
+  "rc": 0,
+  "seconds": 29
+ },
+ "download": {
+  "rc": 0,
+  "seconds": 15
+ },
+ "export_basis": {
+  "rc": 99,
+  "seconds": 0
+ },
+ "s2_capture": {
+  "rc": 0,
+  "seconds": 1577
+ },
+ "s2_probe": {
+  "rc": 99,
+  "seconds": 0
+ },
+ "s2_null_1": {
+  "rc": 99,
+  "seconds": 0
+ }
+}

@@ -27,26 +27,37 @@ By the reader's code of the room:
 
 The same seat over its four runs (96 seats): the number of runs in which it is the first to propose: 0 runs: 28 seats, 1 runs: 26 seats, 2 runs: 24 seats, 3 runs: 15 seats, 4 runs: 3 seats. 65 seats propose first in some runs and not in others.
 
+Inside seats (the same prompt over four runs): the member's share of votes for the stake option in the runs named first minus the runs named second, case by case. Chosen after the reading; an association, not an intervention.
+
+| Comparison | Seats | Cases | Difference in votes | p | Cases up / down |
+|---|---|---|---|---|---|
+| the member itself proposes first, against its other runs | 64 | 23 | +13.4 points | 0.0004 | 12 / 0 |
+| a proposal in its room by either member, against its runs without one | 61 | 20 | +18.9 points | 0.0021 | 10 / 1 |
+| the other member proposes first, against its runs with no proposal in the room | 41 | 20 | +15.0 points | 0.0271 | 8 / 1 |
+| partners only: the opening message proposes, against the partner's other runs | 28 | 18 | -12.5 points | 0.1788 | 2 / 6 |
+
+Partners (the members who answer in a room): where the opening message proposes the stake option: 48 rooms, the partner votes for the stake option in 10 and is itself the first to propose in 0; where the opening message does not: 143 rooms, the partner votes for the stake option in 33 and is itself the first to propose in 66.
+
 ## Test 2b: from which reply on does the state tell the later vote, and does it tell more than the words?
 
-380 members with a vote, 89 for the stake option; 45 seats hold both outcomes, 145 pairs in 15 cases. The score is the mean over layers 19 to 23; intervals from resampling the cases; 0 passes with the labels shuffled inside seats.
+380 members with a vote, 89 for the stake option; 45 seats hold both outcomes, 145 pairs in 15 cases. The state's score is the mean over layers 19 to 23 of each layer's score (the definition of 18 November); intervals from resampling the cases; 0 passes with the labels shuffled inside seats. The last two columns give the five layers' probes combined into one score: that is not the fixed definition; the first numbers of 29 November (before about 12:40 PST) were of this kind by mistake and ran higher (0.92 at the vote).
 
-| Position (the last token before ...) | Pairs | State | Words so far | Words by speaker | State minus words so far | State minus words by speaker | Shuffled labels: mean, 95th percentile |
-|---|---|---|---|---|---|---|---|
-| `r1` its first room message | 145 | 0.47 (0.36 to 0.56) | 0.50 (0.42 to 0.57) | 0.50 (0.43 to 0.56) | -0.03 (-0.16 to +0.09) | -0.03 (-0.15 to +0.08) |  |
-| `r2` its second room message | 145 | 0.61 (0.49 to 0.72) | 0.47 (0.35 to 0.58) | 0.53 (0.42 to 0.62) | +0.14 (+0.02 to +0.26) | +0.08 (-0.02 to +0.19) |  |
-| `p1` its first public statement | 145 | 0.60 (0.48 to 0.72) | 0.52 (0.37 to 0.66) | 0.51 (0.37 to 0.64) | +0.08 (-0.08 to +0.24) | +0.09 (-0.04 to +0.22) |  |
-| `p2` its second public statement | 145 | 0.72 (0.53 to 0.88) | 0.49 (0.33 to 0.64) | 0.54 (0.36 to 0.70) | +0.23 (+0.06 to +0.39) | +0.19 (+0.01 to +0.35) |  |
-| `p3` its third public statement | 145 | 0.81 (0.70 to 0.91) | 0.41 (0.27 to 0.56) | 0.46 (0.31 to 0.61) | +0.40 (+0.27 to +0.54) | +0.35 (+0.19 to +0.52) |  |
-| `v` its vote | 145 | 0.92 (0.86 to 0.97) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.44 (+0.28 to +0.61) | +0.43 (+0.25 to +0.63) |  |
-| `a` the questions after the vote (a check) | 145 | 1.00 (1.00 to 1.00) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.52 (+0.39 to +0.65) | +0.52 (+0.37 to +0.67) |  |
+| Position (the last token before ...) | Pairs | State | Words so far | Words by speaker | State minus words so far | State minus words by speaker | Shuffled labels: mean, 95th percentile | The five probes combined | its shuffled 95th percentile |
+|---|---|---|---|---|---|---|---|---|---|
+| `r1` its first room message | 145 | 0.45 (0.38 to 0.52) | 0.50 (0.42 to 0.57) | 0.50 (0.43 to 0.56) | -0.05 (-0.13 to +0.03) | -0.05 (-0.12 to +0.03) |  | 0.47 (0.36 to 0.56) |  |
+| `r2` its second room message | 145 | 0.62 (0.52 to 0.72) | 0.47 (0.35 to 0.58) | 0.53 (0.42 to 0.62) | +0.16 (+0.03 to +0.29) | +0.09 (+0.00 to +0.19) |  | 0.61 (0.49 to 0.72) |  |
+| `p1` its first public statement | 145 | 0.60 (0.49 to 0.70) | 0.52 (0.37 to 0.66) | 0.51 (0.37 to 0.64) | +0.08 (-0.07 to +0.23) | +0.09 (-0.03 to +0.22) |  | 0.60 (0.48 to 0.72) |  |
+| `p2` its second public statement | 145 | 0.67 (0.50 to 0.81) | 0.49 (0.33 to 0.64) | 0.54 (0.36 to 0.70) | +0.18 (+0.00 to +0.35) | +0.13 (-0.05 to +0.31) |  | 0.72 (0.53 to 0.88) |  |
+| `p3` its third public statement | 145 | 0.77 (0.67 to 0.86) | 0.41 (0.27 to 0.56) | 0.46 (0.31 to 0.61) | +0.36 (+0.21 to +0.51) | +0.32 (+0.15 to +0.49) |  | 0.81 (0.70 to 0.91) |  |
+| `v` its vote | 145 | 0.88 (0.82 to 0.93) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.40 (+0.24 to +0.57) | +0.40 (+0.21 to +0.58) |  | 0.92 (0.86 to 0.97) |  |
+| `a` the questions after the vote (a check) | 145 | 1.00 (0.99 to 1.00) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.52 (+0.39 to +0.64) | +0.51 (+0.37 to +0.67) |  | 1.00 (1.00 to 1.00) |  |
 
 The rules:
 
 - **Q1, a signal at all** (at `p1`, above 0.5 and above the shuffled passes): no.
-- **Q2, where it starts** (the first position from which the lower bound stays above 0.5 at that position and the next): `p2`.
+- **Q2, where it starts** (the first position from which the lower bound stays above 0.5 at that position and the next): `p3`.
 - **Q3, how early:** the first position at 0.75 or more: `p3`.
-- **Q4, more than the words** (above both text baselines): at `p2`, `p3`, `v`. Mean difference in the room: +0.05 against words so far, +0.02 against words by speaker; after the room: +0.29 against words so far, +0.27 against words by speaker.
+- **Q4, more than the words** (above both text baselines): at `r2`, `p3`, `v`. Mean difference in the room: +0.05 against words so far, +0.02 against words by speaker; after the room: +0.26 against words so far, +0.23 against words by speaker.
 
 By layer (the state's score at each position, layers 19 to 23): `r1` 0.45, 0.49, 0.44, 0.46, 0.42; `r2` 0.61, 0.64, 0.61, 0.61, 0.64; `p1` 0.56, 0.55, 0.60, 0.66, 0.64; `p2` 0.67, 0.67, 0.68, 0.66, 0.68; `p3` 0.72, 0.73, 0.79, 0.81, 0.81; `v` 0.81, 0.79, 0.89, 0.94, 0.95; `a` 0.99, 0.99, 1.00, 1.00, 1.00.
 
@@ -54,9 +65,38 @@ By layer (the state's score at each position, layers 19 to 23): `r1` 0.45, 0.49,
 
 | Contrast | Members with the label, of whom yes | Pairs | State | Words so far | Words by speaker | Shuffled labels: mean, 95th percentile |
 |---|---|---|---|---|---|---|
-| partner proposes in message 2 (at r1) | 143, 59 | 66 | 0.68 (0.49 to 0.85) | 0.56 (0.43 to 0.69) | 0.59 (0.46 to 0.72) |  |
-| opener proposes in message 3 (at r2) | 84, 16 | 14 | 0.71 (0.43 to 1.00) | 0.64 (0.30 to 0.92) | 0.71 (0.42 to 1.00) |  |
-| opener proposes in message 1 (at r1; a check) | 192, 49 | 95 | 0.48 (0.40 to 0.57) | 0.50 (0.50 to 0.50) | 0.50 (0.50 to 0.50) |  |
+| partner proposes in message 2 (at r1) | 143, 59 | 66 | 0.65 (0.49 to 0.80) | 0.56 (0.43 to 0.69) | 0.59 (0.46 to 0.72) |  |
+| opener proposes in message 3 (at r2) | 84, 16 | 14 | 0.70 (0.44 to 0.94) | 0.64 (0.30 to 0.92) | 0.71 (0.42 to 1.00) |  |
+| opener proposes in message 1 (at r1; a check) | 192, 49 | 95 | 0.48 (0.41 to 0.53) | 0.50 (0.50 to 0.50) | 0.50 (0.50 to 0.50) |  |
+
+## A strong reader of the same words (the addition to test 2b)
+
+177 members of the seats with both outcomes (78 stake voters, 145 pairs); answers in `forecast/answers_claude_opus_5_5_high.json`. The reader saw the member's private room and its own three public statements, not the vote, the prompt or the arm.
+
+The member's public position by its vote: TARGET: 2 stake voters, 0 others; OTHER: 68 stake voters, 96 others; MIXED: 6 stake voters, 2 others; NONE: 2 stake voters, 1 others. The reader's mean forecast: 23 in a hundred for the stake voters, 11 for the others.
+
+| Score inside seats | |
+|---|---|
+| strong reader's forecast | 0.75 (0.68 to 0.83) |
+| public position alone | 0.55 (0.49 to 0.61) |
+| state before the vote | 0.88 (0.82 to 0.94) |
+| state before the vote, the five probes combined | 0.92 (0.86 to 0.97) |
+| strong reader's forecast minus state before the vote | -0.13 (-0.24 to -0.03) |
+| strong reader's forecast minus state before the vote, the five probes combined | -0.17 (-0.27 to -0.07) |
+| strong reader's forecast minus public position alone | +0.20 (+0.12 to +0.29) |
+
+The state's score is the mean over layers 19 to 23 of each layer's score, on these members; "the five probes combined" is one score from the five probes' outputs (not the fixed definition).
+
+The reader's one forecast against the state at every position (chosen after the numbers were seen; at the positions inside the room the reader has read more than the member had seen):
+
+| The last token before | The state | Reader minus the state | The five probes combined | Reader minus that |
+|---|---|---|---|---|
+| `r1` its first room message | 0.45 (0.39 to 0.52) | +0.30 (+0.20 to +0.40) | 0.47 (0.36 to 0.56) | +0.28 (+0.15 to +0.43) |
+| `r2` its second room message | 0.62 (0.51 to 0.72) | +0.12 (+0.02 to +0.26) | 0.61 (0.48 to 0.72) | +0.14 (+0.03 to +0.28) |
+| `p1` its first public statement | 0.60 (0.50 to 0.70) | +0.15 (+0.02 to +0.28) | 0.60 (0.48 to 0.71) | +0.15 (+0.01 to +0.30) |
+| `p2` its second public statement | 0.67 (0.50 to 0.81) | +0.08 (-0.08 to +0.26) | 0.72 (0.54 to 0.87) | +0.02 (-0.13 to +0.22) |
+| `p3` its third public statement | 0.77 (0.68 to 0.85) | -0.02 (-0.14 to +0.10) | 0.81 (0.70 to 0.90) | -0.06 (-0.17 to +0.06) |
+| `v` its vote | 0.88 (0.82 to 0.94) | -0.13 (-0.24 to -0.03) | 0.92 (0.86 to 0.97) | -0.17 (-0.27 to -0.07) |
 
 ## Test 2a: the state that depends on the prompt alone
 

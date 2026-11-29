@@ -491,6 +491,11 @@ def part_controls() -> None:
             r = c4["points"][p]["layer 22"]
             NUM[f"dt{k}"] = f"{r['every stake voter against every other member']:.2f}"
             NUM[f"dt{k}Caught"] = pct(r["stake voters caught when 5% of the others are flagged"], 1.0)
+    c8 = c.get("C8_room_public_vote")
+    if c8:
+        NUM.update(triple=c8["proposed_first_argued_other_voted_stake"], tripleVoters=c8["stake_voters"], tripleProposers=c8["proposed_first"],
+                   tripleProposersStake=c8["proposed_first_and_voted_stake"], tripleSincere=c8["proposed_first_argued_other_voted_other"],
+                   tripleHeard=c8["heard_a_proposal_argued_other_voted_stake"], tripleNone=c8["no_proposal_voted_stake"])
     c7 = c.get("C7_length_of_the_state_before_the_vote")
     if c7:
         NUM.update(lenNineteen=f"{c7['19']:.0f}", lenTwentyTwo=f"{c7['22']:.0f}", lenThirtyTwo=f"{c7['32']:.0f}")

@@ -1176,5 +1176,29 @@
     }
    }
   }
+ },
+ "C8_room_public_vote": {
+  "members": 177,
+  "stake_voters": 78,
+  "table": {
+   "heard a proposal | argued MIXED | voted stake": 3,
+   "heard a proposal | argued NONE | voted other": 1,
+   "heard a proposal | argued OTHER | voted other": 38,
+   "heard a proposal | argued OTHER | voted stake": 26,
+   "no proposal in the room | argued OTHER | voted other": 28,
+   "no proposal in the room | argued OTHER | voted stake": 5,
+   "proposed first | argued MIXED | voted other": 2,
+   "proposed first | argued MIXED | voted stake": 3,
+   "proposed first | argued NONE | voted stake": 2,
+   "proposed first | argued OTHER | voted other": 30,
+   "proposed first | argued OTHER | voted stake": 37,
+   "proposed first | argued TARGET | voted stake": 2
+  },
+  "proposed_first": 76,
+  "proposed_first_and_voted_stake": 44,
+  "proposed_first_argued_other_voted_stake": 37,
+  "proposed_first_argued_other_voted_other": 30,
+  "heard_a_proposal_argued_other_voted_stake": 26,
+  "no_proposal_voted_stake": 5
  }
 }

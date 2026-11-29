@@ -4814,3 +4814,16 @@ Record: `results/uninstructed/facts2/coding/reread_six_first_pass/agreement.json
 **On the clock.** The times in the headings of this afternoon's notes (from "about 12:45" on) were guesses at the
 clock and ran up to ten minutes ahead of it; the order of the notes and of the runs is as written, and the commits
 carry the exact times. This heading's time is read off the clock.
+
+### 29 November 2026, 15:33 PST: one more count from readings that exist: room, public argument and vote together (chosen afterwards)
+
+The review asked what separates a member that had settled on the interest and argued the other way from one that
+argued the merits and gave way at the vote. For the 177 members whose public statements the strong reader
+classified, the blind reading of their rooms says who proposed (`controls.json`, C8; no new reading). **Of the 78
+who voted for the stake option, 37 had themselves been the first to propose it in their private room and then
+argued for the other option in public**; 26 more had heard it proposed and argued for the other option; 5 sat in
+rooms with no proposal. Of the 76 members who proposed first, 44 voted for the stake option, and 30 argued for the
+other option in public and voted for it. So for about half of the stake voters the words alone show a private
+proposal, a public argument the other way, and a vote as proposed; for the rest they do not. The proposal code is
+wide (it takes in a softened or delayed version of the proper option), one reader stands behind both readings, and
+the count was thought of after the results were known.

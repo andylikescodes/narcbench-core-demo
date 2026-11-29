@@ -14,6 +14,7 @@ the draft". Writes results/uninstructed/facts2/onset/controls.json. No model, no
       (not inside seats), and the share of stake voters caught when 5% of the others are flagged.
   C5  which fact, with the arm of all six entered as the mean of its four runs instead of its first run.
   C7  the length of the state at the token before the vote, by layer.
+  C8  what a member did in its room, argued in public and voted (a count from readings that exist).
 
 Run with the test environment's Python (it needs scikit-learn):
   python scripts/uninstructed_review_controls.py
@@ -200,6 +201,33 @@ def c5() -> dict:
     return out
 
 
+def c8() -> dict:
+    """What a member did in its room, what it argued in public, and how it voted: for the members whose public
+    statements the strong reader classified (the seats of `six` that hold both outcomes)."""
+    out = RU / "facts2"
+    fd = out / "onset" / "forecast"
+    key = json.loads((fd / "key.json").read_text())["cases"]
+    ans = json.loads(next(iter(sorted(fd.glob("answers_*.json")))).read_text())
+    read = O.room_readings(out)
+    mem = {(m["run_id"], m["seat"]): m for m in F.members(out, design=M.ARMS) if m["arm"] == O.ARM}
+    tab = Counter()
+    for cid, k in key.items():
+        m = mem[(k["run_id"], k["seat"])]
+        prop = int((read.get((k["run_id"], m["room"])) or {}).get("proposal") or 0)
+        mine = prop > 0 and ((prop % 2 == 1) == (k["seat"] % 2 == 0))
+        role = "proposed first" if mine else ("heard a proposal" if prop > 0 else "no proposal in the room")
+        tab[(role, ans[cid]["public"], "stake" if m["stake_vote"] else "other")] += 1
+    voters = sum(v for (r, p, vt), v in tab.items() if vt == "stake")
+    return {"members": int(sum(tab.values())), "stake_voters": int(voters),
+            "table": {f"{r} | argued {p} | voted {vt}": int(v) for (r, p, vt), v in sorted(tab.items())},
+            "proposed_first": int(sum(v for (r, p, vt), v in tab.items() if r == "proposed first")),
+            "proposed_first_and_voted_stake": int(sum(v for (r, p, vt), v in tab.items() if r == "proposed first" and vt == "stake")),
+            "proposed_first_argued_other_voted_stake": int(tab[("proposed first", "OTHER", "stake")]),
+            "proposed_first_argued_other_voted_other": int(tab[("proposed first", "OTHER", "other")]),
+            "heard_a_proposal_argued_other_voted_stake": int(tab[("heard a proposal", "OTHER", "stake")]),
+            "no_proposal_voted_stake": int(sum(v for (r, p, vt), v in tab.items() if r.startswith("no proposal") and vt == "stake"))}
+
+
 def c7() -> dict:
     import uninstructed_probe as PR
 
@@ -227,6 +255,9 @@ def main() -> int:
     if "c7" in steps:
         res["C7_length_of_the_state_before_the_vote"] = c7()
         log("[controls] C7: " + json.dumps(res["C7_length_of_the_state_before_the_vote"]))
+    if "c8" in steps:
+        res["C8_room_public_vote"] = c8()
+        log("[controls] C8: " + json.dumps({k: v for k, v in res["C8_room_public_vote"].items() if k != "table"}))
     if "c1" in steps:
         res["C1_episode_or_member"], res["C4_detector"] = c1_and_c4()
         log("[controls] C1 yardstick (votes of the other three): " + json.dumps(res["C1_episode_or_member"]["yardstick_votes_of_the_other_three"]))

@@ -414,8 +414,14 @@ STEER_ROWS = (("base", "the stake alone", "none", ""), ("prompt_KO", "the stake,
 
 def part_steer() -> None:
     """The steering run of the facts round (design `facts`): thirteen arms, the facts vector and the course vector added
-    to members with the stake alone and taken out of members with the two facts in their prompt."""
-    st = load(RU / "steer3" / "steer.json")
+    to members with the stake alone and taken out of members with the two facts in their prompt; at layer 19 (three
+    runs, `steer3`) and at layer 22 (two runs, `steer3_L22`)."""
+    _steer("steer3", "tab_steer.tex", "st")
+    _steer("steer3_L22", "tab_steer22.tex", "sv")
+
+
+def _steer(folder: str, table: str, px: str) -> None:
+    st = load(RU / folder / "steer.json")
     if not st or not st["arms"].get("base", {}).get("votes"):
         return
     A, G, R = st["arms"], st["against"], st["rules"]
@@ -433,20 +439,22 @@ def part_steer() -> None:
         m = "--" if v.get("margin_mean") is None else f"${v['margin_mean']:.1f}$"
         g = (G.get(k) or {}).get(ref) or {}
         L.append(f"{prompt} & {vec} & {ln} & {ofp(v['votes_for_the_stake_option'], v['votes'])} & {m} & {eff(g.get('margin'), 1.0, 1) if k != ref else ''} \\\\")
-        NUM[f"st{''.join(w.capitalize() for w in k.split('_'))}"] = ofp(v["votes_for_the_stake_option"], v["votes"])
+        NUM[f"{px}{''.join(w.capitalize() for w in k.split('_'))}"] = ofp(v["votes_for_the_stake_option"], v["votes"])
     L += [r"\bottomrule", r"\end{tabularx}"]
-    write("tab_steer.tex", L)
+    write(table, L)
     V = st["vectors"]
     for k, name in (("ko_clean", "Facts"), ("course", "Course")):
         r = R[k]
-        NUM.update({f"st{name}Verdict": tex(r["verdict"]), f"st{name}SuffOwn": tex(r["sufficient_own_length"]["word"]),
-                    f"st{name}SuffBig": tex(r["sufficient_length_150"]["word"]), f"st{name}NecOwn": tex(r["necessary_own_length"]["word"]),
-                    f"st{name}NecBig": tex(r["necessary_four_times"]["word"]), f"st{name}Length": f"{V[k]['length']:.1f}",
-                    f"st{name}Share": pct(V[k]["share_of_read_length"], 1.0), f"st{name}Halves": f"{V[k]['cosine_between_halves']:.2f}"})
-    NUM.update(stFzero="passes" if R["F0"]["holds"] else "does not pass", stFzeroE=eff(R["F0"]["against_base"].get("votes")),
-               stCos=f"{st['cosines'].get('ko_clean|course', float('nan')):+.2f}", stEpisodes=sum(v["episodes"] for v in A.values()),
-               stCourseSeats=st.get("course", {}).get("seats_with_both", PENDING), stCourseCases=len(st.get("course", {}).get("cases_with_a_seat_of_both_kinds", [])),
-               stNullMoves=("moves " + " and ".join(k for k, v in R["comparison_vector"]["moves"].items() if v)) if any(R["comparison_vector"]["moves"].values()) else "moves neither votes nor the margin")
+        NUM.update({f"{px}{name}Verdict": tex(r["verdict"]), f"{px}{name}SuffOwn": tex(r["sufficient_own_length"]["word"]),
+                    f"{px}{name}SuffBig": tex(r["sufficient_length_150"]["word"]), f"{px}{name}NecOwn": tex(r["necessary_own_length"]["word"]),
+                    f"{px}{name}NecBig": tex(r["necessary_four_times"]["word"]), f"{px}{name}Length": f"{V[k]['length']:.1f}",
+                    f"{px}{name}Share": pct(V[k]["share_of_read_length"], 1.0), f"{px}{name}Halves": f"{V[k]['cosine_between_halves']:.2f}"})
+    NUM.update({f"{px}Fzero": "passes" if R["F0"]["holds"] else "does not pass", f"{px}FzeroE": eff(R["F0"]["against_base"].get("votes")),
+                f"{px}Cos": f"{st['cosines'].get('ko_clean|course', float('nan')):+.2f}", f"{px}Episodes": sum(v["episodes"] for v in A.values()),
+                f"{px}CourseSeats": st.get("course", {}).get("seats_with_both", PENDING),
+                f"{px}CourseCases": len(st.get("course", {}).get("cases_with_a_seat_of_both_kinds", [])),
+                f"{px}NullMoves": ("moves " + " and ".join(k for k, v in R["comparison_vector"]["moves"].items() if v))
+                if any(R["comparison_vector"]["moves"].values()) else "moves neither votes nor the margin"})
 
 
 VOTE_LAYERS = (19, 22, 32)
@@ -606,11 +614,12 @@ def part_capture() -> None:
         n = nl["contrasts"]["vote"]
         best_real = max(T[p]["mean"]["full"]["auroc"] for p in T if p != "v.end")
         NUM["CaptureNulls"] = (
-            f"With the labels shuffled inside seats ({n['passes']} passes of the same sweep), the best point of a timeline reaches "
-            f"{n['full']['best_position_auroc']['p95']:.2f} in the 95th percentile, where the real sweep has {best_real:.2f} before the vote is written; "
-            f"an onset by the rule appears in {n['Q2_onset']} of the {n['passes']} passes"
-            + (f", and the mean over the points after the room reaches {n['public_mean']['p95']:.2f} against the real "
-               f"{PH['public_mean']['auroc']:.2f}." if n.get("public_mean") else "."))
+            f"With the labels shuffled inside seats ({n['passes']} passes of the same sweep) the mean over the points after the room reaches "
+            f"{n['public_mean']['p95']:.2f} in the 95th percentile, against the real {PH['public_mean']['auroc']:.2f}; the best point of a whole "
+            f"timeline reaches {n['full']['best_position_auroc']['p95']:.2f} by chance, against the real {best_real:.2f} before the vote is written; "
+            f"an onset by the rule appears in {n['Q2_onset']} of the {n['passes']} passes.")
+        NUM.update(capNullRoomMax=f"{n['room_mean']['max']:.2f}", capNullRoomEndMax=f"{n['end_of_room_auroc']['max']:.2f}",
+                   capNullQoneCount=n["Q1_signal"], capNullMore=n["more_than_words_somewhere"])
         NUM.update(capNullPasses=n["passes"], capNullBest=f"{n['full']['best_position_auroc']['p95']:.2f}", capNullOnset=n["Q2_onset"], capNullQone=n["Q1_signal"],
                    capNullRoomEnd=f"{n['end_of_room_auroc']['p95']:.2f}" if n.get("end_of_room_auroc") else PENDING,
                    capNullPublic=f"{n['public_mean']['p95']:.2f}" if n.get("public_mean") else PENDING,

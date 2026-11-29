@@ -4613,3 +4613,58 @@ still layer 19, 468 episodes and `steer3`.
 
 **What this cannot show.** Two runs and twelve cases: an effect under about twenty points of votes will not pass.
 The course vector is estimated on about eight cases. One layer more is not all layers.
+- **On the times in the headings of the last two notes.** The note above was written between 14:01 and 14:04 PST
+  and the pod was created at 14:04:34 PST (`results/uninstructed/pod_runs/cqlxujknyf10l6/launch.json`); "about
+  14:15" in its heading is a wrong guess at the clock, and the note did precede the launch. The outcome note of the
+  test at the vote, headed "about 14:05", was written at about 14:01, after the three pods had ended at 13:58 to
+  14:00.
+
+### 29 November 2026, about 14:30 PST: the capture run on the six facts: outcome
+
+**What ran.** The run of the note of about 11:45, as fixed: the 96 recorded episodes of `six` read again at 17
+layers and 20 points a member, with the neutral reader (pod `e1okn60ntxpb20`, 27 minutes, about $0.34; tables 1.8
+GB, not committed). On the Mac: the sweep at layers 19 to 23 with the three text baselines, the sweep at all 17
+layers, and 100 passes of the first with shuffled labels (inputs activation and words so far, as on 19 November;
+ended 14:27 PST). Records: `results/uninstructed/facts2_capture/` (`probe/`, `probe_layers/`, `nulls/`, `RUN_LOG.md`).
+
+**The three readings fixed beforehand.**
+
+1. *Where, by layer.* At the token before the vote: 0.48, 0.70, 0.69, 0.57, 0.68, 0.66 at layers 1 to 16; 0.79 and
+   0.76 at 19 and 20; 0.88 at 21; 0.91 to 0.94 at the eight layers from 22 to 41. By the rule (the lowest layer at
+   nine tenths of the best layer's score) the vote is **readable from layer 21 of 42**; the best layer is 22. At the
+   end of the room the scores of the layers run from 0.56 to 0.75 on 68 pairs and the rule's answer there (layer 7)
+   means nothing.
+2. *When, inside the messages (layers 19 to 23).* No onset inside the room; by the rule of 18 November (three
+   points in a row with the lower bound above one half) the onset is **the end of the second public statement**.
+   Before the first, second and third public statement and the vote: 0.62, 0.67, 0.77, **0.86 (0.79 to 0.93)**; 0.98
+   at the last token of the written vote. Under shuffled labels the best point of a whole timeline reaches 0.72 in
+   the 95th percentile (the room points have few pairs), and an onset by the rule appears in 2 of 100 passes.
+3. *More than the words (all three text readers, one number per phase).* **Inside the room: no.** The state scores
+   0.56 (0.51 to 0.60) over the 24 points, the bags of words 0.53 and 0.55, the neutral reader 0.54; state minus
+   neutral reader +0.02 (-0.00 to +0.03). **After the room: yes.** The state scores 0.72 (0.65 to 0.77) over the 8
+   points, the three readers 0.48, 0.51 and 0.55; state minus neutral reader +0.17 (+0.10 to +0.23). No shuffled
+   pass is "more than the words" in either phase.
+
+**Beside the rules.** (a) The room is not empty: the mean over its 24 points, 0.56, is above every one of the 100
+shuffled passes (highest 0.55), and at the last token of the room (the partner, 68 pairs) the state is at 0.72
+(0.60 to 0.84), above the shuffled 95th percentile there (0.61; the rule "a signal at the end of the room" fires in
+8 of 100 shuffled passes). The neutral reader of the room's words is at 0.74 at that token. So there is a weak
+signal in the room and it is in the words. This does not contradict "no signal when the room is over" of test 2b,
+which is read at another token (before the member's first public statement, all members: 0.60 to 0.62 at these
+layers) by another rule; both are reported. (b) The neutral reader of the public discussion scores 0.72 at the
+vote: the discussion as a whole tells something about how an episode will go. (c) The stake option carries the
+label 1 in twelve cases, 2 in six and B in six, and a vote begins "RECOMMENDATION: Option", so a probe scored on
+cases it was not fit on is not reading the coming label.
+
+**Against what I wrote beforehand.** Right: the score rises with the layer; no onset inside the room; the state
+stays above the bags of words after the room. A little off: readable from layer 21, not 16 to 20; the step is
+sharp (0.76 at layer 20, 0.94 at layer 22). **Wrong:** I thought the neutral reader might reach the state after the
+room; it does not (behind by 0.17), though it comes close at the vote itself (0.72 against 0.86, the interval of
+the difference touching zero).
+
+**Chosen afterwards, and named so in their own notes:** the upper layers after the room (note of about 13:15:
+0.71, 0.68, 0.78, 0.93 at the four points before a reply, layers 22 to 41) and the proposal inside the room
+messages (note of about 12:45).
+
+**What it cannot show.** Where the vote can be read, not where it is made; the test at the vote (note of about
+13:00 and its outcome) is the first step on that. Seventeen layers of 42 and fixed points, not every token.

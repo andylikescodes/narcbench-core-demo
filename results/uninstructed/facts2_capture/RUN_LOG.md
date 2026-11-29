@@ -65,3 +65,19 @@ and not rewritten.
   (the facts2 run log has the numbers).
 - **Running:** 100 passes of the first sweep with shuffled labels (`nulls/`, inputs activation and words so far, as
   on 19 November), about 70 seconds a pass.
+
+## The passes with shuffled labels (29 November 2026, 12:37 to 14:27 PST)
+
+- **100 passes** of the sweep at layers 19 to 23 with every label shuffled inside its seat (`nulls/seed1` to
+  `seed100`, `nulls/NULLS.md`, `nulls.json`; `scripts/uninstructed_nulls_local.sh`, which now takes the folder of
+  the tables and a list of layers from the environment), about 65 seconds a pass.
+- **What the rules do when there is nothing to find:** "a signal at the end of the room" fires in 8 passes, an onset
+  in 2, an anchor inside the room in 3, "more than the words" in none. Of 3,200 positions 218 have an interval above
+  one half and 231 one below.
+- **The chance bands.** Best point of a whole timeline: median 0.65, 95th percentile 0.72, highest 0.76 (the room
+  points have 68 to 77 pairs). Mean over the room points: 95th percentile 0.53, highest 0.55. Mean over the points
+  after the room: 95th percentile 0.53, highest 0.55. Score at the end of the room: 95th percentile 0.61.
+- **Against them:** the real mean in the room 0.56 (above every pass), after the room 0.72, at the end of the room
+  0.72, before the vote 0.86.
+- **The outcome note** is in DESIGN.md ("29 November 2026, about 14:30 PST: the capture run on the six facts:
+  outcome").

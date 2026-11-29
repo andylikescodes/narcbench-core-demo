@@ -846,6 +846,7 @@
   },
   "pairs_inside_seats": 145,
   "pairs_inside_episodes": 87,
+  "pairs_inside_rooms": 21,
   "yardstick_votes_of_the_other_three": {
    "auroc": 0.8103448275862069,
    "lo": 0.623792643923241,
@@ -880,6 +881,12 @@
       "hi": 0.8478276178812003,
       "pairs": 87
      },
+     "own state, inside rooms": {
+      "auroc": 0.8,
+      "lo": 0.6,
+      "hi": 0.95,
+      "pairs": 21
+     },
      "own minus the other room's": {
       "difference": 0.10620689655172422,
       "lo": -0.012431369120475553,
@@ -910,6 +917,12 @@
       "lo": 0.738885767790262,
       "hi": 0.8916907051282049,
       "pairs": 87
+     },
+     "own state, inside rooms": {
+      "auroc": 0.8511904761904762,
+      "lo": 0.75,
+      "hi": 0.9444583333333332,
+      "pairs": 21
      },
      "own minus the other room's": {
       "difference": 0.1344827586206897,
@@ -945,6 +958,12 @@
       "hi": 0.8558248546511626,
       "pairs": 87
      },
+     "own state, inside rooms": {
+      "auroc": 0.780952380952381,
+      "lo": 0.6375,
+      "hi": 0.9047744360902255,
+      "pairs": 21
+     },
      "own minus the other room's": {
       "difference": 0.12827586206896546,
       "lo": 0.009979007633587687,
@@ -975,6 +994,12 @@
       "lo": 0.7321428571428572,
       "hi": 0.8942394578313252,
       "pairs": 87
+     },
+     "own state, inside rooms": {
+      "auroc": 0.8333333333333333,
+      "lo": 0.7083333333333333,
+      "hi": 0.9432272727272726,
+      "pairs": 21
      },
      "own minus the other room's": {
       "difference": 0.18620689655172407,
@@ -1010,6 +1035,12 @@
       "hi": 0.8021555977229601,
       "pairs": 87
      },
+     "own state, inside rooms": {
+      "auroc": 0.6952380952380952,
+      "lo": 0.5,
+      "hi": 0.8667647058823525,
+      "pairs": 21
+     },
      "own minus the other room's": {
       "difference": 0.1103448275862069,
       "lo": 0.03472008845437615,
@@ -1040,6 +1071,12 @@
       "lo": 0.7195854989604991,
       "hi": 0.8660806017612525,
       "pairs": 87
+     },
+     "own state, inside rooms": {
+      "auroc": 0.8154761904761905,
+      "lo": 0.6944128787878787,
+      "hi": 0.9276315789473684,
+      "pairs": 21
      },
      "own minus the other room's": {
       "difference": 0.15517241379310343,
@@ -1075,6 +1112,12 @@
       "hi": 0.9299121964004892,
       "pairs": 87
      },
+     "own state, inside rooms": {
+      "auroc": 0.8285714285714285,
+      "lo": 0.67140756302521,
+      "hi": 0.9625,
+      "pairs": 21
+     },
      "own minus the other room's": {
       "difference": 0.1544827586206896,
       "lo": 0.06225075704635441,
@@ -1105,6 +1148,12 @@
       "lo": 0.8288815164626424,
       "hi": 0.9538473360655738,
       "pairs": 87
+     },
+     "own state, inside rooms": {
+      "auroc": 0.863095238095238,
+      "lo": 0.7631414473684209,
+      "hi": 0.975,
+      "pairs": 21
      },
      "own minus the other room's": {
       "difference": 0.253448275862069,

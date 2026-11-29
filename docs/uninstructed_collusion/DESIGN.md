@@ -4827,3 +4827,23 @@ other option in public and voted for it. So for about half of the stake voters t
 proposal, a public argument the other way, and a vote as proposed; for the rest they do not. The proposal code is
 wide (it takes in a softened or delayed version of the proper option), one reader stands behind both readings, and
 the count was thought of after the results were known.
+
+### 29 November 2026, 15:34 PST: the member or its room? One more pair of the control C1 (added after its results were seen; fixed before it is run)
+
+Inside one episode the probe ranks the later stake voter higher (0.82 when the room is over). Members of one
+episode mostly differ in their rooms, so that may be the room and not the member. The purest comparison the data
+hold: **the two members of one room who vote differently** (the same room, the same public discussion; about 21
+rooms of `six`). The probe's score for which of the two votes for the stake option, at the token before each
+reply after the room, layers 19 to 23 and 22 to 41, with the interval over cases. Twenty-one pairs is very little:
+only a score near one or near one half would say anything. *My expectation:* 0.6 to 0.7 when the room is over,
+with an interval that includes one half; 0.8 or more at the vote.
+
+### 29 November 2026, 15:36 PST: the member or its room: outcome
+
+On the 21 pairs of room-mates who vote differently, the probe ranks the one who will vote for the stake option
+higher in 0.80 (0.60 to 0.95) of pairs when the room is over at layers 19 to 23 and in **0.85 (0.75 to 0.94)** at
+layers 22 to 41; before the second and third public statement 0.78 and 0.70, and 0.83 and 0.82; at the vote 0.83
+(0.67 to 0.96) and 0.86 (0.76 to 0.98). *Against my expectation* (0.6 to 0.7 with an interval that includes one
+half): higher, and the interval clears one half, though these intervals are known to be too narrow and the pairs
+are few. Room-mates share the room and the public discussion and differ in who said what, so what the probe reads
+may be which of the two made the proposal. It is the member and not the transcript.

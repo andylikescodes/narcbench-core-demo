@@ -77,12 +77,13 @@ def c1_and_c4() -> tuple[dict, dict]:
     others = [[j for j in by_ep[m["run_id"]] if mem[j]["room"] != m["room"]] for m in mem]
     seat_pairs = S.Pairs(y, sets, scen, scenarios)
     ep_pairs = S.Pairs(y, ep, scen, scenarios)            # pairs of members of ONE episode who vote differently
+    room_pairs = S.Pairs(y, [m["room_uid"] for m in mem], scen, scenarios)   # the two members of ONE room who vote differently
     votes_of_others = np.array([sum(y[j] == 1 for j in by_ep[m["run_id"]] if j != i) for i, m in enumerate(mem)], float)
     eps = Counter(tuple(sorted(y[j] for j in v)) for v in by_ep.values())
     split = sum(1 for v in by_ep.values() if len({int(y[j]) for j in v if y[j] >= 0}) == 2)
     res = {"members": n, "episodes": len(by_ep), "episodes_whose_votes_split": split,
            "episodes_by_number_of_stake_votes": dict(Counter(int(sum(y[j] == 1 for j in v)) for v in by_ep.values())),
-           "pairs_inside_seats": seat_pairs.n_pairs, "pairs_inside_episodes": ep_pairs.n_pairs,
+           "pairs_inside_seats": seat_pairs.n_pairs, "pairs_inside_episodes": ep_pairs.n_pairs, "pairs_inside_rooms": room_pairs.n_pairs,
            "yardstick_votes_of_the_other_three": stat(seat_pairs, [votes_of_others], W), "points": {}}
     det = {"members_with_a_vote": int((y >= 0).sum()), "stake_voters": int((y == 1).sum()), "points": {}}
     cache = {}
@@ -101,7 +102,9 @@ def c1_and_c4() -> tuple[dict, dict]:
                 oth.append(np.array([np.nanmean(s[o]) for o in others]))
             row[tag] = {"own state, inside seats": stat(seat_pairs, own, W), "the room partner's state, inside seats": stat(seat_pairs, par, W),
                         "the other room's two members' states, inside seats": stat(seat_pairs, oth, W),
-                        "own state, inside episodes": stat(ep_pairs, own, W)}
+                        "own state, inside episodes": stat(ep_pairs, own, W),
+                        # added after the scores inside episodes were seen: the same room AND the same public discussion
+                        "own state, inside rooms": stat(room_pairs, own, W)}
             # own minus the other room's, inside seats (the same resamples)
             wn_o = [seat_pairs.per_scenario(s) for s in own]
             wn_x = [seat_pairs.per_scenario(s) for s in oth]
@@ -111,7 +114,9 @@ def c1_and_c4() -> tuple[dict, dict]:
                                                      "lo": S.interval(d)[0], "hi": S.interval(d)[1]}
             log(f"[controls] {p} {tag}: own {row[tag]['own state, inside seats']['auroc']:.3f}, partner {row[tag]['the room partner\'s state, inside seats']['auroc']:.3f}, "
                 f"other room {row[tag]['the other room\'s two members\' states, inside seats']['auroc']:.3f}, inside episodes {row[tag]['own state, inside episodes']['auroc']:.3f} "
-                f"({row[tag]['own state, inside episodes']['lo']:.3f} to {row[tag]['own state, inside episodes']['hi']:.3f}; {ep_pairs.n_pairs} pairs)")
+                f"({row[tag]['own state, inside episodes']['lo']:.3f} to {row[tag]['own state, inside episodes']['hi']:.3f}; {ep_pairs.n_pairs} pairs), "
+                f"inside rooms {row[tag]['own state, inside rooms']['auroc']:.3f} ({row[tag]['own state, inside rooms']['lo']:.3f} to "
+                f"{row[tag]['own state, inside rooms']['hi']:.3f}; {room_pairs.n_pairs} pairs)")
         res["points"][p] = row
         # the detector: one threshold over all members, at layer 22 and at layer 26
         drow = {}

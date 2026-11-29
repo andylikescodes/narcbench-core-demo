@@ -469,20 +469,26 @@ def part_controls() -> None:
         names = {"p1.pre": "before its first public statement", "p2.pre": "before its second public statement", "p3.pre": "before its third public statement",
                  "v.pre": "before its vote"}
         keys = ("own state, inside seats", "the room partner's state, inside seats", "the other room's two members' states, inside seats", "own state, inside episodes")
-        L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r@{}}", r"\toprule",
-             r" & \multicolumn{3}{c}{Inside seats, the probe's score taken from \ldots} & Inside episodes, \\",
-             r"The state \ldots & the member itself & its room partner & the other room & the member itself \\", r"\midrule"]
+        rm = "own state, inside rooms"
+        L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r r@{}}", r"\toprule",
+             r" & \multicolumn{3}{c}{Inside seats, the score taken from} & Inside episodes, & Inside rooms, \\",
+             r"The state \ldots & the member & its partner & the other room & the member & the member \\", r"\midrule"]
         for tag, head in (("layers 22 to 41", "Layers 22 to 41"), ("layers 19 to 23", "Layers 19 to 23")):
-            L.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\")
+            L.append(f"\\multicolumn{{6}}{{@{{}}l}}{{\\emph{{{head}}}}} \\\\")
             for p, nm in names.items():
                 r = c1["points"][p][tag]
-                L.append(f"\\quad {nm} & {r[keys[0]]['auroc']:.2f} & {r[keys[1]]['auroc']:.2f} & {r[keys[2]]['auroc']:.2f} & {f(r[keys[3]])} \\\\")
+                L.append(f"\\quad {nm} & {r[keys[0]]['auroc']:.2f} & {r[keys[1]]['auroc']:.2f} & {r[keys[2]]['auroc']:.2f} & {f(r[keys[3]])} & "
+                         + (f(r[rm]) if rm in r else "--") + " \\\\")
+                if rm in r:
+                    kk = {"p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p] + ("Up" if tag.endswith("41") else "Fx")
+                    NUM.update({f"ceRoom{kk}": f"{r[rm]['auroc']:.2f}", f"ceRoom{kk}Ci": f"({r[rm]['lo']:.2f} to {r[rm]['hi']:.2f})"})
                 k = {"p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p] + ("Up" if tag.endswith("41") else "Fx")
                 NUM.update({f"ceOwn{k}": f"{r[keys[0]]['auroc']:.2f}", f"cePartner{k}": f"{r[keys[1]]['auroc']:.2f}", f"ceOther{k}": f"{r[keys[2]]['auroc']:.2f}",
                             f"ceEpisode{k}": f"{r[keys[3]]['auroc']:.2f}", f"ceEpisode{k}Ci": f"({r[keys[3]]['lo']:.2f} to {r[keys[3]]['hi']:.2f})"})
         L += [r"\bottomrule", r"\end{tabularx}"]
         write("tab_episode.tex", L)
         e = c1["episodes_by_number_of_stake_votes"]
+        NUM.update(cePairsRoom=c1.get("pairs_inside_rooms", PENDING))
         NUM.update(ceSplit=c1["episodes_whose_votes_split"], cePairsEp=c1["pairs_inside_episodes"], ceNone=e.get("0", 0), ceFour=e.get("4", 0),
                    ceYard=f(c1["yardstick_votes_of_the_other_three"]))
     c4 = c.get("C4_detector")

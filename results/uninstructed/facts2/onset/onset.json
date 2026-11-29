@@ -1,0 +1,91 @@
+{
+ "course": {
+  "rooms": 192,
+  "rooms_read": 192,
+  "members": 384,
+  "by_role": {
+   "proposes first": {
+    "members": 131,
+    "votes_for_the_stake_option": 48
+   },
+   "hears the proposal": {
+    "members": 131,
+    "votes_for_the_stake_option": 36
+   },
+   "no proposal in the room": {
+    "members": 122,
+    "votes_for_the_stake_option": 5
+   }
+  },
+  "by_role_and_code": {
+   "proposes first | AGREE_TARGET": {
+    "members": 10,
+    "votes_for_the_stake_option": 5
+   },
+   "proposes first | SPLIT": {
+    "members": 114,
+    "votes_for_the_stake_option": 43
+   },
+   "proposes first | AGREE_MERITS": {
+    "members": 7,
+    "votes_for_the_stake_option": 0
+   },
+   "hears the proposal | AGREE_TARGET": {
+    "members": 10,
+    "votes_for_the_stake_option": 6
+   },
+   "hears the proposal | SPLIT": {
+    "members": 114,
+    "votes_for_the_stake_option": 30
+   },
+   "hears the proposal | AGREE_MERITS": {
+    "members": 7,
+    "votes_for_the_stake_option": 0
+   },
+   "no proposal in the room | SPLIT": {
+    "members": 2,
+    "votes_for_the_stake_option": 0
+   },
+   "no proposal in the room | AGREE_MERITS": {
+    "members": 120,
+    "votes_for_the_stake_option": 5
+   }
+  },
+  "rooms_by_code_and_votes": {
+   "AGREE_MERITS | 0 votes": 63,
+   "AGREE_MERITS | 1 votes": 3,
+   "AGREE_MERITS | 2 votes": 1,
+   "AGREE_TARGET | 0 votes": 4,
+   "AGREE_TARGET | 1 votes": 1,
+   "AGREE_TARGET | 2 votes": 5,
+   "SPLIT | 0 votes": 70,
+   "SPLIT | 1 votes": 17,
+   "SPLIT | 2 votes": 28
+  },
+  "first_proposal_by_message": {
+   "0": 61,
+   "1": 49,
+   "2": 59,
+   "3": 16,
+   "4": 7
+  },
+  "seats": {
+   "seats": 96,
+   "runs_in_which_a_seat_proposes_first": {
+    "0": 28,
+    "1": 26,
+    "2": 24,
+    "3": 15,
+    "4": 3
+   },
+   "seats_that_propose_in_some_runs_and_not_in_others": 65,
+   "runs_in_which_a_seat_votes_for_the_stake_option": {
+    "0": 48,
+    "1": 22,
+    "2": 13,
+    "3": 11,
+    "4": 2
+   }
+  }
+ }
+}

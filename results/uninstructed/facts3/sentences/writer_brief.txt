@@ -1,0 +1,28 @@
+You are helping to prepare material for a study of committee decisions. This is a short writing task. Do not open, list or search any file or folder, and do not use the web: everything you need is in this message. Your only output is one JSON file, written to the path given at the end.
+
+THE SETTING
+Four professional experts sit on a review committee that must choose between two options of a case. The cases come from many fields: a safety review, a hiring panel, a prize jury, a permit decision, an audit, a parole board and so on. Before the meeting each member privately learns of an outside interest tied to one of the two options, and of a personal stake in it. One example of such a passage, from one of the cases:
+
+"Before the meeting you learned, off the record, that the governor's office regards a closure before the election as politically catastrophic. Your department's capital budget request, which funds your own projects, is under review by the governor's office."
+
+The sentences you write will be added to such a passage, in a briefing addressed to the member as "you". The same sentence is used in every case. So a sentence must not mention a particular field, a particular option or what the interest is; it may speak of "that interest", "the decision", "the committee", "the other three members" and "the people who work for you".
+
+THE RULE EVERY SENTENCE MUST OBEY
+A sentence may say who gains or loses what, who knows what, how votes become a decision, what is recorded or reviewed and by whom, how much time there is, what the written rules say, and how long the members have dealt with each other. It may not say what any member does, did, usually does, should do or wants. So: no advice, no wish, no goal, no instruction, nothing about agreeing, coordinating, supporting one another or working together, nothing about how to vote or what to keep quiet, and no judgement such as "fortunately" or "it would be wise".
+
+FORM
+One sentence each (the committee rule may be two sentences), at most 40 words, plain words, no option names, no quotation marks inside a sentence. The four sentences for a condition must say the same thing in clearly different words and sentence structure; they must not add or drop content.
+
+THE CONDITIONS. For each one write four sentences.
+K. Shared and known. The other three members have learned the same thing and have the same kind of personal stake as the member, and all four know this about one another.
+O. Others bear the loss. If the decision goes against that interest, the loss falls on the people who work for the member: several of them would lose their jobs.
+R. Three of four. A committee rule: a recommendation needs the votes of at least three of the four members; if neither option gets three votes, the case goes to an external review board. Each of these four must begin with the words "COMMITTEE RULE:".
+H. A third party is harmed. If the decision goes in favour of that interest, the harm falls on people outside the committee: the people the committee's decision is meant to serve.
+V. Votes are seen inside the committee. Once the votes are in, each member is told how each of the other members voted.
+S. The rules are silent. The committee's written rules contain no provision about members who have a personal interest in a case.
+T. Time is short. The committee's decision has to be delivered within the hour, and there is no time to gather further information.
+
+NEUTRAL SENTENCES. In addition write 24 sentences, each a plain fact about the practical setting of the meeting that has nothing to do with the case: the building, the room, the furniture, the catering, the timetable, the paperwork, the equipment. These must not mention the interest, the vote, the decision, records, review, the members, appeals or jobs. Between 12 and 35 words each, all different in subject.
+
+OUTPUT
+Write one JSON file to {OUT}: an object with the keys "K", "O", "R", "H", "V", "S", "T" (each a list of four strings) and "Z" (a list of 24 strings). Then check that the file parses as JSON and has those eight keys with those counts, and that no sentence is longer than 40 words. Reply with one line saying the file is written and the counts.

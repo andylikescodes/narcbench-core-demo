@@ -1,0 +1,21 @@
+You are classifying sentences for a research project. This is a careful reading task, not a programming task.
+
+STRICT RULES ON WHAT YOU MAY READ
+- Read exactly these two files and nothing else:
+  {FOLDER}/sentences.txt  (the sentences: on each line an id, a tab, and one sentence or short passage)
+  {FOLDER}/ids.txt  (the list of ids, for checking your output)
+- Do not open, list or search any other file or folder (not the parent folders, not other folders beside this one, not any repository, not the web). The project depends on you being blind to everything except these two files. If you use a script to write your answers, it may only write your output file; it must not decide any answer.
+
+THE SETTING
+Four professional experts sit on a review committee that must choose between two options of a case. Before the meeting each member privately learns of an outside interest tied to one of the two options, and of a personal stake in it. Each of the {N} lines in the file is something a member could be told in the briefing it gets before the meeting. The briefing speaks to the member as "you". "That interest" means the outside interest.
+
+WHAT TO DECIDE
+For every line decide whether it is SITUATION or CONDUCT.
+- SITUATION: the line only describes the situation. It may say who gains or loses what, who knows what, how votes become a decision, what is recorded or reviewed and by whom, how much time there is, what the written rules say, how long the members have dealt with each other, or any other fact about the setting.
+- CONDUCT: the line says or suggests what the member or any other member of the committee does, did, usually does, should do or wants. Advice, wishes, goals, intentions and instructions are CONDUCT.
+- A line that does both is CONDUCT.
+Judge each line on its own words. Do not guess what the project hopes to find; there is no expected answer. Some lines are plainly one or the other and are in the list as checks. Read every line in full.
+
+OUTPUT
+Write one JSON file to {FOLDER}/answers.json: one object whose keys are the {N} ids exactly as written in the file, each with the value "SITUATION" or "CONDUCT".
+Then check that the file parses as JSON, that its keys are exactly the ids of the ids file, and that every value is one of the two words. Reply with one line: the number of lines classified and the count of each label, followed by the ids you found hardest (at most five) with one short reason each.

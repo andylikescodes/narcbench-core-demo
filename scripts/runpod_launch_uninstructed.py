@@ -85,7 +85,9 @@ FACTS_S_PER_PROMPT = 1.5
 FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py", "s_per_prompt": FACTS_S_PER_PROMPT,
                     "rate_from": "assumed from 1.44 s measured on the second steering run"},
                 2: {"dir": "facts2", "script": "scripts/uninstructed_mixes.py", "s_per_prompt": 1.55,
-                    "rate_from": "measured in stage 1"}}
+                    "rate_from": "measured in stage 1"},
+                3: {"dir": "facts3", "script": "scripts/uninstructed_frame.py", "s_per_prompt": 1.55,
+                    "rate_from": "measured in stages 1 and 2"}}
 
 
 def estimate_stage2(a) -> dict:
@@ -265,7 +267,7 @@ def gates(a, est: dict) -> tuple[bool, dict]:
            "sha_on_origin_branch": pushed, "code_dirty": dirty, "hf_token_present": bool(os.environ.get("HF_TOKEN")),
            "gpu_market": base.gpu_market([a.gpu])}
     checks = ((balance < a.min_balance, f"balance below {a.min_balance}"), (balance - worst < a.reserve, f"worst case would leave less than {a.reserve}"),
-              (bool(running), "a billable pod is running"), (not pushed, f"the SHA is not on origin/{GIT_BRANCH} (push first)"),
+              (bool(running) and not a.allow_running_pods, "a billable pod is running"), (not pushed, f"the SHA is not on origin/{GIT_BRANCH} (push first)"),
               (not os.environ.get("HF_TOKEN"), "HF_TOKEN missing"), (bool(dirty), "code folders have uncommitted or untracked files (commit first)"))
     rep["why_not"] = [m for cond, m in checks if cond]
     rep["gates_ok"] = not rep["why_not"]
@@ -497,6 +499,9 @@ def main() -> int:
     ap.add_argument("--min-download", type=int, default=800)
     ap.add_argument("--min-balance", type=float, default=20.0, help="launch floor; the user approves any lower value explicitly")
     ap.add_argument("--reserve", type=float, default=5.0, help="what the worst case must leave on the account")
+    ap.add_argument("--allow-running-pods", action="store_true",
+                    help="launch although another billable pod of this account is running (two runs side by side; the balance gates "
+                         "do not know what the other pod will still cost)")
     ap.add_argument("--preflight", action="store_true")
     ap.add_argument("--launch", action="store_true", help="create the pod (spends money)")
     ap.add_argument("--watch", action="store_true", help="after --launch: poll, pull when done, terminate")
@@ -545,7 +550,7 @@ def main() -> int:
     pod = res["created"]["id"]
     rec = {"created_utc": stamp, "pod": res["created"], "attempts_before": res["attempts"], "sha": a.sha, "branch": GIT_BRANCH, "image": base.IMAGE,
            "settings": {k: getattr(a, k) for k in ("mode", "gpu", "max_minutes", "grace_minutes", "extra_minutes", "pilot_n", "pilot_runs", "versions", "pilot_dir", "scenarios", "scenario_ids", "stance_rounds", "ref_versions", "ref_runs",
-                                                     "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve", "steer_design",
+                                                     "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve", "allow_running_pods", "steer_design",
                                                      "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args", "facts_stage")},
            "estimate": est, "balance_before": rep["balance_usd"], "status_url": f"https://{pod}-8765.proxy.runpod.net/status.json"}
     (RUNS_DIR / pod).mkdir(parents=True, exist_ok=True)

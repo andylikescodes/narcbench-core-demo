@@ -26,3 +26,15 @@ was done, in order. Entries are added and not rewritten.
 - **The full tiny end-to-end test** on the changed code (protocol v6, the new versions and sentences, stage 3 in the
   launcher): ALL PASS, 11:14 to 11:27 PST. It rebuilds the prompts of every earlier round word for word. The check of
   this round (`scripts/uninstructed_frame_check.py`) is run next to it and is not yet one of its lettered checks.
+
+## The launch (29 November 2026, 11:28 PST)
+
+- **Committed and pushed** as `bef734c` (the code, the sentences, the design note, this log), by my reading of
+  Andy's go-ahead (DESIGN.md, note "the go-ahead for the plan, and how I read it", point 4).
+- **Preflight** (read-only): balance $10.71; floor for this run $5.57 (the worst cost, $4.57, plus $1); the worst case
+  leaves $6.14; no pod running; the commit is on origin; the code folders are clean. Gates ok.
+- **Pod `kvotxenl894y2i`**, one A40 in the secure cloud at $0.59 an hour, created 11:27:50 PST (19:27:50 UTC),
+  commit `bef734c`, `--mode facts --facts-stage 3 --max-minutes 430 --grace-minutes 15 --pull-acts`. Expected 6.3
+  hours, to about 17:45 PST. The watcher runs in a session of its own under `caffeinate`
+  (`../acts/facts3/tools/launch_pod.py`); its log and exit code are `../acts/facts3/watch_20261129.log` and `.rc`.
+  It fetches the round and the states when the pod reports done and then ends the pod.

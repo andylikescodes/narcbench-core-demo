@@ -232,8 +232,10 @@ print(len(m), "table files served,", sum(v["size"] for v in m.values()) // 2**20
 PYM
 }
 if [ "$MODE" = probe ] || [ "$MODE" = causal ]; then
-  ACTS=$OUT/acts/stage2
-  S2=$OUT/stage2; mkdir -p "$S2"
+  # the folder is stage2 unless the launcher names another one (--s2-dir): a capture of other recorded episodes keeps
+  # its tables and its record apart from those of 19 November
+  ACTS=$OUT/acts/$PILOT_DIR
+  S2=$OUT/$PILOT_DIR; mkdir -p "$S2"
   if [ ! -f "$BASIS/unembed_fp16.npy" ] && [ -f "$LENS" ]; then
     stage export_basis python3 scripts/jspace_interp_extract.py --model "$MODEL" --splits core --conditions original \
       --max-rows 4 --layers 19 --export-basis "$BASIS" --out /tmp/basis_probe
@@ -242,7 +244,9 @@ if [ "$MODE" = probe ] || [ "$MODE" = causal ]; then
   JARGS=()
   [ -f "$LENS" ] && [ -f "$BASIS/unembed_fp16.npy" ] && JARGS=(--lens "$LENS" --basis-dir "$BASIS")
   if [ "$MODE" = probe ]; then
-    stage s2_capture python3 scripts/uninstructed_capture.py --model "$MODEL" --out "$ACTS" || finish failed s2_capture
+    # JOB_CAPTURE_ARGS: other recorded episodes, layers or steps than the defaults of 18 November (--capture-args)
+    # shellcheck disable=SC2086
+    stage s2_capture python3 scripts/uninstructed_capture.py --model "$MODEL" --out "$ACTS" ${JOB_CAPTURE_ARGS:-} || finish failed s2_capture
     cp "$ACTS/capture.json" "$S2/capture.json" 2>/dev/null
     if [ ${#JARGS[@]} -gt 0 ]; then
       stage s2_decompose python3 scripts/uninstructed_decompose.py --acts "$ACTS" "${JARGS[@]}" --device cuda \

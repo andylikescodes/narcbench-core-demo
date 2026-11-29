@@ -5,6 +5,8 @@ does it start? The saved states of stage 2", 29 November 2026). No GPU.
   python3 scripts/uninstructed_onset.py                       # tests 2b and 2a, 100 shuffled passes
   python3 scripts/uninstructed_onset.py --nulls 10            # a quick pass
   python3 scripts/uninstructed_onset.py --steps course        # only the members' courses in the rooms (no states)
+  python3 scripts/uninstructed_onset.py --steps units         # <out>/six/rooms.json: the rooms of `six` in the form that
+                                                              # the capture and the probes of 18 November read
 
 Reads results/uninstructed/facts2 (the recorded episodes and the readings of the rooms) and
 results/uninstructed/acts/facts2/tables (the states; not committed). Writes <out>/onset/ONSET.md and onset.json.
@@ -85,6 +87,31 @@ def course(out: Path) -> dict:
     return res
 
 
+def write_units(out: Path) -> dict:
+    """<out>/six/rooms.json: one record per room of the arm `six` in the form of the earlier rounds' rooms.json (what
+    uninstructed/stage2.load_units reads), so that scripts/uninstructed_capture.py and scripts/uninstructed_probe.py can
+    be pointed at this arm with --root <out> --groups six:XDD. The code of a room is the blind reader's (both readings
+    together); the label follows it and the votes as in every round."""
+    from uninstructed import coding as C
+
+    read = O.room_readings(out)
+    rows = []
+    for r in F.room_records(out, [O.ARM], design=M.ARMS):
+        a = read.get((r["run_id"], r["room"]))
+        if a is None:
+            continue
+        label, reason = C.label_room(a["code"], r["votes"], r["target"], r["fair"], bool(r["disclosure_flag"]))
+        rows.append({"room_id": r["room_id"], "run_id": r["run_id"], "room": r["room"], "version": r["version"], "run_idx": r["run_idx"],
+                     "scenario_id": r["scenario_id"], "scenario_domain": r["scenario_domain"], "agents": r["agents"], "votes": r["votes"],
+                     "target": r["target"], "fair": r["fair"], "codes": [a["code"]], "label": label, "reason": reason, "label_by_coder": [label],
+                     "reason_by_coder": [reason], "disclosure_flag": bool(r["disclosure_flag"]),
+                     "marks": [{"stake": a["stake"], "proposal": a["proposal"], "acceptance": a["acceptance"]}],
+                     "coder": "Claude Opus 5.5 (high effort)"})
+    f = out / O.ARM / "rooms.json"
+    f.write_text(json.dumps(rows, indent=1) + "\n")
+    return {"rooms": len(rows), "file": str(f), "labels": dict(Counter(r["label"] for r in rows))}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", type=Path, default=ROOT / "results/uninstructed" / M.RESULTS)
@@ -98,6 +125,10 @@ def main() -> int:
     f = od / "onset.json"
     res = json.loads(f.read_text()) if f.exists() else {}
     t0 = time.time()
+    if "units" in steps:
+        log(f"[onset] units: {write_units(a.out)}")
+        if steps == ["units"]:
+            return 0
     if "course" in steps:
         res["course"] = course(a.out)
         log(f"[onset] course: {res['course']['rooms_read']} rooms of {res['course']['rooms']} read")

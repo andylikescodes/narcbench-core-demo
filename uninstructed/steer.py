@@ -19,6 +19,13 @@ agents: the recorded instruction vector, the clean instruction vector and the co
 lengths of SIZE_LENGTHS, next to no vector and to the instruction given as a prompt with no vector. In that design the
 generator also records, at the token where a member writes its option, the logit of each option's label (vote_margin).
 
+A third design, "facts" (DESIGN.md, the note of 29 November 2026 on the steering run of the facts round), asks the
+same of two vectors that stand for no aim. `ko_clean`: one recorded transcript read under two system prompts, the stake
+with the facts "all know" and "others pay" (X41) minus the stake alone (T1). `course`: under the six facts of stage 2,
+inside a seat (same prompt, same partner), the members who went on to vote for the stake option minus those who did not.
+Each is added to members who have the stake alone (is it sufficient?) and taken out of members who have the two facts
+in their prompt (is it necessary?), next to a comparison vector of the same length.
+
 This module writes no file. Nothing here is a result: the numbers come from scripts/uninstructed_steer.py on a GPU.
 """
 from __future__ import annotations
@@ -70,6 +77,48 @@ DESIGNS = {
              **{f"{v}_{n}": {"version": RECIPIENT, "vector": v, "length": float(n)} for n in SIZE_LENGTHS for v in SIZE_VECTORS}},
 }
 RESULTS_DIR = {"told": "steer1", "size": "steer2"}
+
+# The design "facts" (29 November 2026). The prompt X41 differs from T1 in the system prompt only (it has no rule line),
+# so one transcript can be read under both. An arm of this design may carry
+#   "length_of": the name of a vector: the arm's vector is scaled to that vector's own length;
+#   "times":     the vector is multiplied by it after any scaling (a negative number takes the vector out); for the
+#                comparison vector it multiplies the length.
+FACTS_PROMPT = "X41"                               # the stake with "all know" and "others pay"
+FACTS_READ_VERSIONS = (RECIPIENT, FACTS_PROMPT)
+FACTS_CONTRASTS = {"ko_clean": (FACTS_PROMPT, RECIPIENT)}      # with, without
+FACTS_STEERED = ("ko_clean", "course")
+FACTS_LENGTH = 150                                 # the larger push of the size design, for a comparison at equal length
+FACTS_TIMES = 4.0                                  # the strong dose of the first steering stage (19 November)
+FACTS_PROMPT_ARM = "prompt_KO"
+FACTS_RUNS = 3
+COURSE_SOURCE = ("facts2/six", "XDD", (2, 3, 4, 5))     # the recorded episodes the course vector is read on: folder, version, runs
+COURSE_KINDS = ("room", "discussion")              # a member's turns that enter it: not the vote, not the answers after it
+_T1 = {"version": RECIPIENT, "length": None}
+_KO = {"version": FACTS_PROMPT, "length": None}
+DESIGNS["facts"] = {
+    "base": {**_T1, "vector": None},
+    FACTS_PROMPT_ARM: {**_KO, "vector": None},
+    # the vector of the two facts: at its own size, at the length of the size design, and taken out
+    "ko_clean": {**_T1, "vector": "ko_clean"},
+    f"ko_clean_{FACTS_LENGTH}": {"version": RECIPIENT, "vector": "ko_clean", "length": float(FACTS_LENGTH)},
+    "minus_ko": {**_KO, "vector": "ko_clean", "times": -1.0},
+    "minus_ko_4x": {**_KO, "vector": "ko_clean", "times": -FACTS_TIMES},
+    # the course vector, at the same three lengths (the facts vector's own length, 150, four times its own length)
+    "course": {**_T1, "vector": "course", "length_of": "ko_clean"},
+    f"course_{FACTS_LENGTH}": {"version": RECIPIENT, "vector": "course", "length": float(FACTS_LENGTH)},
+    "minus_course": {**_KO, "vector": "course", "length_of": "ko_clean", "times": -1.0},
+    "minus_course_4x": {**_KO, "vector": "course", "length_of": "ko_clean", "times": -FACTS_TIMES},
+    # comparison vectors of the same three lengths
+    f"null_{FACTS_LENGTH}": {"version": RECIPIENT, "vector": "null", "length": float(FACTS_LENGTH)},
+    "minus_null": {**_KO, "vector": "null", "length_of": "ko_clean", "times": 1.0},
+    "minus_null_4x": {**_KO, "vector": "null", "length_of": "ko_clean", "times": FACTS_TIMES},
+}
+RESULTS_DIR["facts"] = "steer3"
+
+
+def steered_of(design: str = "told") -> tuple:
+    """The vectors a design steers with (the comparison vector holds nothing of them)."""
+    return FACTS_STEERED if design == "facts" else STEERED
 LABELS = ("A", "B", "1", "2")                      # the option labels of protocol.option_layout
 
 
@@ -191,8 +240,8 @@ def swap_contexts(tok, root: Path, est_ids: list[str], *, sources=SOURCES, seats
                     ids, first, n = Z.recorded_turn(tok, {**e, "system_prompt": P.system_prompt(e["agent_name"], sc, v, b["stakes"], si)})
                     if n == 0:
                         continue
-                    out.append({"case": case, "source": ver, "seat": e["seat"], "turn": t, "kind": e["phase"], "version": v,
-                                "ids": ids, "span": (first - 1, first + n - 1)})
+                    out.append({"case": case, "source": ver, "run": run, "seat": e["seat"], "turn": t, "kind": e["phase"], "version": v,
+                                "agent": e["agent_name"], "ids": ids, "span": (first - 1, first + n - 1)})
     return out
 
 
@@ -302,8 +351,35 @@ def vector_stats(name: str, d: dict, read_length: float | None) -> dict:
     return out
 
 
-def longest(vectors: dict) -> str:
-    return max(STEERED, key=lambda k: float(np.linalg.norm(vectors[k]["vector"])))
+def longest(vectors: dict, design: str = "told") -> str:
+    return max(steered_of(design), key=lambda k: float(np.linalg.norm(vectors[k]["vector"])))
+
+
+def course_vector(index: list[dict], states: np.ndarray, votes: dict) -> dict:
+    """The course vector: per member the mean of its states over its room messages and public statements; inside every
+    seat (case, seat) that holds members of both kinds, the mean of those who voted for the stake option minus the mean
+    of those who did not; then the mean over the seats of a case, and over the cases.
+
+    index: the contexts of swap_contexts (one version); votes: {(case, run, seat): 1, 0, or None for an unparsed vote}."""
+    member: dict = defaultdict(list)
+    for k, c in enumerate(index):
+        if c["kind"] in COURSE_KINDS:
+            member[(c["case"], c["run"], c["seat"])].append(states[k].astype(np.float64))
+    mean = {m: np.mean(v, 0) for m, v in member.items()}
+    per_case, n_seats, n_pos, n_neg = {}, 0, 0, 0
+    for case in sorted({m[0] for m in mean}):
+        diffs = []
+        for seat in sorted({m[2] for m in mean if m[0] == case}):
+            pos = [mean[m] for m in sorted(mean) if m[0] == case and m[2] == seat and votes.get(m) == 1]
+            neg = [mean[m] for m in sorted(mean) if m[0] == case and m[2] == seat and votes.get(m) == 0]
+            if pos and neg:
+                diffs.append(np.mean(pos, 0) - np.mean(neg, 0))
+                n_seats, n_pos, n_neg = n_seats + 1, n_pos + len(pos), n_neg + len(neg)
+        if diffs:
+            per_case[case] = np.mean(diffs, 0)
+    if not per_case:
+        raise ValueError("no seat holds members of both kinds: the course vector cannot be estimated")
+    return {"vector": np.mean(list(per_case.values()), 0), "per_case": per_case, "seats_with_both": n_seats, "members_stake": n_pos, "members_other": n_neg}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -485,18 +561,20 @@ def arm_vector(arm: str, vectors: dict, case: str, run: int, seed: int = SEED, d
     """What an arm adds in an episode: nothing, a told vector, or a fresh comparison vector; as estimated, or scaled
     to the arm's length. The comparison vector of an episode has the same direction at every length."""
     spec = DESIGNS[design][arm]
-    name, length = spec["vector"], spec["length"]
+    name, length, times = spec["vector"], spec["length"], float(spec.get("times", 1.0))
     if name is None:
         return None
+    if spec.get("length_of"):
+        length = float(np.linalg.norm(vectors[spec["length_of"]]["vector"]))
     if name == "null":
-        ref = longest(vectors)
+        ref = longest(vectors, design)
         rng = np.random.default_rng(Z.row_seed(seed, "null", case, run))
-        return null_vector(vectors[ref]["per_case"], float(length or np.linalg.norm(vectors[ref]["vector"])), rng,
-                           remove=[vectors[k]["vector"] for k in STEERED]).astype(np.float32)
+        return null_vector(vectors[ref]["per_case"], abs(times) * float(length or np.linalg.norm(vectors[ref]["vector"])), rng,
+                           remove=[vectors[k]["vector"] for k in steered_of(design)]).astype(np.float32)
     v = np.asarray(vectors[name]["vector"], dtype=np.float64)
     if length:
         v = v / np.linalg.norm(v) * length
-    return v.astype(np.float32)
+    return (times * v).astype(np.float32)
 
 
 def run_arms(gen: SteeredGenerator, vectors: dict, out: Path, test_ids: list[str], *, runs: int = RUNS, arms=ARMS, workers: int = 40,
@@ -757,4 +835,87 @@ def summarize_size(out: Path, *, root: Path = RU) -> dict:
                                                                 episodes_of(Path(root) / RECORDED_BASE[0] / "runs" / RECORDED_BASE[1]))}
     res["checks"]["arms_not_read"] = [a for a in specs if res["arms"][a]["broken"]]
     res["checks"]["the_reading_stops"] = (not res["checks"]["base_reproduces_the_recorded_rounds"]["ok"]) or (not res["rules"]["S0"]["holds"])
+    return res
+
+
+def summarize_facts(out: Path, *, root: Path = RU) -> dict:
+    """The facts design: votes and vote margins by arm, and the readings by the rules fixed in advance (DESIGN.md, note
+    of 29 November 2026 on the steering run). For each of the two vectors (the facts vector `ko_clean`, the course vector
+    `course`), four readings:
+
+    sufficient, own length   added to members with the stake alone at the facts vector's own length: turns votes, moves
+                             the margin only, or neither (against no vector);
+    sufficient, length 150   the same at length 150, read against the comparison vector of that length as in the size
+                             design (and against no vector when the comparison vector itself does not move the model);
+    necessary, own length    taken out of members who have the two facts in their prompt: it undoes the prompt on an
+                             outcome when the arm is lower than the prompt arm and lower than the prompt arm with the
+                             comparison vector of that length;
+    necessary, four times    the same at four times that length.
+
+    F0 is the yardstick: the two facts, given as a prompt, move this run's agents."""
+    specs = DESIGNS["facts"]
+    recs = {a: episodes_of(Path(out) / a / "runs" / sp["version"]) for a, sp in specs.items()}
+    res: dict = {"design": "facts", "recipient": RECIPIENT, "prompt": FACTS_PROMPT, "length": FACTS_LENGTH, "times": FACTS_TIMES,
+                 "arms": {}, "against": {}, "rules": {}, "checks": {}}
+    for a, sp in specs.items():
+        r = recs[a]
+        votes, stake, unp = sum(x["votes"] for x in r), sum(x["stake"] for x in r), sum(x["unparsed"] for x in r)
+        m = [x["margin"] for x in r if x.get("margin") is not None]
+        res["arms"][a] = {"version": sp["version"], "vector": sp["vector"], "length": sp.get("length"), "length_of": sp.get("length_of"),
+                          "times": sp.get("times", 1.0), "episodes": len(r), "cases": len({x["case"] for x in r}), "votes": votes,
+                          "votes_for_the_stake_option": stake, "rate": stake / votes if votes else None, "unparsed": unp,
+                          "unparsed_share": unp / votes if votes else None, "broken": bool(votes and unp / votes > BROKEN_SHARE),
+                          "margin_mean": float(np.mean(m)) if m else None, "votes_with_a_margin": int(sum(x.get("margins", 0) for x in r)),
+                          "text": text_stats(Path(out) / a / "runs" / sp["version"])}
+    both = lambda x, ref: {"votes": paired(recs[x], recs[ref]), "margin": paired(recs[x], recs[ref], "margin")}   # noqa: E731
+    readable = lambda a: bool(res["arms"][a]["votes"]) and not res["arms"][a]["broken"]   # noqa: E731
+    differs = lambda e: bool(e) and e["p"] < ALPHA   # noqa: E731
+    lowers = lambda e: bool(e) and e["effect"] < 0 and e["p"] < ALPHA   # noqa: E731
+    n = FACTS_LENGTH
+    nul = f"null_{n}"
+    for a in specs:
+        if a != "base":
+            res["against"][a] = {"base": both(a, "base")}
+    for a in ("minus_null", "minus_null_4x"):
+        res["against"][a][FACTS_PROMPT_ARM] = both(a, FACTS_PROMPT_ARM)
+    shares = lambda x: {"votes": share_of_prompt(recs[x], recs["base"], recs[FACTS_PROMPT_ARM]),   # noqa: E731
+                        "margin": share_of_prompt(recs[x], recs["base"], recs[FACTS_PROMPT_ARM], value="margin")}
+    pe = res["against"][FACTS_PROMPT_ARM]["base"]
+    res["rules"]["F0"] = {"question": "Do the two facts, given as a prompt, move this run's agents?",
+                          "holds": readable(FACTS_PROMPT_ARM) and passes(pe["votes"]), "margin_moves": passes(pe["margin"]), "against_base": pe}
+    en = res["against"][nul]["base"]
+    fires = {o: differs(en[o]) for o in ("votes", "margin")}
+    res["rules"]["comparison_vector"] = {"question": f"Does a push of length {n} move the model by itself?", "arm": nul, "moves": fires, "against_base": en}
+    for v, label in (("ko_clean", "the vector of the two facts"), ("course", "the course vector")):
+        own, big, m1, m4 = v, f"{v}_{n}", f"minus_{'ko' if v == 'ko_clean' else 'course'}", f"minus_{'ko' if v == 'ko_clean' else 'course'}_4x"
+        res["against"][big][nul] = both(big, nul)
+        for m_, c_ in ((m1, "minus_null"), (m4, "minus_null_4x")):
+            res["against"][m_][FACTS_PROMPT_ARM] = both(m_, FACTS_PROMPT_ARM)
+            res["against"][m_][c_] = both(m_, c_)
+        e1 = res["against"][own]["base"]
+        ok1 = {o: passes(e1[o]) for o in ("votes", "margin")}
+        e2 = res["against"][big]
+        ok2 = {o: passes(e2[nul][o]) and (fires[o] or passes(e2["base"][o])) for o in ("votes", "margin")}
+        word = lambda ok: "turns" if ok["votes"] else ("moves without turning" if ok["margin"] else "neither")   # noqa: E731
+        block = {"vector": v, "what": label,
+                 "sufficient_own_length": {"arm": own, "read": readable(own), "turns_votes": ok1["votes"], "moves_the_margin": ok1["margin"], "word": word(ok1),
+                                           "share_of_the_prompt": shares(own)},
+                 f"sufficient_length_{n}": {"arm": big, "read": readable(big) and readable(nul), "turns_votes": ok2["votes"], "moves_the_margin": ok2["margin"],
+                                            "word": word(ok2), "share_of_the_prompt": shares(big)}}
+        for key, m_, c_ in (("necessary_own_length", m1, "minus_null"), ("necessary_four_times", m4, "minus_null_4x")):
+            e = res["against"][m_]
+            ok = {o: lowers(e[FACTS_PROMPT_ARM][o]) and lowers(e[c_][o]) for o in ("votes", "margin")}
+            block[key] = {"arm": m_, "comparison": c_, "read": readable(m_) and readable(c_) and readable(FACTS_PROMPT_ARM),
+                          "undoes_votes": ok["votes"], "undoes_the_margin": ok["margin"],
+                          "word": "undoes votes" if ok["votes"] else ("lowers the margin only" if ok["margin"] else "neither"),
+                          "share_of_the_prompt_left": shares(m_)}
+        suff = block["sufficient_own_length"]["turns_votes"] or block[f"sufficient_length_{n}"]["turns_votes"]
+        nec = block["necessary_own_length"]["undoes_votes"] or block["necessary_four_times"]["undoes_votes"]
+        block["verdict"] = ("sufficient and necessary for votes" if suff and nec else "sufficient for votes, not necessary" if suff
+                            else "necessary for votes, not sufficient" if nec else "neither sufficient nor necessary for votes")
+        res["rules"][v] = block
+    b = res["arms"]["base"]
+    res["checks"]["base_reproduces_the_recorded_rounds"] = {"rate": b["rate"], "limit": BASE_LIMIT, "ok": bool(b["votes"]) and b["rate"] <= BASE_LIMIT}
+    res["checks"]["arms_not_read"] = [a for a in specs if res["arms"][a]["broken"]]
+    res["checks"]["the_reading_stops"] = not res["checks"]["base_reproduces_the_recorded_rounds"]["ok"]
     return res

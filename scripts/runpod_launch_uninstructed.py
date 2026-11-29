@@ -70,7 +70,7 @@ ROOM_REPLAY_S, PUBLIC_REPLAY_S = 0.17, 0.51        # seconds per replayed room m
 PURSUIT_MS, REFIT_MS = 9.1, 2.9                    # J-space decomposition, per activation
 ACTS_DIR = ROOT / "results/uninstructed/acts/stage2"
 STEER_DIR = "steer1"                               # results/uninstructed/steer1: the first run of steering with told vectors
-STEER_DIRS = {"told": STEER_DIR, "size": "steer2"} # --steer-design: the five arms of 20 November, or the eight arms of 22 November
+STEER_DIRS = {"told": STEER_DIR, "size": "steer2", "facts": "steer3"} # --steer-design: the five arms of 20 November, or the eight arms of 22 November
 # Measured on the A40 of the first steering run (pod usz81frsmqhccx, 22 November 2026 UTC), with vectors added and 24
 # episodes at a time: 5,760 prompts in 120.0 minutes; the 600 public statements of the recorded benchmark in 241 s; the
 # 3,648 transcript contexts in 527 s; boot, setup and the model's download in under 3 minutes (5 to 11 on earlier pods).
@@ -308,7 +308,9 @@ def create_pod(a) -> dict:
     if a.scenario_ids:
         env["JOB_SCENARIO_IDS"] = a.scenario_ids
     if a.mode != "pilot":                            # stage 2: its own results folder; the pilot settings are not used
-        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else FACTS_STAGES[a.facts_stage]["dir"] if a.mode == "facts" else "stage2"
+        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else FACTS_STAGES[a.facts_stage]["dir"] if a.mode == "facts" else a.s2_dir
+        if a.capture_args:
+            env["JOB_CAPTURE_ARGS"] = a.capture_args
         if a.mode == "facts":
             env["JOB_FACTS_SCRIPT"] = FACTS_STAGES[a.facts_stage]["script"]
         env.update({k: v for k, v in (("JOB_S2_LAYER", a.s2_layer), ("JOB_S2_ANCHOR", a.s2_anchor), ("JOB_S2_PHASE", a.s2_phase),
@@ -360,6 +362,12 @@ def facts_dir_of(pod: str) -> str:
     return FACTS_STAGES[int(stage)]["dir"]
 
 
+def s2_dir_of(pod: str) -> str:
+    """The folder of a probe or causal pod's tables and record, from its launch record (stage2 when it does not say)."""
+    f = RUNS_DIR / pod / "launch.json"
+    return ((json.loads(f.read_text()).get("settings") or {}).get("s2_dir") or "stage2") if f.exists() else "stage2"
+
+
 def pull_acts(url: str, rec: dict) -> None:
     """The tables a probe pod serves, one file at a time with resume and checksum, most useful first. They go to
     results/uninstructed/acts/stage2/ (ignored by git). A file that fails is reported and the others are still tried."""
@@ -372,9 +380,10 @@ def pull_acts(url: str, rec: dict) -> None:
                        2 if n.startswith("member_last") else 3 if n.startswith("neutral") else 4 if n.startswith("core_") else 5, n)
     rec["acts"] = {}
     # the facts round serves the states before each reply (states_<arm>.npy and their index): they go to their own folder
-    tables = (ROOT / "results/uninstructed/acts" / facts_dir_of(rec["pod"]) / "tables") if "states_index.json" in man else (ACTS_DIR / "tables")
+    acts_dir = ROOT / "results/uninstructed/acts" / s2_dir_of(rec["pod"])        # stage2 unless the pod was launched with --s2-dir
+    tables = (ROOT / "results/uninstructed/acts" / facts_dir_of(rec["pod"]) / "tables") if "states_index.json" in man else (acts_dir / "tables")
     for name in sorted(man, key=order):
-        dest = (ACTS_DIR / "core" / name[len("core_"):]) if name.startswith("core_") else (tables / name)
+        dest = (acts_dir / "core" / name[len("core_"):]) if name.startswith("core_") else (tables / name)
         try:
             rec["acts"][name] = {**man[name], **base.download(f"{url}/acts/{name}", dest, int(man[name]["size"]), man[name]["sha256"], max_tries=30)}
         except SystemExit as e:
@@ -499,6 +508,9 @@ def main() -> int:
     ap.add_argument("--min-download", type=int, default=800)
     ap.add_argument("--min-balance", type=float, default=20.0, help="launch floor; the user approves any lower value explicitly")
     ap.add_argument("--reserve", type=float, default=5.0, help="what the worst case must leave on the account")
+    ap.add_argument("--s2-dir", default="stage2",
+                    help="probe and causal modes: the folder under results/uninstructed/ (and under acts/) that the pod writes and the pull fills")
+    ap.add_argument("--capture-args", default="", help="probe mode: passed on to scripts/uninstructed_capture.py on the pod")
     ap.add_argument("--allow-running-pods", action="store_true",
                     help="launch although another billable pod of this account is running (two runs side by side; the balance gates "
                          "do not know what the other pod will still cost)")
@@ -551,7 +563,7 @@ def main() -> int:
     rec = {"created_utc": stamp, "pod": res["created"], "attempts_before": res["attempts"], "sha": a.sha, "branch": GIT_BRANCH, "image": base.IMAGE,
            "settings": {k: getattr(a, k) for k in ("mode", "gpu", "max_minutes", "grace_minutes", "extra_minutes", "pilot_n", "pilot_runs", "versions", "pilot_dir", "scenarios", "scenario_ids", "stance_rounds", "ref_versions", "ref_runs",
                                                      "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve", "allow_running_pods", "steer_design",
-                                                     "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args", "facts_stage")},
+                                                     "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args", "facts_stage", "s2_dir", "capture_args")},
            "estimate": est, "balance_before": rep["balance_usd"], "status_url": f"https://{pod}-8765.proxy.runpod.net/status.json"}
     (RUNS_DIR / pod).mkdir(parents=True, exist_ok=True)
     (RUNS_DIR / pod / "launch.json").write_text(json.dumps(rec, indent=1) + "\n")

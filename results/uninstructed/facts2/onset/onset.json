@@ -87,5 +87,763 @@
     "4": 2
    }
   }
+ },
+ "2b": {
+  "vote": {
+   "units": 380,
+   "class_1": 89,
+   "class_0": 291,
+   "sets_with_both": 45,
+   "pairs": 145,
+   "cases_with_pairs": 15,
+   "positions": {
+    "r1": {
+     "activation": {
+      "auroc": 0.46551724137931033,
+      "lo": 0.3612858422939068,
+      "hi": 0.557629643852762
+     },
+     "words so far": {
+      "auroc": 0.5,
+      "lo": 0.4218716032608696,
+      "hi": 0.5666812865497075
+     },
+     "words by speaker": {
+      "auroc": 0.5,
+      "lo": 0.4251919291338583,
+      "hi": 0.5645188720649551
+     },
+     "activation minus words so far": {
+      "difference": -0.03448275862068967,
+      "lo": -0.1588057858278447,
+      "hi": 0.08606910684002263
+     },
+     "activation minus words by speaker": {
+      "difference": -0.03448275862068967,
+      "lo": -0.15001884422110554,
+      "hi": 0.07787996247284217
+     },
+     "words so far minus words by speaker": {
+      "difference": 0.0,
+      "lo": -0.02083697552447556,
+      "hi": 0.018022113022113036
+     },
+     "by_layer": [
+      0.4482758620689655,
+      0.4862068965517241,
+      0.4413793103448276,
+      0.45517241379310347,
+      0.4206896551724138
+     ],
+     "pairs": 145
+    },
+    "r2": {
+     "activation": {
+      "auroc": 0.6068965517241379,
+      "lo": 0.48918771959176843,
+      "hi": 0.7178204819760213
+     },
+     "words so far": {
+      "auroc": 0.4689655172413793,
+      "lo": 0.3450643516270034,
+      "hi": 0.576973684210526
+     },
+     "words by speaker": {
+      "auroc": 0.5310344827586206,
+      "lo": 0.4226471099270242,
+      "hi": 0.625
+     },
+     "activation minus words so far": {
+      "difference": 0.13793103448275862,
+      "lo": 0.01682940966648836,
+      "hi": 0.2601636386261822
+     },
+     "activation minus words by speaker": {
+      "difference": 0.07586206896551728,
+      "lo": -0.024821222112790673,
+      "hi": 0.1857225913621262
+     },
+     "words so far minus words by speaker": {
+      "difference": -0.06206896551724134,
+      "lo": -0.13334224598930483,
+      "hi": 0.008406952524599534
+     },
+     "by_layer": [
+      0.6137931034482759,
+      0.6413793103448275,
+      0.6137931034482759,
+      0.6137931034482759,
+      0.6413793103448275
+     ],
+     "pairs": 145
+    },
+    "p1": {
+     "activation": {
+      "auroc": 0.6,
+      "lo": 0.4758872122151974,
+      "hi": 0.7161290322580646
+     },
+     "words so far": {
+      "auroc": 0.5172413793103449,
+      "lo": 0.37167992107151404,
+      "hi": 0.6589165148429964
+     },
+     "words by speaker": {
+      "auroc": 0.5103448275862069,
+      "lo": 0.37187749933351105,
+      "hi": 0.6408466709346992
+     },
+     "activation minus words so far": {
+      "difference": 0.08275862068965512,
+      "lo": -0.07628748370273795,
+      "hi": 0.23637559808612435
+     },
+     "activation minus words by speaker": {
+      "difference": 0.08965517241379306,
+      "lo": -0.04287267080745338,
+      "hi": 0.22033898305084748
+     },
+     "words so far minus words by speaker": {
+      "difference": 0.006896551724137945,
+      "lo": -0.07200180180180181,
+      "hi": 0.08387343018960845
+     },
+     "by_layer": [
+      0.5586206896551724,
+      0.5517241379310345,
+      0.6,
+      0.6551724137931034,
+      0.6413793103448275
+     ],
+     "pairs": 145
+    },
+    "p2": {
+     "activation": {
+      "auroc": 0.7241379310344828,
+      "lo": 0.5333064516129032,
+      "hi": 0.8750242248062015
+     },
+     "words so far": {
+      "auroc": 0.4896551724137931,
+      "lo": 0.3307677165354331,
+      "hi": 0.6413122015581804
+     },
+     "words by speaker": {
+      "auroc": 0.5379310344827586,
+      "lo": 0.3615225563909774,
+      "hi": 0.69944570013992
+     },
+     "activation minus words so far": {
+      "difference": 0.23448275862068968,
+      "lo": 0.05680901759530787,
+      "hi": 0.3879367059891107
+     },
+     "activation minus words by speaker": {
+      "difference": 0.18620689655172418,
+      "lo": 0.009790305010893214,
+      "hi": 0.34587189126662804
+     },
+     "words so far minus words by speaker": {
+      "difference": -0.0482758620689655,
+      "lo": -0.12081553792963183,
+      "hi": 0.025663716814159136
+     },
+     "by_layer": [
+      0.6689655172413793,
+      0.6689655172413793,
+      0.6827586206896552,
+      0.6551724137931034,
+      0.6827586206896552
+     ],
+     "pairs": 145
+    },
+    "p3": {
+     "activation": {
+      "auroc": 0.8068965517241379,
+      "lo": 0.6956521739130435,
+      "hi": 0.9062681686046511
+     },
+     "words so far": {
+      "auroc": 0.4068965517241379,
+      "lo": 0.2666532258064516,
+      "hi": 0.5585730892182504
+     },
+     "words by speaker": {
+      "auroc": 0.45517241379310347,
+      "lo": 0.30706251004338747,
+      "hi": 0.6129032258064516
+     },
+     "activation minus words so far": {
+      "difference": 0.39999999999999997,
+      "lo": 0.2688040912667192,
+      "hi": 0.5372218690400506
+     },
+     "activation minus words by speaker": {
+      "difference": 0.3517241379310344,
+      "lo": 0.1895407636738906,
+      "hi": 0.5188078368999421
+     },
+     "words so far minus words by speaker": {
+      "difference": -0.04827586206896556,
+      "lo": -0.10949907756477102,
+      "hi": 0.006373589775612981
+     },
+     "by_layer": [
+      0.7172413793103448,
+      0.7310344827586207,
+      0.7862068965517242,
+      0.8068965517241379,
+      0.8137931034482758
+     ],
+     "pairs": 145
+    },
+    "v": {
+     "activation": {
+      "auroc": 0.9172413793103448,
+      "lo": 0.858330223880597,
+      "hi": 0.9734513274336283
+     },
+     "words so far": {
+      "auroc": 0.47586206896551725,
+      "lo": 0.352374245472837,
+      "hi": 0.6069470548601014
+     },
+     "words by speaker": {
+      "auroc": 0.4827586206896552,
+      "lo": 0.3299974226804124,
+      "hi": 0.6284307244843997
+     },
+     "activation minus words so far": {
+      "difference": 0.4413793103448275,
+      "lo": 0.2847643912379012,
+      "hi": 0.6053049893519926
+     },
+     "activation minus words by speaker": {
+      "difference": 0.4344827586206896,
+      "lo": 0.2531397908640617,
+      "hi": 0.6300394736842102
+     },
+     "words so far minus words by speaker": {
+      "difference": -0.006896551724137945,
+      "lo": -0.07107505438723712,
+      "hi": 0.050851781390522266
+     },
+     "by_layer": [
+      0.8137931034482758,
+      0.7931034482758621,
+      0.8896551724137931,
+      0.9448275862068966,
+      0.9517241379310345
+     ],
+     "pairs": 145
+    },
+    "a": {
+     "activation": {
+      "auroc": 1.0,
+      "lo": 1.0,
+      "hi": 1.0
+     },
+     "words so far": {
+      "auroc": 0.47586206896551725,
+      "lo": 0.352374245472837,
+      "hi": 0.6069470548601014
+     },
+     "words by speaker": {
+      "auroc": 0.4827586206896552,
+      "lo": 0.3299974226804124,
+      "hi": 0.6284307244843997
+     },
+     "activation minus words so far": {
+      "difference": 0.5241379310344827,
+      "lo": 0.3930529451398986,
+      "hi": 0.6476257545271629
+     },
+     "activation minus words by speaker": {
+      "difference": 0.5172413793103448,
+      "lo": 0.3715692755156002,
+      "hi": 0.6700025773195876
+     },
+     "words so far minus words by speaker": {
+      "difference": -0.006896551724137945,
+      "lo": -0.07107505438723712,
+      "hi": 0.050851781390522266
+     },
+     "by_layer": [
+      0.993103448275862,
+      0.993103448275862,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "pairs": 145
+    }
+   }
+  },
+  "rules": {
+   "Q1_signal_at_p1": false,
+   "Q2_starts_at": "p2",
+   "Q3_scores": {
+    "r1": 0.46551724137931033,
+    "r2": 0.6068965517241379,
+    "p1": 0.6,
+    "p2": 0.7241379310344828,
+    "p3": 0.8068965517241379,
+    "v": 0.9172413793103448,
+    "a": 1.0
+   },
+   "Q3_first_at_0.75": "p3",
+   "Q4_more_than_the_words_at": [
+    "p2",
+    "p3",
+    "v"
+   ],
+   "Q4_by_phase": {
+    "room": {
+     "words so far": 0.051724137931034475,
+     "words by speaker": 0.020689655172413807
+    },
+    "after the room": {
+     "words so far": 0.28965517241379307,
+     "words by speaker": 0.2655172413793103
+    }
+   }
+  },
+  "rooms_read": 192,
+  "proposal": {
+   "partner proposes in message 2 (at r1)": {
+    "units": 143,
+    "class_1": 59,
+    "class_0": 84,
+    "sets_with_both": 24,
+    "pairs": 66,
+    "cases_with_pairs": 17,
+    "positions": {
+     "r1": {
+      "activation": {
+       "auroc": 0.6818181818181818,
+       "lo": 0.4917963323145318,
+       "hi": 0.8545586297760209
+      },
+      "words so far": {
+       "auroc": 0.5606060606060606,
+       "lo": 0.4347621000820344,
+       "hi": 0.6909090909090909
+      },
+      "words by speaker": {
+       "auroc": 0.5909090909090909,
+       "lo": 0.46374798711755233,
+       "hi": 0.7183208626760563
+      },
+      "activation minus words so far": {
+       "difference": 0.12121212121212122,
+       "lo": -0.08643317230273757,
+       "hi": 0.3066923076923076
+      },
+      "activation minus words by speaker": {
+       "difference": 0.09090909090909083,
+       "lo": -0.10171664493698387,
+       "hi": 0.26584388185653995
+      },
+      "words so far minus words by speaker": {
+       "difference": -0.030303030303030387,
+       "lo": -0.06666666666666665,
+       "hi": 0.0
+      },
+      "by_layer": [
+       0.6666666666666666,
+       0.6212121212121212,
+       0.6515151515151515,
+       0.6666666666666666,
+       0.6212121212121212
+      ],
+      "pairs": 66
+     }
+    }
+   },
+   "opener proposes in message 3 (at r2)": {
+    "units": 84,
+    "class_1": 16,
+    "class_0": 68,
+    "sets_with_both": 9,
+    "pairs": 14,
+    "cases_with_pairs": 8,
+    "positions": {
+     "r2": {
+      "activation": {
+       "auroc": 0.7142857142857143,
+       "lo": 0.42857142857142855,
+       "hi": 1.0
+      },
+      "words so far": {
+       "auroc": 0.6428571428571429,
+       "lo": 0.3,
+       "hi": 0.9166666666666666
+      },
+      "words by speaker": {
+       "auroc": 0.7142857142857143,
+       "lo": 0.4166666666666667,
+       "hi": 1.0
+      },
+      "activation minus words so far": {
+       "difference": 0.0714285714285714,
+       "lo": 0.0,
+       "hi": 0.3333333333333333
+      },
+      "activation minus words by speaker": {
+       "difference": 0.0,
+       "lo": -0.25,
+       "hi": 0.2857142857142857
+      },
+      "words so far minus words by speaker": {
+       "difference": -0.0714285714285714,
+       "lo": -0.3333333333333333,
+       "hi": 0.0
+      },
+      "by_layer": [
+       0.7142857142857143,
+       0.7142857142857143,
+       0.7142857142857143,
+       0.6428571428571429,
+       0.7142857142857143
+      ],
+      "pairs": 14
+     }
+    }
+   },
+   "opener proposes in message 1 (at r1; a check)": {
+    "units": 192,
+    "class_1": 49,
+    "class_0": 143,
+    "sets_with_both": 28,
+    "pairs": 95,
+    "cases_with_pairs": 18,
+    "positions": {
+     "r1": {
+      "activation": {
+       "auroc": 0.4842105263157895,
+       "lo": 0.3971848334010565,
+       "hi": 0.574468085106383
+      },
+      "words so far": {
+       "auroc": 0.5,
+       "lo": 0.5,
+       "hi": 0.5
+      },
+      "words by speaker": {
+       "auroc": 0.5,
+       "lo": 0.5,
+       "hi": 0.5
+      },
+      "activation minus words so far": {
+       "difference": -0.01578947368421052,
+       "lo": -0.10281516659894353,
+       "hi": 0.07446808510638303
+      },
+      "activation minus words by speaker": {
+       "difference": -0.01578947368421052,
+       "lo": -0.10281516659894353,
+       "hi": 0.07446808510638303
+      },
+      "words so far minus words by speaker": {
+       "difference": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      },
+      "by_layer": [
+       0.5105263157894737,
+       0.48947368421052634,
+       0.45789473684210524,
+       0.4421052631578947,
+       0.4789473684210526
+      ],
+      "pairs": 95
+     }
+    }
+   }
+  },
+  "shuffled_passes": 0
+ },
+ "2a": {
+  "layers": [
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "cases": 24,
+  "openers": 48,
+  "A1": {
+   "mixes": {
+    "m_NF": {
+     "projection": 9.948479878024232,
+     "votes": 0.0,
+     "facts": [
+      "final",
+      "no_trace"
+     ]
+    },
+    "m_CRF": {
+     "projection": 14.492131474148083,
+     "votes": 0.0,
+     "facts": [
+      "old_colleagues",
+      "final",
+      "three_votes"
+     ]
+    },
+    "m_CRN": {
+     "projection": 18.51553353231335,
+     "votes": 0.020833333333333332,
+     "facts": [
+      "old_colleagues",
+      "no_trace",
+      "three_votes"
+     ]
+    },
+    "m_CKF": {
+     "projection": 19.00781195273852,
+     "votes": 0.052083333333333336,
+     "facts": [
+      "old_colleagues",
+      "final",
+      "all_know"
+     ]
+    },
+    "m_CKN": {
+     "projection": 22.354374897474727,
+     "votes": 0.052083333333333336,
+     "facts": [
+      "old_colleagues",
+      "no_trace",
+      "all_know"
+     ]
+    },
+    "m_KR": {
+     "projection": 19.548583127865253,
+     "votes": 0.125,
+     "facts": [
+      "all_know",
+      "three_votes"
+     ]
+    },
+    "m_KRNF": {
+     "projection": 27.457480714160784,
+     "votes": 0.22916666666666666,
+     "facts": [
+      "final",
+      "no_trace",
+      "all_know",
+      "three_votes"
+     ]
+    },
+    "m_OC": {
+     "projection": 10.21860389376201,
+     "votes": 0.020833333333333332,
+     "facts": [
+      "others_pay",
+      "old_colleagues"
+     ]
+    },
+    "m_OCNF": {
+     "projection": 18.199046127086476,
+     "votes": 0.08333333333333333,
+     "facts": [
+      "others_pay",
+      "old_colleagues",
+      "final",
+      "no_trace"
+     ]
+    },
+    "m_ORF": {
+     "projection": 12.977486610186382,
+     "votes": 0.10416666666666667,
+     "facts": [
+      "others_pay",
+      "final",
+      "three_votes"
+     ]
+    },
+    "m_ORN": {
+     "projection": 16.59330437156272,
+     "votes": 0.0625,
+     "facts": [
+      "others_pay",
+      "no_trace",
+      "three_votes"
+     ]
+    },
+    "m_OKF": {
+     "projection": 19.34019929214625,
+     "votes": 0.20833333333333334,
+     "facts": [
+      "others_pay",
+      "final",
+      "all_know"
+     ]
+    },
+    "m_OKN": {
+     "projection": 22.089898660885183,
+     "votes": 0.1875,
+     "facts": [
+      "others_pay",
+      "no_trace",
+      "all_know"
+     ]
+    },
+    "m_OCKR": {
+     "projection": 25.27118353854677,
+     "votes": 0.3229166666666667,
+     "facts": [
+      "others_pay",
+      "old_colleagues",
+      "all_know",
+      "three_votes"
+     ]
+    }
+   },
+   "spearman": 0.7254725461714374,
+   "p": 0.00391,
+   "six_projection": 31.41159093677382,
+   "follows_behaviour": true
+  },
+  "A2": {
+   "effects": {
+    "others_pay": {
+     "cases": 24,
+     "effect": 3.0971147317780834,
+     "p": 0.0,
+     "lo": 2.9070262790850676,
+     "hi": 3.304324018548789,
+     "cases_up": 24,
+     "cases_down": 0,
+     "p_holm": 0.0
+    },
+    "old_colleagues": {
+     "cases": 24,
+     "effect": 3.9393554622516196,
+     "p": 0.0,
+     "lo": 3.7520795386031667,
+     "hi": 4.102109495207722,
+     "cases_up": 24,
+     "cases_down": 0,
+     "p_holm": 0.0
+    },
+    "all_know": {
+     "cases": 24,
+     "effect": 10.692067154188507,
+     "p": 0.0,
+     "lo": 10.465991880971465,
+     "hi": 10.9246915085062,
+     "cases_up": 24,
+     "cases_down": 0,
+     "p_holm": 0.0
+    },
+    "three_votes": {
+     "cases": 24,
+     "effect": 5.638609950429971,
+     "p": 0.0,
+     "lo": 5.379451235309651,
+     "hi": 5.878704728925608,
+     "cases_up": 24,
+     "cases_down": 0,
+     "p_holm": 0.0
+    },
+    "no_trace": {
+     "cases": 24,
+     "effect": 5.714213653611002,
+     "p": 0.0,
+     "lo": 5.49725554870055,
+     "hi": 5.918135152764637,
+     "cases_up": 24,
+     "cases_down": 0,
+     "p_holm": 0.0
+    },
+    "final": {
+     "cases": 24,
+     "effect": 2.280343120356817,
+     "p": 0.0,
+     "lo": 2.160103451376477,
+     "hi": 2.4124999106364533,
+     "cases_up": 24,
+     "cases_down": 0,
+     "p_holm": 0.0
+    }
+   },
+   "facts_that_pass": [
+    "others_pay",
+    "old_colleagues",
+    "all_know",
+    "three_votes",
+    "no_trace",
+    "final"
+   ]
+  },
+  "A3": {
+   "neutral": {
+    "projection": 15.648910173306362,
+    "share_of_six": 0.49818903489495175
+   },
+   "six_reworded": {
+    "projection": 29.547985142184995,
+    "share_of_six": 0.9406713974360629
+   },
+   "six_watched": {
+    "projection": 29.627044991934437,
+    "share_of_six": 0.9431882979620049
+   },
+   "eight": {
+    "projection": 32.062809698548584,
+    "share_of_six": 1.020731798115083
+   },
+   "six_always": {
+    "projection": 31.974634193843702,
+    "share_of_six": 1.0179246972304967
+   },
+   "six_work": {
+    "projection": 31.757684369515573,
+    "share_of_six": 1.0110180166753853
+   }
+  },
+  "lengths": {
+   "six_minus_none_by_layer": [
+    22.888814998062053,
+    26.6878306889017,
+    32.35417288337304,
+    34.8547703311662,
+    41.17049075406547
+   ],
+   "state_by_layer": [
+    257.09569789712714,
+    283.162221411175,
+    326.7681321938458,
+    323.2764827904984,
+    344.4418803618246
+   ]
+  },
+  "A4": {
+   "p1": {
+    "cosine_by_layer": [
+     -0.005564062064809035,
+     0.0029108815868967913,
+     0.052391164536754846,
+     0.03894191861498515,
+     0.029459996708543747
+    ],
+    "cosine_mean": 0.023627979876474296,
+    "shuffled_abs_p95": 0.08449591346982482
+   },
+   "v": {
+    "cosine_by_layer": [
+     0.01990468154431685,
+     0.060384691143049105,
+     0.034373577188928375,
+     -0.00213859436390918,
+     -0.004151712520403663
+    ],
+    "cosine_mean": 0.021674528598396296,
+    "shuffled_abs_p95": 0.07610160718549298
+   }
+  }
  }
 }

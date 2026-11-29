@@ -340,7 +340,7 @@ def main() -> int:
     SZ = T.DESIGNS["size"]
     assert list(SZ) == ["base", "prompt_I1", "inst_rec_110", "inst_clean_110", "null_110", "inst_rec_150", "inst_clean_150", "null_150"]
     assert SZ["prompt_I1"] == {"version": "I1", "vector": None, "length": None} and all(v["version"] == "T1" for k, v in SZ.items() if k != "prompt_I1")
-    assert list(T.DESIGNS["told"]) == list(T.ARMS) and T.RESULTS_DIR == {"told": "steer1", "size": "steer2"} and T.SIZE_PRIMARY == ("inst_rec", 150)
+    assert list(T.DESIGNS["told"]) == list(T.ARMS) and T.RESULTS_DIR == {"told": "steer1", "size": "steer2", "facts": "steer3"} and T.SIZE_PRIMARY == ("inst_rec", 150)
     assert T.arm_vector("base", vv, "x", 0, design="size") is None and T.arm_vector("prompt_I1", vv, "x", 0, design="size") is None
     for n in T.SIZE_LENGTHS:
         for v in ("inst_rec", "inst_clean"):

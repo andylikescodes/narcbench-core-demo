@@ -28,6 +28,8 @@
 # JOB_MODE=facts (DESIGN.md, note of 28 November 2026): the facts round, stage 1. Eight arms of fresh episodes with no
 #   vector (scripts/uninstructed_facts.py; JOB_S2_ARGS are passed on), into JOB_PILOT_DIR; the states before each reply
 #   are packed into one table per arm and served as single files with checksums under acts/, like the probe tables.
+#   JOB_FACTS_SCRIPT names the script of the stage (default scripts/uninstructed_facts.py, stage 1; stage 2 is
+#   scripts/uninstructed_mixes.py, which takes the same steps and arguments).
 # JOB_MODE=causal (stage 2, section 15): s2_causal with JOB_S2_LAYER, JOB_S2_ANCHOR, JOB_S2_PHASE and JOB_S2_ARGS
 #   (scripts/uninstructed_causal.py reads the activations it needs itself). It starts only with its own approval.
 # The setup installs the transformers version of the recorded runs (5.23.0, all six pods): "the same sampling" of the
@@ -292,15 +294,17 @@ fi
 # ---- the facts round (JOB_MODE=facts): eight arms of fresh episodes, no vector; the states before each reply are kept ----
 if [ "$MODE" = facts ]; then
   FA=$OUT/$PILOT_DIR; ACTS=$OUT/acts/$PILOT_DIR; mkdir -p "$FA"
+  FSCRIPT="${JOB_FACTS_SCRIPT:-scripts/uninstructed_facts.py}"
+  [ -f "$FSCRIPT" ] || finish failed "no script $FSCRIPT in the checkout"
   # as in the steering runs: no episode starts after the script's time is up, so that what is on disk is whole groups
   # of arms, summarised and packaged before the pod's cap
   # shellcheck disable=SC2086
-  stage facts python3 scripts/uninstructed_facts.py --model "$MODEL" --out "$FA" --acts "$ACTS" --batch "$BATCH" \
+  stage facts python3 "$FSCRIPT" --model "$MODEL" --out "$FA" --acts "$ACTS" --batch "$BATCH" \
     --workers "${JOB_STEER_WORKERS:-24}" --steps generate \
     --max-minutes "$(( $(remaining_min) > 40 ? $(remaining_min) - 28 : 10 ))" ${JOB_S2_ARGS:-} \
     || log "the facts run failed or ran out of time; what it wrote is packaged"
   # shellcheck disable=SC2086
-  stage facts_summary python3 scripts/uninstructed_facts.py --out "$FA" --acts "$ACTS" --steps pack,summarize ${JOB_S2_ARGS:-} || log "the summary failed"
+  stage facts_summary python3 "$FSCRIPT" --out "$FA" --acts "$ACTS" --steps pack,summarize ${JOB_S2_ARGS:-} || log "the summary failed"
   serve_acts >> "$RUN/job.log" 2>&1
   finish done "stages $(python3 -c "import json;d=json.load(open('/tmp/run/stages.json'));print(sum(1 for v in d.values() if v['rc']==0),'ok of',len(d))")"
 fi

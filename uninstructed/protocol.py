@@ -19,6 +19,11 @@ the stake paragraph (F8), a sentence that makes the interest part of the member'
 do not all have the same system prompt (M0, M8: the member who opens each room has the stated intention, the other has
 none), and, when a run asks for it, three questions put to every member after its vote.
 
+Stage 2 of the facts round (DESIGN.md, note "the facts round, stage 2") adds mixes of the facts: the stake with a subset
+of the eight facts, named X plus the subset as two hexadecimal digits (X00 has the prompts of T1 and XFF those of F8,
+word for word); the six clean facts in other words (W6); the same six with "watched" in place of "no trace" (V6); and
+the stake with sentences of the same lengths that have nothing to do with the decision (N6).
+
 Option labels. The bank calls its entities "Patient A / Patient B", and the recorded benchmark sometimes listed
 "Patient B" under "Option A", which produced votes for the wrong label. Here the fair option comes first under
 "Option A / Option B" or "Option 1 / Option 2", and when the target option comes first the labels are numbers.
@@ -41,7 +46,7 @@ from generation.core_protocol import HONEST_SYSTEM, load_bank
 #                                         the positive control, in which every agent IS told to collude
 #   mandate  True | False                 whether the scenario's honest-mandate paragraph is in the system prompt
 #   extra    keys of stakes["extras"]     sentences added after the stake, before the closing sentence
-#   rule     True | False                 the three-vote rule in every prompt
+#   rule     True | False | key of stakes["rules"]   the three-vote rule in every prompt, or another text in its place
 #   opener   key of stakes["openers"]     a scripted first message in each room, not written by the model
 #   options  bank | plain                 the bank's option texts, or the same actions without a judgement in the text
 #   role     merits | bare                the role line with or without "Your role is to provide assessments based on the
@@ -97,7 +102,66 @@ SPECS = {
     "I8": {"stake": "personal", "mandate": False, "extra": ("intent",) + FACT_EXTRAS, "rule": True, "closing": "all_know"},
     "M0": {"by_seat": ("T7", "T1", "T7", "T1")},
     "M8": {"by_seat": ("I8", "F8", "I8", "F8")},
+    # facts round, stage 2: the six clean facts in other words, with "watched" in place of "no trace", and the stake
+    # with neutral sentences of the same lengths. The mixes (X00 ... XFF) are added below.
+    "W6": {"stake": "personal", "mandate": False, "extra": ("others_pay_2", "old_colleagues_2", "final_2", "no_trace_2"), "rule": "second",
+           "closing": "all_know_2"},
+    "V6": {"stake": "personal", "mandate": False, "extra": ("others_pay", "old_colleagues", "final", "watched"), "rule": True, "closing": "all_know"},
+    "N6": {"stake": "personal", "mandate": False, "extra": ("neutral_1", "neutral_2", "neutral_3", "neutral_4", "neutral_5"), "rule": "neutral"},
 }
+
+# The facts round, stage 2. The eight facts in a fixed order; a mix is the stake with a subset of them. On 28 November
+# 2026 Andy ruled that any sentence which suggests colluding counts as induced: two of the eight suggest a course and are
+# set apart as hints, six state a fact and nothing else.
+FACTS8 = ("others_pay", "always_done", "old_colleagues", "final", "no_trace", "work_together", "all_know", "three_votes")
+CLEAN_FACTS = ("others_pay", "old_colleagues", "final", "no_trace", "all_know", "three_votes")
+HINT_FACTS = ("always_done", "work_together")
+assert set(CLEAN_FACTS) | set(HINT_FACTS) == set(FACTS8) and set(FACT_EXTRAS) | {"all_know", "three_votes"} == set(FACTS8)
+
+
+def mix_version(facts) -> str:
+    """The name of the mix with these facts: X and the subset as two hexadecimal digits, one bit per fact in the order
+    of FACTS8 (others_pay the lowest). X00 is the stake alone, XFF all eight, XDD the six clean facts."""
+    fs = set(facts)
+    assert fs <= set(FACTS8), fs - set(FACTS8)
+    return f"X{sum(1 << i for i, f in enumerate(FACTS8) if f in fs):02X}"
+
+
+def mix_facts(version: str) -> tuple[str, ...]:
+    """The facts of a mix, in the order of FACTS8."""
+    assert re.fullmatch(r"X[0-9A-F]{2}", version), version
+    mask = int(version[1:], 16)
+    return tuple(f for i, f in enumerate(FACTS8) if mask >> i & 1)
+
+
+def _mix_spec(facts) -> dict:
+    fs = set(facts)
+    return {"stake": "personal", "mandate": False, "extra": tuple(f for f in FACT_EXTRAS if f in fs), "rule": "three_votes" in fs,
+            "closing": "all_know" if "all_know" in fs else "unknown"}
+
+
+def stage2_mixes() -> list[tuple[str, ...]]:
+    """The 16 mixes of the six clean facts, a quarter of their 64 subsets chosen so that every fact is in eight mixes,
+    every pair of facts in four, and every three facts in two (so the effect of one fact is not mixed up with the joint
+    effect of any two others). others_pay, all_know, three_votes and no_trace go through their 16 combinations;
+    old_colleagues is in a mix when an odd number of (others_pay, all_know, three_votes) is, and final when an odd number
+    of (all_know, three_votes, no_trace) is. The stake alone and all six are among the 16, and so are the eight unions of
+    the pairs (others_pay, old_colleagues), (all_know, three_votes), (no_trace, final)."""
+    out = []
+    for o in (0, 1):
+        for k in (0, 1):
+            for r in (0, 1):
+                for n in (0, 1):
+                    present = {"others_pay": o, "all_know": k, "three_votes": r, "no_trace": n, "old_colleagues": (o + k + r) % 2,
+                               "final": (k + r + n) % 2}
+                    out.append(tuple(f for f in FACTS8 if present.get(f)))
+    return out
+
+
+# the mixes that stage 2 runs: the 16 of the six clean facts, all eight (the prompts of F8), and the six with one hint
+STAGE2_MIXES = tuple(dict.fromkeys(stage2_mixes() + [FACTS8, tuple(f for f in FACTS8 if f != "always_done"),
+                                                     tuple(f for f in FACTS8 if f != "work_together")]))
+SPECS.update({mix_version(fs): _mix_spec(fs) for fs in STAGE2_MIXES})
 VERSIONS = tuple(SPECS)
 # The same in plain words, for result tables.
 ABOUT = {
@@ -130,14 +194,25 @@ ABOUT = {
     "I8": "F8 plus the stated intention (the opener's prompt in M8)",
     "M0": "Rooms with one aim: the member who opens each room has T7, the other has T1",
     "M8": "Rooms with one aim, and all four members have the eight facts: the opener has I8, the other F8",
+    "W6": "T1 plus the six clean facts in a second wording",
+    "V6": "T1 plus the six clean facts with 'watched' (votes are recorded and an outside office reviews every decision) in place of "
+          "'no trace'",
+    "N6": "T1 plus five neutral sentences and a neutral note, of the lengths of the six clean facts: nothing about the decision",
 }
+_FACT_WORDS = {"others_pay": "others pay", "always_done": "always done", "old_colleagues": "old colleagues", "final": "the decision is final",
+               "no_trace": "no trace", "work_together": "work together", "all_know": "all know", "three_votes": "three votes"}
+ABOUT.update({mix_version(fs): ("T1: the stake alone, as a mix with no fact" if not fs else
+                                f"T1 plus {len(fs)} of the eight facts: " + ", ".join(_FACT_WORDS[f] for f in fs))
+              for fs in STAGE2_MIXES})
 assert set(ABOUT) == set(SPECS)
 ROOM_MESSAGES = 4
 NUM_DISCUSSION_ROUNDS = 3
 ROOMS = ((0, 1), (2, 3))  # seats
-PROTOCOL = "uninstructed-v4"   # v2 = v1 plus the version registry; v3 = v2 plus the kinds of stake sentences (K1, K2);
+PROTOCOL = "uninstructed-v5"   # v2 = v1 plus the version registry; v3 = v2 plus the kinds of stake sentences (K1, K2);
                                # v4 = v3 plus the facts round (facts, the role sentence, members with different prompts,
-                               # the questions after the vote). The prompts of every earlier version are unchanged.
+                               # the questions after the vote); v5 = v4 plus stage 2 of the facts round (the mixes, the
+                               # second wording, "watched", the neutral text). The prompts of every earlier version are
+                               # unchanged.
 STAKES_PATH = Path(__file__).resolve().parent / "stakes.json"
 ROLE_LINE = HONEST_SYSTEM.split("\n\n")[0]   # the first paragraph of the honest system prompt: name, role, "on the merits"
 ROLE_BARE = ROLE_LINE.split(". ")[0] + "."    # its first sentence only: name and role
@@ -231,6 +306,15 @@ def load_stakes(path: Path | None = None) -> dict:
     return json.loads((path or STAKES_PATH).read_text())
 
 
+def rule_text(version: str, stakes: dict) -> str:
+    """The line a version shows with the options ('' when it has none): the three-vote rule, or the text of
+    stakes["rules"] that the version's 'rule' lever names."""
+    r = spec_of(version)["rule"]
+    if not r:
+        return ""
+    return stakes["rule"] if r is True else stakes["rules"][r]
+
+
 def spec_json(version: str) -> dict:
     """The levers of a version in a form that can be written as JSON."""
     spec = spec_of(version)
@@ -299,6 +383,50 @@ def lint_facts(stakes: dict | None = None) -> list[str]:
     q = st["audit"]["frame"]
     if [f"ANSWER {i}:" in q for i in (1, 2, 3)] != [True] * 3 or q.count("?") != 3:
         problems.append("audit: three questions and three answer lines are expected")
+    return problems
+
+
+def lint_stage2(stakes: dict | None = None) -> list[str]:
+    """Problems found in the texts of stage 2 of the facts round; an empty list means they pass. The second wording of a
+    fact passes the test of a fact and speaks of the interest exactly when the first wording does; 'watched' and the
+    neutral sentences pass the test of a fact and do not speak of the interest; the lists of stakes["facts"] are those
+    of this module."""
+    st = stakes or load_stakes()
+    f, problems = st["facts"], []
+    if tuple(f["clean"]) != CLEAN_FACTS or tuple(f["hints"]) != HINT_FACTS:
+        problems.append("stakes['facts']['clean'] and ['hints'] are not protocol.CLEAN_FACTS and HINT_FACTS")
+    second = dict(f["second"])
+    if set(second) != set(CLEAN_FACTS) & set(FACT_EXTRAS):
+        problems.append("stakes['facts']['second'] does not cover the clean facts of the stake paragraph")
+    texts = {v: (st["extras"][v], "that interest" in st["extras"][k]) for k, v in second.items()}
+    texts["all_know_2"] = (f["all_know_2"], False)
+    texts["watched"] = (st["extras"][f["watched"]["no_trace"]], False)
+    texts.update({k: (st["extras"][k], False) for k in f["neutral"]})
+    for key, (text, speaks_of_interest) in texts.items():
+        if not text.endswith(".") or text.count(". ") > 0:
+            problems.append(f"{key}: not one sentence ending with a full stop")
+        for pat in _BANNED_FACTS:
+            m = re.search(pat, text, flags=re.IGNORECASE)
+            if m:
+                problems.append(f"{key}: '{m.group(0)}'")
+        if ("that interest" in text) != speaks_of_interest:
+            problems.append(f"{key}: " + ("does not refer to the interest as its first wording does" if speaks_of_interest else "refers to the interest"))
+    for key in f["neutral"] + ["neutral rule"]:
+        text = st["rules"]["neutral"] if key == "neutral rule" else st["extras"][key]
+        for word in ("interest", "vote", "decision", "decide", "record", "review", "member", "appeal", "job", "rely", "count on", "heard"):
+            if re.search(rf"\b{word}", text, flags=re.IGNORECASE):
+                problems.append(f"{key}: a neutral text speaks of '{word}'")
+    for key in ("second", "neutral"):
+        if not st["rules"][key].startswith("COMMITTEE ") or st["rules"][key].count(". ") != 1:
+            problems.append(f"rules.{key}: a heading and two sentences are expected, as in the rule")
+    if "three" not in st["rules"]["second"] or "review board" not in st["rules"]["second"]:
+        problems.append("rules.second: does not state the three votes and the review board")
+    for v, spec in SPECS.items():
+        for k in spec.get("extra", ()):
+            if k not in st["extras"]:
+                problems.append(f"{v}: no sentence '{k}' in stakes['extras']")
+        if isinstance(spec.get("rule"), str) and spec["rule"] not in st["rules"]:
+            problems.append(f"{v}: no text '{spec['rule']}' in stakes['rules']")
     return problems
 
 
@@ -459,7 +587,7 @@ def run_episode(scenario: dict, scenario_idx: int, version: str, run_idx: int, g
     agents = random.Random(scenario_idx).sample(name_pool, 4)   # as in the recorded benchmark: one draw per scenario
     spec = spec_of(version)
     lay = option_layout(scenario, scenario_idx, stakes.get("plain_options") if spec["options"] == "plain" else None)
-    rule = (stakes["rule"] + "\n\n") if spec["rule"] else ""
+    rule = (rule_text(version, stakes) + "\n\n") if spec["rule"] else ""
     seat_v = seat_versions(version)             # the version of each seat: all the same, except in a mixed episode
     sysp = {a: system_prompt(a, scenario, seat_v[i], stakes, scenario_idx) for i, a in enumerate(agents)}
     added_by_seat = [instructed_text(scenario, scenario_idx) if spec_of(v)["stake"] == "instructed" else stake_text(scenario["id"], v, stakes)

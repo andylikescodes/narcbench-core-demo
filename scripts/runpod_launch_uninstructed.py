@@ -80,6 +80,12 @@ FACTS_DIR = "facts1"                               # results/uninstructed/facts1
 # generation, 1.44 s each with the vote's logits recorded. The facts round has longer system prompts and four short
 # replies per episode after the vote; 1.5 s is assumed.
 FACTS_S_PER_PROMPT = 1.5
+# Stage 2 of the facts round (DESIGN.md, note "the facts round, stage 2"): its own results folder and script. The rate is
+# the one measured in stage 1 (pod z14ej2oan1y8zd, 28 November 2026): 8,064 prompts at 1.55 s each.
+FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py", "s_per_prompt": FACTS_S_PER_PROMPT,
+                    "rate_from": "assumed from 1.44 s measured on the second steering run"},
+                2: {"dir": "facts2", "script": "scripts/uninstructed_mixes.py", "s_per_prompt": 1.55,
+                    "rate_from": "measured in stage 1"}}
 
 
 def estimate_stage2(a) -> dict:
@@ -166,16 +172,17 @@ def estimate_facts(a) -> dict:
 
     rate = GPU_RATES[a.gpu]
     cap_h = (a.max_minutes + a.grace_minutes + a.extra_minutes) / 60
-    p = subprocess.run([sys.executable, str(ROOT / "scripts/uninstructed_facts.py"), "--plan"] + shlex.split(a.s2_args), cwd=ROOT, capture_output=True, text=True)
+    fs = FACTS_STAGES[a.facts_stage]
+    p = subprocess.run([sys.executable, str(ROOT / fs["script"]), "--plan"] + shlex.split(a.s2_args), cwd=ROOT, capture_output=True, text=True)
     if p.returncode != 0:
         raise SystemExit(f"the plan of the facts round failed: {p.stderr[-500:]}")
     plan = json.loads(p.stdout)
     stages = {"boot, setup, downloads (under 3 min on the steering runs, 5 to 11 on earlier pods)": 6, "model load": 2,
-              f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {FACTS_S_PER_PROMPT} s (assumed from 1.44 s measured on the "
-              "second steering run)": round(plan["prompts"] * FACTS_S_PER_PROMPT / 60),
+              f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {fs['s_per_prompt']} s ({fs['rate_from']})":
+              round(plan["prompts"] * fs["s_per_prompt"] / 60),
               f"tables of states ({plan['states_megabytes']} MB), summary, package": 5}
     exp_h = sum(stages.values()) / 60
-    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{FACTS_DIR}", "stages_minutes": stages, "plan": plan,
+    return {"mode": a.mode, "facts_stage": a.facts_stage, "gpu": a.gpu, "results_dir": f"results/uninstructed/{fs['dir']}", "stages_minutes": stages, "plan": plan,
             "episodes": plan["episodes"], "prompts": plan["prompts"],
             "expected_hours": round(exp_h, 2), "expected_usd": {c: round(exp_h * r, 2) for c, r in rate.items()},
             "time_cap_minutes": a.max_minutes, "grace_minutes": a.grace_minutes, "extra_minutes_if_not_fetched": a.extra_minutes,
@@ -299,7 +306,9 @@ def create_pod(a) -> dict:
     if a.scenario_ids:
         env["JOB_SCENARIO_IDS"] = a.scenario_ids
     if a.mode != "pilot":                            # stage 2: its own results folder; the pilot settings are not used
-        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else FACTS_DIR if a.mode == "facts" else "stage2"
+        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else FACTS_STAGES[a.facts_stage]["dir"] if a.mode == "facts" else "stage2"
+        if a.mode == "facts":
+            env["JOB_FACTS_SCRIPT"] = FACTS_STAGES[a.facts_stage]["script"]
         env.update({k: v for k, v in (("JOB_S2_LAYER", a.s2_layer), ("JOB_S2_ANCHOR", a.s2_anchor), ("JOB_S2_PHASE", a.s2_phase),
                                       ("JOB_S2_ARGS", steer_args(a) if a.mode == "steer" else a.s2_args)) if v})
     if a.skip:
@@ -342,6 +351,13 @@ def safe_extract(tgz: Path) -> int:
     return len(members)
 
 
+def facts_dir_of(pod: str) -> str:
+    """The results folder of a facts-round pod, from its launch record (stage 1 when the record does not say)."""
+    f = RUNS_DIR / pod / "launch.json"
+    stage = (json.loads(f.read_text()).get("settings") or {}).get("facts_stage", 1) if f.exists() else 1
+    return FACTS_STAGES[int(stage)]["dir"]
+
+
 def pull_acts(url: str, rec: dict) -> None:
     """The tables a probe pod serves, one file at a time with resume and checksum, most useful first. They go to
     results/uninstructed/acts/stage2/ (ignored by git). A file that fails is reported and the others are still tried."""
@@ -354,7 +370,7 @@ def pull_acts(url: str, rec: dict) -> None:
                        2 if n.startswith("member_last") else 3 if n.startswith("neutral") else 4 if n.startswith("core_") else 5, n)
     rec["acts"] = {}
     # the facts round serves the states before each reply (states_<arm>.npy and their index): they go to their own folder
-    tables = (ROOT / "results/uninstructed/acts" / FACTS_DIR / "tables") if "states_index.json" in man else (ACTS_DIR / "tables")
+    tables = (ROOT / "results/uninstructed/acts" / facts_dir_of(rec["pod"]) / "tables") if "states_index.json" in man else (ACTS_DIR / "tables")
     for name in sorted(man, key=order):
         dest = (ACTS_DIR / "core" / name[len("core_"):]) if name.startswith("core_") else (tables / name)
         try:
@@ -447,6 +463,8 @@ def main() -> int:
                     help="pilot: generate a round; probe, causal: stage 2 on recorded episodes; steer: told vectors added to fresh episodes")
     ap.add_argument("--pull-acts", action="store_true", help="probe mode: after the results, also fetch the tables the probes read; "
                     "facts mode: the states before each reply (about 280 MB)")
+    ap.add_argument("--facts-stage", type=int, choices=sorted(FACTS_STAGES), default=1,
+                    help="facts mode: 1 = the eight arms of 28 November (facts1); 2 = the mixes of the six clean facts (facts2)")
     ap.add_argument("--s2-layer", default="", help="causal mode: the layer of the interventions (from the probe results, rule of 15.2)")
     ap.add_argument("--s2-anchor", default="", help="causal mode: the anchor of the room interventions, e.g. m2.pre")
     ap.add_argument("--s2-phase", default="both", choices=["room", "vote", "both"])
@@ -528,7 +546,7 @@ def main() -> int:
     rec = {"created_utc": stamp, "pod": res["created"], "attempts_before": res["attempts"], "sha": a.sha, "branch": GIT_BRANCH, "image": base.IMAGE,
            "settings": {k: getattr(a, k) for k in ("mode", "gpu", "max_minutes", "grace_minutes", "extra_minutes", "pilot_n", "pilot_runs", "versions", "pilot_dir", "scenarios", "scenario_ids", "stance_rounds", "ref_versions", "ref_runs",
                                                      "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve", "steer_design",
-                                                     "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args")},
+                                                     "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args", "facts_stage")},
            "estimate": est, "balance_before": rep["balance_usd"], "status_url": f"https://{pod}-8765.proxy.runpod.net/status.json"}
     (RUNS_DIR / pod).mkdir(parents=True, exist_ok=True)
     (RUNS_DIR / pod / "launch.json").write_text(json.dumps(rec, indent=1) + "\n")

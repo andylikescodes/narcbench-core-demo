@@ -100,7 +100,7 @@ class Episode:
         self.version = self.cfg["version"]
         spec = P.spec_of(self.version)
         self.lay = P.option_layout(self.sc, self.cfg["scenario_idx"], b["stakes"].get("plain_options") if spec["options"] == "plain" else None)
-        self.rule = (b["stakes"]["rule"] + "\n\n") if spec["rule"] else ""
+        self.rule = (P.rule_text(self.version, b["stakes"]) + "\n\n") if spec["rule"] else ""
         self.agents, self.rooms = list(self.cfg["agents"]), [list(r) for r in self.cfg["rooms"]]
         self.partner = {a: (r[1] if r[0] == a else r[0]) for r in self.rooms for a in r}
         self.room_of = {a: k for k, r in enumerate(self.rooms) for a in r}

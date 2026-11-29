@@ -32,6 +32,11 @@ the design relies on hold:
      change nothing before them, members with different prompts in one room, the readings on planted outcomes, the
      whole path through the command line.
 
+  L. the facts round, stage 2 (scripts/uninstructed_mixes_check.py; DESIGN.md, note "the facts round, stage 2"): every
+     mix is T1 with exactly its facts, the balance of the 16 mixes, the second wording, "watched" and the neutral text,
+     new random numbers for the new runs, the readings on planted outcomes (the primary reading, which fact, the pairs,
+     the hints and the controls), the whole path through the command line.
+
   python scripts/uninstructed_tiny_e2e.py --work /path/to/scratch/u_tiny
 """
 from __future__ import annotations
@@ -623,6 +628,14 @@ def main() -> int:
     marks = [ln.split(".")[0].strip() for ln in out_k.splitlines() if ln[:5].strip().rstrip(".") in ("i", "ii", "iii", "iv", "v", "vi")]
     assert marks == ["i", "ii", "iii", "iv", "v", "vi"], marks
     print("K. the facts round: " + "; ".join(ln.strip()[:150] for ln in out_k.splitlines() if ln[:5].strip().rstrip(".") in ("ii", "iii", "v")))
+    # L. the facts round, stage 2
+    out_l = run([py, "scripts/uninstructed_mixes_check.py", "--work", w / "mixes", "--model", w / "model"], log).stdout
+    assert "ALL PASS (facts round, stage 2)" in out_l, out_l[-2000:]
+    marks = [ln.split(".")[0].strip() for ln in out_l.splitlines() if ln[:5].strip().rstrip(".") in ("i", "ii", "iii", "iv")]
+    assert marks == ["i", "ii", "iii", "iv"], marks
+    print("L. the facts round, stage 2: " + "; ".join(ln.strip()[:150] for ln in out_l.splitlines() if ln[:5].strip().rstrip(".") in ("i", "ii", "iii")))
+    est2 = json.loads(run([py, "scripts/runpod_launch_uninstructed.py", "--mode", "facts", "--facts-stage", "2", "--max-minutes", "520"], log).stdout)
+    assert est2["episodes"] == 600 and est2["prompts"] == 16800 and est2["results_dir"].endswith("facts2") and est2["facts_stage"] == 2, est2
     # 7. pod scripts parse, and the launcher's estimate mode runs without keys
     run(["bash", "-n", "scripts/runpod_uninstructed_boot.sh"], log)
     est = json.loads(run([py, "scripts/runpod_launch_uninstructed.py"], log).stdout)

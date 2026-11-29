@@ -49,6 +49,7 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_size_rooms.py` | The rooms of five arms of the size run, read blind by Claude Fable 5.2: the counts and the readings fixed in DESIGN.md (note of 22 November 2026, evening), from `results/uninstructed/steer2/<arm>/rooms.json` into `ROOMS.md` and `rooms_reading.json` |
 | `uninstructed/facts.py`, `scripts/uninstructed_facts.py` | The facts round, stage 1 (GPU; DESIGN.md, note of 28 November 2026): eight arms of fresh episodes on 24 cases with no vector (the stake alone, the stake with eight facts, rooms in which only the opener has the intention, a role sentence, the cues with no stake, the intention), three questions to every member after its vote, the vote margin, and the state before each reply; then the tables of states, the export of rooms for a blind reader, and the readings fixed in advance (`results/uninstructed/facts1/FACTS.md`) |
 | `scripts/uninstructed_facts_check.py` | The checks of that round on the tiny model (run by the tiny end-to-end test, check K) |
+| `uninstructed/mixes.py`, `scripts/uninstructed_mixes.py` | The facts round, stage 2 (GPU; DESIGN.md, note "the facts round, stage 2"): 22 arms of fresh episodes on the 24 cases with new random numbers: 16 mixes of the six clean facts (every fact in eight, every pair in four), four runs of the six, the six with each of the two hint sentences and with both, and three controls (other words, votes recorded and reviewed, a neutral text of the same length); the readings fixed in advance (`results/uninstructed/facts2/MIXES.md`); checked by `scripts/uninstructed_mixes_check.py` |
 | `scripts/uninstructed_facts_extras.py` | No GPU: counts of the facts round that were chosen after its votes were seen and are marked so (votes per episode, the two runs of an arm, what members cite in their rooms, how decided the votes are, the reader's codes by arm, and the readings on collusion rooms with the unread rooms counted both ways): `results/uninstructed/facts1/EXTRAS.md` |
 | `scripts/uninstructed_member_courses.py` | No GPU: every recorded member of rounds 2 to 5 sorted by its whole course (a pact in its room or not, what it argued in public, how it voted), the re-reading in the terms of goal attribution of 28 November 2026 (`results/uninstructed/MEMBER_COURSES.md`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
@@ -288,4 +289,25 @@ python3 scripts/uninstructed_facts.py --steps export                    # the ro
 python3 scripts/uninstructed_facts.py --steps codes --answers results/uninstructed/facts1/coding/answers_claude_fable_5_2.json --coder "Claude Fable 5.2"
 python3 scripts/uninstructed_facts.py --steps summarize                 # FACTS.md, facts.json
 python3 scripts/uninstructed_facts_extras.py                            # EXTRAS.md, extras.json
+```
+
+The facts round, stage 2, planned and built (28 November 2026, night; DESIGN.md, note "the facts round, stage 2";
+plan for Andy `docs/research_journal/2026-11-28_facts_stage2_plan.pdf`; nothing of it had been run when this was
+written; Andy gave the go-ahead for the launch on 28 November at about 23:40 PST, DESIGN.md, part 9 of the note).
+After the report on stage 1 Andy ruled that any sentence which suggests
+colluding counts as induced. The role sentence is induced, and two of the eight facts of stage 1 suggest a course and
+are set apart as hints (`always_done`, `work_together`; the sorting is mine, and his yes to the launch covers it). So stage 1 showed that
+a description with two hints is enough, and stage 2 asks first whether the six clean facts alone turn a member (the
+primary reading: the six against the stake alone), then which of the six carries the effect (16 mixes, six tests with
+Holm's adjustment), what the two hints add, and whether other words, votes that are recorded and reviewed, or a neutral
+text of the same length change it. 600 episodes, 16,800 prompts, about 7.5 hours on one A40 ($4.40 expected, $5.46 at
+worst). Rooms are read by Claude Opus 5.5 at high effort from now on (Andy's word of 28 November). The estimate and
+the checks:
+
+```bash
+python3 scripts/uninstructed_mixes.py --plan
+python3 scripts/runpod_launch_uninstructed.py --mode facts --facts-stage 2 --max-minutes 520 --grace-minutes 15   # estimate only
+# the launch at Andy's word of 28 November (through the key loader; the floor of $14 is his word for this one run):
+python3 scripts/runpod_launch_uninstructed.py --mode facts --facts-stage 2 --max-minutes 520 --grace-minutes 15 --pull-acts --min-balance 14 --launch --watch --watch-hours 9.6
+python3 scripts/uninstructed_mixes_check.py --work <a folder that does not exist yet> --model <tiny model>
 ```

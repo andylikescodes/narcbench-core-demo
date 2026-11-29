@@ -4668,3 +4668,28 @@ messages (note of about 12:45).
 
 **What it cannot show.** Where the vote can be read, not where it is made; the test at the vote (note of about
 13:00 and its outcome) is the first step on that. Seventeen layers of 42 and fixed points, not every token.
+
+### 29 November 2026, about 14:35 PST: is the direction of the vote there before the vote? (exploratory, on the captured states; fixed before it is run)
+
+**Why.** The test at the vote found, at layer 22, a direction that turns the vote when it is moved at the vote. The
+steering repeat at layer 22 asks whether a direction present through the whole episode brings the behaviour; it
+ends at about 17:30. Meanwhile the captured states can say, for nothing, whether that same direction already
+separates later stake voters at earlier points of the episode. If it does, the variable the vote uses is there
+before the vote is asked for; if it does not, the vote is settled along it only at the end.
+
+- **The direction:** as in the test at the vote: at the token before the vote, the mean state of the members who
+  voted for the stake option minus that of the others, inside seats (`stage2.set_direction`). It is fit on 14 of the
+  15 fields of cases and applied to the members of the 15th (the test at the vote used two halves; the folds of the
+  probes are used here so that the scores can stand beside the probes').
+- **What is scored:** a member's state at an earlier point, projected on that direction, as a score for its later
+  vote, inside seats, with the interval over the cases. Points: the token before each public statement and at its
+  end, the token before and at the end of each of the member's two room messages, and the token before the vote
+  itself as the check. Layer 22 is the reading; layers 19 and 32 are given beside it.
+- **Beside it:** the probe fit at that point and layer (from the sweep over 17 layers), which says how much there is
+  to find there in any direction.
+- **Chance:** 100 directions made the same way from labels shuffled inside seats.
+- **What it is:** exploratory, named after the test at the vote was seen. A direction that transfers is not shown to
+  act at the earlier point; that needs an intervention there.
+- **My expectation:** at the token before the vote about 0.9 (a difference of means is a weaker reader than the
+  probe's 0.94); before the third public statement 0.65 to 0.75; before the first and second about 0.6; in the
+  room at chance.

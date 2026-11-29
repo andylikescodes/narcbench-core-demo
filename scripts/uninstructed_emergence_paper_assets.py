@@ -515,6 +515,29 @@ def part_votetest() -> None:
     L += [r"\bottomrule", r"\end{tabularx}"]
     write("tab_votetest.tex", L)
     NUM["vtLayers"] = ", ".join(str(x) for x in VOTE_LAYERS if x in got)
+    # is the direction of the vote there before the vote? (exploratory; the captured states)
+    tr = load(RU / "facts2" / "onset" / "vote_direction_transfer.json")
+    lay = load(RU / "facts2_capture" / "probe_layers" / "probe.json")
+    if tr and lay and "22" in tr["by_layer"]:
+        P22, TL = tr["by_layer"]["22"]["points"], lay["contrasts"]["vote"]
+        rows = (("own1.pre", "its first room message", None), ("own1.end", "the end of its first room message", None), ("own2.pre", "its second room message", None),
+                ("own2.end", "the end of its second room message", None), ("p1.pre", "its first public statement", "p1.pre"),
+                ("p2.pre", "its second public statement", "p2.pre"), ("p3.pre", "its third public statement", "p3.pre"), ("v.pre", "its vote", "v.pre"))
+        L = [r"\begin{tabularx}{0.9\textwidth}{@{}Y r r r@{}}", r"\toprule",
+             r" & The state projected on & Chance, & A probe fit at \\", r"The last token before \ldots & the direction of the vote & 95th pct. & that point \\", r"\midrule"]
+        for k, nm, pk in rows:
+            r = P22[k]
+            pr = TL[pk]["layers"]["22"]["full"]["auroc"] if pk else None
+            name = nm if nm.startswith("the end") else nm
+            L.append(f"{name} & {r['auroc']:.2f} ({r['lo']:.2f} to {r['hi']:.2f}) & {r['shuffled']['p95']:.2f} & " + (f"{pr:.2f}" if pr is not None else "--") + r" \\")
+            key = "tr" + "".join(w.capitalize() for w in k.replace(".", " ").split())
+            NUM[key] = f"{r['auroc']:.2f}"
+            NUM[key + "Ci"] = f"({r['lo']:.2f} to {r['hi']:.2f})"
+        L += [r"\bottomrule", r"\end{tabularx}"]
+        write("tab_transfer.tex", L)
+        NUM.update(trVNineteen=f"{tr['by_layer']['19']['points']['v.pre']['auroc']:.2f}", trVThirtyTwo=f"{tr['by_layer']['32']['points']['v.pre']['auroc']:.2f}",
+                   trLenTwentyTwo=f"{tr['by_layer']['22']['length_of_the_direction']:.0f}", trLenThirtyTwo=f"{tr['by_layer']['32']['length_of_the_direction']:.0f}",
+                   trProbeThirtyTwo=f"{TL['v.pre']['layers']['32']['full']['auroc']:.2f}", trProbeTwentyTwo=f"{TL['v.pre']['layers']['22']['full']['auroc']:.2f}")
 
 
 CAP_POINTS = (("m4.end", "the end of the room (the partner, last token of message 4)"), ("p1.pre", "its first public statement"),

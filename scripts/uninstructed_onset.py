@@ -317,6 +317,67 @@ def room_codes_reader(out: Path, tables: Path) -> dict:
         "message of an acceptance"], "scores": O.score_table(scores, pairs, W)}
 
 
+def vote_direction_transfer(acts: Path, *, layers=(19, 22, 32), nulls: int = 100) -> dict:
+    """Exploratory (DESIGN.md, note of 29 November 2026, about 14:35 PST): the direction of the test at the vote (later
+    stake voters minus the others inside seats, at the token before the vote), fit without a member's field of cases,
+    and the member's state at EARLIER points projected on it as a score for its later vote."""
+    import uninstructed_probe as PR
+    from uninstructed import stage2 as S2
+
+    c = PR.ctx_of(acts)
+    mem = c.members
+    y = np.array([-1 if m["vote"] is None else int(m["vote"]) for m in mem])
+    sets = np.array([m["set"] for m in mem])
+    cases = [m["scenario"] for m in mem]
+    dom = np.array([m["domain"] for m in mem])
+    scen = sorted(set(cases))
+    W = S2.boot_weights(len(scen), O.BOOT, O.BOOT_SEED)
+    opener = np.array([m["seat"] % 2 == 0 for m in mem])
+    points = {"v.pre": "the vote (the check)", "p3.end": "the end of its third public statement", "p3.pre": "its third public statement",
+              "p2.end": "the end of its second public statement", "p2.pre": "its second public statement", "p1.end": "the end of its first public statement",
+              "p1.pre": "its first public statement", "own2.end": "the end of its second room message", "own2.pre": "its second room message",
+              "own1.end": "the end of its first room message", "own1.pre": "its first room message"}
+    MP = c.MP
+    res = {"members": len(mem), "layers": list(layers), "shuffled_directions": nulls, "points": points, "by_layer": {}}
+    rng = np.random.default_rng(O.BOOT_SEED)
+    for L in layers:
+        M = np.asarray(c.arr("member", L), dtype=np.float64)                     # [members, 20 points, d]
+
+        def at(p):
+            # "own1", "own2": the member's own first and second room message (points o1.*, o2.* of the member table)
+            return M[:, MP.index("o" + p[3:])] if p.startswith("own") else M[:, MP.index(p)]
+        V = at("v.pre")
+        pairs = S2.Pairs(y, sets, cases, scen)
+
+        def directions(labels):
+            D = {}
+            for g in sorted(set(dom.tolist())):
+                tr = dom != g
+                d, _ = S2.set_direction(V[tr], labels[tr], sets[tr])
+                D[g] = d
+            return D
+        D = directions(y)
+        # chance: the labels shuffled inside seats, the direction fit on the shuffled labels and scored against the SAME
+        # shuffled labels on the field left out (a direction from shuffled labels still lies partly along the real one,
+        # with either sign, so scoring it against the real labels would not be a null)
+        null_y = [O.shuffle_in_sets(y, list(sets), rng) for _ in range(nulls)]
+        null_D = [(ys, S2.Pairs(ys, sets, cases, scen), directions(ys)) for ys in null_y]
+        rows = {}
+        for p in points:
+            X = at(p)
+            proj = lambda DD: np.array([float(X[i] @ DD[dom[i]]) if DD[dom[i]] is not None and np.isfinite(X[i]).all() else np.nan for i in range(len(mem))])   # noqa: E731
+            sc = proj(D)
+            w, n = pairs.per_scenario(sc)
+            b = S2.boot_auroc(w, n, W)
+            nv = np.array([pr.auroc(proj(DD)) for _, pr, DD in null_D]) if nulls else np.array([])
+            rows[p] = {"auroc": pairs.auroc(sc), "lo": S2.interval(b)[0], "hi": S2.interval(b)[1], "pairs": int(n.sum()),
+                       "shuffled": ({"p95": float(np.nanpercentile(nv, 95)), "p05": float(np.nanpercentile(nv, 5)), "max": float(np.nanmax(nv))} if nulls else None)}
+            log(f"[onset] transfer L{L} {p}: {rows[p]['auroc']:.3f} ({rows[p]['lo']:.3f} to {rows[p]['hi']:.3f})"
+                + (f"; shuffled 5th to 95th {rows[p]['shuffled']['p05']:.3f} to {rows[p]['shuffled']['p95']:.3f}" if nulls else ""))
+        res["by_layer"][str(L)] = {"points": rows, "length_of_the_direction": float(np.mean([np.linalg.norm(d) for d in D.values() if d is not None]))}
+    return res
+
+
 INSIDE_POINTS = ("pre", "t0", "q1", "q2", "q3", "end")
 INSIDE_NAMES = {"pre": "the token before it", "t0": "its first token", "q1": "a quarter of the way", "q2": "half way", "q3": "three quarters",
                 "end": "its last token"}
@@ -394,6 +455,11 @@ def main() -> int:
         r = room_codes_reader(a.out, a.tables)
         (od / "room_codes_reader.json").write_text(json.dumps(r, indent=1, default=float) + "\n")
         log(f"[onset] room codes: {json.dumps(r['scores'], default=float)[:900]}")
+        return 0
+    if steps == ["transfer"]:
+        r = vote_direction_transfer(a.capture, nulls=a.nulls)
+        (od / "vote_direction_transfer.json").write_text(json.dumps(r, indent=1, default=float) + "\n")
+        log(f"[onset] {od / 'vote_direction_transfer.json'} after {(time.time() - t0) / 60:.1f} min")
         return 0
     if steps == ["inside"]:
         # written to a file of its own, so that it can run beside the other steps

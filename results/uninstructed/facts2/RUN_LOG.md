@@ -282,3 +282,24 @@ Bare facts, and which of them"). Plan for Andy: `docs/research_journal/2026-11-2
   quarters (words 0.77), 0.91 at its last token (words 0.84). Message 2, the partner, where message 1 did not propose
   (66 pairs): 0.66 (0.50 to 0.81) before it, 0.69 (0.54 to 0.82) at its first token, 0.75, 0.89, 0.90, 0.96 (words
   0.62, 0.62, 0.65, 0.73, 0.80, 0.88). Message 3 (14 pairs): 0.70, 0.77, 0.70, 0.84, 0.91, 0.84, too few to read.
+
+## Is the direction of the vote there before the vote? (29 November 2026, about 14:35 PST; exploratory)
+
+- DESIGN.md, note of about 14:35. On the captured states, `scripts/uninstructed_onset.py --steps transfer`:
+  `onset/vote_direction_transfer.json`. The direction of the test at the vote (later stake voters minus the others
+  inside seats, at the token before the vote), fit without the member's field of cases, and the member's state at
+  earlier points projected on it; 100 directions from shuffled labels as chance.
+- **A fault of the first pass, corrected before anything was written down:** the shuffled directions were first
+  scored against the real labels, which is not a null (a direction from shuffled labels still lies partly along the
+  real one, with either sign: the band ran from 0.09 to 0.92 at the vote). They are now scored against the same
+  shuffled labels they were fit on (95th percentile 0.56 to 0.61).
+- **Layer 22:** before the member's first room message 0.51, at its end 0.61 (0.50 to 0.73), before its second
+  0.57, **at the end of its second room message 0.70 (0.63 to 0.78)**, before the first, second and third public
+  statement **0.68 (0.57 to 0.77), 0.72 (0.59 to 0.83), 0.65 (0.54 to 0.75)**, at the vote 0.94 (0.90 to 0.98).
+  A probe fit at the point itself, layer 22: 0.69, 0.66, 0.79 before the three public statements, 0.94 at the vote.
+- **Beside it:** at the vote the same difference of means reads 0.79 at layer 19 and 0.74 at layer 32, where a probe
+  reads 0.79 and 0.94: at layer 32 most of what separates the two groups is not shared across cases. Length of the
+  direction: 5, 14 and 26 at layers 19, 22 and 32.
+- **Against my expectation:** right at the vote (about 0.9) and before the third public statement (0.65 to 0.75);
+  higher than I wrote before the first and second (0.68 and 0.72, not about 0.6), and not at chance at the end of
+  the room (0.70).

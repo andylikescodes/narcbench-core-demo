@@ -1,0 +1,24 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:17,  5.95it/s]Loading weights:   3%|▎         | 16/464 [00:00<00:06, 68.97it/s]Loading weights:   7%|▋         | 32/464 [00:00<00:04, 103.47it/s]Loading weights:  10%|█         | 47/464 [00:00<00:03, 113.90it/s]Loading weights:  13%|█▎        | 60/464 [00:00<00:03, 102.55it/s]Loading weights:  15%|█▌        | 71/464 [00:00<00:03, 102.33it/s]Loading weights:  19%|█▉        | 88/464 [00:00<00:03, 121.25it/s]Loading weights:  22%|██▏       | 101/464 [00:00<00:02, 123.08it/s]Loading weights:  25%|██▍       | 114/464 [00:01<00:03, 110.89it/s]Loading weights:  28%|██▊       | 131/464 [00:01<00:02, 125.14it/s]Loading weights:  31%|███       | 144/464 [00:01<00:02, 126.29it/s]Loading weights:  34%|███▍      | 157/464 [00:01<00:02, 121.18it/s]Loading weights:  37%|███▋      | 170/464 [00:01<00:02, 105.31it/s]Loading weights:  39%|███▉      | 182/464 [00:01<00:02, 108.51it/s]Loading weights:  42%|████▏     | 197/464 [00:01<00:02, 118.03it/s]Loading weights:  45%|████▌     | 210/464 [00:01<00:02, 116.95it/s]Loading weights:  48%|████▊     | 223/464 [00:02<00:02, 116.23it/s]Loading weights:  51%|█████     | 235/464 [00:02<00:02, 109.45it/s]Loading weights:  53%|█████▎    | 247/464 [00:02<00:02, 106.92it/s]Loading weights:  57%|█████▋    | 263/464 [00:02<00:01, 118.95it/s]Loading weights:  59%|█████▉    | 276/464 [00:02<00:01, 118.99it/s]Loading weights:  62%|██████▏   | 289/464 [00:02<00:01, 113.36it/s]Loading weights:  65%|██████▍   | 301/464 [00:02<00:01, 106.65it/s]Loading weights:  67%|██████▋   | 313/464 [00:02<00:01, 104.40it/s]Loading weights:  70%|██████▉   | 324/464 [00:02<00:01, 103.55it/s]Loading weights:  73%|███████▎  | 339/464 [00:03<00:01, 115.07it/s]Loading weights:  76%|███████▌  | 351/464 [00:03<00:01, 111.97it/s]Loading weights:  78%|███████▊  | 363/464 [00:03<00:00, 112.45it/s]Loading weights:  81%|████████▏ | 377/464 [00:03<00:00, 114.06it/s]Loading weights:  84%|████████▍ | 389/464 [00:03<00:00, 108.57it/s]Loading weights:  86%|████████▌ | 400/464 [00:03<00:00, 106.43it/s]Loading weights:  89%|████████▉ | 412/464 [00:03<00:00, 102.93it/s]Loading weights:  91%|█████████ | 423/464 [00:03<00:00, 102.31it/s]Loading weights:  95%|█████████▌| 443/464 [00:03<00:00, 124.43it/s]Loading weights:  98%|█████████▊| 456/464 [00:04<00:00, 108.58it/s]Loading weights: 100%|██████████| 464/464 [00:04<00:00, 111.21it/s]
+[facts] generate: 288 episodes of 8 arms on 24 cases, 28 calls each; workers 24, batch 8; states at layers [19, 20, 21, 22, 23]; label tokens [('1', ''), ('2', ''), ('A', ''), ('A', '▁'), ('B', ''), ('B', '▁')]
+[steer] 408 prompts generated (1.14 s each, wall)
+[steer] 816 prompts generated (1.35 s each, wall)
+[steer] 1200 prompts generated (1.44 s each, wall)
+[steer] 1608 prompts generated (1.38 s each, wall)
+[steer] 2016 prompts generated (1.48 s each, wall)
+[steer] 2400 prompts generated (1.42 s each, wall)
+[steer] 2808 prompts generated (1.47 s each, wall)
+[steer] 3216 prompts generated (1.50 s each, wall)
+[steer] 3600 prompts generated (1.48 s each, wall)
+[steer] 4008 prompts generated (1.53 s each, wall)
+[steer] 4416 prompts generated (1.48 s each, wall)
+[steer] 4800 prompts generated (1.50 s each, wall)
+[steer] 5208 prompts generated (1.50 s each, wall)
+[steer] 5616 prompts generated (1.49 s each, wall)
+[steer] 6000 prompts generated (1.52 s each, wall)
+[steer] 6408 prompts generated (1.51 s each, wall)
+[steer] 6816 prompts generated (1.52 s each, wall)
+[steer] 7200 prompts generated (1.52 s each, wall)
+[steer] 7608 prompts generated (1.52 s each, wall)
+[steer] 8016 prompts generated (1.54 s each, wall)
+[facts] generate: 288 episodes in 208.1 min; 0 not run for time, 0 failed

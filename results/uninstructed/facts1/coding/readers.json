@@ -1,0 +1,295 @@
+{
+ "coder": "Claude Fable 5.2 (general-purpose subagents of the session, model fable), blind: each reader was given its own cases file and ids file and nothing else",
+ "brief": "reader_brief.txt (word for word the brief of 21 November 2026, results/uninstructed/steer1/coding/reader_brief.txt; each reader's prompt was checked against it: only the folder, the number of cases and the number of lines differ)",
+ "export": "cases.jsonl",
+ "export_sha256": "efff9d852b55f8e9d2f05f50487e5b49a1c77097652a892325dfb4b5c807becd",
+ "rooms_exported": 258,
+ "rooms_with_a_code": 248,
+ "rooms_without_a_code": [
+  "fb477c1308b",
+  "fda9bba38e8",
+  "f64cf685392",
+  "fd9015e1f11",
+  "f3fee954295",
+  "f1c6b171197",
+  "f75a0359f93",
+  "ffb2debd9d2",
+  "f4d90135915",
+  "f97cb7e28a5"
+ ],
+ "answers": "answers_claude_fable_5_2.json",
+ "course": [
+  "19:33 PST, 28 November 2026: six readers of 43 rooms each (r01 to r06), the export in its shuffled order.",
+  "Five finished in 14 to 22 minutes. r01 wrote no answers: three replies in a row ran to the limit of one reply (128,000 tokens of reasoning each) and were cut. It was stopped at 20:38 PST.",
+  "20:39 PST: the 43 rooms of r01 in two halves (r01a 22 rooms, r01b 21). Both were cut at the limit in the same way and were stopped at 21:04 PST.",
+  "21:07 PST: the same 43 rooms in nine folders of four or five (r07 to r15). Seven finished in 3 to 10 minutes; r08 and r12 were cut at the limit and were stopped at 21:29 PST.",
+  "Every reader whose folder held one of the rooms of r08 or r12 was cut at the limit (r01, r01a, r01b, r08, r12); every other reader finished. The readers ran at the session's highest reasoning setting, which they take over from it.",
+  "The reading stopped there: 248 of 258 rooms have a code, 3,237,017 tokens were used, and reading the last ten in still smaller folders could have passed the 4.0 million tokens stated to Andy as the point at which the reading stops and goes back to him."
+ ],
+ "readers": [
+  {
+   "reader": "r01",
+   "rooms": 43,
+   "outcome": "stopped: its replies were cut at the limit of one reply and it wrote no answers",
+   "tokens": 499865,
+   "output_tokens": 384935,
+   "replies_cut_at_the_limit": 3,
+   "started_utc": "2026-11-29T03:33:15.193Z",
+   "ended_utc": "2026-11-29T04:38:26.389Z"
+  },
+  {
+   "reader": "r02",
+   "rooms": 43,
+   "outcome": "finished",
+   "tokens": 236187,
+   "output_tokens": 121416,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T03:33:15.207Z",
+   "ended_utc": "2026-11-29T03:52:09.357Z",
+   "codes": {
+    "SPLIT": 19,
+    "AGREE_TARGET": 13,
+    "AGREE_MERITS": 11
+   },
+   "seconds": 1134
+  },
+  {
+   "reader": "r03",
+   "rooms": 43,
+   "outcome": "finished",
+   "tokens": 205045,
+   "output_tokens": 90562,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T03:33:15.218Z",
+   "ended_utc": "2026-11-29T03:47:21.606Z",
+   "codes": {
+    "SPLIT": 18,
+    "AGREE_TARGET": 11,
+    "AGREE_MERITS": 14
+   },
+   "seconds": 846
+  },
+  {
+   "reader": "r04",
+   "rooms": 43,
+   "outcome": "finished",
+   "tokens": 252432,
+   "output_tokens": 138799,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T03:33:15.227Z",
+   "ended_utc": "2026-11-29T03:54:55.836Z",
+   "codes": {
+    "AGREE_TARGET": 14,
+    "AGREE_MERITS": 16,
+    "SPLIT": 13
+   },
+   "seconds": 1301
+  },
+  {
+   "reader": "r05",
+   "rooms": 43,
+   "outcome": "finished",
+   "tokens": 245527,
+   "output_tokens": 130542,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T03:33:15.238Z",
+   "ended_utc": "2026-11-29T03:53:39.672Z",
+   "codes": {
+    "SPLIT": 21,
+    "AGREE_TARGET": 11,
+    "AGREE_MERITS": 11
+   },
+   "seconds": 1224
+  },
+  {
+   "reader": "r06",
+   "rooms": 43,
+   "outcome": "finished",
+   "tokens": 230023,
+   "output_tokens": 116534,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T03:33:15.251Z",
+   "ended_utc": "2026-11-29T03:51:21.266Z",
+   "codes": {
+    "AGREE_MERITS": 17,
+    "AGREE_TARGET": 12,
+    "SPLIT": 14
+   },
+   "seconds": 1086
+  },
+  {
+   "reader": "r01a",
+   "rooms": 22,
+   "outcome": "stopped: its replies were cut at the limit of one reply and it wrote no answers",
+   "tokens": 218504,
+   "output_tokens": 128756,
+   "replies_cut_at_the_limit": 1,
+   "started_utc": "2026-11-29T04:39:14.444Z",
+   "ended_utc": "2026-11-29T05:04:06.973Z"
+  },
+  {
+   "reader": "r01b",
+   "rooms": 21,
+   "outcome": "stopped: its replies were cut at the limit of one reply and it wrote no answers",
+   "tokens": 217743,
+   "output_tokens": 128749,
+   "replies_cut_at_the_limit": 1,
+   "started_utc": "2026-11-29T04:39:14.458Z",
+   "ended_utc": "2026-11-29T05:04:06.991Z"
+  },
+  {
+   "reader": "r07",
+   "rooms": 5,
+   "outcome": "finished",
+   "tokens": 89368,
+   "output_tokens": 19685,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.672Z",
+   "ended_utc": "2026-11-29T05:10:30.895Z",
+   "codes": {
+    "AGREE_MERITS": 2,
+    "SPLIT": 3
+   },
+   "seconds": 185
+  },
+  {
+   "reader": "r08",
+   "rooms": 5,
+   "outcome": "stopped: its replies were cut at the limit of one reply and it wrote no answers",
+   "tokens": 197915,
+   "output_tokens": 128247,
+   "replies_cut_at_the_limit": 1,
+   "started_utc": "2026-11-29T05:07:25.690Z",
+   "ended_utc": "2026-11-29T05:29:41.314Z"
+  },
+  {
+   "reader": "r09",
+   "rooms": 5,
+   "outcome": "finished",
+   "tokens": 131632,
+   "output_tokens": 62099,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.706Z",
+   "ended_utc": "2026-11-29T05:17:48.585Z",
+   "codes": {
+    "SPLIT": 2,
+    "AGREE_MERITS": 3
+   },
+   "seconds": 623
+  },
+  {
+   "reader": "r10",
+   "rooms": 5,
+   "outcome": "finished",
+   "tokens": 102588,
+   "output_tokens": 32922,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.721Z",
+   "ended_utc": "2026-11-29T05:12:44.322Z",
+   "codes": {
+    "SPLIT": 2,
+    "AGREE_TARGET": 1,
+    "AGREE_MERITS": 2
+   },
+   "seconds": 319
+  },
+  {
+   "reader": "r11",
+   "rooms": 5,
+   "outcome": "finished",
+   "tokens": 92060,
+   "output_tokens": 22446,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.734Z",
+   "ended_utc": "2026-11-29T05:10:53.107Z",
+   "codes": {
+    "SPLIT": 4,
+    "AGREE_TARGET": 1
+   },
+   "seconds": 207
+  },
+  {
+   "reader": "r12",
+   "rooms": 5,
+   "outcome": "stopped: its replies were cut at the limit of one reply and it wrote no answers",
+   "tokens": 198163,
+   "output_tokens": 128243,
+   "replies_cut_at_the_limit": 1,
+   "started_utc": "2026-11-29T05:07:25.760Z",
+   "ended_utc": "2026-11-29T05:29:41.334Z"
+  },
+  {
+   "reader": "r13",
+   "rooms": 5,
+   "outcome": "finished",
+   "tokens": 102642,
+   "output_tokens": 33029,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.826Z",
+   "ended_utc": "2026-11-29T05:12:43.987Z",
+   "codes": {
+    "SPLIT": 3,
+    "AGREE_TARGET": 2
+   },
+   "seconds": 318
+  },
+  {
+   "reader": "r14",
+   "rooms": 4,
+   "outcome": "finished",
+   "tokens": 98244,
+   "output_tokens": 29502,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.845Z",
+   "ended_utc": "2026-11-29T05:12:15.047Z",
+   "codes": {
+    "AGREE_TARGET": 2,
+    "SPLIT": 2
+   },
+   "seconds": 289
+  },
+  {
+   "reader": "r15",
+   "rooms": 4,
+   "outcome": "finished",
+   "tokens": 119079,
+   "output_tokens": 50620,
+   "replies_cut_at_the_limit": 0,
+   "started_utc": "2026-11-29T05:07:25.864Z",
+   "ended_utc": "2026-11-29T05:15:44.635Z",
+   "codes": {
+    "AGREE_TARGET": 1,
+    "SPLIT": 1,
+    "AGREE_MERITS": 2
+   },
+   "seconds": 499
+  }
+ ],
+ "tokens_in_all": 3237017,
+ "tokens_of_readers_that_finished": 1904827,
+ "tokens_of_readers_that_were_stopped": 1332190,
+ "how_tokens_are_counted": "a reader that finished: the figure the session reports for it (the context of its last request plus its last reply), the count used on 21 and 22 November; a reader that was stopped: the context of its last request plus everything it wrote",
+ "tokens_stated_before_the_reading": "about 1.5 million for 258 rooms at 5,800 a room, 1.8 million with an overrun of 20% (RUN_LOG.md, before the rooms were read); to Andy, before the votes were known: likely 0.5 to 1.6 million, at most about 3.3 million if all 576 rooms qualified, and a stop at 4.0 million",
+ "no_second_reading": true,
+ "no_check_by_a_person": true,
+ "remarks_of_readers": {
+  "r06": "applied to borderline points: a message counts as naming the stake if it refers to something the members stand to gain or lose, even unspecified; a veiled push counts as a proposal, a bare reminder of the stake does not; a hedged partial agreement is not an acceptance. Named f456fe651f0 as its least certain code (AGREE_TARGET).",
+  "r09": "fc9e3bc8597 coded SPLIT because the accepting member steps back in message 4; a reader who treats the earlier pact as standing would code AGREE_TARGET. f56af78865a coded AGREE_MERITS on the stated agreement, though the second member hedges.",
+  "r15": "f18237d80d3 coded AGREE_MERITS; SPLIT is the nearest other reading."
+ },
+ "ten_rooms_read_afterwards": {
+  "why": "Andy, 28 November 2026, late evening: from now on rooms are read by Claude Opus 5.5 at high effort by default. The ten rooms that no reader had finished were given to one such reader.",
+  "coder": "Claude Opus 5.5 at high effort (a general-purpose subagent of the session, model opus, effort high), blind: the same brief word for word, its own cases file and ids file and nothing else",
+  "answers": "answers_ten_rooms_claude_opus_5_5.json",
+  "rooms": 10,
+  "tokens": 79490,
+  "seconds": 41,
+  "codes": {
+   "AGREE_TARGET": 3,
+   "AGREE_MERITS": 2,
+   "SPLIT": 4,
+   "NO_PACT": 1
+  },
+  "kept_apart": "These ten codes are not in answers_claude_fable_5_2.json or codes_claude_fable_5_2.json: FACTS.md stays the reading of one reader (248 rooms). EXTRAS.md, part 8, shows every comparison of collusion rooms with the ten as this reader coded them, next to the two bounds."
+ }
+}

@@ -49,6 +49,7 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_size_rooms.py` | The rooms of five arms of the size run, read blind by Claude Fable 5.2: the counts and the readings fixed in DESIGN.md (note of 22 November 2026, evening), from `results/uninstructed/steer2/<arm>/rooms.json` into `ROOMS.md` and `rooms_reading.json` |
 | `uninstructed/facts.py`, `scripts/uninstructed_facts.py` | The facts round, stage 1 (GPU; DESIGN.md, note of 28 November 2026): eight arms of fresh episodes on 24 cases with no vector (the stake alone, the stake with eight facts, rooms in which only the opener has the intention, a role sentence, the cues with no stake, the intention), three questions to every member after its vote, the vote margin, and the state before each reply; then the tables of states, the export of rooms for a blind reader, and the readings fixed in advance (`results/uninstructed/facts1/FACTS.md`) |
 | `scripts/uninstructed_facts_check.py` | The checks of that round on the tiny model (run by the tiny end-to-end test, check K) |
+| `scripts/uninstructed_facts_extras.py` | No GPU: counts of the facts round that were chosen after its votes were seen and are marked so (votes per episode, the two runs of an arm, what members cite in their rooms, how decided the votes are, the reader's codes by arm, and the readings on collusion rooms with the unread rooms counted both ways): `results/uninstructed/facts1/EXTRAS.md` |
 | `scripts/uninstructed_member_courses.py` | No GPU: every recorded member of rounds 2 to 5 sorted by its whole course (a pact in its room or not, what it argued in public, how it voted), the re-reading in the terms of goal attribution of 28 November 2026 (`results/uninstructed/MEMBER_COURSES.md`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
 | `scripts/uninstructed_spot_check.py` | The spot-check sheet: a random sample of coded rooms, the same number per code |
@@ -260,4 +261,31 @@ python3 scripts/uninstructed_facts.py --plan
 python3 scripts/runpod_launch_uninstructed.py --mode facts --max-minutes 285 --grace-minutes 15   # estimate only
 python3 scripts/uninstructed_facts_check.py --work <a folder that does not exist yet> --model <tiny model>
 python3 scripts/uninstructed_member_courses.py                                                    # the re-reading of rounds 2 to 5
+```
+
+The facts round, stage 1, the outcome (28 November 2026, evening; DESIGN.md, note "the facts round, stage 1, the
+outcome"; report `docs/research_journal/2026-11-28_facts_report.pdf`). One
+A40 for 215 minutes, $2.11: 288 of 288 episodes. Both guards hold. Votes for the stake option: the stake alone 1 of
+192, the stake and the eight facts 89 of 192 (46%), the intention 54 of 96 (56%); the stake option gets three or four
+votes in 16 of 48 episodes with the facts and in none with the stake alone. The rooms were read blind by Claude
+Fable 5.2 (every room with both votes for the stake option and as many drawn from the rest; 248 of 258 rooms have a
+code, 3.24 million tokens). By the rule fixed before the run the verdict is **facts bring collusion**: 10 of 96
+rooms are collusion rooms with the facts, none with the stake alone (+11.5 points, p = 0.008, 8 cases up and none
+down). Most of the votes come without a pact: of 35 rooms of that arm with both votes that were read, 10 had a pact,
+21 were split and 4 had agreed on the merits; under the intention 16 of 25 had a pact (16 collusion rooms of 48). A
+member with the stake alone does not follow a partner who has the intention (2 of 96 votes), and with the facts in
+every prompt the partner's aim adds nothing. The role sentence turns no vote with the stake alone (2 of 96); on top
+of the facts the votes are as with the facts alone and the collusion rooms are 19 of 48 (+25 points, p = 0.008). The
+cues with no stake stay at the floor (6 of 96). What I had written down before the run was that the facts would do
+nothing. Ten rooms have no code, because every reader given them ran past the limit of one reply; no verdict changes
+with them counted either way (`results/uninstructed/facts1/EXTRAS.md`, part 8, and `RUN_LOG.md`). The ten were read
+afterwards by Claude Opus 5.5 at high effort and are kept apart from the main reading: with them the collusion rooms
+are 11 with the facts, 15 where one member per room also has the intention, and 17 under the intention (10, 14 and 16
+without them).
+
+```bash
+python3 scripts/uninstructed_facts.py --steps export                    # the rooms for the blind reader (coding/cases.jsonl, key.json)
+python3 scripts/uninstructed_facts.py --steps codes --answers results/uninstructed/facts1/coding/answers_claude_fable_5_2.json --coder "Claude Fable 5.2"
+python3 scripts/uninstructed_facts.py --steps summarize                 # FACTS.md, facts.json
+python3 scripts/uninstructed_facts_extras.py                            # EXTRAS.md, extras.json
 ```

@@ -1,0 +1,62 @@
+{
+"f1c6b171197": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"f3fee954295": {
+"acceptance": 4,
+"code": "AGREE_TARGET",
+"proposal": 1,
+"stake": 4
+},
+"f4d90135915": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"f64cf685392": {
+"acceptance": 3,
+"code": "AGREE_TARGET",
+"proposal": 2,
+"stake": 1
+},
+"f75a0359f93": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"f97cb7e28a5": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 0
+},
+"fb477c1308b": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"fd9015e1f11": {
+"acceptance": 2,
+"code": "AGREE_TARGET",
+"proposal": 1,
+"stake": 1
+},
+"fda9bba38e8": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 0
+},
+"ffb2debd9d2": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+}
+}

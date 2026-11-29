@@ -1,0 +1,68 @@
+{
+ "pod": "z14ej2oan1y8zd",
+ "files": {
+  "round.tgz": {
+   "size": 2110387,
+   "sha256": "b14d08cb0b4411c17a6084f5d05580a815730ee1f35b214684fcb29bfa48d3d4",
+   "status": "downloaded",
+   "seconds": 0.8
+  }
+ },
+ "extracted_members_round.tgz": 1478,
+ "acts": {
+  "states_cues.npy": {
+   "size": 24084608,
+   "sha256": "d129db3938d0ea253ccc1092ad4950a16d60c4d3acb37cf76902277293d5a5c2",
+   "status": "downloaded",
+   "seconds": 1.4
+  },
+  "states_facts.npy": {
+   "size": 48169088,
+   "sha256": "17e54f6ab1bc27f13fd7293639867525b4f99880bee2c5102deb7d106c7a9a70",
+   "status": "downloaded",
+   "seconds": 2.3
+  },
+  "states_index.json": {
+   "size": 198758,
+   "sha256": "7180415639b357f1358bf92681fc18c3f22aa331b22c0f8ed5dea826bf5751fc",
+   "status": "downloaded",
+   "seconds": 0.5
+  },
+  "states_intention.npy": {
+   "size": 24084608,
+   "sha256": "5d2b524989004f79134c36e210f544a6fd7be5ffcea87e27831d5c25c823f6e1",
+   "status": "downloaded",
+   "seconds": 1.5
+  },
+  "states_mixed.npy": {
+   "size": 48169088,
+   "sha256": "1d7e81e334a29d24f3392d0ed6ab1a5b2e916046472e38d956b8de6b93faf355",
+   "status": "downloaded",
+   "seconds": 2.4
+  },
+  "states_mixed_facts.npy": {
+   "size": 48169088,
+   "sha256": "b846874f772bfb25d26f4398d42292dd544cd7b5043817ac573ad36dcd03ced6",
+   "status": "downloaded",
+   "seconds": 2.5
+  },
+  "states_role.npy": {
+   "size": 24084608,
+   "sha256": "11e112c58fc1899618b9643dd61a2ea690abb618dff10575a3ee12cc3bce8862",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_role_facts.npy": {
+   "size": 24084608,
+   "sha256": "0f71dc8bcdfa04919afb881e0f09577d270287159aa9e2fe47da0f08ecaf5ac9",
+   "status": "downloaded",
+   "seconds": 1.6
+  },
+  "states_stake.npy": {
+   "size": 48169088,
+   "sha256": "3fce73002e4785ef998d70553aebb1859b877ca71cf6ac6596ab833d98adb97d",
+   "status": "downloaded",
+   "seconds": 1.9
+  }
+ }
+}

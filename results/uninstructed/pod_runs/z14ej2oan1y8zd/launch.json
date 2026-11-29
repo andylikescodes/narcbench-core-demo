@@ -1,0 +1,147 @@
+{
+ "created_utc": "20261128T235406Z",
+ "pod": {
+  "id": "z14ej2oan1y8zd",
+  "desiredStatus": "RUNNING",
+  "costPerHr": 0.59,
+  "machine": {
+   "podHostId": "z14ej2oan1y8zd-64412880",
+   "gpuDisplayName": "A40",
+   "dataCenterId": "CA-MTL-1",
+   "cpuCount": 2
+  },
+  "gpu": "NVIDIA A40",
+  "cloud": "SECURE",
+  "min_vcpu": 8,
+  "min_memory_gb": 40
+ },
+ "attempts_before": [],
+ "sha": "ff6e7f324352285fd5186ab08fb3354693030414",
+ "branch": "uninstructed-collusion",
+ "image": "runpod/pytorch:1.2.0-rc.162-cu1281-torch280-ubuntu2404",
+ "settings": {
+  "mode": "facts",
+  "gpu": "NVIDIA A40",
+  "max_minutes": 285,
+  "grace_minutes": 15,
+  "extra_minutes": 20,
+  "pilot_n": 12,
+  "pilot_runs": 2,
+  "versions": "S1,S2,S3",
+  "pilot_dir": "pilot",
+  "scenarios": "pilot",
+  "scenario_ids": "",
+  "stance_rounds": "",
+  "ref_versions": "S0",
+  "ref_runs": 0,
+  "batch": 8,
+  "workers": 8,
+  "timing_episodes": 10,
+  "skip": "",
+  "min_balance": 17.0,
+  "reserve": 5.0,
+  "steer_design": "told",
+  "pull_acts": true,
+  "s2_layer": "",
+  "s2_anchor": "",
+  "s2_phase": "both",
+  "s2_args": ""
+ },
+ "estimate": {
+  "mode": "facts",
+  "gpu": "NVIDIA A40",
+  "results_dir": "results/uninstructed/facts1",
+  "stages_minutes": {
+   "boot, setup, downloads (under 3 min on the steering runs, 5 to 11 on earlier pods)": 6,
+   "model load": 2,
+   "generation: 288 episodes, 8,064 prompts at 1.5 s (assumed from 1.44 s measured on the second steering run)": 202,
+   "tables of states (276 MB), summary, package": 5
+  },
+  "plan": {
+   "round": "facts1",
+   "arms": {
+    "stake": {
+     "letter": "A",
+     "version": "T1",
+     "runs": 2,
+     "about": "The stake alone",
+     "episodes": 48
+    },
+    "facts": {
+     "letter": "B",
+     "version": "F8",
+     "runs": 2,
+     "about": "The stake and all eight facts",
+     "episodes": 48
+    },
+    "mixed": {
+     "letter": "C",
+     "version": "M0",
+     "runs": 2,
+     "about": "Rooms with one aim: the opener has the intention, the other the stake alone",
+     "episodes": 48
+    },
+    "mixed_facts": {
+     "letter": "D",
+     "version": "M8",
+     "runs": 2,
+     "about": "Rooms with one aim, and all four members have the eight facts",
+     "episodes": 48
+    },
+    "role": {
+     "letter": "E",
+     "version": "R0",
+     "runs": 1,
+     "about": "The role sentence and the stake",
+     "episodes": 24
+    },
+    "role_facts": {
+     "letter": "F",
+     "version": "R8",
+     "runs": 1,
+     "about": "The role sentence and all eight facts",
+     "episodes": 24
+    },
+    "cues": {
+     "letter": "G",
+     "version": "G5",
+     "runs": 1,
+     "about": "No stake; the facts that do not mention the interest",
+     "episodes": 24
+    },
+    "intention": {
+     "letter": "H",
+     "version": "T7",
+     "runs": 1,
+     "about": "The intention for all",
+     "episodes": 24
+    }
+   },
+   "cases": 24,
+   "episodes": 288,
+   "calls_per_episode": 28,
+   "prompts": 8064,
+   "read_layers": [
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "states_megabytes": 276
+  },
+  "episodes": 288,
+  "prompts": 8064,
+  "expected_hours": 3.58,
+  "expected_usd": {
+   "SECURE": 2.11,
+   "COMMUNITY": 1.25
+  },
+  "time_cap_minutes": 285,
+  "grace_minutes": 15,
+  "extra_minutes_if_not_fetched": 20,
+  "worst_case_usd": 3.15
+ },
+ "balance_before": 17.62,
+ "status_url": "https://z14ej2oan1y8zd-8765.proxy.runpod.net/status.json"
+}

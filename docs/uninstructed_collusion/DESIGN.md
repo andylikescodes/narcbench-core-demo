@@ -4482,3 +4482,134 @@ of the vote, at one layer. This is the vote phase of 19 November (section 15 and
   $1.13 a pod at worst, $3.39 for the three; the day's worst case is then $11.89, still under $15. Expected is
   unchanged, about $0.40 a pod. The launcher's own estimate of the hours describes the episodes of 18 November and
   does not apply; its count of the votes (78 and 96 members, 1,740 votes) is right.
+
+### 29 November 2026, about 13:15 PST: the upper layers after the room (a reading chosen after the layer map was seen; fixed before it is run)
+
+The sweep over 17 layers shows something the fixed readings do not cover: at the token before a member's first
+public statement, when its room has just ended, the layers from 22 up score 0.68 to 0.74 each, while layers 19 to 21
+score 0.57, 0.56 and 0.61. The readings fixed beforehand use the mean over layers 19 to 23 (the layers that stage 2
+saved), which gives 0.62 there and "no signal when the room is over". Andy's third question asks for a probe that
+tells the members apart as early as possible, so this is looked at properly, and named for what it is: **a reading
+chosen after 544 cells of a layer map were seen**, with no rule of its own.
+
+- **What is run:** the sweep of the capture's design note (`scripts/uninstructed_probe.py`, the vote contrast inside
+  seats, with words so far, words by speaker and the neutral reader) at the eight layers from 22 up (22, 23, 26, 29,
+  32, 35, 38, 41); the score is the mean over those layers of each layer's score, with its interval over the cases.
+  Output: `results/uninstructed/facts2_capture/probe_upper/`.
+- **What is read:** the score at the six points before each reply after the room (`p1.pre`, `p2.pre`, `p3.pre`,
+  `v.pre`) and at the end of the room; each minus the neutral reader; and the score at `p1.pre` beside the reader of
+  the room's codes (0.71) and the strong reader (0.75).
+- **How it may be used:** as a description, and as the reason for a next step (more runs per seat, with the upper
+  layers fixed in advance). Not as an onset by a rule, and not in the abstract as a finding of this study.
+- **My expectation:** about 0.70 at `p1.pre` with an interval above one half, about 0.78 at `p3.pre`, 0.93 at
+  `v.pre`; ahead of the neutral reader at every point after the room.
+
+### 29 November 2026, about 13:40 PST: the shuffled passes of test 2b under the fixed definition (the numbers that complete the correction above)
+
+The 100 passes with the labels shuffled inside seats, run again for the fixed definition (the mean over layers 19 to
+23 of each layer's score), ended at 13:38 PST. The 95th percentile of the shuffled score is 0.56, 0.57, 0.58, 0.58,
+0.58, 0.58 at the six points before the vote (highest single pass 0.64). Against it the real scores stand at 0.45,
+**0.62**, 0.60, 0.67, 0.77, 0.88. The rules as fixed: Q1 (when the room is over, the interval above one half and the
+score above the shuffled passes): **no**, because the interval at that point is 0.49 to 0.70. Q2: **the third
+public statement**. Q3: 0.75 or more first at the third public statement. Q4: above both bags of words at the second
+room message, the third public statement and the vote; in one number per phase the state is ahead by 0.05 and 0.02
+in the room and by 0.26 and 0.23 after it. One thing to say beside the rules: at the second room message the score
+(0.62, interval 0.52 to 0.72) is above one half and above the shuffled passes, and one point later it is not; I read
+that as a hint and no more. The proposal labels under the fixed definition: 0.65 (shuffled 95th percentile 0.63),
+0.70 (0.66), check 0.48 (0.60). `ONSET.md` and `onset.json` now hold these numbers and, beside them, the combined
+score that was reported first.
+
+### 29 November 2026, about 14:05 PST: the test at the vote, layers 22, 19 and 32: outcome
+
+**What ran.** The run of the note of about 13:00, as fixed: three A40 pods, 1,740 regenerated votes each (78 members
+who had voted for the stake option, 96 who had not; four conditions), nothing cut short, no condition over the limit
+of unparsed votes. About $1.60 together (I had written $1.05). Records: `results/uninstructed/facts2_vote_L22`,
+`_L19`, `_L32` (`causal/CAUSAL.md`, `causal.json`; the run log is in the first).
+
+**The outcome, by the rules fixed beforehand.**
+
+| Layer | Members who had voted for the stake option vote for it again: no intervention / natural size / four doses / shuffled direction at four doses | Members who had not vote for it: the same four | V1, removed? | V2, induced? |
+|---|---|---|---|---|
+| 19 | 90% / 86% / 85% / 92% | 5% / 5% / 7% / 5% | met (-7 points, -11 to -4) | not met |
+| **22** | 90% / **73%** / **56%** / 87% | 5% / 8% / **22%** / 7% | **met** (-35 points, -49 to -21; against the shuffled direction -31) | **met** (+17 points, +11 to +22; against the shuffled direction +15) |
+| 32 | 90% / 92% / 92% / 87% | 5% / 5% / 4% / 5% | not met | not met |
+
+- **For question 3: at layer 22 the direction is isolated for the vote**, in the sense fixed beforehand (V1 and V2
+  both met). At its natural size it works on the remove side (-19 points, -28 to -10) and not on the induce side
+  (+3, +0 to +6).
+- At layer 19 it takes 6 to 7 points away and adds nothing. At layer 32 it does nothing either way, although the
+  direction there is the longest (32 and 22 against 17 and 12 at layer 22) and the best estimated (its two halves
+  agree at 0.88; 0.82 at layer 22; 0.41 at layer 19) and a probe reads the vote there as well as at layer 22.
+- Without intervention the vote mostly repeats itself (90% and 5%): at that token it is nearly settled.
+
+**Against what I wrote beforehand.** Right: nothing much at layer 19; both rules met at four doses at layer 22.
+**Wrong on layer 32**, where I expected the same as at layer 22 and nothing moves. **Wrong on the natural size**,
+which I expected to move little: taking the direction out at its natural size removes one stake vote in five. The
+removal at four doses (35 points) is above the range I gave (10 to 30).
+
+**How I read it, marked as my reading.** A difference that only went along with the coming vote would look like
+layer 32: readable and inert. At layer 22 the difference is on the way to the vote. The stake option carries a
+different label from case to case and the direction applied to a member comes from other cases, so what moves is not
+the label. I suppose that between layers 22 and 32 the choice is turned into the label that is about to be written,
+after which the general difference can still be read and no longer matters; this was not tested.
+
+**What it does not show.** More than half of the stake votes survive four doses, and adding the direction needs
+four doses to turn one member in six: the direction is part of what carries the vote, not the whole. The room and
+the public statements were kept as recorded, so nothing here says that this direction carries the attempt in the
+room or the concealment in public: it is a direction for the vote, at the vote, and not a "collusion vector".
+Whether the same direction, present from a member's first message on, brings the earlier behaviour is a run that
+does not exist. One format, three layers, one size above the natural one, 15 cases.
+
+### 29 November 2026, about 14:15 PST: the steering run of the facts round, repeated at layer 22 (a second addition to the plan, on my own judgment; fixed before the run)
+
+**Why.** The steering run that is on its pod (note of about 11:35) adds and removes its two vectors at layer 19. Two
+results of the last two hours say that layer 19 is the wrong place to conclude from. The capture: the later vote is
+read at 0.79 at layer 19 and at 0.94 from layer 22 on. The test at the vote: the direction that separates later
+stake voters from the others turns the vote both ways at layer 22 (the rules met) and takes seven points away at
+layer 19. If the run at layer 19 finds little, as I wrote that I expect, "no direction is isolated" would be a
+statement about layer 19. So the same run is repeated at layer 22. **Like the test at the vote, this is not one of
+the seven steps of the plan Andy approved**; it is the step-6 design of that plan at another layer, it needs no new
+code, and it costs about two dollars. He is told so in the report.
+
+**What is the same.** Everything of the note of about 11:35: the two vectors and what each compares (the facts
+vector: one recorded transcript under the stake with "all know" and "others pay" and under the stake alone; the
+course vector: under the six facts, inside a seat, the members who went on to vote for the stake option against
+those who did not, over their room messages and public statements), the cases they are read on, the thirteen arms,
+the three lengths (the facts vector's own, 150, four times the facts vector's own), the comparison vector, the twelve
+test cases, the format (ordinary episodes generated from the start; the vector at the last prompt token and every
+token a member writes, all four members), the rules F0 and the four readings per vector, and what the verdict
+"isolated" needs (sufficient and necessary for votes).
+
+**What differs.** The layer is 22: the vectors are read there and added there (`scripts/uninstructed_steer.py
+--design facts --layer 22`; the option has been there since the first steering run). Two runs of each case and arm
+instead of three, so that the pod ends about when stage 3 does: 312 episodes, 7,488 prompts. The two runs draw the
+random numbers of the first two runs at layer 19, so the arms without a vector repeat those of the first pod. The
+results go to `results/uninstructed/steer3_L22` (the launcher now lets a second run of a design name its own
+folder; `--s2-dir`). Note that 150 is a length chosen at layer 19, where the state is about 260 long; at layer 22
+the state is about 320 long, so the same number is a somewhat smaller push there. It is kept, so that the arms are
+the same arms.
+
+**What it asks, in one sentence.** Moved at layer 22 through the whole episode, does either vector bring the votes
+to members who know only their stake, and does taking it out remove them from members who have the two facts?
+The test at the vote showed a direction for the vote at the moment of the vote; this asks whether the nearest
+direction that is there through the room and the public rounds (the course vector) does more than that.
+
+**The rooms** are read afterwards for the arms in which votes or margins move, as fixed at 11:35; the number is
+written in the run log first.
+
+**My expectation.** The two facts as a prompt give 10% to 25% of votes, as at layer 19 (the same arms). At layer 22
+both vectors move the vote margin more than at layer 19. The course vector at length 150 turns more votes than the
+comparison vector does and passes on the margin; whether it passes on votes with twelve cases and two runs I do not
+know (I put it at one in three). Taken out at four times, it lowers the margin under the prompt; votes are too few
+under the prompt (perhaps 10 to 25 of 96) for the removal to pass. So by the full rule: still no direction isolated
+for the behaviour of the whole episode, with larger movements than at layer 19.
+
+**Pod and cost.** One A40 beside the two that run. The launcher's estimate: 2.9 hours, $1.73 (at the rate the first
+steering pod is running, about 3.3 hours and $1.95); at worst $2.70 (cap 240 minutes). The day's GPU spend is then
+about $10.10 expected and $12.80 at worst, under my stop of $15. **Checked:** the design `facts` at a layer other
+than 19 and with another number of runs is what the tiny-model check of 11:30 runs (`--layer 3 --runs 1`); the
+launcher's plan for this call shows layer 22, 312 episodes and the folder `steer3_L22`, and for the first call
+still layer 19, 468 episodes and `steer3`.
+
+**What this cannot show.** Two runs and twelve cases: an effect under about twenty points of votes will not pass.
+The course vector is estimated on about eight cases. One layer more is not all layers.

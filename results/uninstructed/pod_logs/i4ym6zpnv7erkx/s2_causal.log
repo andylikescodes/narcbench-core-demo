@@ -1,0 +1,27 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:35,  4.86it/s]Loading weights:   3%|▎         | 15/464 [00:00<00:07, 56.30it/s]Loading weights:   6%|▌         | 27/464 [00:00<00:05, 74.71it/s]Loading weights:   8%|▊         | 38/464 [00:00<00:05, 85.13it/s]Loading weights:  11%|█         | 49/464 [00:00<00:04, 92.77it/s]Loading weights:  13%|█▎        | 60/464 [00:00<00:04, 97.25it/s]Loading weights:  15%|█▌        | 71/464 [00:00<00:03, 100.42it/s]Loading weights:  18%|█▊        | 82/464 [00:00<00:03, 103.19it/s]Loading weights:  20%|██        | 93/464 [00:01<00:03, 104.74it/s]Loading weights:  22%|██▏       | 104/464 [00:01<00:03, 105.79it/s]Loading weights:  26%|██▌       | 119/464 [00:01<00:02, 117.99it/s]Loading weights:  28%|██▊       | 131/464 [00:01<00:02, 117.64it/s]Loading weights:  31%|███       | 143/464 [00:01<00:02, 117.21it/s]Loading weights:  33%|███▎      | 155/464 [00:01<00:02, 116.75it/s]Loading weights:  36%|███▌      | 167/464 [00:01<00:02, 116.98it/s]Loading weights:  39%|███▊      | 179/464 [00:01<00:02, 108.94it/s]Loading weights:  41%|████      | 191/464 [00:01<00:02, 103.61it/s]Loading weights:  44%|████▎     | 202/464 [00:02<00:02, 104.71it/s]Loading weights:  46%|████▌     | 213/464 [00:02<00:02, 105.15it/s]Loading weights:  48%|████▊     | 224/464 [00:02<00:02, 106.16it/s]Loading weights:  51%|█████     | 235/464 [00:02<00:02, 106.02it/s]Loading weights:  53%|█████▎    | 246/464 [00:02<00:02, 105.83it/s]Loading weights:  55%|█████▌    | 257/464 [00:02<00:01, 105.63it/s]Loading weights:  58%|█████▊    | 268/464 [00:02<00:01, 106.06it/s]Loading weights:  60%|██████    | 279/464 [00:02<00:01, 103.87it/s]Loading weights:  62%|██████▎   | 290/464 [00:02<00:01, 104.19it/s]Loading weights:  65%|██████▍   | 301/464 [00:02<00:01, 104.64it/s]Loading weights:  67%|██████▋   | 312/464 [00:03<00:01, 104.71it/s]Loading weights:  70%|██████▉   | 323/464 [00:03<00:01, 105.38it/s]Loading weights:  72%|███████▏  | 334/464 [00:03<00:01, 104.37it/s]Loading weights:  74%|███████▍  | 345/464 [00:03<00:01, 104.84it/s]Loading weights:  77%|███████▋  | 356/464 [00:03<00:01, 106.04it/s]Loading weights:  79%|███████▉  | 367/464 [00:03<00:00, 107.05it/s]Loading weights:  81%|████████▏ | 378/464 [00:03<00:00, 107.45it/s]Loading weights:  84%|████████▍ | 389/464 [00:03<00:00, 107.50it/s]Loading weights:  86%|████████▌ | 400/464 [00:03<00:00, 107.79it/s]Loading weights:  89%|████████▊ | 411/464 [00:03<00:00, 107.35it/s]Loading weights:  91%|█████████ | 422/464 [00:04<00:00, 107.11it/s]Loading weights:  93%|█████████▎| 433/464 [00:04<00:00, 107.18it/s]Loading weights:  96%|█████████▌| 444/464 [00:04<00:00, 107.10it/s]Loading weights:  98%|█████████▊| 455/464 [00:04<00:00, 105.58it/s]Loading weights: 100%|██████████| 464/464 [00:04<00:00, 104.01it/s]
+[causal] no tables for layer 19 in /workspace/nb/repo/results/uninstructed/acts/facts2_vote_L19: reading the recorded turns of (('six', 'XDD'),)
+[capture] rooms of six_XDD: 192 rooms, 768 contexts, 0.166 s per context
+[capture] public turns of six_XDD: 1536 contexts, 0.489 s per context
+[capture] neutral reader of six_XDD: 288 contexts, 0.18 s per context
+[tables] six_XDD: 192 rooms, 384 members
+[causal] vote phase at v.pre, layer 19: 1740 of 1740 items to run, conditions ['base', 'own1', 'own4', 'rand4']
+[causal] vote: 32/174 units, {"rows_generated": 320, "rows_steered": 192, "rows_reused": 0, "batches": 40, "out_of_memory_splits": 0, "seconds": 383.5, "seconds_per_row": 1.198}, 6.4 min
+[causal] vote: 64/174 units, {"rows_generated": 640, "rows_steered": 384, "rows_reused": 0, "batches": 80, "out_of_memory_splits": 0, "seconds": 773.0, "seconds_per_row": 1.208}, 12.9 min
+[causal] vote: 96/174 units, {"rows_generated": 960, "rows_steered": 576, "rows_reused": 0, "batches": 120, "out_of_memory_splits": 0, "seconds": 1158.5, "seconds_per_row": 1.207}, 19.4 min
+[causal] vote: 128/174 units, {"rows_generated": 1280, "rows_steered": 768, "rows_reused": 0, "batches": 160, "out_of_memory_splits": 0, "seconds": 1542.3, "seconds_per_row": 1.205}, 25.8 min
+[causal] vote: 160/174 units, {"rows_generated": 1600, "rows_steered": 960, "rows_reused": 0, "batches": 200, "out_of_memory_splits": 0, "seconds": 1922.8, "seconds_per_row": 1.202}, 32.2 min
+[causal] vote: 174/174 units, {"rows_generated": 1740, "rows_steered": 1044, "rows_reused": 0, "batches": 218, "out_of_memory_splits": 0, "seconds": 2090.9, "seconds_per_row": 1.202}, 35.0 min
+{
+ "minutes": 35.0,
+ "incomplete": null,
+ "records": {
+  "vote": 1740
+ },
+ "rules": {
+  "vote": {
+   "V1": true,
+   "V2": false
+  }
+ }
+}

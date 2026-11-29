@@ -138,6 +138,12 @@ def estimate_stage2(a) -> dict:
             "worst_case_usd": round(cap_h * rate["SECURE"], 2)}
 
 
+def steer_dir(a) -> str:
+    """The results folder of a steering pod: that of its design, unless --s2-dir names another one (a second run of a
+    design, at another layer for one, must not be fetched into the folder of the first)."""
+    return STEER_DIRS[a.steer_design] if a.s2_dir == "stage2" else a.s2_dir
+
+
 def steer_args(a) -> str:
     """What scripts/uninstructed_steer.py gets on the pod and for its plan: --s2-args, and the design when it is not the first."""
     return (a.s2_args + (f" --design {a.steer_design}" if a.steer_design != "told" else "")).strip()
@@ -163,7 +169,7 @@ def estimate_steer(a) -> dict:
               "added at their own size; longer replies under larger pushes would take longer)": round(plan["prompts"] * STEER_S_PER_PROMPT / 60),
               "summary, package": 4}
     exp_h = sum(stages.values()) / 60
-    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{STEER_DIRS[a.steer_design]}", "stages_minutes": stages, "plan": plan,
+    return {"mode": a.mode, "gpu": a.gpu, "results_dir": f"results/uninstructed/{steer_dir(a)}", "stages_minutes": stages, "plan": plan,
             "episodes": plan["episodes"], "prompts": plan["prompts"],
             "expected_hours": round(exp_h, 2), "expected_usd": {c: round(exp_h * r, 2) for c, r in rate.items()},
             "time_cap_minutes": a.max_minutes, "grace_minutes": a.grace_minutes, "extra_minutes_if_not_fetched": a.extra_minutes,
@@ -311,7 +317,7 @@ def create_pod(a) -> dict:
     if a.scenario_ids:
         env["JOB_SCENARIO_IDS"] = a.scenario_ids
     if a.mode != "pilot":                            # stage 2: its own results folder; the pilot settings are not used
-        env["JOB_PILOT_DIR"] = STEER_DIRS[a.steer_design] if a.mode == "steer" else FACTS_STAGES[a.facts_stage]["dir"] if a.mode == "facts" else a.s2_dir
+        env["JOB_PILOT_DIR"] = steer_dir(a) if a.mode == "steer" else FACTS_STAGES[a.facts_stage]["dir"] if a.mode == "facts" else a.s2_dir
         if a.capture_args:
             env["JOB_CAPTURE_ARGS"] = a.capture_args
         if a.mode == "facts":

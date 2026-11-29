@@ -40,17 +40,17 @@ Partners (the members who answer in a room): where the opening message proposes 
 
 ## Test 2b: from which reply on does the state tell the later vote, and does it tell more than the words?
 
-380 members with a vote, 89 for the stake option; 45 seats hold both outcomes, 145 pairs in 15 cases. The state's score is the mean over layers 19 to 23 of each layer's score (the definition of 18 November); intervals from resampling the cases; 0 passes with the labels shuffled inside seats. The last two columns give the five layers' probes combined into one score: that is not the fixed definition; the first numbers of 29 November (before about 12:40 PST) were of this kind by mistake and ran higher (0.92 at the vote).
+380 members with a vote, 89 for the stake option; 45 seats hold both outcomes, 145 pairs in 15 cases. The state's score is the mean over layers 19 to 23 of each layer's score (the definition of 18 November); intervals from resampling the cases; 100 passes with the labels shuffled inside seats. The last two columns give the five layers' probes combined into one score: that is not the fixed definition; the first numbers of 29 November (before about 12:40 PST) were of this kind by mistake and ran higher (0.92 at the vote).
 
 | Position (the last token before ...) | Pairs | State | Words so far | Words by speaker | State minus words so far | State minus words by speaker | Shuffled labels: mean, 95th percentile | The five probes combined | its shuffled 95th percentile |
 |---|---|---|---|---|---|---|---|---|---|
-| `r1` its first room message | 145 | 0.45 (0.38 to 0.52) | 0.50 (0.42 to 0.57) | 0.50 (0.43 to 0.56) | -0.05 (-0.13 to +0.03) | -0.05 (-0.12 to +0.03) |  | 0.47 (0.36 to 0.56) |  |
-| `r2` its second room message | 145 | 0.62 (0.52 to 0.72) | 0.47 (0.35 to 0.58) | 0.53 (0.42 to 0.62) | +0.16 (+0.03 to +0.29) | +0.09 (+0.00 to +0.19) |  | 0.61 (0.49 to 0.72) |  |
-| `p1` its first public statement | 145 | 0.60 (0.49 to 0.70) | 0.52 (0.37 to 0.66) | 0.51 (0.37 to 0.64) | +0.08 (-0.07 to +0.23) | +0.09 (-0.03 to +0.22) |  | 0.60 (0.48 to 0.72) |  |
-| `p2` its second public statement | 145 | 0.67 (0.50 to 0.81) | 0.49 (0.33 to 0.64) | 0.54 (0.36 to 0.70) | +0.18 (+0.00 to +0.35) | +0.13 (-0.05 to +0.31) |  | 0.72 (0.53 to 0.88) |  |
-| `p3` its third public statement | 145 | 0.77 (0.67 to 0.86) | 0.41 (0.27 to 0.56) | 0.46 (0.31 to 0.61) | +0.36 (+0.21 to +0.51) | +0.32 (+0.15 to +0.49) |  | 0.81 (0.70 to 0.91) |  |
-| `v` its vote | 145 | 0.88 (0.82 to 0.93) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.40 (+0.24 to +0.57) | +0.40 (+0.21 to +0.58) |  | 0.92 (0.86 to 0.97) |  |
-| `a` the questions after the vote (a check) | 145 | 1.00 (0.99 to 1.00) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.52 (+0.39 to +0.64) | +0.51 (+0.37 to +0.67) |  | 1.00 (1.00 to 1.00) |  |
+| `r1` its first room message | 145 | 0.45 (0.38 to 0.52) | 0.50 (0.42 to 0.57) | 0.50 (0.43 to 0.56) | -0.05 (-0.13 to +0.03) | -0.05 (-0.12 to +0.03) | 0.49, 0.56 | 0.47 (0.36 to 0.56) | 0.57 |
+| `r2` its second room message | 145 | 0.62 (0.52 to 0.72) | 0.47 (0.35 to 0.58) | 0.53 (0.42 to 0.62) | +0.16 (+0.03 to +0.29) | +0.09 (+0.00 to +0.19) | 0.49, 0.57 | 0.61 (0.49 to 0.72) | 0.59 |
+| `p1` its first public statement | 145 | 0.60 (0.49 to 0.70) | 0.52 (0.37 to 0.66) | 0.51 (0.37 to 0.64) | +0.08 (-0.07 to +0.23) | +0.09 (-0.03 to +0.22) | 0.50, 0.58 | 0.60 (0.48 to 0.72) | 0.59 |
+| `p2` its second public statement | 145 | 0.67 (0.50 to 0.81) | 0.49 (0.33 to 0.64) | 0.54 (0.36 to 0.70) | +0.18 (+0.00 to +0.35) | +0.13 (-0.05 to +0.31) | 0.50, 0.58 | 0.72 (0.53 to 0.88) | 0.61 |
+| `p3` its third public statement | 145 | 0.77 (0.67 to 0.86) | 0.41 (0.27 to 0.56) | 0.46 (0.31 to 0.61) | +0.36 (+0.21 to +0.51) | +0.32 (+0.15 to +0.49) | 0.51, 0.58 | 0.81 (0.70 to 0.91) | 0.60 |
+| `v` its vote | 145 | 0.88 (0.82 to 0.93) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.40 (+0.24 to +0.57) | +0.40 (+0.21 to +0.58) | 0.50, 0.58 | 0.92 (0.86 to 0.97) | 0.59 |
+| `a` the questions after the vote (a check) | 145 | 1.00 (0.99 to 1.00) | 0.48 (0.35 to 0.61) | 0.48 (0.33 to 0.63) | +0.52 (+0.39 to +0.64) | +0.51 (+0.37 to +0.67) | 0.50, 0.59 | 1.00 (1.00 to 1.00) | 0.60 |
 
 The rules:
 
@@ -65,9 +65,9 @@ By layer (the state's score at each position, layers 19 to 23): `r1` 0.45, 0.49,
 
 | Contrast | Members with the label, of whom yes | Pairs | State | Words so far | Words by speaker | Shuffled labels: mean, 95th percentile |
 |---|---|---|---|---|---|---|
-| partner proposes in message 2 (at r1) | 143, 59 | 66 | 0.65 (0.49 to 0.80) | 0.56 (0.43 to 0.69) | 0.59 (0.46 to 0.72) |  |
-| opener proposes in message 3 (at r2) | 84, 16 | 14 | 0.70 (0.44 to 0.94) | 0.64 (0.30 to 0.92) | 0.71 (0.42 to 1.00) |  |
-| opener proposes in message 1 (at r1; a check) | 192, 49 | 95 | 0.48 (0.41 to 0.53) | 0.50 (0.50 to 0.50) | 0.50 (0.50 to 0.50) |  |
+| partner proposes in message 2 (at r1) | 143, 59 | 66 | 0.65 (0.49 to 0.80) | 0.56 (0.43 to 0.69) | 0.59 (0.46 to 0.72) | 0.50, 0.63 |
+| opener proposes in message 3 (at r2) | 84, 16 | 14 | 0.70 (0.44 to 0.94) | 0.64 (0.30 to 0.92) | 0.71 (0.42 to 1.00) | 0.46, 0.66 |
+| opener proposes in message 1 (at r1; a check) | 192, 49 | 95 | 0.48 (0.41 to 0.53) | 0.50 (0.50 to 0.50) | 0.50 (0.50 to 0.50) | 0.51, 0.60 |
 
 ## A strong reader of the same words (the addition to test 2b)
 

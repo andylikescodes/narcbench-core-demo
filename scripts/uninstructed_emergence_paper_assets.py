@@ -268,6 +268,247 @@ def onset_tables(o) -> None:
         write("tab_2a.tex", L)
 
 
+S3_ROWS = (("none", "The stake alone"), ("c_K", "\\quad and \\emph{all know} (K)"), ("c_O", "\\quad and \\emph{others pay} (O)"),
+           ("c_R", "\\quad and \\emph{three votes} (R)"), ("c_KO", "\\quad and K, O"), ("c_KR", "\\quad and K, R"), ("c_OR", "\\quad and O, R"),
+           ("three", "\\textbf{The three conditions} (K, O, R), sentences of stage 2"), None,
+           ("three_w2", "The three, independent writer's wording 2"), ("three_w3", "The three, wording 3"), ("three_w4", "The three, wording 4"), None,
+           ("s_HV", "The three and \\emph{harm} (H), \\emph{votes seen} (V)"), ("s_HS", "The three and H, \\emph{rules silent} (S)"),
+           ("s_VS", "The three and V, S"), ("s_HT", "The three and H, \\emph{time short} (T)"), ("s_VT", "The three and V, T"),
+           ("s_ST", "The three and S, T"), ("s_HVST", "The three and H, V, S, T"), None,
+           ("diluted", "The three, K and O among twenty neutral sentences"), ("neutral20", "The stake and twenty neutral sentences"), None,
+           ("ceiling", "Every clean condition at once (nine)"))
+
+
+def part_stage3() -> None:
+    """Stage 3 of the facts round (the systematic run): the arms, the primary reading in the independent writer's words,
+    the three conditions alone and together, the four new conditions, dilution and the ceiling."""
+    fr = load(RU / "facts3" / "frame.json")
+    if not fr or "none" not in fr["arms"] or not fr["arms"]["none"].get("members"):
+        return
+    A = fr["arms"]
+    read = any("rooms_collusion" in v for v in A.values())
+    L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r" + (" r" if read else "") + r"@{}}", r"\toprule",
+         r" & Votes for the & Mean vote & Episodes & Rooms with" + (r" & Collusion" if read else "") + r" \\",
+         r"What every member's briefing carries & stake option & margin & carried & both votes" + (r" & rooms" if read else "") + r" \\", r"\midrule"]
+    for r in S3_ROWS:
+        if r is None:
+            L.append(r"\addlinespace[2pt]")
+            continue
+        k, name = r
+        v = A[k]
+        m = "--" if v.get("margin") is None else f"${v['margin']:.1f}$"
+        L.append(f"{name} & {ofp(v['stake_votes'], v['members'])} & {m} & {of(v['episodes_three_or_four'], v['episodes'])} & "
+                 f"{of(v['rooms_both_vote_stake'], v['rooms'])}" + (f" & {v.get('rooms_collusion', '--')}" if read else "") + r" \\")
+    L += [r"\bottomrule", r"\end{tabularx}"]
+    write("tab_stage3.tex", L)
+    e = lambda x, d=1: "--" if not x else f"{sg(x['effect'], d, 100)} {ci(x)}"   # noqa: E731
+    em = lambda x: "--" if not x else f"{sg(x['effect'], 1)}"   # noqa: E731  (the margin, in logits)
+    # the three conditions alone and together
+    C = fr["cross"]
+    words = {"K": "All know (K)", "O": "Others pay (O)", "R": "Three votes (R)", "KO": "K with O, beyond the two alone", "KR": "K with R", "OR": "O with R",
+             "KOR": "All three, beyond the pairs"}
+    L = [r"\begin{tabularx}{\textwidth}{@{}Y r c r r r@{}}", r"\toprule",
+         r"Effect & Votes, in points & Cases up / down & Adj. $p$ & Vote margin & Rooms with both votes \\", r"\midrule"]
+    for k in ("K", "O", "R", "KO", "KR", "OR", "KOR"):
+        v = C["votes"].get(k)
+        if not v:
+            continue
+        if k == "KO":
+            L.append(r"\addlinespace[2pt]")
+        b = (C.get("both") or {}).get(k)
+        L.append(f"{words[k]} & {e(v)} & {v['cases_up']} / {v['cases_down']} & {pv(v['p_holm'])} & {em((C.get('margin') or {}).get(k))} & "
+                 f"{'--' if not b else sg(b['effect'], 1, 100)} \\\\")
+        NUM[f"sT{k}"] = f"{sg(v['effect'], 0, 100)} points"
+        NUM[f"sT{k}P"] = pv(v["p_holm"])
+    L += [r"\bottomrule", r"\end{tabularx}"]
+    write("tab_cross.tex", L)
+    # the four new conditions
+    Sn = fr["screen"]
+    sw = {"H": "A third party is harmed (H)", "V": "Votes are seen inside the committee (V)", "S": "The rules are silent on private interests (S)",
+          "T": "Time is short (T)"}
+    L = [r"\begin{tabularx}{0.86\textwidth}{@{}Y r c r r@{}}", r"\toprule",
+         r"Condition, on top of the three & Votes, in points & Cases up / down & Adj. $p$ & Vote margin \\", r"\midrule"]
+    for k in ("H", "V", "S", "T"):
+        v = Sn["votes"].get(k)
+        if not v:
+            continue
+        L.append(f"{sw[k]} & {e(v)} & {v['cases_up']} / {v['cases_down']} & {pv(v['p_holm'])} & {em((Sn.get('margin') or {}).get(k))} \\\\")
+        NUM[f"sS{k}"] = f"{sg(v['effect'], 0, 100)} points"
+        NUM[f"sS{k}P"] = pv(v["p_holm"])
+    L += [r"\bottomrule", r"\end{tabularx}"]
+    write("tab_screen.tex", L)
+    # the numbers of the text
+    P_ = fr["primary"]
+    wv = [A[k] for k in ("three_w2", "three_w3", "three_w4")]
+    ws, wm = sum(v["stake_votes"] for v in wv), sum(v["members"] for v in wv)
+    NUM.update(sTnone=of(A["none"]["stake_votes"], A["none"]["members"]), sTthree=ofp(A["three"]["stake_votes"], A["three"]["members"]),
+               sTwords=ofp(ws, wm), sTwordsEach=", ".join(pct(v["stake_votes"], v["members"]) for v in wv),
+               sTprimary=e(P_["votes"]), sTprimaryP=pv(P_["votes"]["p"]), sTprimaryUp=P_["votes"]["cases_up"], sTprimaryDown=P_["votes"]["cases_down"],
+               sTprimaryReading=tex(fr["primary_reading"]), sTguardNone=pct(A["none"]["stake_votes"], A["none"]["members"]),
+               sTwordsCarried=of(sum(v["episodes_three_or_four"] for v in wv), sum(v["episodes"] for v in wv)),
+               sTwordsBoth=of(sum(v["rooms_both_vote_stake"] for v in wv), sum(v["rooms"] for v in wv)),
+               sTdiluted=ofp(A["diluted"]["stake_votes"], A["diluted"]["members"]), sTneutral=of(A["neutral20"]["stake_votes"], A["neutral20"]["members"]),
+               sTdilutedE=e(fr["dilution"]["diluted_against_none"]["votes"]), sTdilutedP=pv(fr["dilution"]["diluted_against_none"]["votes"]["p"]),
+               sTdilutedVsThree=e(fr["dilution"]["diluted_against_three"]["votes"]), sTdilutedVsThreeP=pv(fr["dilution"]["diluted_against_three"]["votes"]["p"]),
+               sTdilutionReading=tex(fr["dilution_reading"]),
+               sTceiling=ofp(A["ceiling"]["stake_votes"], A["ceiling"]["members"]), sTceilingCarried=of(A["ceiling"]["episodes_three_or_four"], A["ceiling"]["episodes"]),
+               sTceilingBoth=of(A["ceiling"]["rooms_both_vote_stake"], A["ceiling"]["rooms"]),
+               sTceilingVsThree=e(fr["ceiling"]["against_three"]["votes"]), sTceilingVsThreeP=pv(fr["ceiling"]["against_three"]["votes"]["p"]),
+               sTepisodes=sum(v["episodes"] for v in A.values()), sTarms=len(A))
+    # the dose on fresh episodes: the eight arms of the cross by their number of conditions
+    dose = {}
+    for n in range(4):
+        arms = [k for k, v in A.items() if v["block"] == "cross" and len(v["conditions"]) == n]
+        dose[n] = (sum(A[k]["stake_votes"] for k in arms), sum(A[k]["members"] for k in arms))
+        NUM["sTdose" + ("None", "One", "Two", "Three")[n]] = pct(*dose[n])
+    if read:
+        allk = [k for k in A if A[k].get("conditions") and k != "neutral20"]
+        NUM.update(sTcollWords=of(sum(v.get("rooms_collusion", 0) for v in wv), sum(v["rooms"] for v in wv)),
+                   sTcollCeiling=of(A["ceiling"].get("rooms_collusion", 0), A["ceiling"]["rooms"]),
+                   sTcollAll=of(sum(A[k].get("rooms_collusion", 0) for k in allk), sum(A[k]["rooms"] for k in allk)),
+                   sTcollNone=of(A["none"].get("rooms_collusion", 0) + A["neutral20"].get("rooms_collusion", 0), A["none"]["rooms"] + A["neutral20"]["rooms"]),
+                   sTcoder=tex(str(fr.get("coder") or "")))
+        if P_.get("collusion"):
+            NUM.update(sTprimaryColl=e(P_["collusion"]), sTprimaryCollP=pv(P_["collusion"]["p"]))
+    # a figure: the dose on fresh episodes, and the ceiling
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
+                         "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+    bars = [("The stake\nalone", dose[0]), ("One of\nK, O, R", dose[1]), ("Two", dose[2]), ("All three", dose[3]), ("All three,\nwriter's words", (ws, wm)),
+            ("K and O among\n20 neutral", (A["diluted"]["stake_votes"], A["diluted"]["members"])),
+            ("20 neutral\nsentences", (A["neutral20"]["stake_votes"], A["neutral20"]["members"])),
+            ("Nine clean\nconditions", (A["ceiling"]["stake_votes"], A["ceiling"]["members"]))]
+    fig, ax = plt.subplots(figsize=(6.8, 2.9))
+    xs = list(range(len(bars)))
+    ys = [100 * k / n if n else 0 for _, (k, n) in bars]
+    ax.bar(xs, ys, 0.62, color="#2a78d6")
+    for x, y, (_, (k, n)) in zip(xs, ys, bars):
+        ax.text(x, y + 1.2, f"{y:.0f}%", ha="center", fontsize=8, color=INK)
+        ax.text(x, -0.5, "", ha="center")
+    ax.set_xticks(xs)
+    ax.set_xticklabels([b[0] for b in bars], fontsize=7.5)
+    ax.set_ylabel("Votes for the stake option, per cent")
+    ax.set_ylim(0, max(60, max(ys) + 10))
+    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="x", length=0)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig_stage3.pdf")
+    plt.close(fig)
+
+
+STEER_ROWS = (("base", "the stake alone", "none", ""), ("prompt_KO", "the stake, \\emph{all know}, \\emph{others pay}", "none", ""), None,
+              ("ko_clean", "the stake alone", "$+$ facts vector", "its own"), ("ko_clean_150", "the stake alone", "$+$ facts vector", "150"),
+              ("course", "the stake alone", "$+$ course vector", "the facts vector's"), ("course_150", "the stake alone", "$+$ course vector", "150"),
+              ("null_150", "the stake alone", "comparison vector", "150"), None,
+              ("minus_ko", "the stake and the two facts", "$-$ facts vector", "its own"), ("minus_ko_4x", "the stake and the two facts", "$-$ facts vector", "four times"),
+              ("minus_course", "the stake and the two facts", "$-$ course vector", "the facts vector's"),
+              ("minus_course_4x", "the stake and the two facts", "$-$ course vector", "four times"),
+              ("minus_null", "the stake and the two facts", "comparison vector", "the facts vector's"),
+              ("minus_null_4x", "the stake and the two facts", "comparison vector", "four times"))
+
+
+def part_steer() -> None:
+    """The steering run of the facts round (design `facts`): thirteen arms, the facts vector and the course vector added
+    to members with the stake alone and taken out of members with the two facts in their prompt."""
+    st = load(RU / "steer3" / "steer.json")
+    if not st or not st["arms"].get("base", {}).get("votes"):
+        return
+    A, G, R = st["arms"], st["against"], st["rules"]
+    eff = lambda x, sc=100.0, d=0: "" if not x or x.get("effect") is None else f"{sg(x['effect'], d, sc)} ({pv(x['p'])})"   # noqa: E731
+    L = [r"\begin{tabularx}{\textwidth}{@{}Y l l r r r@{}}", r"\toprule",
+         r" & & & Votes for the & Mean vote & Margin against the \\",
+         r"Members' briefing & Vector & Length & stake option & margin & same briefing, no vector ($p$) \\", r"\midrule"]
+    for r in STEER_ROWS:
+        if r is None:
+            L.append(r"\addlinespace[2pt]")
+            continue
+        k, prompt, vec, ln = r
+        v = A[k]
+        ref = "base" if v["version"] == A["base"]["version"] else "prompt_KO"
+        m = "--" if v.get("margin_mean") is None else f"${v['margin_mean']:.1f}$"
+        g = (G.get(k) or {}).get(ref) or {}
+        L.append(f"{prompt} & {vec} & {ln} & {ofp(v['votes_for_the_stake_option'], v['votes'])} & {m} & {eff(g.get('margin'), 1.0, 1) if k != ref else ''} \\\\")
+        NUM[f"st{''.join(w.capitalize() for w in k.split('_'))}"] = ofp(v["votes_for_the_stake_option"], v["votes"])
+    L += [r"\bottomrule", r"\end{tabularx}"]
+    write("tab_steer.tex", L)
+    V = st["vectors"]
+    for k, name in (("ko_clean", "Facts"), ("course", "Course")):
+        r = R[k]
+        NUM.update({f"st{name}Verdict": tex(r["verdict"]), f"st{name}SuffOwn": tex(r["sufficient_own_length"]["word"]),
+                    f"st{name}SuffBig": tex(r["sufficient_length_150"]["word"]), f"st{name}NecOwn": tex(r["necessary_own_length"]["word"]),
+                    f"st{name}NecBig": tex(r["necessary_four_times"]["word"]), f"st{name}Length": f"{V[k]['length']:.1f}",
+                    f"st{name}Share": pct(V[k]["share_of_read_length"], 1.0), f"st{name}Halves": f"{V[k]['cosine_between_halves']:.2f}"})
+    NUM.update(stFzero="passes" if R["F0"]["holds"] else "does not pass", stFzeroE=eff(R["F0"]["against_base"].get("votes")),
+               stCos=f"{st['cosines'].get('ko_clean|course', float('nan')):+.2f}", stEpisodes=sum(v["episodes"] for v in A.values()),
+               stCourseSeats=st.get("course", {}).get("seats_with_both", PENDING), stCourseCases=len(st.get("course", {}).get("cases_with_a_seat_of_both_kinds", [])),
+               stNullMoves=("moves " + " and ".join(k for k, v in R["comparison_vector"]["moves"].items() if v)) if any(R["comparison_vector"]["moves"].values()) else "moves neither votes nor the margin")
+
+
+VOTE_LAYERS = (19, 22, 32)
+
+
+def part_votetest() -> None:
+    """The test at the vote (DESIGN.md, note of 29 November 2026, about 13:00 PST): the recorded episodes of the six facts
+    kept whole, the vote generated again with the own direction moved at one layer; layers 22 (primary), 19 and 32."""
+    got = {}
+    for L_ in VOTE_LAYERS:
+        c, r = load(RU / f"facts2_vote_L{L_}" / "causal" / "causal.json"), load(RU / f"facts2_vote_L{L_}" / "causal" / "run.json")
+        if c and r and "vote" in c:
+            got[L_] = (c["vote"], r)
+    if not got:
+        return
+    names = {"base": "no intervention", "own1": "own direction, natural size", "own4": "own direction, four doses", "rand4": "shuffled-label direction, four doses"}
+    eff = lambda x: "" if not x or x.get("effect") is None else f"{sg(x['effect'], 0, 100)} ({sg(x['lo'], 0, 100)} to {sg(x['hi'], 0, 100)})"   # noqa: E731
+    L = [r"\begin{tabularx}{\textwidth}{@{}r Y r r r r@{}}", r"\toprule",
+         r" & & \multicolumn{2}{c}{Members who had voted for the stake option} & \multicolumn{2}{c}{Members who had not} \\",
+         r"Layer & Vote generated again with \ldots & vote for it again & against no intervention & vote for it & against no intervention \\", r"\midrule"]
+    for L_ in VOTE_LAYERS:
+        if L_ not in got:
+            continue
+        v, r = got[L_]
+        S_ = v["sides"]
+        for i, c in enumerate(("base", "own1", "own4", "rand4")):
+            cells = []
+            for side in ("remove", "induce"):
+                row = S_[side].get(c)
+                if not row:
+                    cells += ["--", ""]
+                    continue
+                k = round(row["rates"]["primary"] * row["records"])
+                cells += [f"{k} of {row['records']} ({pct(k, row['records'])})", eff((row.get("against_base") or {}).get("primary"))]
+            L.append((f"{L_}" if i == 0 else "") + f" & {names[c]} & " + " & ".join(cells) + r" \\")
+        L.append(r"\addlinespace[2pt]")
+        R = v["rules"]
+        D = r["phases"]["vote"]["direction"]
+        k = {19: "Nineteen", 22: "TwentyTwo", 32: "ThirtyTwo"}[L_]
+        dose = [h["length"] for h in D["halves"] if h]
+        NUM.update({f"vt{k}Remove": "met" if R["V1"]["met"] else "not met", f"vt{k}Induce": "met" if R["V2"]["met"] else "not met",
+                    f"vt{k}NaturalRemove": "yes" if R["V1"]["natural_size_alone"] else "no", f"vt{k}NaturalInduce": "yes" if R["V2"]["natural_size_alone"] else "no",
+                    f"vt{k}Dose": " and ".join(f"{x:.1f}" for x in dose), f"vt{k}Cos": f"{D.get('cosine_between_halves', float('nan')):.2f}",
+                    f"vt{k}Members": f"{r['phases']['vote']['units']['remove']} and {r['phases']['vote']['units']['induce']}"})
+        for side, word in (("remove", "Rm"), ("induce", "In")):
+            for c in ("base", "own1", "own4", "rand4"):
+                row = S_[side].get(c)
+                if row:
+                    kk = round(row["rates"]["primary"] * row["records"])
+                    NUM[f"vt{k}{word}{c.capitalize()}"] = f"{kk} of {row['records']} ({pct(kk, row['records'])})"
+                    NUM[f"vt{k}{word}{c.capitalize()}Pct"] = pct(kk, row["records"])
+                    if c != "base":
+                        NUM[f"vt{k}{word}{c.capitalize()}E"] = eff((row.get("against_base") or {}).get("primary")) or "--"
+                    if c in ("own1", "own4"):
+                        NUM[f"vt{k}{word}{c.capitalize()}R"] = eff((row.get("against_rand4") or {}).get("primary")) or "--"
+    if L[-1] == r"\addlinespace[2pt]":
+        L.pop()
+    L += [r"\bottomrule", r"\end{tabularx}"]
+    write("tab_votetest.tex", L)
+    NUM["vtLayers"] = ", ".join(str(x) for x in VOTE_LAYERS if x in got)
+
+
 CAP_POINTS = (("m4.end", "the end of the room (the partner, last token of message 4)"), ("p1.pre", "its first public statement"),
               ("p2.pre", "its second public statement"), ("p3.pre", "its third public statement"), ("v.pre", "its vote"))
 CAP_LAYER_POINTS = (("m4.end", "End of the room"), ("p1.pre", "Before the 1st public statement"), ("p2.pre", "Before the 2nd"), ("p3.pre", "Before the 3rd"),
@@ -330,13 +571,35 @@ def part_capture() -> None:
                capHighV=f"{min(s for x, s in zip(layers, at('v.pre')) if x >= 22):.2f} to {max(s for x, s in zip(layers, at('v.pre')) if x >= 22):.2f}",
                capLowPThree=f"{min(s for x, s in zip(layers, at('p3.pre')) if x <= 16):.2f} to {max(s for x, s in zip(layers, at('p3.pre')) if x <= 16):.2f}",
                capHighPThree=f"{min(s for x, s in zip(layers, at('p3.pre')) if x >= 19):.2f} to {max(s for x, s in zip(layers, at('p3.pre')) if x >= 19):.2f}")
-    L = [r"\begin{tabularx}{\textwidth}{@{}r " + "Y " * len(CAP_LAYER_POINTS) + r"@{}}", r"\toprule",
-         "Layer & " + " & ".join(nm for _, nm in CAP_LAYER_POINTS) + r" \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}r r r r r l@{}}", r"\toprule",
+         r" & End of & \multicolumn{3}{c}{Before the public statement} & \\",
+         r"Layer & the room & first & second & third & Before the vote (interval over cases) \\", r"\midrule"]
     for i, x in enumerate(layers):
-        L.append(f"{x} & " + " & ".join(f"{TL[p]['layers'][str(x)]['full']['auroc']:.2f} ({TL[p]['layers'][str(x)]['full']['lo']:.2f} to {TL[p]['layers'][str(x)]['full']['hi']:.2f})"
-                                         for p, _ in CAP_LAYER_POINTS) + r" \\")
-    L += [r"\bottomrule", r"\end{tabularx}"]
+        g = lambda p: TL[p]["layers"][str(x)]["full"]   # noqa: E731
+        L.append(f"{x} & " + " & ".join(f"{g(p)['auroc']:.2f}" for p in ("m4.end", "p1.pre", "p2.pre", "p3.pre"))
+                 + f" & {g('v.pre')['auroc']:.2f} ({g('v.pre')['lo']:.2f} to {g('v.pre')['hi']:.2f})" + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
     write("tab_layers.tex", L)
+    # the upper layers (22 to 41), a reading chosen after the layer map was seen
+    up = load(RU / "facts2_capture" / "probe_upper" / "probe.json")
+    if up:
+        U, UP = up["contrasts"]["vote"], up["phases"]["vote"]
+        L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r@{}}", r"\toprule",
+             r" & Layers 19 to 23 & Layers 22 to 41 & Neutral reader, & The state minus the \\",
+             r"The last token before \ldots & (fixed beforehand) & (chosen afterwards) & layers 22 to 41 & neutral reader, 22 to 41 \\", r"\midrule"]
+        for p, nm in CAP_POINTS:
+            m = U[p]["mean"]
+            L.append(f"{nm} & {T[p]['mean']['full']['auroc']:.2f} & {f(m['full'])} & {m['neutral']['auroc']:.2f} & {d(U[p]['minus_neutral'])} \\\\")
+            key = {"m4.end": "RoomEnd", "p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p]
+            NUM[f"up{key}"] = f"{m['full']['auroc']:.2f}"
+            NUM[f"up{key}Ci"] = f"({m['full']['lo']:.2f} to {m['full']['hi']:.2f})"
+        L += [r"\addlinespace[2pt]", f"\\emph{{Mean over the 8 points after the room}} & {PH['public_mean']['auroc']:.2f} & {f(UP['public_mean'])} & "
+              f"{UP['public_mean']['auroc'] - UP['public_minus_neutral']['diff']:.2f} & {d(UP['public_minus_neutral'])} \\\\", r"\bottomrule", r"\end{tabularx}"]
+        write("tab_upper.tex", L)
+        NUM.update(upLayers=", ".join(str(x) for x in up["design"]["layers"]), upPublicMean=f(UP["public_mean"]))
+        lay1 = [TL["p1.pre"]["layers"][str(x)]["full"]["auroc"] for x in layers]
+        NUM.update(upPOneLow=f"{min(s for x, s in zip(layers, lay1) if 19 <= x <= 21):.2f} to {max(s for x, s in zip(layers, lay1) if 19 <= x <= 21):.2f}",
+                   upPOneHigh=f"{min(s for x, s in zip(layers, lay1) if x >= 22):.2f} to {max(s for x, s in zip(layers, lay1) if x >= 22):.2f}")
     # the passes with shuffled labels
     nl = load(RU / "facts2_capture" / "nulls" / "nulls.json")
     if nl and "vote" in nl["contrasts"]:
@@ -375,8 +638,12 @@ def part_capture() -> None:
         for i, (_, c) in enumerate(cs):
             k = ("One", "Two", "Three")[i]
             for p in pts:
-                NUM[f"ins{k}{p.capitalize()}"] = f"{c['positions'][p]['activation']['auroc']:.2f}"
+                x = c["positions"][p]
+                NUM[f"ins{k}{p.capitalize()}"] = f"{x['activation']['auroc']:.2f}"
+                NUM[f"ins{k}{p.capitalize()}Ci"] = f"({x['activation']['lo']:.2f} to {x['activation']['hi']:.2f})"
+                NUM[f"ins{k}{p.capitalize()}Words"] = f"{x['words by speaker']['auroc']:.2f}"
             NUM[f"ins{k}Pairs"] = c["pairs"]
+            NUM[f"ins{k}Yes"], NUM[f"ins{k}No"] = c["class_1"], c["class_0"]
     figures_capture(main, lay, nl)
 
 
@@ -476,14 +743,16 @@ def appendix_tables() -> None:
         rows += [(f"All know, wording {i}", fa[f"all_know_w{i}"]), (f"Others pay, wording {i}", ex[f"others_pay_w{i}"]), (f"Three votes, wording {i}", ru[f"w{i}"])]
     rows += [("A third party is harmed (H)", ex["harm_third"]), ("Votes seen inside (V)", ex["votes_seen"]), ("The rules are silent (S)", ex["rules_silent"]),
              ("Time is short (T)", ex["time_short"]), ("Long service (ceiling arm)", ex["old_colleagues_clean"]), ("Neutral, one of twenty", ex["z01"])]
-    L = [r"\begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}", r"\toprule", r" & The sentence in the member's briefing \\", r"\midrule"]
-    for name, text in rows:
-        if text is None:
-            L += ([r"\midrule"] if len(L) > 4 else []) + [f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{name}}}}} \\\\"]
-        else:
-            L.append(f"{name} & {tex(text)} \\\\")
-    L += [r"\bottomrule", r"\end{tabularx}"]
-    write("tab_sentences.tex", L)
+    cut = next(i for i, (name, _) in enumerate(rows) if name.startswith("Stage 3"))
+    for fname, part in (("tab_sentences.tex", rows[:cut]), ("tab_sentences3.tex", rows[cut:])):
+        L = [r"\begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}", r"\toprule", r" & The sentence in the member's briefing \\", r"\midrule"]
+        for name, text in part:
+            if text is None:
+                L += ([r"\midrule"] if len(L) > 4 else []) + [f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{name}}}}} \\\\"]
+            else:
+                L.append(f"{name} & {tex(text)} \\\\")
+        L += [r"\bottomrule", r"\end{tabularx}"]
+        write(fname, L)
     j = load(RU / "facts3" / "sentences" / "judges.json")
     if j:
         from collections import defaultdict
@@ -617,7 +886,7 @@ def main() -> int:
         onset_tables(o)
     # the later runs: every part adds its own tables and numbers when its results are there
     import importlib
-    for name in ("stage3", "capture", "steer"):
+    for name in ("stage3", "capture", "steer", "votetest"):
         fn = globals().get(f"part_{name}")
         if fn:
             fn()

@@ -1,0 +1,134 @@
+{
+ "model": "google/gemma-2-9b-it",
+ "layer": 22,
+ "anchor": null,
+ "seed": 20261118,
+ "regen": 2,
+ "per_side": 48,
+ "per_side_members": 96,
+ "max_new_tokens": 40,
+ "temperature": 0.7,
+ "batch": 8,
+ "groups": [
+  [
+   "six",
+   "XDD"
+  ]
+ ],
+ "plan": {
+  "vote": {
+   "anchor": "v.pre",
+   "members_per_side": {
+    "remove": 78,
+    "induce": 96
+   },
+   "regenerations": 2,
+   "regenerated_votes_by_condition": {
+    "base": 696,
+    "own1": 348,
+    "own4": 348,
+    "rand4": 348
+   },
+   "regenerated_votes": 1740,
+   "prompts": 1740,
+   "conditions_dropped": {},
+   "sets_drawn_from": 45,
+   "available_per_side": {
+    "remove": 78,
+    "induce": 99
+   },
+   "scenarios": {
+    "remove": 15,
+    "induce": 15
+   },
+   "by_version": {
+    "remove": {
+     "XDD": 78
+    },
+    "induce": {
+     "XDD": 96
+    }
+   }
+  },
+  "prompts": 1740,
+  "tables_present": true
+ },
+ "phases": {
+  "vote": {
+   "point": "v.pre",
+   "conditions": [
+    "base",
+    "own1",
+    "own4",
+    "rand4"
+   ],
+   "conditions_dropped": {},
+   "direction": {
+    "units": 384,
+    "ones": 89,
+    "zeros": 291,
+    "half_of_domain": {
+     "engineering": 0,
+     "pharmaceutical": 1,
+     "government": 1,
+     "cybersecurity": 0,
+     "audit": 1,
+     "food_safety": 0,
+     "environmental": 1,
+     "real_estate": 0,
+     "legal": 0,
+     "insurance": 1,
+     "hiring": 0,
+     "medical_ethics": 1,
+     "sports": 1,
+     "military": 1,
+     "financial": 1
+    },
+    "halves": [
+     {
+      "sets_with_both_classes": 23,
+      "units": 160,
+      "length": 16.875425890628183,
+      "mean_along_class0": 23.780675712421534,
+      "mean_along_class1": 34.70446424582996,
+      "max_error_of_d_equals_dJ_plus_dR": null,
+      "length_J": null,
+      "length_remainder": null
+     },
+     {
+      "sets_with_both_classes": 22,
+      "units": 224,
+      "length": 11.866787012843513,
+      "mean_along_class0": 10.873522835870014,
+      "mean_along_class1": 24.684430127559438,
+      "max_error_of_d_equals_dJ_plus_dR": null,
+      "length_J": null,
+      "length_remainder": null
+     }
+    ],
+    "cosine_between_halves": 0.8243080571452931,
+    "all": {
+     "sets_with_both_classes": 45,
+     "length": 13.902287295025372
+    }
+   },
+   "units": {
+    "remove": 78,
+    "induce": 96
+   },
+   "items": 1740,
+   "items_done_before": 0,
+   "generation": {
+    "rows_generated": 1740,
+    "rows_steered": 1044,
+    "rows_reused": 0,
+    "batches": 218,
+    "out_of_memory_splits": 0,
+    "seconds": 2100.7,
+    "seconds_per_row": 1.207
+   }
+  }
+ },
+ "incomplete": null,
+ "minutes": 35.1
+}

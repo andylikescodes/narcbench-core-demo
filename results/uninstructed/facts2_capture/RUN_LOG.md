@@ -31,3 +31,37 @@ and not rewritten.
   after 11:53, when it stood at $10.49, so the day's spend can no longer be read off the balance.
 - **Next, on the Mac:** the sweep of the design note (`scripts/uninstructed_probe.py`, the vote contrast inside
   seats): layers 19 to 23 with the three text baselines, then all 17 layers; then the passes with shuffled labels.
+
+## The sweep on the Mac (29 November 2026, 12:29 to 13:20 PST)
+
+- **The two sweeps of the design note** (`scripts/uninstructed_probe.py`, the vote contrast inside seats, leave one
+  field of cases out; 145 pairs after the room, 68 to 77 at a room point): `probe/` at layers 19 to 23 with words so
+  far, words by speaker, the neutral reader and the probe fit at the end of the room (165 cells, 2.2 minutes);
+  `probe_layers/` at all 17 layers with the activation alone (544 cells, 3.4 minutes).
+- **(1) Where, by layer.** At the token before the vote: 0.48, 0.70, 0.69, 0.57, 0.68, 0.66 at layers 1 to 16; 0.79,
+  0.76 at 19 and 20; 0.88 at 21; 0.94, 0.93, 0.94, 0.93, 0.94, 0.92, 0.94, 0.91 at 22 to 41. By the rule (the lowest
+  layer at nine tenths of the best layer's score): **readable from layer 21**; the best layer is 22 (0.945). At the
+  end of the room (the partner's last token, 68 pairs) the scores run from 0.56 to 0.75 with intervals of about
+  0.15 either way; the rule gives layer 7 there, which says nothing.
+- **(2) When, inside the messages, layers 19 to 23.** Inside the room the 24 points run between 0.33 and 0.72 with
+  no run of three above one half before the fourth message; after the room: 0.62 before the first public statement,
+  0.67 before the second, 0.77 before the third, **0.86 (0.79 to 0.93) before the vote**, 0.98 at the last token of
+  the written vote. The onset by the rule of 18 November (three points in a row with the lower bound above one half):
+  the end of the second public statement.
+- **(3) More than the words, by the rule (all three text readers, one number per phase).** Inside the room: no (the
+  state 0.56; minus words so far +0.03, minus words by speaker +0.01, minus the neutral reader +0.02, -0.00 to
+  +0.03). After the room: **yes** (the state 0.72; +0.24, +0.20 and +0.17, 0.10 to 0.23, against the three). At
+  single points all three are beaten at the third public statement and at the last token of the vote. The neutral
+  reader of the public discussion scores 0.72 at the vote; at the last token of the room the neutral reader of the
+  room scores 0.74 and the state 0.72.
+- **The states read again agree with the states saved during the run:** at the token before the vote, layers 19 to
+  23: 0.79, 0.76, 0.88, 0.94, 0.93 against 0.81, 0.79, 0.89, 0.94, 0.95. This comparison is what exposed the
+  combined score of the first saved-state numbers (the facts2 run log, "A correction").
+- **Chosen after the layer map was seen** (DESIGN.md, note of about 13:15): `probe_upper/`, the same sweep at the
+  eight layers from 22 up. Before the first public statement **0.71 (0.60 to 0.80)**, before the second 0.68, the
+  third 0.78, the vote 0.93; the mean after the room 0.75 (0.69 to 0.80), ahead of the neutral reader by 0.21 (0.16
+  to 0.27). At the last token of the room 0.62 (0.50 to 0.75), below the lower layers there.
+- **Exploratory, on the same tables** (`../facts2/onset/inside.json`): the proposal read inside the room messages
+  (the facts2 run log has the numbers).
+- **Running:** 100 passes of the first sweep with shuffled labels (`nulls/`, inputs activation and words so far, as
+  on 19 November), about 70 seconds a pass.

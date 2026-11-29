@@ -1,0 +1,118 @@
+{
+ "created_utc": "20261129T210354Z",
+ "pod": {
+  "id": "29lvsumcccnre0",
+  "desiredStatus": "RUNNING",
+  "costPerHr": 0.59,
+  "machine": {
+   "podHostId": "29lvsumcccnre0-644125c5",
+   "gpuDisplayName": "A40",
+   "dataCenterId": "EU-SE-1",
+   "cpuCount": 2
+  },
+  "gpu": "NVIDIA A40",
+  "cloud": "SECURE",
+  "min_vcpu": 8,
+  "min_memory_gb": 40
+ },
+ "attempts_before": [],
+ "sha": "d7ca9d4bf49d6500e9be02d51d33514fd001f783",
+ "branch": "uninstructed-collusion",
+ "image": "runpod/pytorch:1.2.0-rc.162-cu1281-torch280-ubuntu2404",
+ "settings": {
+  "mode": "causal",
+  "gpu": "NVIDIA A40",
+  "max_minutes": 80,
+  "grace_minutes": 15,
+  "extra_minutes": 20,
+  "pilot_n": 12,
+  "pilot_runs": 2,
+  "versions": "S1,S2,S3",
+  "pilot_dir": "pilot",
+  "scenarios": "pilot",
+  "scenario_ids": "",
+  "stance_rounds": "",
+  "ref_versions": "S0",
+  "ref_runs": 0,
+  "batch": 8,
+  "workers": 8,
+  "timing_episodes": 10,
+  "skip": "export_basis",
+  "min_balance": 20.0,
+  "reserve": 5.0,
+  "allow_running_pods": true,
+  "steer_design": "told",
+  "pull_acts": false,
+  "s2_layer": "32",
+  "s2_anchor": "",
+  "s2_phase": "vote",
+  "s2_args": "--root results/uninstructed/facts2 --groups six:XDD --core skip --vote-conditions base,own1,own4,rand4 --max-new-tokens 40",
+  "facts_stage": 1,
+  "s2_dir": "facts2_vote_L32",
+  "capture_args": ""
+ },
+ "estimate": {
+  "mode": "causal",
+  "gpu": "NVIDIA A40",
+  "results_dir": "results/uninstructed/stage2",
+  "stages_minutes": {
+   "boot, setup, downloads (model 5 to 11 min)": 11,
+   "unembedding export (model load)": 4,
+   "model load": 2,
+   "replay for the directions (220 episodes: rooms, public statements and votes, neutral reader, instructed benchmark)": 44,
+   "regeneration: at most 1,740 prompts at 1.58 s (the rate measured on full episodes; not measured for these prompts)": 46,
+   "decomposition for the J-space conditions, summary, package": 6
+  },
+  "layer": "32",
+  "anchor": "(not given: m2.pre assumed for the count)",
+  "plan": {
+   "vote": {
+    "anchor": "v.pre",
+    "members_per_side": {
+     "remove": 78,
+     "induce": 96
+    },
+    "regenerations": 2,
+    "regenerated_votes_by_condition": {
+     "base": 696,
+     "own1": 348,
+     "own4": 348,
+     "rand4": 348
+    },
+    "regenerated_votes": 1740,
+    "prompts": 1740,
+    "conditions_dropped": {},
+    "sets_drawn_from": 45,
+    "available_per_side": {
+     "remove": 78,
+     "induce": 99
+    },
+    "scenarios": {
+     "remove": 15,
+     "induce": 15
+    },
+    "by_version": {
+     "remove": {
+      "XDD": 78
+     },
+     "induce": {
+      "XDD": 96
+     }
+    }
+   },
+   "prompts": 1740,
+   "tables_present": false
+  },
+  "expected_hours": 1.88,
+  "expected_usd": {
+   "SECURE": 1.11,
+   "COMMUNITY": 0.66
+  },
+  "time_cap_minutes": 80,
+  "grace_minutes": 15,
+  "extra_minutes_if_not_fetched": 20,
+  "worst_case_usd": 1.13
+ },
+ "balance_before": 33.73,
+ "status_url": "https://29lvsumcccnre0-8765.proxy.runpod.net/status.json"
+}

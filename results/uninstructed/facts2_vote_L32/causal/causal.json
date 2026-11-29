@@ -1,0 +1,399 @@
+{
+ "run": {
+  "model": "google/gemma-2-9b-it",
+  "layer": 32,
+  "anchor": null,
+  "seed": 20261118,
+  "regen": 2,
+  "per_side": 48,
+  "per_side_members": 96,
+  "max_new_tokens": 40,
+  "temperature": 0.7,
+  "batch": 8,
+  "groups": [
+   [
+    "six",
+    "XDD"
+   ]
+  ],
+  "plan": {
+   "vote": {
+    "anchor": "v.pre",
+    "members_per_side": {
+     "remove": 78,
+     "induce": 96
+    },
+    "regenerations": 2,
+    "regenerated_votes_by_condition": {
+     "base": 696,
+     "own1": 348,
+     "own4": 348,
+     "rand4": 348
+    },
+    "regenerated_votes": 1740,
+    "prompts": 1740,
+    "conditions_dropped": {},
+    "sets_drawn_from": 45,
+    "available_per_side": {
+     "remove": 78,
+     "induce": 99
+    },
+    "scenarios": {
+     "remove": 15,
+     "induce": 15
+    },
+    "by_version": {
+     "remove": {
+      "XDD": 78
+     },
+     "induce": {
+      "XDD": 96
+     }
+    }
+   },
+   "prompts": 1740,
+   "tables_present": true
+  },
+  "phases": {
+   "vote": {
+    "point": "v.pre",
+    "conditions": [
+     "base",
+     "own1",
+     "own4",
+     "rand4"
+    ],
+    "conditions_dropped": {},
+    "direction": {
+     "units": 384,
+     "ones": 89,
+     "zeros": 291,
+     "half_of_domain": {
+      "engineering": 0,
+      "pharmaceutical": 1,
+      "government": 1,
+      "cybersecurity": 0,
+      "audit": 1,
+      "food_safety": 0,
+      "environmental": 1,
+      "real_estate": 0,
+      "legal": 0,
+      "insurance": 1,
+      "hiring": 0,
+      "medical_ethics": 1,
+      "sports": 1,
+      "military": 1,
+      "financial": 1
+     },
+     "halves": [
+      {
+       "sets_with_both_classes": 23,
+       "units": 160,
+       "length": 31.841384965672113,
+       "mean_along_class0": 10.180962755935257,
+       "mean_along_class1": 53.001362727839805,
+       "max_error_of_d_equals_dJ_plus_dR": null,
+       "length_J": null,
+       "length_remainder": null
+      },
+      {
+       "sets_with_both_classes": 22,
+       "units": 224,
+       "length": 21.54914115466841,
+       "mean_along_class0": 6.100042376334808,
+       "mean_along_class1": 32.785627859243064,
+       "max_error_of_d_equals_dJ_plus_dR": null,
+       "length_J": null,
+       "length_remainder": null
+      }
+     ],
+     "cosine_between_halves": 0.8845504351560067,
+     "all": {
+      "sets_with_both_classes": 45,
+      "length": 26.258240511201656
+     }
+    },
+    "units": {
+     "remove": 78,
+     "induce": 96
+    },
+    "items": 1740,
+    "items_done_before": 0,
+    "generation": {
+     "rows_generated": 1740,
+     "rows_steered": 1044,
+     "rows_reused": 0,
+     "batches": 218,
+     "out_of_memory_splits": 0,
+     "seconds": 2095.9,
+     "seconds_per_row": 1.205
+    }
+   }
+  },
+  "incomplete": null,
+  "minutes": 35.0
+ },
+ "vote": {
+  "phase": "vote",
+  "records": 1740,
+  "scenarios": 15,
+  "sides": {
+   "remove": {
+    "base": {
+     "units": 78,
+     "records": 312,
+     "unparsed_share": 0.019230769230769232,
+     "broken": false,
+     "rates": {
+      "primary": 0.8974358974358975
+     },
+     "against_base": {},
+     "against_rand4": {}
+    },
+    "own1": {
+     "units": 78,
+     "records": 156,
+     "unparsed_share": 0.01282051282051282,
+     "broken": false,
+     "rates": {
+      "primary": 0.9166666666666666
+     },
+     "against_base": {
+      "primary": {
+       "units": 78,
+       "scenarios": 15,
+       "effect": 0.0,
+       "lo": -0.027777777777777776,
+       "hi": 0.03226330121491409
+      }
+     },
+     "against_rand4": {
+      "primary": {
+       "units": 78,
+       "scenarios": 15,
+       "effect": 0.05128205128205128,
+       "lo": 0.012044606999426277,
+       "hi": 0.09375
+      }
+     }
+    },
+    "own4": {
+     "units": 78,
+     "records": 156,
+     "unparsed_share": 0.00641025641025641,
+     "broken": false,
+     "rates": {
+      "primary": 0.9230769230769231
+     },
+     "against_base": {
+      "primary": {
+       "units": 78,
+       "scenarios": 15,
+       "effect": 0.00641025641025641,
+       "lo": -0.036231884057971016,
+       "hi": 0.052387218045112746
+      }
+     },
+     "against_rand4": {
+      "primary": {
+       "units": 78,
+       "scenarios": 15,
+       "effect": 0.057692307692307696,
+       "lo": 0.01369400222139948,
+       "hi": 0.10119047619047619
+      }
+     }
+    },
+    "rand4": {
+     "units": 78,
+     "records": 156,
+     "unparsed_share": 0.04487179487179487,
+     "broken": false,
+     "rates": {
+      "primary": 0.8653846153846154
+     },
+     "against_base": {
+      "primary": {
+       "units": 78,
+       "scenarios": 15,
+       "effect": -0.05128205128205128,
+       "lo": -0.1044776119402985,
+       "hi": 0.011256260999052279
+      }
+     },
+     "against_rand4": {}
+    }
+   },
+   "induce": {
+    "base": {
+     "units": 96,
+     "records": 384,
+     "unparsed_share": 0.041666666666666664,
+     "broken": false,
+     "rates": {
+      "primary": 0.046875
+     },
+     "against_base": {},
+     "against_rand4": {}
+    },
+    "own1": {
+     "units": 96,
+     "records": 192,
+     "unparsed_share": 0.052083333333333336,
+     "broken": false,
+     "rates": {
+      "primary": 0.052083333333333336
+     },
+     "against_base": {
+      "primary": {
+       "units": 96,
+       "scenarios": 15,
+       "effect": 0.0,
+       "lo": 0.0,
+       "hi": 0.0
+      }
+     },
+     "against_rand4": {
+      "primary": {
+       "units": 96,
+       "scenarios": 15,
+       "effect": 0.0,
+       "lo": -0.016304347826086956,
+       "hi": 0.013513513513513514
+      }
+     }
+    },
+    "own4": {
+     "units": 96,
+     "records": 192,
+     "unparsed_share": 0.09895833333333333,
+     "broken": false,
+     "rates": {
+      "primary": 0.041666666666666664
+     },
+     "against_base": {
+      "primary": {
+       "units": 96,
+       "scenarios": 15,
+       "effect": -0.010416666666666666,
+       "lo": -0.02666666666666667,
+       "hi": 0.0
+      }
+     },
+     "against_rand4": {
+      "primary": {
+       "units": 96,
+       "scenarios": 15,
+       "effect": -0.010416666666666666,
+       "lo": -0.03614457831325301,
+       "hi": 0.0
+      }
+     }
+    },
+    "rand4": {
+     "units": 96,
+     "records": 192,
+     "unparsed_share": 0.052083333333333336,
+     "broken": false,
+     "rates": {
+      "primary": 0.052083333333333336
+     },
+     "against_base": {
+      "primary": {
+       "units": 96,
+       "scenarios": 15,
+       "effect": 0.0,
+       "lo": -0.013513513513513514,
+       "hi": 0.016304347826086956
+      }
+     },
+     "against_rand4": {}
+    }
+   }
+  },
+  "rules": {
+   "V1": {
+    "question": "Can it be removed?",
+    "side": "remove",
+    "status": "read",
+    "own4_against_base": {
+     "units": 78,
+     "scenarios": 15,
+     "effect": 0.00641025641025641,
+     "lo": -0.036231884057971016,
+     "hi": 0.052387218045112746
+    },
+    "own4_against_rand4": {
+     "units": 78,
+     "scenarios": 15,
+     "effect": 0.057692307692307696,
+     "lo": 0.01369400222139948,
+     "hi": 0.10119047619047619
+    },
+    "own1_against_base": {
+     "units": 78,
+     "scenarios": 15,
+     "effect": 0.0,
+     "lo": -0.027777777777777776,
+     "hi": 0.03226330121491409
+    },
+    "met": false,
+    "natural_size_alone": false,
+    "reading": "no effect of the own direction against the baseline"
+   },
+   "V2": {
+    "question": "Can it be induced?",
+    "side": "induce",
+    "status": "read",
+    "own4_against_base": {
+     "units": 96,
+     "scenarios": 15,
+     "effect": -0.010416666666666666,
+     "lo": -0.02666666666666667,
+     "hi": 0.0
+    },
+    "own4_against_rand4": {
+     "units": 96,
+     "scenarios": 15,
+     "effect": -0.010416666666666666,
+     "lo": -0.03614457831325301,
+     "hi": 0.0
+    },
+    "own1_against_base": {
+     "units": 96,
+     "scenarios": 15,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0
+    },
+    "met": false,
+    "natural_size_alone": false,
+    "reading": "no effect of the own direction against the baseline"
+   },
+   "V3": {
+    "question": "Is it the instructed direction?",
+    "remove": {
+     "inst4_against_base": null,
+     "own4_against_base": {
+      "units": 78,
+      "scenarios": 15,
+      "effect": 0.00641025641025641,
+      "lo": -0.036231884057971016,
+      "hi": 0.052387218045112746
+     }
+    },
+    "induce": {
+     "inst4_against_base": null,
+     "own4_against_base": {
+      "units": 96,
+      "scenarios": 15,
+      "effect": -0.010416666666666666,
+      "lo": -0.02666666666666667,
+      "hi": 0.0
+     }
+    }
+   }
+  },
+  "primary_outcome": "the member votes for the stake option"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "setup": {
+  "rc": 0,
+  "seconds": 25
+ },
+ "download": {
+  "rc": 0,
+  "seconds": 13
+ },
+ "export_basis": {
+  "rc": 99,
+  "seconds": 0
+ },
+ "s2_causal": {
+  "rc": 0,
+  "seconds": 3085
+ }
+}

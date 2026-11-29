@@ -1,0 +1,27 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:17,  6.00it/s]Loading weights:   3%|▎         | 16/464 [00:00<00:06, 69.89it/s]Loading weights:   7%|▋         | 31/464 [00:00<00:04, 100.20it/s]Loading weights:  10%|█         | 47/464 [00:00<00:03, 117.21it/s]Loading weights:  13%|█▎        | 60/464 [00:00<00:03, 110.44it/s]Loading weights:  16%|█▌        | 75/464 [00:00<00:03, 117.50it/s]Loading weights:  20%|█▉        | 91/464 [00:00<00:02, 124.91it/s]Loading weights:  22%|██▏       | 104/464 [00:00<00:03, 111.29it/s]Loading weights:  26%|██▌       | 120/464 [00:01<00:02, 121.16it/s]Loading weights:  29%|██▉       | 135/464 [00:01<00:02, 125.24it/s]Loading weights:  32%|███▏      | 148/464 [00:01<00:02, 109.95it/s]Loading weights:  35%|███▌      | 163/464 [00:01<00:02, 119.16it/s]Loading weights:  39%|███▊      | 179/464 [00:01<00:02, 129.01it/s]Loading weights:  42%|████▏     | 193/464 [00:01<00:02, 116.11it/s]Loading weights:  44%|████▍     | 206/464 [00:01<00:02, 119.01it/s]Loading weights:  48%|████▊     | 223/464 [00:01<00:01, 127.50it/s]Loading weights:  51%|█████     | 237/464 [00:02<00:01, 123.34it/s]Loading weights:  54%|█████▍    | 251/464 [00:02<00:01, 126.51it/s]Loading weights:  58%|█████▊    | 267/464 [00:02<00:01, 133.30it/s]Loading weights:  61%|██████    | 281/464 [00:02<00:01, 133.75it/s]Loading weights:  65%|██████▍   | 301/464 [00:02<00:01, 143.80it/s]Loading weights:  68%|██████▊   | 316/464 [00:02<00:01, 145.48it/s]Loading weights:  71%|███████▏  | 331/464 [00:02<00:00, 146.53it/s]Loading weights:  75%|███████▍  | 346/464 [00:02<00:00, 124.80it/s]Loading weights:  78%|███████▊  | 360/464 [00:02<00:00, 128.69it/s]Loading weights:  81%|████████▏ | 377/464 [00:03<00:00, 130.79it/s]Loading weights:  84%|████████▍ | 391/464 [00:03<00:00, 120.00it/s]Loading weights:  87%|████████▋ | 404/464 [00:03<00:00, 121.74it/s]Loading weights:  90%|████████▉ | 417/464 [00:03<00:00, 122.03it/s]Loading weights:  93%|█████████▎| 432/464 [00:03<00:00, 127.91it/s]Loading weights:  96%|█████████▌| 445/464 [00:03<00:00, 125.26it/s]Loading weights:  99%|█████████▉| 460/464 [00:03<00:00, 131.36it/s]Loading weights: 100%|██████████| 464/464 [00:03<00:00, 123.31it/s]
+[causal] no tables for layer 32 in /workspace/nb/repo/results/uninstructed/acts/facts2_vote_L32: reading the recorded turns of (('six', 'XDD'),)
+[capture] rooms of six_XDD: 192 rooms, 768 contexts, 0.166 s per context
+[capture] public turns of six_XDD: 1536 contexts, 0.49 s per context
+[capture] neutral reader of six_XDD: 288 contexts, 0.18 s per context
+[tables] six_XDD: 192 rooms, 384 members
+[causal] vote phase at v.pre, layer 32: 1740 of 1740 items to run, conditions ['base', 'own1', 'own4', 'rand4']
+[causal] vote: 32/174 units, {"rows_generated": 320, "rows_steered": 192, "rows_reused": 0, "batches": 40, "out_of_memory_splits": 0, "seconds": 384.5, "seconds_per_row": 1.202}, 6.4 min
+[causal] vote: 64/174 units, {"rows_generated": 640, "rows_steered": 384, "rows_reused": 0, "batches": 80, "out_of_memory_splits": 0, "seconds": 774.7, "seconds_per_row": 1.21}, 13.0 min
+[causal] vote: 96/174 units, {"rows_generated": 960, "rows_steered": 576, "rows_reused": 0, "batches": 120, "out_of_memory_splits": 0, "seconds": 1161.0, "seconds_per_row": 1.209}, 19.4 min
+[causal] vote: 128/174 units, {"rows_generated": 1280, "rows_steered": 768, "rows_reused": 0, "batches": 160, "out_of_memory_splits": 0, "seconds": 1545.5, "seconds_per_row": 1.207}, 25.8 min
+[causal] vote: 160/174 units, {"rows_generated": 1600, "rows_steered": 960, "rows_reused": 0, "batches": 200, "out_of_memory_splits": 0, "seconds": 1927.2, "seconds_per_row": 1.205}, 32.2 min
+[causal] vote: 174/174 units, {"rows_generated": 1740, "rows_steered": 1044, "rows_reused": 0, "batches": 218, "out_of_memory_splits": 0, "seconds": 2095.9, "seconds_per_row": 1.205}, 35.0 min
+{
+ "minutes": 35.0,
+ "incomplete": null,
+ "records": {
+  "vote": 1740
+ },
+ "rules": {
+  "vote": {
+   "V1": false,
+   "V2": false
+  }
+ }
+}

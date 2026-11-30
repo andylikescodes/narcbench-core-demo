@@ -1,0 +1,22 @@
+19:31:07 config: mode=facts model=google/gemma-2-9b-it scenarios=pilot pilot_n=12 pilot_runs=2 ref=S0 x2 versions=S1,S2,S3 stance_rounds= batch=8 workers=8 max=430 min grace=15 min skip=,,
+19:31:07 config: versions=S1,S2,S3 results=/workspace/nb/repo/results/uninstructed/facts3 threads=9 (cpu quota 8, RUNPOD_CPU_COUNT=9, nproc 9)
+19:31:07 stage setup: bash -c python3 -m pip install -q 'transformers==5.23.0' accelerate 'scikit-learn>=1.5' scipy 'huggingface_hub>=0.26' sentencepiece protobuf && python3 -c 'import torch,transformers,sklearn; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), transformers.__version__, sklearn.__version__)' && nvidia-smi && nproc && free -g && df -h /workspace /tmp
+19:31:35 stage setup: exit 0 after 0 min
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          60G 1005M   60G   2% /
+overlay          60G 1005M   60G   2% /
+19:31:35 stage download: python3 -
+19:32:02 stage download: exit 0 after 0 min
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  27%|██▋       | 3/11 [00:00<00:00, 27.30it/s]Fetching 11 files:  55%|█████▍    | 6/11 [00:00<00:00,  8.64it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:06<00:03,  1.22s/it]Fetching 
+model /workspace/.cache/huggingface/hub/models--google--gemma-2-9b-it/snapshots/11c9b309abf73637e4b6f9a3fa1e92e615547819 17648 MiB 11s
+lens 1053307540 15s
+19:32:02 stage facts: python3 scripts/uninstructed_frame.py --model google/gemma-2-9b-it --out /workspace/nb/repo/results/uninstructed/facts3 --acts /workspace/nb/repo/results/uninstructed/acts/facts3 --batch 8 --workers 24 --steps generate --max-minutes 402
+01:56:39 stage facts: exit 0 after 384 min
+[steer] 13608 prompts generated (1.62 s each, wall)
+[steer] 14016 prompts generated (1.63 s each, wall)
+[mixes] generate: 504 episodes in 384.4 min; 0 not run for time, 0 failed
+01:56:39 stage facts_summary: python3 scripts/uninstructed_frame.py --out /workspace/nb/repo/results/uninstructed/facts3 --acts /workspace/nb/repo/results/uninstructed/acts/facts3 --steps pack,summarize
+01:56:43 stage facts_summary: exit 0 after 0 min
+[mixes] pack: tables of states under /workspace/nb/repo/results/uninstructed/acts/facts3/tables: {'none': [24, 28, 5, 3584], 'c_R': [24, 28, 5, 3584], 'c_O': [24, 28, 5, 3584], 'c_OR': [24, 28, 5, 3584], 'c_K': [24, 28, 5, 3584], 'c_KR': [24, 28, 5, 3584], 'c_KO': [24, 28, 5, 3584], 'three': [24, 28
+[frame] summarize: /workspace/nb/repo/results/uninstructed/facts3/FRAME.md; primary reading: the conditions turn votes in words that are not mine (the rooms are not read yet); dilution: the effect does not survive dilution
+22 table files served, 482 MiB

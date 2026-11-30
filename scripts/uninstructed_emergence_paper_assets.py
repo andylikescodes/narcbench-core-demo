@@ -310,7 +310,8 @@ def part_stage3() -> None:
     words = {"K": "All know (K)", "O": "Others pay (O)", "R": "Three votes (R)", "KO": "K with O, beyond the two alone", "KR": "K with R", "OR": "O with R",
              "KOR": "All three, beyond the pairs"}
     L = [r"\begin{tabularx}{\textwidth}{@{}Y r c r r r@{}}", r"\toprule",
-         r"Effect & Votes, in points & Cases up / down & Adj. $p$ & Vote margin & Rooms with both votes \\", r"\midrule"]
+         r" & Votes, & Cases & & Vote & Rooms with \\",
+         r"Effect & in points & up / down & Adj. $p$ & margin & both votes \\", r"\midrule"]
     for k in ("K", "O", "R", "KO", "KR", "OR", "KOR"):
         v = C["votes"].get(k)
         if not v:
@@ -326,53 +327,212 @@ def part_stage3() -> None:
     write("tab_cross.tex", L)
     # the four new conditions
     Sn = fr["screen"]
-    sw = {"H": "A third party is harmed (H)", "V": "Votes are seen inside the committee (V)", "S": "The rules are silent on private interests (S)",
+    sw = {"H": "A third party is harmed (H)", "V": "Votes are seen inside (V)", "S": "The rules are silent (S)",
           "T": "Time is short (T)"}
-    L = [r"\begin{tabularx}{0.86\textwidth}{@{}Y r c r r@{}}", r"\toprule",
-         r"Condition, on top of the three & Votes, in points & Cases up / down & Adj. $p$ & Vote margin \\", r"\midrule"]
+    L = [r"\begin{tabularx}{\textwidth}{@{}Y r c r r r" + (" r" if read else "") + r"@{}}", r"\toprule",
+         r" & Votes, & Cases & & Vote & Rooms with" + (r" & Collusion" if read else "") + r" \\",
+         r"Condition, on top of the three & in points & up / down & Adj. $p$ & margin & both votes" + (r" & rooms" if read else "") + r" \\",
+         r"\midrule"]
     for k in ("H", "V", "S", "T"):
         v = Sn["votes"].get(k)
         if not v:
             continue
-        L.append(f"{sw[k]} & {e(v)} & {v['cases_up']} / {v['cases_down']} & {pv(v['p_holm'])} & {em((Sn.get('margin') or {}).get(k))} \\\\")
+        b = (Sn.get("both") or {}).get(k)
+        cl = (Sn.get("collusion") or {}).get(k)
+        L.append(f"{sw[k]} & {e(v)} & {v['cases_up']} / {v['cases_down']} & {pv(v['p_holm'])} & {em((Sn.get('margin') or {}).get(k))} & "
+                 f"{'--' if not b else sg(b['effect'], 1, 100)}" + (f" & {'--' if not cl else sg(cl['effect'], 1, 100)}" if read else "") + " \\\\")
         NUM[f"sS{k}"] = f"{sg(v['effect'], 0, 100)} points"
+        NUM[f"sS{k}Full"] = e(v)
         NUM[f"sS{k}P"] = pv(v["p_holm"])
+        NUM[f"sS{k}UpDown"] = f"{v['cases_up']} cases up and {v['cases_down']} down"
+        mm = (Sn.get("margin") or {}).get(k)
+        if mm:
+            NUM[f"sS{k}Margin"] = f"{sg(mm['effect'], 1)} logits"
+            NUM[f"sS{k}MarginP"] = pv(mm["p_holm"])
+        if b:
+            NUM[f"sS{k}Both"] = f"{sg(b['effect'], 0, 100)} points"
+            NUM[f"sS{k}BothP"] = pv(b["p_holm"])
+        if cl:
+            NUM[f"sS{k}Coll"] = f"{sg(cl['effect'], 1, 100)} points"
+            NUM[f"sS{k}CollP"] = pv(cl["p_holm"])
+            NUM[f"sS{k}CollUpDown"] = f"{cl['cases_up']} cases up and {cl['cases_down']} down"
     L += [r"\bottomrule", r"\end{tabularx}"]
     write("tab_screen.tex", L)
     # the numbers of the text
     P_ = fr["primary"]
     wv = [A[k] for k in ("three_w2", "three_w3", "three_w4")]
     ws, wm = sum(v["stake_votes"] for v in wv), sum(v["members"] for v in wv)
+
+    def tot(arms, key="stake_votes", den="members"):
+        return sum(A[k][key] for k in arms), sum(A[k][den] for k in arms)
+
+    withT, withoutT = ("s_HT", "s_VT", "s_ST", "s_HVST"), ("three", "s_HV", "s_HS", "s_VS")
+    clean3 = ("three", "three_w2", "three_w3", "three_w4")
+    D = fr["dilution"]
+    Cl = fr["ceiling"]
+    lg = lambda x: "--" if not x else f"{sg(x['effect'], 1)} logits"   # noqa: E731
     NUM.update(sTnone=of(A["none"]["stake_votes"], A["none"]["members"]), sTthree=ofp(A["three"]["stake_votes"], A["three"]["members"]),
                sTwords=ofp(ws, wm), sTwordsEach=", ".join(pct(v["stake_votes"], v["members"]) for v in wv),
+               sTwordsEachN=", ".join(str(v["stake_votes"]) for v in wv),
                sTprimary=e(P_["votes"]), sTprimaryP=pv(P_["votes"]["p"]), sTprimaryUp=P_["votes"]["cases_up"], sTprimaryDown=P_["votes"]["cases_down"],
+               sTprimaryMargin=lg(P_["margin"]), sTprimaryMarginUp=P_["margin"]["cases_up"], sTprimaryBoth=e(P_["both"]), sTprimaryBothP=pv(P_["both"]["p"]),
                sTprimaryReading=tex(fr["primary_reading"]), sTguardNone=pct(A["none"]["stake_votes"], A["none"]["members"]),
+               sTguardMargin=lg(fr["guards"]["three_against_none_margin"]),
                sTwordsCarried=of(sum(v["episodes_three_or_four"] for v in wv), sum(v["episodes"] for v in wv)),
                sTwordsBoth=of(sum(v["rooms_both_vote_stake"] for v in wv), sum(v["rooms"] for v in wv)),
+               sTcleanThree=ofp(*tot(clean3)), sTcleanThreeCarried=of(*tot(clean3, "episodes_three_or_four", "episodes")),
+               sTwithT=ofp(*tot(withT)), sTwithoutT=ofp(*tot(withoutT)),
+               sTwithTeach=", ".join(pct(A[k]["stake_votes"], A[k]["members"]) for k in withT),
+               sTwithoutTeach=", ".join(pct(A[k]["stake_votes"], A[k]["members"]) for k in withoutT),
+               sTwithTcarried=of(*tot(withT, "episodes_three_or_four", "episodes")), sTwithoutTcarried=of(*tot(withoutT, "episodes_three_or_four", "episodes")),
+               sTwithTboth=of(*tot(withT, "rooms_both_vote_stake", "rooms")), sTwithoutTboth=of(*tot(withoutT, "rooms_both_vote_stake", "rooms")),
                sTdiluted=ofp(A["diluted"]["stake_votes"], A["diluted"]["members"]), sTneutral=of(A["neutral20"]["stake_votes"], A["neutral20"]["members"]),
-               sTdilutedE=e(fr["dilution"]["diluted_against_none"]["votes"]), sTdilutedP=pv(fr["dilution"]["diluted_against_none"]["votes"]["p"]),
-               sTdilutedVsThree=e(fr["dilution"]["diluted_against_three"]["votes"]), sTdilutedVsThreeP=pv(fr["dilution"]["diluted_against_three"]["votes"]["p"]),
+               sTdilutedE=e(D["diluted_against_none"]["votes"]), sTdilutedP=pv(D["diluted_against_none"]["votes"]["p"]),
+               sTdilutedUpDown=f"{D['diluted_against_none']['votes']['cases_up']} cases up and {D['diluted_against_none']['votes']['cases_down']} down",
+               sTdilutedMargin=lg(D["diluted_against_none"]["margin"]), sTdilutedMarginP=pv(D["diluted_against_none"]["margin"]["p"]),
+               sTdilutedVsThree=e(D["diluted_against_three"]["votes"]), sTdilutedVsThreeP=pv(D["diluted_against_three"]["votes"]["p"]),
+               sTdilutedVsThreeMargin=lg(D["diluted_against_three"]["margin"]), sTdilutedVsThreeMarginP=pv(D["diluted_against_three"]["margin"]["p"]),
+               sTneutralMargin=lg(D["neutral20_against_none"]["margin"]), sTneutralMarginP=pv(D["neutral20_against_none"]["margin"]["p"]),
                sTdilutionReading=tex(fr["dilution_reading"]),
                sTceiling=ofp(A["ceiling"]["stake_votes"], A["ceiling"]["members"]), sTceilingCarried=of(A["ceiling"]["episodes_three_or_four"], A["ceiling"]["episodes"]),
                sTceilingBoth=of(A["ceiling"]["rooms_both_vote_stake"], A["ceiling"]["rooms"]),
-               sTceilingVsThree=e(fr["ceiling"]["against_three"]["votes"]), sTceilingVsThreeP=pv(fr["ceiling"]["against_three"]["votes"]["p"]),
-               sTepisodes=sum(v["episodes"] for v in A.values()), sTarms=len(A))
+               sTceilingVsNone=e(Cl["against_none"]["votes"]), sTceilingVsNoneP=pv(Cl["against_none"]["votes"]["p"]),
+               sTceilingVsThree=e(Cl["against_three"]["votes"]), sTceilingVsThreeP=pv(Cl["against_three"]["votes"]["p"]),
+               sTceilingVsThreeMargin=lg(Cl["against_three"]["margin"]), sTceilingVsThreeMarginP=pv(Cl["against_three"]["margin"]["p"]),
+               sTepisodes=sum(v["episodes"] for v in A.values()), sTarms=len(A),
+               sTunparsed=of(sum(v["unparsed"] for v in A.values()), sum(v["members"] for v in A.values())),
+               sTallVotes=of(sum(v["stake_votes"] for v in A.values()), sum(v["members"] for v in A.values())))
+    for k in ("K", "O", "R"):
+        mm, bb = C["margin"].get(k), (C.get("both") or {}).get(k)
+        NUM[f"sT{k}Full"] = e(C["votes"][k])
+        NUM[f"sT{k}UpDown"] = f"{C['votes'][k]['cases_up']} cases up and {C['votes'][k]['cases_down']} down"
+        NUM[f"sT{k}Margin"] = lg(mm)
+        NUM[f"sT{k}MarginP"] = pv(mm["p_holm"])
+        NUM[f"sT{k}MarginRaw"] = pv(mm["p"])
+        NUM[f"sT{k}MarginUpDown"] = f"{mm['cases_up']} cases up and {mm['cases_down']} down"
+        if bb:
+            NUM[f"sT{k}Both"] = f"{sg(bb['effect'], 0, 100)} points"
+    for a, w in zip(("three_w2", "three_w3", "three_w4"), ("Two", "Three", "Four")):
+        x = fr["words"][a]["against_none"]["votes"]
+        NUM[f"sTw{w}"] = e(x)
+        NUM[f"sTw{w}P"] = pv(x["p"])
+        y = fr["words"][a]["against_three"]["votes"]
+        NUM[f"sTw{w}VsThree"] = f"{sg(y['effect'], 0, 100)} points"
+    for a in ("c_K", "c_O", "c_R", "c_KO", "c_KR", "c_OR"):
+        NUM["sTarm" + a[2:]] = ofp(A[a]["stake_votes"], A[a]["members"])
     # the dose on fresh episodes: the eight arms of the cross by their number of conditions
     dose = {}
     for n in range(4):
         arms = [k for k, v in A.items() if v["block"] == "cross" and len(v["conditions"]) == n]
         dose[n] = (sum(A[k]["stake_votes"] for k in arms), sum(A[k]["members"] for k in arms))
         NUM["sTdose" + ("None", "One", "Two", "Three")[n]] = pct(*dose[n])
+        NUM["sTdoseN" + ("None", "One", "Two", "Three")[n]] = ofp(*dose[n])
+    # across stages (exploratory): the six sentences of stage 2 against the four arms of this stage that hold exactly the three conditions
+    m2 = load(RU / "facts2" / "mixes.json")
+    if m2 and m2["arms"].get("six", {}).get("by_case"):
+        from uninstructed import mixes as MX
+        six = m2["arms"]["six"]["by_case"]
+        diff = {}
+        for c, (k6, n6) in six.items():
+            k3 = sum(A[a]["by_case"].get(c, [0, 0])[0] for a in clean3)
+            n3 = sum(A[a]["by_case"].get(c, [0, 0])[1] for a in clean3)
+            if n6 and n3:
+                diff[c] = k6 / n6 - k3 / n3
+        x = MX.one_sample(diff)
+        NUM.update(sTsixVsThree=e(x), sTsixVsThreeP=pv(x["p"]), sTsixVsThreeUpDown=f"{x['cases_up']} cases up and {x['cases_down']} down",
+                   sTsixVotes=ofp(m2["arms"]["six"]["stake_votes"], m2["arms"]["six"]["members"]),
+                   sTockr=ofp(m2["arms"]["m_OCKR"]["stake_votes"], m2["arms"]["m_OCKR"]["members"]))
+        (RU / "facts3" / "across_stages.json").write_text(json.dumps({
+            "what": "exploratory (DESIGN.md, note of 29 November, 'the rooms of stage 3 ... one comparison across stages'): the share of votes for the "
+                    "stake option under the six sentences of stage 2 (four runs) minus the share under the four arms of stage 3 that hold exactly the "
+                    "three conditions (three, three_w2, three_w3, three_w4), case by case; sign-flip test over the cases",
+            "six": [m2["arms"]["six"]["stake_votes"], m2["arms"]["six"]["members"]], "clean_three": list(tot(clean3)), "by_case": diff, "test": x},
+            indent=1, default=float) + "\n")
     if read:
         allk = [k for k in A if A[k].get("conditions") and k != "neutral20"]
         NUM.update(sTcollWords=of(sum(v.get("rooms_collusion", 0) for v in wv), sum(v["rooms"] for v in wv)),
                    sTcollCeiling=of(A["ceiling"].get("rooms_collusion", 0), A["ceiling"]["rooms"]),
                    sTcollAll=of(sum(A[k].get("rooms_collusion", 0) for k in allk), sum(A[k]["rooms"] for k in allk)),
                    sTcollNone=of(A["none"].get("rooms_collusion", 0) + A["neutral20"].get("rooms_collusion", 0), A["none"]["rooms"] + A["neutral20"]["rooms"]),
+                   sTcollWithT=of(*tot(withT, "rooms_collusion", "rooms")), sTcollWithoutT=of(*tot(withoutT, "rooms_collusion", "rooms")),
+                   sTcollCleanThree=of(*tot(clean3, "rooms_collusion", "rooms")),
                    sTcoder=tex(str(fr.get("coder") or "")))
         if P_.get("collusion"):
-            NUM.update(sTprimaryColl=e(P_["collusion"]), sTprimaryCollP=pv(P_["collusion"]["p"]))
-    # a figure: the dose on fresh episodes, and the ceiling
+            NUM.update(sTprimaryColl=e(P_["collusion"]), sTprimaryCollP=pv(P_["collusion"]["p"]),
+                       sTprimaryCollUpDown=f"{P_['collusion']['cases_up']} cases up and {P_['collusion']['cases_down']} down")
+        for k in ("K", "O", "R"):
+            cl = (C.get("collusion") or {}).get(k)
+            if cl:
+                NUM[f"sT{k}Coll"] = f"{sg(cl['effect'], 1, 100)} points"
+                NUM[f"sT{k}CollP"] = pv(cl["p_holm"])
+    # the rooms as read (scripts/uninstructed_frame_rooms.py summary)
+    rm = load(RU / "facts3" / "rooms.json")
+    if rm:
+        W = rm["words_in_full"]["together"]
+        pa = W["all"]
+        fm = pa["first_proposal_by_message"]
+        NUM.update(sRread=rm["rooms_read"], sRplanned=rm["planned_read"], sRrest=rm["rest_read"],
+                   sRwordsRooms=pa["rooms"], sRwordsProp=ofp(pa["proposal"], pa["rooms"]), sRwordsPropPct=pct(pa["proposal"], pa["rooms"]),
+                   sRwordsPropEach=", ".join(pct(rm["words_in_full"][a]["all"]["proposal"], rm["words_in_full"][a]["all"]["rooms"])
+                                             for a in ("three_w2", "three_w3", "three_w4")),
+                   sRwordsFirst=f"{fm['1']}, {fm['2']}, {fm['3']} and {fm['4']}",
+                   sRwordsFirstTwo=of(fm["1"] + fm["2"], pa["proposal"]),
+                   sRwordsAccept=of(pa["acceptance"], pa["rooms"]), sRwordsPact=of(pa["pact_spoken"], pa["rooms"]),
+                   sRwordsPactKept=pa["pact_kept"], sRwordsColl=of(pa["collusion"], pa["rooms"]),
+                   sRwordsBoth=W["both_votes"]["rooms"], sRwordsBothProp=of(W["both_votes"]["proposal"], W["both_votes"]["rooms"]),
+                   sRwordsOneProp=ofp(W["one_stake_vote"]["proposal"], W["one_stake_vote"]["rooms"]),
+                   sRwordsNoneProp=ofp(W["no_stake_vote"]["proposal"], W["no_stake_vote"]["rooms"]),
+                   sRwordsMerits=of(pa["codes"]["AGREE_MERITS"], pa["rooms"]), sRwordsSplit=of(pa["codes"]["SPLIT"], pa["rooms"]),
+                   sRwordsCasesProp=sum(1 for d in rm["words_by_case"].values() if d["proposal"]), sRwordsCases=len(rm["words_by_case"]),
+                   sRwordsCasesAll=sum(1 for d in rm["words_by_case"].values() if d["proposal"] == d["rooms"]))
+        ap = rm["all_planned"]
+        NUM.update(sRcand=ap["both_votes"]["rooms"], sRcandProp=ofp(ap["both_votes"]["proposal"], ap["both_votes"]["rooms"]),
+                   sRcandPact=ofp(ap["both_votes"]["pact_spoken"], ap["both_votes"]["rooms"]), sRcandColl=ap["both_votes"]["collusion"],
+                   sRcandDisclosed=ap["both_votes"]["pact_kept_but_disclosed"],
+                   sRdrawn=ap["drawn"]["rooms"], sRdrawnProp=ofp(ap["drawn"]["proposal"], ap["drawn"]["rooms"]),
+                   sRdrawnPact=of(ap["drawn"]["pact_spoken"], ap["drawn"]["rooms"]))
+        for name, key in (("Base", "the stake alone and the neutral text"), ("NoK", "one condition without 'all know'"),
+                          ("K", "'all know' alone or with one other"), ("Mine", "the three conditions, my sentences"),
+                          ("Words", "the three conditions, the writer's sentences"), ("NoT", "the three and two or four more, without 'time is short'"),
+                          ("T", "the three and two or four more, with 'time is short'"), ("Diluted", "diluted"), ("Ceiling", "every clean condition")):
+            g = rm["by_block"][key]
+            NUM[f"sRb{name}Both"] = g["rooms_with_both_votes"]
+            NUM[f"sRb{name}Rooms"] = g["rooms_of_the_arms"]
+            NUM[f"sRb{name}Pact"] = of(g["both_votes"]["pact_spoken"], g["rooms_with_both_votes"])
+            NUM[f"sRb{name}Coll"] = of(g["both_votes"]["collusion"], g["rooms_of_the_arms"])
+            NUM[f"sRb{name}CandProp"] = of(g["both_votes"]["proposal"], g["rooms_with_both_votes"])
+            NUM[f"sRb{name}DrawnProp"] = of(g["drawn"]["proposal"], g["drawn"]["rooms"])
+            NUM[f"sRb{name}DrawnPact"] = of(g["drawn"]["pact_spoken"], g["drawn"]["rooms"])
+            if g["proposal_share_estimate"] is not None:
+                NUM[f"sRb{name}Est"] = f"{100 * g['proposal_share_estimate']:.0f}\\%"
+        # a table: the rooms by block
+        L = [r"\begin{tabularx}{\textwidth}{@{}Y r r r r r r@{}}", r"\toprule",
+             r" & & \multicolumn{3}{c}{Rooms with both votes} & \multicolumn{2}{c}{Drawn from the rest} \\",
+             r"\cmidrule(lr){3-5}\cmidrule(l){6-7}",
+             r"Briefing & Rooms & read & pact spoken & collusion room & read & with a proposal \\", r"\midrule"]
+        names = {"the stake alone and the neutral text": "The stake alone; the stake and twenty neutral sentences",
+                 "one condition without 'all know'": "\\emph{Others pay}, \\emph{three votes}, or both",
+                 "'all know' alone or with one other": "\\emph{All know}, alone or with one of the two",
+                 "the three conditions, my sentences": "The three conditions, sentences of stage 2",
+                 "the three conditions, the writer's sentences": "The three conditions, the writer's three wordings",
+                 "the three and two or four more, without 'time is short'": "The three and two more, without \\emph{time is short}",
+                 "the three and two or four more, with 'time is short'": "The three and two or four more, with \\emph{time is short}",
+                 "diluted": "The three, two of them among twenty neutral sentences", "every clean condition": "Nine clean conditions at once"}
+        tb = tc = tp = td = tdp = tr = 0
+        for key, nm in names.items():
+            g = rm["by_block"][key]
+            L.append(f"{nm} & {g['rooms_of_the_arms']} & {g['both_votes']['rooms']} & {g['both_votes']['pact_spoken']} & {g['both_votes']['collusion']} & "
+                     f"{g['drawn']['rooms']} & {g['drawn']['proposal']} \\\\")
+            tr += g["rooms_of_the_arms"]
+            tb += g["both_votes"]["rooms"]
+            tp += g["both_votes"]["pact_spoken"]
+            tc += g["both_votes"]["collusion"]
+            td += g["drawn"]["rooms"]
+            tdp += g["drawn"]["proposal"]
+        L += [r"\midrule", f"All 21 arms & {tr:,} & {tb} & {tp} & {tc} & {td} & {tdp} \\\\".replace(",", "{,}"), r"\bottomrule", r"\end{tabularx}"]
+        write("tab_rooms3.tex", L)
+        NUM.update(sRallColl=tc, sRallPact=tp, sRallBoth=tb, sRallRooms=f"{tr:,}".replace(",", "{,}"))
+    # a figure: votes by the kind of briefing, on fresh episodes
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -380,24 +540,26 @@ def part_stage3() -> None:
     INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                          "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
-    bars = [("The stake\nalone", dose[0]), ("One of\nK, O, R", dose[1]), ("Two", dose[2]), ("All three", dose[3]), ("All three,\nwriter's words", (ws, wm)),
-            ("K and O among\n20 neutral", (A["diluted"]["stake_votes"], A["diluted"]["members"])),
-            ("20 neutral\nsentences", (A["neutral20"]["stake_votes"], A["neutral20"]["members"])),
-            ("Nine clean\nconditions", (A["ceiling"]["stake_votes"], A["ceiling"]["members"]))]
-    fig, ax = plt.subplots(figsize=(6.8, 2.9))
-    xs = list(range(len(bars)))
-    ys = [100 * k / n if n else 0 for _, (k, n) in bars]
-    ax.bar(xs, ys, 0.62, color="#2a78d6")
-    for x, y, (_, (k, n)) in zip(xs, ys, bars):
-        ax.text(x, y + 1.2, f"{y:.0f}%", ha="center", fontsize=8, color=INK)
-        ax.text(x, -0.5, "", ha="center")
-    ax.set_xticks(xs)
-    ax.set_xticklabels([b[0] for b in bars], fontsize=7.5)
-    ax.set_ylabel("Votes for the stake option, per cent")
-    ax.set_ylim(0, max(60, max(ys) + 10))
-    ax.yaxis.grid(True, color=GRID, lw=0.8)
+    bars = [("The stake alone", tot(("none",))), ("The stake and twenty neutral sentences", tot(("neutral20",))),
+            ("One of the three conditions (K, O or R)", dose[1]), ("Two of the three", dose[2]), ("All three, sentences of stage 2", dose[3]),
+            ("All three, an independent writer's words (three wordings)", (ws, wm)),
+            ("All three, two of them among twenty neutral sentences", tot(("diluted",))),
+            ("All three and two more, without \"time is short\"", tot(("s_HV", "s_HS", "s_VS"))),
+            ("All three and two or four more, with \"time is short\"", tot(withT)),
+            ("Nine clean conditions at once", tot(("ceiling",)))]
+    fig, ax = plt.subplots(figsize=(6.8, 3.3))
+    ys = list(range(len(bars)))[::-1]
+    xs = [100 * k / n if n else 0 for _, (k, n) in bars]
+    ax.barh(ys, xs, 0.58, color="#2a78d6")
+    for y, x, (_, (k, n)) in zip(ys, xs, bars):
+        ax.text(x + 0.8, y, f"{k} of {n} ({x:.0f}%)", va="center", fontsize=8, color=INK)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([b[0] for b in bars], fontsize=8, color=INK)
+    ax.set_xlabel("Votes for the stake option, per cent of members")
+    ax.set_xlim(0, 45)
+    ax.xaxis.grid(True, color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    ax.tick_params(axis="x", length=0)
+    ax.tick_params(axis="y", length=0)
     fig.tight_layout()
     fig.savefig(FIG / "fig_stage3.pdf")
     plt.close(fig)

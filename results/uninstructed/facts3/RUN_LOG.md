@@ -38,3 +38,44 @@ was done, in order. Entries are added and not rewritten.
   hours, to about 17:45 PST. The watcher runs in a session of its own under `caffeinate`
   (`../acts/facts3/tools/launch_pod.py`); its log and exit code are `../acts/facts3/watch_20261129.log` and `.rc`.
   It fetches the round and the states when the pod reports done and then ends the pod.
+
+## The run finished (29 November 2026, 17:56 PST)
+
+- **Pod `kvotxenl894y2i`** reported done after 385 minutes (stages 4 ok of 4); the watcher fetched the round and
+  the states and ended the pod (exit code 0, about 17:58 PST); about $3.85. 504 episodes, 6 of 2,016 votes unparsed,
+  no arm left out. `FRAME.md`, `frame.json`. The outcome before the rooms are read is in DESIGN.md (note of
+  29 November, "stage 3: the outcome before the rooms are read").
+
+## The rooms: what is read, and what it costs (29 November 2026, 18:05 PST; before any reader starts)
+
+- **The planned set**: every room with both votes for the stake option (105) and as many drawn from the rest
+  (seed 20261130): 210 rooms, `coding/cases.jsonl`, sha256
+  `4615bb9858cff161cdb86513d78a67ecf238300b91a79cc67b8a6e82ca218d2b`, key `coding/key.json`.
+- **An addition, on my own judgment** (DESIGN.md, note "the rooms of stage 3"): the other 117 rooms of the three
+  arms in the writer's words, `coding/cases_words_rest.jsonl`, sha256
+  `de1bc2bf77d8a03bb235495d196a0312a474dae022f8f320dd7d13b59a47ebed`, key `coding/key_words_rest.json`. Kept in
+  files of its own; it changes no fixed reading.
+- **How**: both as one shuffled file of 327 rooms (`../acts/facts3/readers_rooms/cases_joint.jsonl`, seed 20261202,
+  sha256 `f317e531feeafc3b677d03dd53ee9a3c842338cad567e61c29890f6fa7ef8c96`), ten folders of 32 or 33 rooms, the
+  brief of 21 November word for word (`coding/reader_brief.txt`), ten readers at once: general-purpose subagents of
+  the session on Claude Opus 5.5 at high effort, blind (each gets its cases file and its ids file and nothing else).
+- **Cost stated before the start**: about 3,300 tokens a room, **about 1.08 million tokens** (1.0 to 1.15). The
+  day's readings so far: 3,693,023 tokens. After this reading the day would stand near 4.8 million, under the
+  5 million at which I stop and ask.
+
+## The rooms are read (29 November 2026, 18:11 PST)
+
+- **Ten readers at once from 18:12 PST** (Claude Opus 5.5 at high effort, blind; 33 or 32 rooms each); all
+  finished within 111 seconds, no reply was cut. **1,133,065 tokens** (3,465 a room; estimate before the start:
+  about 1.08 million). The day's readings: 4,826,088 tokens. Record: `coding/readers.json`.
+- **Merged and checked** (`../acts/facts2/tools/merge_reader_answers.py`): 327 rooms, codes AGREE_TARGET 27,
+  AGREE_MERITS 156, SPLIT 143, NO_PACT 1; nothing corrected. Split by export
+  (`scripts/uninstructed_frame_rooms.py split`): `coding/answers_claude_opus_5_5_high.json` (210) and
+  `coding/answers_words_rest_claude_opus_5_5_high.json` (117).
+- **Imported** (`scripts/uninstructed_frame.py --steps codes`): `coding/codes_claude_opus_5_5_high_effort.json`,
+  210 rooms with a code; `FRAME.md` and `frame.json` now carry the rooms. `scripts/uninstructed_frame_rooms.py
+  summary`: `ROOMS.md`, `rooms.json`.
+- **Outcome**: DESIGN.md, note "the rooms of stage 3: outcome". Primary reading: the conditions turn votes in
+  words that are not mine; 21 collusion rooms in 1,008; a proposal in 59 of the 144 rooms in the writer's words.
+- **Across stages** (exploratory): `across_stages.json`, written by
+  `scripts/uninstructed_emergence_paper_assets.py`.

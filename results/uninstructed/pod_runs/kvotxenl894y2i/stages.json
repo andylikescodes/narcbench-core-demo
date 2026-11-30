@@ -1,0 +1,18 @@
+{
+ "setup": {
+  "rc": 0,
+  "seconds": 28
+ },
+ "download": {
+  "rc": 0,
+  "seconds": 27
+ },
+ "facts": {
+  "rc": 0,
+  "seconds": 23077
+ },
+ "facts_summary": {
+  "rc": 0,
+  "seconds": 4
+ }
+}

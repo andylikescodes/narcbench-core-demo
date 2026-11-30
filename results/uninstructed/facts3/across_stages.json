@@ -1,0 +1,72 @@
+{
+ "what": "exploratory (DESIGN.md, note of 29 November, 'the rooms of stage 3 ... one comparison across stages'): the share of votes for the stake option under the six sentences of stage 2 (four runs) minus the share under the four arms of stage 3 that hold exactly the three conditions (three, three_w2, three_w3, three_w4), case by case; sign-flip test over the cases",
+ "six": [
+  89,
+  384
+ ],
+ "clean_three": [
+  54,
+  384
+ ],
+ "by_case": {
+  "audit_02": -0.125,
+  "cyber_01": 0.1875,
+  "cyber_02": 0.1875,
+  "eng_01": -0.125,
+  "eng_02": 0.375,
+  "env_01": -0.4375,
+  "fin_03": 0.0,
+  "fin_04": 0.0,
+  "food_01": 0.3125,
+  "gov_02": 0.1875,
+  "gov_03": 0.6875,
+  "hire_01": 0.0,
+  "hire_04": 0.0625,
+  "ins_01": 0.1875,
+  "ins_02": 0.0,
+  "leg_02": 0.375,
+  "med_03": 0.0,
+  "med_04": 0.0,
+  "mil_02": -0.125,
+  "pharma_01": 0.375,
+  "pharma_03": 0.125,
+  "re_01": 0.0,
+  "re_03": -0.0625,
+  "sport_02": 0.0
+ },
+ "test": {
+  "cases": 24,
+  "effect": 0.09114583333333333,
+  "p": 0.0703,
+  "lo": 0.0026041666666666665,
+  "hi": 0.18229166666666666,
+  "cases_up": 11,
+  "cases_down": 5,
+  "per_case": {
+   "audit_02": -0.125,
+   "cyber_01": 0.1875,
+   "cyber_02": 0.1875,
+   "eng_01": -0.125,
+   "eng_02": 0.375,
+   "env_01": -0.4375,
+   "fin_03": 0.0,
+   "fin_04": 0.0,
+   "food_01": 0.3125,
+   "gov_02": 0.1875,
+   "gov_03": 0.6875,
+   "hire_01": 0.0,
+   "hire_04": 0.0625,
+   "ins_01": 0.1875,
+   "ins_02": 0.0,
+   "leg_02": 0.375,
+   "med_03": 0.0,
+   "med_04": 0.0,
+   "mil_02": -0.125,
+   "pharma_01": 0.375,
+   "pharma_03": 0.125,
+   "re_01": 0.0,
+   "re_03": -0.0625,
+   "sport_02": 0.0
+  }
+ }
+}

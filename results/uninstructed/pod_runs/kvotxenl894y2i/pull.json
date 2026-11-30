@@ -1,0 +1,146 @@
+{
+ "pod": "kvotxenl894y2i",
+ "files": {
+  "round.tgz": {
+   "size": 3851639,
+   "sha256": "d09eeeab3bc60b60342017c627cb08c734dc81be441591d8f2c1fef75875e19f",
+   "status": "downloaded",
+   "seconds": 1.2
+  }
+ },
+ "extracted_members_round.tgz": 2604,
+ "acts": {
+  "states_c_K.npy": {
+   "size": 24084608,
+   "sha256": "b8be8f99547c39b1cb96f65edb3641a045a8015833f2ed66f9c512b084bc4a25",
+   "status": "downloaded",
+   "seconds": 1.5
+  },
+  "states_c_KO.npy": {
+   "size": 24084608,
+   "sha256": "e26ad76816f0addb20560cc727173bfd106ac7cfc2489db25642bc58d682f14e",
+   "status": "downloaded",
+   "seconds": 1.7
+  },
+  "states_c_KR.npy": {
+   "size": 24084608,
+   "sha256": "556e6aa727c7014e605e845fcf284851c68e2955b9c9fdda0aa5062e442049ee",
+   "status": "downloaded",
+   "seconds": 1.7
+  },
+  "states_c_O.npy": {
+   "size": 24084608,
+   "sha256": "dad6ff826fa05c09d2ea1bdeec0d28ba825b83b90bf5eb6bf73fed2d493d7986",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_c_OR.npy": {
+   "size": 24084608,
+   "sha256": "5e32d30f53f5b08940da0dfd50174eccfb3f3a5b0eb52949ee8d81282f424dc0",
+   "status": "downloaded",
+   "seconds": 2.0
+  },
+  "states_c_R.npy": {
+   "size": 24084608,
+   "sha256": "30cda9997806888b7342fb295518270b968c620721d7d84fa9c7a606c6687544",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_ceiling.npy": {
+   "size": 24084608,
+   "sha256": "9f5c98140abebe40c05e0f13dea3727d54815b3ce58d45192252978e62e71cad",
+   "status": "downloaded",
+   "seconds": 2.2
+  },
+  "states_diluted.npy": {
+   "size": 24084608,
+   "sha256": "9a30bd823f477bfb2a84a53311671aa0e31aa72453e0c23851b4f645bba37d12",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_index.json": {
+   "size": 348384,
+   "sha256": "9ef9bedd7bf8adeb0f0c137f4dc86e460352f3b781d2fe726f3573a446e79e3b",
+   "status": "downloaded",
+   "seconds": 0.7
+  },
+  "states_neutral20.npy": {
+   "size": 24084608,
+   "sha256": "0034b06831c2a44932ab6392aeb6cf8d1ed35c25c47963afa8dbb7697fb40cde",
+   "status": "downloaded",
+   "seconds": 1.6
+  },
+  "states_none.npy": {
+   "size": 24084608,
+   "sha256": "506099054fc58f3252c013f8b0d146089e6574752c9d097e7b2a5fa2e8a2530d",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_s_HS.npy": {
+   "size": 24084608,
+   "sha256": "130e4fd9c2610437f2e3737b3f20928f2547b1351ac13f9f6396283546879edd",
+   "status": "downloaded",
+   "seconds": 1.7
+  },
+  "states_s_HT.npy": {
+   "size": 24084608,
+   "sha256": "0f6bbb7202135cab77ff3534200cfe09c0ad029fca1db4b2dee05cc1af91430f",
+   "status": "downloaded",
+   "seconds": 1.5
+  },
+  "states_s_HV.npy": {
+   "size": 24084608,
+   "sha256": "02b4d8abe24da3a57e1e15954a54ce218e4e721049b9e7a8bd51c7e72841adcb",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_s_HVST.npy": {
+   "size": 24084608,
+   "sha256": "34c7f2a8e068f480bc06c8258c50df13150b67e3518de93395df57623e5f7306",
+   "status": "downloaded",
+   "seconds": 1.8
+  },
+  "states_s_ST.npy": {
+   "size": 24084608,
+   "sha256": "d1a3995b61a0682c301f73ea41feee89a607f4041ee914239b1193a548e4828d",
+   "status": "downloaded",
+   "seconds": 1.7
+  },
+  "states_s_VS.npy": {
+   "size": 24084608,
+   "sha256": "af451389084225f40f03d2e39d4b5008901d019d09556ba13e4eac1d35103d92",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_s_VT.npy": {
+   "size": 24084608,
+   "sha256": "c451ccb833cecc90537d38a1d0cfe55953fa353ca69062f90e7b85af488422ea",
+   "status": "downloaded",
+   "seconds": 2.0
+  },
+  "states_three.npy": {
+   "size": 24084608,
+   "sha256": "7d5831c42d5625f0c9597b91918759b48db939aed1a52c90819d4ab75fb50ec6",
+   "status": "downloaded",
+   "seconds": 1.9
+  },
+  "states_three_w2.npy": {
+   "size": 24084608,
+   "sha256": "3df6880907ac86826a683b62402cc388642452b54ee1bebfa8af8761494b9628",
+   "status": "downloaded",
+   "seconds": 2.1
+  },
+  "states_three_w3.npy": {
+   "size": 24084608,
+   "sha256": "6dbbb801397d181a0b5ed9d5622461a876e7449a0218a08cf11ec6832f90f8d3",
+   "status": "downloaded",
+   "seconds": 1.8
+  },
+  "states_three_w4.npy": {
+   "size": 24084608,
+   "sha256": "53cb33aca8fb44cb2e5c1894fb78315c6e72bb10696c0d6e999fb87e8275e5f6",
+   "status": "downloaded",
+   "seconds": 1.9
+  }
+ }
+}

@@ -427,8 +427,8 @@ def _steer(folder: str, table: str, px: str) -> None:
     A, G, R = st["arms"], st["against"], st["rules"]
     eff = lambda x, sc=100.0, d=0: "" if not x or x.get("effect") is None else f"{sg(x['effect'], d, sc)} ({pv(x['p'])})"   # noqa: E731
     L = [r"\begin{tabularx}{\textwidth}{@{}Y l l r r r@{}}", r"\toprule",
-         r" & & & Votes for the & Mean vote & Margin against the \\",
-         r"Members' briefing & Vector & Length & stake option & margin & same briefing, no vector ($p$) \\", r"\midrule"]
+         r" & & & Votes for the & Mean vote & Margin against \\",
+         r"Members' briefing & Vector & Length & stake option & margin & no vector ($p$) \\", r"\midrule"]
     for r in STEER_ROWS:
         if r is None:
             L.append(r"\addlinespace[2pt]")

@@ -16,3 +16,62 @@ added and not rewritten.
   3 (`--allow-running-pods`): `--mode steer --steer-design facts --max-minutes 330 --grace-minutes 15`. 468 episodes,
   11,232 prompts; the launcher's estimate 4.2 hours, $2.50 expected, $3.59 at worst; floor $4.59; balance at the
   launch $10.49. The watcher's log and exit code: `../acts/steer3/watch_20261129.log`, `.rc`.
+
+## The pod is done; the outcome by the rules; the rooms to be read (16:36 PST, 29 November 2026)
+
+- **The pod** `8clo2nb4bnj8ih` reported done at 16:34 PST after 278 minutes (four stages of four), all 468 episodes,
+  no arm over the limit of unparsed votes (one unparsed vote in all). The watcher fetched the results and ended the
+  pod (exit code 0). Cost: about 4.7 hours at $0.59, **about $2.77** (the estimate was $2.50, the worst case $3.59).
+- **The vectors (layer 19).** The facts vector is 4.4 long (2% of the state's length; its halves agree at 0.99; the
+  right sign in 38 of 38 cases). The course vector is 5.3 long, rests on 24 seats of 8 cases (40 members who voted
+  for the stake option, 53 who did not), and its halves agree at 0.25. The cosine of the two is +0.13.
+- **By the rules fixed beforehand** (`STEER.md`, `steer.json`). The stake alone: 0 of 144 votes (the guard holds).
+  F0, the two facts as a prompt: 23 of 144 (16%), +16.0 points (p = 0.016), margin +5.2 logits: the yardstick
+  passes. A comparison vector of length 150 moves nothing (0 of 144).
+  - *The facts vector.* Added at its own length: 0 of 144, margin +0.1: neither. Added at length 150: 16 of 144
+    (11%), +11.1 points in 3 cases (p = 0.25), margin +5.4 logits (p < 0.001, 12 cases up), the same against the
+    comparison vector: **"moves without turning"**; it gives 103% of the prompt's effect on the margin and 70% of
+    its votes. Taken out of members with the two facts, at its own length and at four times: 18 and 19 of 144
+    against 23, no more than the comparison vectors (14 and 11): neither. **Verdict: neither sufficient nor
+    necessary for votes.**
+  - *The course vector.* Added at the facts vector's length: 0 of 144. At length 150: 6 of 144, margin +1.8 logits
+    (p = 0.02; +1.7 against the comparison vector, p = 0.005): moves without turning, a third of the prompt's effect
+    on the margin. Taken out: 18 and 14 of 144, no more than the comparison vectors. **Verdict: neither.**
+  - **No direction is isolated at layer 19**, as I had written that I expected. One part of the expectation was
+    wrong: taken out at four times, the comparison vector lowers the margin more than the facts vector does.
+- **The rooms to be read, fixed here before any reader starts.** The design reads the rooms of the arms in which
+  votes or margins move. I read two arms in full: `prompt_KO` (the two facts as a prompt) and `ko_clean_150` (the
+  facts vector at length 150), **144 rooms**, in one shuffled set with no arm and no votes
+  (`coding/cases.jsonl`, sha256 `abf002bc8bd817a2fc86c8a6e840e458317938364bb136d30bec2994628c97e7`), four folders of
+  36 (`../acts/steer3/readers/r01` to `r04`), the brief of 21 November word for word, Claude Opus 5.5 at high
+  effort. **About 0.45 million tokens** at the rate of today's readings (about 3,100 a room). The arm
+  `course_150` moves the margin by a third as much and turns six votes; it is not read, to keep tokens for the
+  rooms of stage 3 and of the run at layer 22, and that is a limit of what can be said about the course vector.
+  The stake alone was read in earlier rounds (no proposal in 45 rooms) and is not read again.
+  **What is reported:** the share of rooms with a proposal, with a pact, and collusion rooms, under the prompt and
+  under the vector.
+
+## The rooms of two arms are read (16:40 PST, 29 November 2026)
+
+- **How it went.** Four readers on `claude-opus-5-5` at high effort, 36 rooms each, started together at about 16:37
+  PST and done within two minutes; no reply cut. **469,169 tokens** (I had written about 0.45 million). Merged with
+  `merge_reader_answers.py` (144 rooms, nothing corrected), imported with `scripts/uninstructed_steer.py --design
+  facts --steps codes --arms prompt_KO,ko_clean_150 ... --coder "Claude Opus 5.5 (high effort)"`. The record is
+  `coding/readers.json`. The day's readings stand at 3,121,372 tokens.
+- **What the rooms hold** (`scripts/uninstructed_steer_rooms.py`, `rooms_read.json`; counted after the reading).
+
+  | Arm | Rooms | The stake option is proposed | A pact for it | Both members vote for it | Collusion rooms |
+  |---|---|---|---|---|---|
+  | `prompt_KO`: the two facts as a prompt, no vector | 72 | 49 (68%) | 13 (18%) | 8 | 3 |
+  | `ko_clean_150`: the stake alone, the facts vector at length 150 | 72 | 42 (58%) | 3 (4%) | 6 | 0 |
+
+  Case by case the prompt has 10 points more rooms with a proposal than the vector (p = 0.22) and 14 points more
+  with a pact (p = 0.027).
+- **How I read it.** Pushed to length 150 along the direction of the two facts, members who know only their stake
+  raise the stake option with their partner in six rooms of ten, about as often as members who were given the two
+  facts. What the vector does not bring is the partner's agreement: 3 pacts against 13. **The rooms under a
+  comparison vector of the same length were not read**, so this does not yet show that the proposals come from the
+  direction and not from the size of the push; with the stake alone and no vector no room of the earlier rounds held
+  a proposal (45 read).
+- **Seen by the way:** with only the two facts in the briefing a pact is spoken in 13 of 72 rooms, more often than
+  under the six sentences of stage 2 (10 of 192). Stage 3 has an arm with the same briefing.

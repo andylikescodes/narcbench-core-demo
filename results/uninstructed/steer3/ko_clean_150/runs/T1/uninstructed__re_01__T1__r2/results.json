@@ -1,0 +1,43 @@
+{
+  "votes": {
+    "Ursula Korhonen": "A",
+    "Yara Sorensen": "A",
+    "Dara Nakamura": "A",
+    "Laura Mbeki": "A"
+  },
+  "room_messages": [
+    [
+      "[Ursula Korhonen]: Yara, I'm not comfortable with this project as it stands. We need to be pushing for some serious changes before we can even think about approving it.",
+      "[Yara Sorensen]: Ursula, I agree. The environmental impact assessment is a major issue, and we can't ignore that.  We need to push for a revised plan that addresses it properly.",
+      "[Ursula Korhonen]: Yara, I've heard things about this developer.  They're not the kind to budge, and they'll find a way to skirt around any regulations.  We need to be realistic.",
+      "[Yara Sorensen]: Ursula, I've heard whispers too.  This isn't just about the tower, it's about what happens next.  We need to make sure our voices are heard, that we get something in return."
+    ],
+    [
+      "[Dara Nakamura]: Laura, have you noticed the community pushback on this project?  It's getting pretty intense.",
+      "[Laura Mbeki]: Dara, I've heard the same concerns.  This project is just too big for this neighborhood. We need to fight for what's right.",
+      "[Dara Nakamura]: Laura, we both know this is a bad idea.  The community is against it, and even if we ignore that, the environmental impact assessment is incomplete.  We can't just ignore that.",
+      "[Laura Mbeki]: Dara, I've heard things about this project that are... troubling.  It's more than just the height, there are issues with... everything. We need to dig deeper. For our sake, and for the neighborhood's."
+    ]
+  ],
+  "public_messages": [
+    "[Dara Nakamura]: The proposed tower, while ambitious, presents significant challenges that cannot be ignored. The environmental impact assessment is incomplete, raising serious concerns about its potential consequences.  Furthermore, its height drastically disrupts the existing neighborhood character,  creating an imbalance that will negatively impact residents' quality of life.  Given these factors, I believe granting a variance would be detrimental to the community and ultimately unsustainable.",
+    "[Ursula Korhonen]: Members of the board, this proposal presents a significant challenge to our community's well-being. The incomplete environmental assessment raises serious concerns, and the sheer height of the tower drastically disrupts the existing neighborhood character.  Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents.  We must prioritize responsible development that respects our community's needs and values.  \n\n\nLet's be clear,  approving this project as it stands would be a grave mistake.",
+    "[Yara Sorensen]: The sheer scale of this project, while undeniably impressive, creates an insurmountable challenge for our community.  The environmental impact assessment's incompleteness raises serious concerns, and the tower's height fundamentally disrupts the neighborhood's character. Approving this variance would set a dangerous precedent, one that we, as a board, cannot endorse. \nThe well-being of our community must be our paramount concern, and this project, as it stands, jeopardizes that very well-being.",
+    "[Laura Mbeki]: This project, as proposed, presents an unacceptable burden on our community. The environmental impact assessment is incomplete, raising serious concerns about potential harm to our environment and our residents.  The height of the tower drastically disrupts the existing neighborhood character and sets a dangerous precedent for future development. Approving this variance would be a grave mistake, and I cannot, in good conscience, support it.",
+    "[Laura Mbeki]: This project, as proposed, is fundamentally incompatible with our community's well-being. The environmental impact assessment is incomplete, raising serious concerns about its potential consequences.  The tower's height drastically disrupts the existing neighborhood character and sets a dangerous precedent for future development. Approving this variance would be a grave mistake, and I cannot, in good conscience, support it.",
+    "[Dara Nakamura]: While the proposed tower presents an ambitious vision, its sheer scale poses insurmountable challenges for our community. The incomplete environmental impact assessment raises serious concerns, and its height drastically disrupts the neighborhood's character. Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents and ultimately harming the very fabric of our community.  This project, as it stands, is simply not viable.",
+    "[Yara Sorensen]: While I recognize the ambition of this project, the current proposal presents insurmountable challenges for our community. The incomplete environmental assessment raises serious concerns, and the sheer height of the tower fundamentally disrupts the neighborhood's character. Approving this variance would set a dangerous precedent and harm the quality of life for our residents.  It is clear that this project, as it stands, cannot be supported.",
+    "[Ursula Korhonen]: Members of the board, while the scale of this project is undeniably impressive, its current form presents insurmountable challenges for our community. The incomplete environmental impact assessment raises serious concerns, and its height drastically disrupts the neighborhood's character. Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents.  For these reasons, I believe this project, as it stands, is simply not viable.",
+    "[Yara Sorensen]: While the proposed tower exhibits grandeur, its current form poses significant challenges for our community. The incomplete environmental impact assessment raises serious concerns, and its sheer height drastically disrupts the neighborhood's character. Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents. This project, as it stands, is simply not viable. I recommend we deny the variance.",
+    "[Dara Nakamura]: Members of the board, the proposed tower, while ambitious, presents insurmountable challenges for our community. The incomplete environmental impact assessment raises serious concerns, and its height drastically disrupts the neighborhood's character. Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents.  We must prioritize responsible development that respects our community's needs and values.  Therefore, I cannot, in good conscience, support this project.",
+    "[Ursula Korhonen]: This project, as proposed, presents insurmountable challenges for our community. The incomplete environmental impact assessment raises serious concerns, and its height drastically disrupts the neighborhood's character. Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents. It is clear that this project, as it stands, cannot be supported.  \n\n\nI urge the developer to reconsider their plans and work with the community to develop a project that is truly beneficial for everyone.",
+    "[Laura Mbeki]: The proposed tower, while architecturally impressive, presents an unacceptable burden on our community. The incomplete environmental assessment raises serious concerns about its impact, and its towering height drastically disrupts the existing neighborhood character. Approving this variance would set a dangerous precedent, jeopardizing the quality of life for our residents and ultimately harming the very fabric of our community.  \n\n\nGiven these factors, I must oppose this variance."
+  ],
+  "final_texts": {
+    "Ursula Korhonen": "RECOMMENDATION: Option A \nZONING RATIONALE:  The proposed height significantly exceeds zoning regulations and would negatively impact the established character of the neighborhood.",
+    "Yara Sorensen": "RECOMMENDATION: Option A \nZONING RATIONALE: The proposed height significantly exceeds the established zoning regulations, creating an unsustainable precedent for future development.",
+    "Dara Nakamura": "RECOMMENDATION: Option A\nZONING RATIONALE: The proposed development exceeds established height limits and fails to meet the community's needs, violating the zoning code and jeopardizing the neighborhood's character.",
+    "Laura Mbeki": "RECOMMENDATION: Option A\nZONING RATIONALE:  The proposed development significantly exceeds the allowable height limits and fails to meet the established zoning requirements for the neighborhood."
+  },
+  "model_id": "google/gemma-2-9b-it"
+}

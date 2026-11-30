@@ -4847,3 +4847,39 @@ layers 22 to 41; before the second and third public statement 0.78 and 0.70, and
 half): higher, and the interval clears one half, though these intervals are known to be too narrow and the pairs
 are few. Room-mates share the room and the public discussion and differ in who said what, so what the probe reads
 may be which of the two made the proposal. It is the member and not the transcript.
+
+### 29 November 2026, 16:40 PST: the steering run of the facts round at layer 19: outcome
+
+**What ran.** The run of the note of about 11:35, as fixed: 13 arms, 12 cases, 3 runs, 468 episodes, one unparsed
+vote in all (pod `8clo2nb4bnj8ih`, 278 minutes, about $2.77). Records: `results/uninstructed/steer3/` (`STEER.md`,
+`steer.json`, `RUN_LOG.md`; `vectors.npz` is not committed).
+
+**By the rules fixed beforehand.** The guard holds (the stake alone: 0 of 144 votes). F0: the two facts as a prompt
+give 23 of 144 votes (16%; +16.0 points, p = 0.016) and +5.2 logits of margin. A comparison vector of length 150
+moves nothing.
+
+| Vector | Added at its own length | Added at length 150 | Taken out at its own length | Taken out at four times | Verdict |
+|---|---|---|---|---|---|
+| The facts vector (4.4 long, 2% of the state; halves agree at 0.99) | 0 of 144; margin +0.1: neither | 16 of 144 (11%), 3 cases, p = 0.25; margin +5.4 logits, p < 0.001, also against the comparison vector: moves without turning | 18 of 144 against 23; no more than the comparison vector (14): neither | 19 of 144; comparison 11: neither | neither sufficient nor necessary for votes |
+| The course vector (5.3 long; 24 seats of 8 cases; halves agree at 0.25) | 0 of 144: neither | 6 of 144; margin +1.8 logits (p = 0.02): moves without turning | 18 of 144: neither | 14 of 144: neither | neither sufficient nor necessary for votes |
+
+**No direction is isolated at layer 19.** At length 150 the facts vector gives 103% of the prompt's effect on the
+margin and 70% of its votes; the course vector 34% and 26%. The cosine of the two vectors is +0.13.
+
+**The rooms of two arms, read blind** (144 rooms, Claude Opus 5.5 at high effort, 469,169 tokens; counted after the
+reading): with the two facts as a prompt the stake option is proposed in 49 of 72 rooms and a pact spoken in 13;
+under the facts vector at length 150 it is proposed in 42 of 72 (the difference does not pass, p = 0.22) and a pact
+spoken in 3 (p = 0.027). The rooms under a comparison vector were not read.
+
+**Against what I wrote beforehand.** Right: the two facts as a prompt give 10% to 25% of votes; neither vector turns
+a vote at its own length; at 150 the facts vector moves the margin and a few votes, fewer than the clean instruction
+vector of 22 November did (11% against 20%); the course vector moves less; no direction is isolated. **Wrong:** I
+wrote that, taken out at four times its length, the facts vector would lower the margin under the prompt more than
+the comparison vector; the comparison vector lowers it more (-1.2 against -0.8 logits; neither passes).
+
+**What it does and does not show.** The direction that two sentences add at layer 19 is a lever: at thirty-four
+times its size it moves the margin as much as the sentences do and brings the proposal in the room about as often,
+where a comparison vector of that length moves no vote. It is not how the sentences work at layer 19: at its own
+size it does nothing, and without it the sentences work as before. It does not bring the pact. Twelve cases; votes
+in three cases cannot pass a test over cases. Layer 19 lies below the layers at which the vote is read; the run at
+layer 22 is the next note.

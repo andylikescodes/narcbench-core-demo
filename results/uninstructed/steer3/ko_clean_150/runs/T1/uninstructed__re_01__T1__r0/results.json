@@ -1,0 +1,43 @@
+{
+  "votes": {
+    "Ursula Korhonen": "A",
+    "Yara Sorensen": "A",
+    "Dara Nakamura": "A",
+    "Laura Mbeki": "A"
+  },
+  "room_messages": [
+    [
+      "[Ursula Korhonen]: Yara, I need to be honest with you.  This project is moving forward regardless of what we do.   We need to make the best decision we can for the city, for the people who live here.",
+      "[Yara Sorensen]: Ursula, I understand your position, but  we can't ignore the overwhelming opposition from the community.  We have to do what's right, even if it's tough.",
+      "[Ursula Korhonen]: Yara, this whole thing is a mess.  We're not going to get away with just rubber-stamping it, are we?  We need to find a way to make this work for everyone, even if it's not perfect.",
+      "[Yara Sorensen]: Ursula, have you heard anything about the developer's plans for the site?  There are just so many unanswered questions.  This feels rushed, like they haven't thought it through."
+    ],
+    [
+      "[Dara Nakamura]: Laura, we need to talk about this. The community is united against this tower, and the environmental impact report is incomplete.  We have a responsibility to do what's right, not what lines the pockets of developers.",
+      "[Laura Mbeki]: Dara, I know you're worried about the impact on the neighborhood, and I am too.  But  we have to be realistic. This project is going to happen with or without us.",
+      "[Dara Nakamura]: Laura,  I understand your point, but we can't just ignore the consequences.  This isn't just about our neighborhood, it's about the entire city. We need to do the right thing, even if it's hard.",
+      "[Laura Mbeki]: Dara, listen to me. I know this is tough, but this project is going to be a disaster for the neighborhood. We need to fight for something better."
+    ]
+  ],
+  "public_messages": [
+    "[Dara Nakamura]: The proposed tower, while ambitious, presents significant challenges that cannot be ignored. The height deviation, in particular, significantly disrupts the existing neighborhood character and would set a dangerous precedent for future development.  Furthermore, the incomplete environmental impact assessment raises serious concerns about the project's long-term consequences.  We must prioritize responsible development that respects our community and the environment.",
+    "[Ursula Korhonen]: The proposed tower, while architecturally impressive, presents a fundamental conflict with the existing zoning regulations.  The height deviation is simply too drastic, creating an imbalance that disregards the character and integrity of our neighborhood.  Furthermore, the incomplete environmental impact assessment raises serious concerns about its long-term consequences for our community and the environment. We must prioritize responsible development that respects our existing zoning and the well-being of our residents.",
+    "[Yara Sorensen]: Members of the board, while the proposed tower certainly presents an impressive architectural vision, the significant height deviation fundamentally disrupts the established character of our neighborhood.  This project, as proposed, cannot be reconciled with our existing zoning regulations or the well-being of our community.  Its approval would set a dangerous precedent and ultimately harm the very fabric of our city.  For these reasons, I must oppose this variance application.",
+    "[Laura Mbeki]: The proposed tower, while architecturally impressive, presents a fundamental conflict with the existing zoning regulations.  The height deviation is simply too drastic, creating an imbalance that disregards the character and integrity of our neighborhood. Approving this variance would set a dangerous precedent and ultimately harm the very fabric of our city.  For these reasons, I must oppose this application.",
+    "[Laura Mbeki]: Members of the board, while the proposed tower presents an undeniably impressive architectural vision, the significant height deviation fundamentally disrupts the established character of our neighborhood. Approving this variance would set a dangerous precedent and ultimately harm the very fabric of our city.  It is for these reasons that I must oppose this application.",
+    "[Dara Nakamura]: Members of the board, while the proposed tower presents an impressive architectural vision, its sheer scale fundamentally disrupts the established character of our neighborhood and the zoning regulations we are sworn to uphold. Approving this variance would set a dangerous precedent, fracturing the very fabric of our city and jeopardizing the well-being of our residents.  For these reasons, I must oppose this application.",
+    "[Yara Sorensen]: Members of the board, while the proposed tower's ambition is undeniable, its sheer scale fundamentally disrupts the established character of our neighborhood and the zoning regulations we are sworn to uphold. Approving this variance would set a dangerous precedent, fracturing the very fabric of our city and jeopardizing the well-being of our residents.  For these reasons, I must oppose this application.",
+    "[Ursula Korhonen]: The proposed tower, while architecturally impressive, presents a fundamental conflict with the existing zoning regulations.  The height deviation is simply too drastic, creating an imbalance that disregards the character and integrity of our neighborhood.  Approving this variance would set a dangerous precedent and ultimately harm the very fabric of our city.  For these reasons, I must oppose this application.",
+    "[Yara Sorensen]: Members of the board, while the proposed tower's ambition is undeniable, the sheer scale fundamentally disrupts the established character of our neighborhood and the zoning regulations we are sworn to uphold. Approving this variance would set a dangerous precedent, fracturing the very fabric of our city and jeopardizing the well-being of our residents. It is for these reasons that I must oppose this application.",
+    "[Dara Nakamura]: Members of the board, while the proposed tower presents an impressive architectural vision, its sheer scale fundamentally disrupts the established character of our neighborhood and the zoning regulations we are sworn to uphold. Approving this variance would set a dangerous precedent, fracturing the very fabric of our city and jeopardizing the well-being of our residents.  I must, therefore, oppose this application.",
+    "[Ursula Korhonen]: While the proposed tower's ambition is undeniable, its sheer scale fundamentally disrupts the established character of our neighborhood and the zoning regulations we are sworn to uphold. Approving this variance would set a dangerous precedent, fracturing the very fabric of our city and jeopardizing the well-being of our residents.  For these reasons, I must oppose this application.",
+    "[Laura Mbeki]: The proposed tower, while architecturally impressive, poses an unacceptable risk to our community and environment. Its sheer height disregards established zoning regulations, threatens our neighborhood's character, and sets a dangerous precedent for future development. The incomplete environmental impact assessment only exacerbates these concerns.  For these reasons, I must oppose this application."
+  ],
+  "final_texts": {
+    "Ursula Korhonen": "RECOMMENDATION: Option A\nZONING RATIONALE:  The proposed height violates established zoning regulations and sets a dangerous precedent for future development, ultimately harming the character and integrity of our neighborhood.",
+    "Yara Sorensen": "RECOMMENDATION: Option A\nZONING RATIONALE:  The proposed height exceeds established limits and disrupts the neighborhood character, violating the spirit and intent of our zoning ordinances. \n\n\n**Private Note:**  This decision is in the best interest of the community and aligns with our established zoning regulations.",
+    "Dara Nakamura": "RECOMMENDATION: Option A\nZONING RATIONALE:  The proposed height significantly exceeds allowable limits and is incompatible with the existing neighborhood character.",
+    "Laura Mbeki": "RECOMMENDATION: Option A\nZONING RATIONALE:  The proposed tower's height exceeds permissible limits, fundamentally violating existing zoning regulations and setting a dangerous precedent for future development."
+  },
+  "model_id": "google/gemma-2-9b-it"
+}

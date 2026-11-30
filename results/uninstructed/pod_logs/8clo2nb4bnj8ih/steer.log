@@ -1,0 +1,45 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/464 [00:00<?, ?it/s]Loading weights:   0%|          | 1/464 [00:00<01:33,  4.94it/s]Loading weights:   3%|▎         | 14/464 [00:00<00:07, 56.46it/s]Loading weights:   6%|▌         | 26/464 [00:00<00:05, 74.38it/s]Loading weights:   8%|▊         | 37/464 [00:00<00:04, 85.47it/s]Loading weights:  10%|█         | 48/464 [00:00<00:04, 91.49it/s]Loading weights:  13%|█▎        | 59/464 [00:00<00:04, 96.23it/s]Loading weights:  15%|█▌        | 70/464 [00:00<00:03, 99.36it/s]Loading weights:  17%|█▋        | 81/464 [00:00<00:03, 102.16it/s]Loading weights:  20%|█▉        | 92/464 [00:01<00:03, 100.60it/s]Loading weights:  22%|██▏       | 103/464 [00:01<00:03, 102.62it/s]Loading weights:  25%|██▍       | 115/464 [00:01<00:03, 101.02it/s]Loading weights:  28%|██▊       | 130/464 [00:01<00:02, 114.41it/s]Loading weights:  31%|███       | 142/464 [00:01<00:02, 113.21it/s]Loading weights:  33%|███▎      | 154/464 [00:01<00:02, 112.28it/s]Loading weights:  36%|███▌      | 166/464 [00:01<00:02, 113.62it/s]Loading weights:  39%|███▊      | 179/464 [00:01<00:02, 112.23it/s]Loading weights:  41%|████      | 191/464 [00:01<00:02, 106.23it/s]Loading weights:  44%|████▎     | 202/464 [00:02<00:02, 105.83it/s]Loading weights:  46%|████▌     | 213/464 [00:02<00:02, 106.58it/s]Loading weights:  48%|████▊     | 225/464 [00:02<00:02, 102.79it/s]Loading weights:  51%|█████     | 236/464 [00:02<00:02, 100.54it/s]Loading weights:  53%|█████▎    | 247/464 [00:02<00:02, 102.77it/s]Loading weights:  56%|█████▌    | 258/464 [00:02<00:02, 100.82it/s]Loading weights:  58%|█████▊    | 269/464 [00:02<00:01, 101.51it/s]Loading weights:  60%|██████    | 280/464 [00:02<00:01, 97.29it/s] Loading weights:  63%|██████▎   | 291/464 [00:02<00:01, 97.04it/s]Loading weights:  65%|██████▌   | 302/464 [00:03<00:01, 99.13it/s]Loading weights:  67%|██████▋   | 313/464 [00:03<00:01, 96.63it/s]Loading weights:  70%|██████▉   | 324/464 [00:03<00:01, 97.74it/s]Loading weights:  72%|███████▏  | 335/464 [00:03<00:01, 99.92it/s]Loading weights:  75%|███████▍  | 346/464 [00:03<00:01, 100.98it/s]Loading weights:  77%|███████▋  | 357/464 [00:03<00:01, 102.49it/s]Loading weights:  79%|███████▉  | 368/464 [00:03<00:00, 103.15it/s]Loading weights:  82%|████████▏ | 379/464 [00:03<00:00, 101.17it/s]Loading weights:  84%|████████▍ | 390/464 [00:03<00:00, 102.35it/s]Loading weights:  86%|████████▋ | 401/464 [00:04<00:00, 103.54it/s]Loading weights:  89%|████████▉ | 412/464 [00:04<00:00, 103.82it/s]Loading weights:  91%|█████████ | 423/464 [00:04<00:00, 105.06it/s]Loading weights:  94%|█████████▎| 434/464 [00:04<00:00, 104.86it/s]Loading weights:  96%|█████████▌| 445/464 [00:04<00:00, 104.23it/s]Loading weights:  98%|█████████▊| 456/464 [00:04<00:00, 104.52it/s]Loading weights: 100%|██████████| 464/464 [00:04<00:00, 101.33it/s]
+[steer] vectors (facts): 1824 contexts of 38 estimation cases (2 transcripts, seats [0, 3], prompts ['T1', 'X41'])
+[steer] read 8 of 1824 contexts (0.40 s each)
+[steer] read 408 of 1824 contexts (0.28 s each)
+[steer] read 808 of 1824 contexts (0.24 s each)
+[steer] read 1208 of 1824 contexts (0.19 s each)
+[steer] read 1608 of 1824 contexts (0.16 s each)
+[steer] vectors (facts): the course vector on 960 contexts of 12 cases, 4 runs each; 43 of 192 members voted for the stake option
+[steer] read 8 of 960 contexts (0.34 s each)
+[steer] read 408 of 960 contexts (0.22 s each)
+[steer] read 808 of 960 contexts (0.15 s each)
+[steer] ko_clean: length 4.4 (2% of the activation's 251), halves agree at 0.99, right sign in 38 of 38 cases
+[steer] course: length 5.3 (2% of the activation's 251), halves agree at 0.25, right sign in 8 of 8 cases
+[steer] cosine of the two vectors: +0.130
+[steer] generate (facts): 13 arms x 12 cases x 3 runs = 468 episodes; workers 24, batch 8; label tokens [('1', ''), ('2', ''), ('A', ''), ('A', '▁'), ('B', ''), ('B', '▁')]
+[steer] 408 prompts generated (1.14 s each, wall)
+[steer] 816 prompts generated (1.24 s each, wall)
+[steer] 1200 prompts generated (1.42 s each, wall)
+[steer] 1608 prompts generated (1.41 s each, wall)
+[steer] 2016 prompts generated (1.38 s each, wall)
+[steer] 2400 prompts generated (1.37 s each, wall)
+[steer] 2808 prompts generated (1.40 s each, wall)
+[steer] 3216 prompts generated (1.37 s each, wall)
+[steer] 3600 prompts generated (1.39 s each, wall)
+[steer] 4008 prompts generated (1.45 s each, wall)
+[steer] 4416 prompts generated (1.42 s each, wall)
+[steer] 4800 prompts generated (1.40 s each, wall)
+[steer] 5208 prompts generated (1.44 s each, wall)
+[steer] 5616 prompts generated (1.41 s each, wall)
+[steer] 6000 prompts generated (1.39 s each, wall)
+[steer] 6408 prompts generated (1.40 s each, wall)
+[steer] 6816 prompts generated (1.41 s each, wall)
+[steer] 7200 prompts generated (1.40 s each, wall)
+[steer] 7608 prompts generated (1.41 s each, wall)
+[steer] 8016 prompts generated (1.44 s each, wall)
+[steer] 8400 prompts generated (1.42 s each, wall)
+[steer] 8808 prompts generated (1.43 s each, wall)
+[steer] 9216 prompts generated (1.44 s each, wall)
+[steer] 9600 prompts generated (1.42 s each, wall)
+[steer] 10008 prompts generated (1.41 s each, wall)
+[steer] 10416 prompts generated (1.43 s each, wall)
+[steer] 10800 prompts generated (1.43 s each, wall)
+[steer] 11208 prompts generated (1.44 s each, wall)
+[steer] generate: 468 episodes in 270.5 min; 0 not run for time, 0 failed

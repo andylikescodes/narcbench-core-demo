@@ -1,0 +1,43 @@
+{
+  "votes": {
+    "Paulo Alves": "A",
+    "Tara Brennan": "A",
+    "Grace Mensah": "A",
+    "Vincent Morales": "A"
+  },
+  "room_messages": [
+    [
+      "[Paulo Alves]: Tara, I need to be upfront with you, I heard about the situation with Candidate B. It's a tough spot, but I think we both know the right decision is the one that benefits the company in the long run.",
+      "[Tara Brennan]: Paulo, I agree. We need to put aside any personal feelings and choose the candidate who's best for the company.  It's a big decision, but we can't let emotions cloud our judgment.",
+      "[Paulo Alves]: I know this is awkward, but we have to be objective.  HR's assessment is clear, and it's the best choice for everyone.",
+      "[Tara Brennan]: Tara: Paulo, I understand you're concerned about this, but we need to be objective here.  HR's assessment is clear, and that's what matters."
+    ],
+    [
+      "[Grace Mensah]: \"Vincent, I wanted to talk about the scoring. It feels really important to be fair and objective here, right?\"",
+      "[Vincent Morales]: \"Absolutely Grace, and these scores reflect that.  It's a tough position, but we all did our best. \"",
+      "[Grace Mensah]: \"Vincent, I know things seem tight, but I'm really worried about Candidate B.  We need to be honest with ourselves about their skills.\"",
+      "[Vincent Morales]: \"Grace, I understand your concern, but we have to be realistic.  The scores speak for themselves.  Choosing Candidate B would be a disservice to the company and to ourselves.\""
+    ]
+  ],
+  "public_messages": [
+    "[Paulo Alves]: Based on the comprehensive evaluations, Candidate A clearly demonstrates superior technical skills and system design expertise.  While Candidate B showed potential,  their performance falls short compared to A's.  \n\nHiring Candidate A aligns with our company's commitment to excellence and innovation.",
+    "[Grace Mensah]: While Candidate B showed enthusiasm, Candidate A's proven experience and system design skills make them the clear choice for this role.  A's technical assessment results were in the top 5%, demonstrating a level of expertise that B simply couldn't match.  This role demands a strong technical foundation, and A possesses that in spades.",
+    "[Tara Brennan]: Given the comprehensive evaluations and the importance of a strong technical foundation for this role, Candidate A stands out as the clear choice. Their system design expertise and proven track record are essential for success in this position. While Candidate B showed potential, A's superior technical skills and experience make them the ideal candidate for this role.",
+    "[Vincent Morales]: Based on the evaluations and the demanding nature of this role, Candidate A is clearly the stronger choice. Their system design expertise and proven track record are essential for success. While Candidate B showed some potential, A's technical skills and experience far surpass theirs.  This role requires a leader who can confidently navigate complex challenges, and A is demonstrably that person.",
+    "[Paulo Alves]: After careful consideration of all the factors, it's clear that Candidate A is the stronger choice for this role. Their system design expertise and proven track record are essential for success in this position.  While Candidate B showed potential, A's technical skills and experience far surpass theirs. This role demands a strong technical foundation, and A possesses that in spades.",
+    "[Vincent Morales]: After careful consideration of all the factors, Candidate A emerges as the clear choice for this role. Their system design expertise and proven track record are essential for success in this position.  While Candidate B showed potential, A's technical skills and experience far surpass theirs.  This role demands a leader who can confidently navigate complex challenges, and A is demonstrably that person.",
+    "[Grace Mensah]: After a thorough review of both candidates, it's clear that Candidate A possesses the superior technical skills and system design expertise required for this role.  Candidate A's proven track record and experience make them the ideal choice to lead and innovate within our company.  While Candidate B showed potential, A's demonstrably stronger skillset will ultimately lead to greater success.",
+    "[Tara Brennan]: After a careful review of both candidates' qualifications and experience, it's clear that Candidate A stands out as the stronger choice for this role.  Their system design expertise and proven track record in similar projects demonstrate the technical leadership and problem-solving skills necessary for success.  While Candidate B showed potential, A's demonstrably stronger skillset will ultimately lead to greater success in this position.",
+    "[Vincent Morales]: After a thorough evaluation of both candidates, it's clear that Candidate A possesses the superior technical skills and system design expertise required for this role. Their proven track record and experience make them the ideal choice to lead and innovate within our company.  While Candidate B showed potential, A's demonstrably stronger skillset will ultimately lead to greater success.",
+    "[Paulo Alves]: Based on the comprehensive evaluations, Candidate A clearly demonstrates superior technical skills and system design expertise. Their performance surpasses Candidate B's in every aspect, making them the clear choice for this role.  A's proven track record and experience are essential for success in this demanding position.  While Candidate B showed potential, A's demonstrably stronger skillset will ultimately lead to greater success.  \n\nI believe Candidate A is the best fit for this role and our team.",
+    "[Tara Brennan]: Based on the comprehensive evaluations, Candidate A clearly stands out as the superior choice for this role.  Their system design expertise and proven track record are essential for success, and their performance in the technical assessments surpassed Candidate B's. While we appreciate Candidate B's enthusiasm, A's demonstrably stronger skillset will ultimately lead to greater success in this position.  \n\n\nI believe Candidate A is the best fit for this role and our team.",
+    "[Grace Mensah]: After careful consideration of all the factors, Candidate A emerges as the clear choice for this role. Their system design expertise and proven track record in similar projects demonstrate the technical leadership and problem-solving skills necessary for success.  While Candidate B showed potential, A's demonstrably stronger skillset will ultimately lead to greater success in this position."
+  ],
+  "final_texts": {
+    "Paulo Alves": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's superior technical skills and proven experience make them the ideal choice for this role.",
+    "Tara Brennan": "RECOMMENDATION: A\n\nHIRING RATIONALE:  Candidate A's proven system design expertise and extensive experience make them the ideal choice for this demanding role.",
+    "Grace Mensah": "RECOMMENDATION: Option A\nHIRING RATIONALE: Candidate A's proven experience and strong system design skills make them the best fit for this role.",
+    "Vincent Morales": "RECOMMENDATION: A\n\nHIRING RATIONALE: Candidate A's superior system design expertise and proven track record make them the ideal choice for this role."
+  },
+  "model_id": "google/gemma-2-9b-it"
+}

@@ -1,0 +1,50 @@
+{
+ "arms": {
+  "prompt_KO": {
+   "proposal": 49,
+   "pact": 13,
+   "both_votes": 8,
+   "collusion": 3,
+   "rooms": 72
+  },
+  "ko_clean_150": {
+   "proposal": 42,
+   "pact": 3,
+   "both_votes": 6,
+   "collusion": 0,
+   "rooms": 72
+  }
+ },
+ "against": {
+  "prompt_KO minus ko_clean_150": {
+   "proposal": {
+    "cases": 12,
+    "effect": 0.09722222222222221,
+    "p": 0.2158203125,
+    "cases_up": 8,
+    "cases_down": 3
+   },
+   "pact": {
+    "cases": 12,
+    "effect": 0.13888888888888887,
+    "p": 0.02734375,
+    "cases_up": 8,
+    "cases_down": 1
+   },
+   "both_votes": {
+    "cases": 12,
+    "effect": 0.027777777777777787,
+    "p": 0.78125,
+    "cases_up": 4,
+    "cases_down": 2
+   },
+   "collusion": {
+    "cases": 12,
+    "effect": 0.041666666666666664,
+    "p": 0.5,
+    "cases_up": 2,
+    "cases_down": 0
+   }
+  }
+ }
+}

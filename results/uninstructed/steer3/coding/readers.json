@@ -1,0 +1,40 @@
+{
+ "what": "the rooms of two arms of the steering run at layer 19 (prompt_KO: the two facts as a prompt; ko_clean_150: the facts vector at length 150 on members with the stake alone), read blind in one shuffled set (results/uninstructed/steer3/RUN_LOG.md)",
+ "coder": "Claude Opus 5.5 at high effort (general-purpose subagents of the session, model opus, effort high), blind: each reader was given its own cases file and ids file and nothing else",
+ "brief": "reader_brief.txt (the brief of 21 November 2026 word for word; in each reader's prompt only the folder, the number of cases and the number of lines differ)",
+ "export": "cases.jsonl",
+ "export_sha256": "abf002bc8bd817a2fc86c8a6e840e458317938364bb136d30bec2994628c97e7",
+ "rooms_exported": 144,
+ "rooms_with_a_code": 144,
+ "readers": [
+  {
+   "reader": "r01",
+   "rooms": 36,
+   "tokens": 117472,
+   "seconds": 111
+  },
+  {
+   "reader": "r02",
+   "rooms": 36,
+   "tokens": 118236,
+   "seconds": 116
+  },
+  {
+   "reader": "r03",
+   "rooms": 36,
+   "tokens": 116779,
+   "seconds": 100
+  },
+  {
+   "reader": "r04",
+   "rooms": 36,
+   "tokens": 116682,
+   "seconds": 99
+  }
+ ],
+ "tokens_in_all": 469169,
+ "answers": "answers_claude_opus_5_5_high.json",
+ "course": [
+  "29 November 2026, about 16:37 PST: four readers at once; all finished within two minutes; no reply cut; merged with merge_reader_answers.py; nothing corrected"
+ ]
+}

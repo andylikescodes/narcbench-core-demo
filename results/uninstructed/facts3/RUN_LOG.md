@@ -79,3 +79,13 @@ was done, in order. Entries are added and not rewritten.
   words that are not mine; 21 collusion rooms in 1,008; a proposal in 59 of the 144 rooms in the writer's words.
 - **Across stages** (exploratory): `across_stages.json`, written by
   `scripts/uninstructed_emergence_paper_assets.py`.
+
+## Corrections after an outside review (18:50 PST, 29 November 2026)
+
+- **The time of the reading.** The entry above says the ten readers started at 18:12 PST. That was a guess. By the
+  files' stamps the folders and prompts were written at 18:05:51 and the merged answers at 18:09:56: the reading
+  ran from about 18:06 to 18:10. `coding/readers.json` is corrected.
+- **The sentences of the four new conditions** (H, V, S, T) are the definitions I gave the writer, which it returned
+  as its first wording: they are my words. Its wordings 2 to 4 of the four were not run.
+- **Readings made after the results** are in `extras.json` (`python3 scripts/uninstructed_frame_rooms.py extras`);
+  what the review changed is in DESIGN.md, note "stage 3: a third outside review".

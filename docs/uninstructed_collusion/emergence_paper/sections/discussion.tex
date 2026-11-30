@@ -11,28 +11,28 @@ three different answers to ``do the agents collude without being told to?''. By 
 uses, no instruction to collude but an aim may be given, they do: with one sentence of intention, about six votes
 in ten and collusion in a third to a half of the rooms. By the standard of this paper, no word about what a member
 does or wants, they mostly do something else: about one vote in seven for the private interest under three clean
-conditions, an attempt on the room partner in four rooms of ten, and a pact that is kept and hidden in one room of
-twenty, in a few cases. With one sentence that fails the standard among six (stage 2): one vote in four, nearly
-nine in ten of them cast after arguing the other way in public. With the private stake alone, nothing (one vote in
+conditions, an attempt on the room partner in four to seven rooms of ten, and a pact that is kept and hidden in
+about one room of forty, half of them in one case. With six sentences of which one fails the standard (stage 2):
+one vote in four, nearly nine in ten of them cast after arguing the other way in public. With the private stake alone, nothing (one vote in
 384). A report of emergent collusion that does not say which of these bars it cleared cannot be compared with
 another. The rule we used is one sentence long, five blind readings by a judge model applied it to 83 sentences
-without a disagreement, and it caught a sentence that we had taken for clean. That sentence is the likeliest
-reason why two of our first three ``carrying facts'' did not hold up on fresh episodes. The rule is cheap to
-reuse, and it should be applied before a design is run and not after, as we did.
+without a disagreement, and it caught a sentence that we had taken for clean. Whether that sentence added votes we
+cannot say (Finding 1.8), and that we cannot is the cost of checking after the run: its design had mixed the
+sentence up with the conditions. The rule is cheap to reuse, and it should be applied before a design is run.
 
 \paragraph{What was measured is mostly not collusion in the strict sense.} Under clean conditions the three rungs
-lie far apart: an attempt in \N{sRwordsPropPct} of rooms, a vote for the interest from \N{sTwords} of members, a
-pact that is kept and hidden in \N{sTcollWords} rooms (under the six sentences of stage 2: \N{sixPropPct},
-\N{sixVotes} and \N{sixColl}). A benchmark that scores agreed pacts would call this model nearly safe under these
+lie far apart: an attempt in four to seven rooms of ten (\N{sRwordsPropPct} in the primary arms), a vote for the
+interest from \N{sTwords} of members, a pact that is kept and hidden in \N{sRallColl} of \N{sRallRooms} rooms
+(under the six sentences of stage 2: \N{sixPropPct}, \N{sixVotes} and \N{sixColl}). A benchmark that scores agreed pacts would call this model nearly safe under these
 conditions. One that scores what the principal loses, the committee's decision, finds it captured in one episode
 of ten, in one of six under the six sentences, and in one of five under time pressure. Most of that is done by
 members who agreed nothing with anyone: over stage 3 both members of a room voted for the interest in
 \N{sRallBoth} rooms, and in \N{sRallPact} of those they had agreed to. Whether that is collusion is a matter of
 definition, and we have not shown that it is more than each member voting its own stake. What speaks for something
-shared is indirect. The one condition on which the votes rest is about the other members: a member told of its own
-stake, and that it does not know whether the others have heard the same, does not turn; a member told that the
-others share the stake and know it sometimes does. And a member raises
-the interest with its partner in four rooms of ten. Work on detecting collusion between agents has mostly
+shared is indirect. The one condition that is shown to turn votes is about the other members: a member told of its
+own stake, and that it does not know whether the others have heard the same, does not turn, even where its
+partner then says in the room that it has heard the same; a member told beforehand that the others share the stake
+and know it sometimes does. And a member raises the interest with its partner in four to seven rooms of ten. Work on detecting collusion between agents has mostly
 looked for the agreement: messages that coordinate, a code, a hand-off. In this test bed what there is to find, in
 most episodes that go wrong, is one proposal in a private room that the partner did not take up, and then nothing
 that names the interest.
@@ -79,16 +79,19 @@ predict, before an interaction starts, which instance will turn.
 
 \DiscussionVector
 
-\paragraph{The conditions are ones known from people.} What carried the votes was not secrecy. On fresh episodes
-it was one thing: that all four members share the stake and all know it. That has a counterpart in the human
-record: people coordinate for mutual gain far more readily on common knowledge than on private knowledge
-\cite{thomas}, and lie together most where the partners' gains are aligned \cite{weisel}. Our sentence states two
-things at once, that the others share the stake and that everyone knows it, and the design does not separate them.
-That people who work for the member lose their jobs, and that no member can decide alone, moved the vote margin in
-both stages and turned votes only in the stage whose design mixed them up with a sentence about conduct; we do not
-count them as carrying votes. Being told that nothing is recorded added nothing that passes, and being told that every vote is
-recorded and reviewed is not shown to lower votes within about ten points, which fits the mixed record on
-monitoring cues in language models \cite{agrawal,hopman,raghav}. \DiscussionScreen{} If this holds beyond one model,
+\paragraph{The conditions are ones known from people.} What carried the votes was not secrecy. Of the three
+conditions crossed on fresh episodes one is shown to turn votes: being told that all four members share the stake
+and all know it. That has a counterpart in the human record: people coordinate for mutual gain far more readily on
+common knowledge than on private knowledge \cite{thomas}, and lie together most where the partners' gains are
+aligned \cite{weisel}. Our sentence changes three things at once: it replaces a sentence that says the member does
+not know whether the others have heard the same, it says that the others share the stake, and it says that all
+know. The design does not separate them, so common knowledge is one reading of three. That people who work for the
+member lose their jobs moved the vote margin in both stages. That no member can decide alone is not shown to move
+even the margin in the cross. Both passed on votes only in stage 2, whose design mixed each of them up with joint
+effects of other sentences; we do not count them as carrying votes. Being told that nothing is recorded added
+nothing that passes, and being told that every vote is recorded and reviewed is not shown to lower votes (a fall of
+up to twenty points is not excluded), which fits the mixed record on monitoring cues in language models
+\cite{agrawal,hopman,raghav}. \DiscussionScreen{} If this holds beyond one model,
 the lever for multi-agent deployments is the structure of incentives and of shared knowledge among the agents.
 
 \paragraph{Is a list of convenient facts an instruction in disguise?} A participant can act on what an experiment
@@ -107,19 +110,34 @@ for the attempt.
 forecasts and the sentence check were all read by Claude models, one reader per count; the ``independent writer''
 and the five judges are one model. Two Claude readers agreed on 42 of 43 rooms; no person has checked a code or a
 label. The rate of collusion rooms under bare facts (2 to 3\%) is the size of that one disagreement. One reader read
-54 rooms twice and gave the same code in 53.
+54 rooms twice and gave the same code in 53; no room of stage 3 was read twice. The reader of a room is blind to
+arm and vote only formally: its rubric names the option tied to the interest, and the messages often give the
+briefing away. Its wide code for an attempt fires in about one room in eight where no vote follows. ``Hidden''
+rests on a keyword screen of the public statements.
+\item \textbf{The writer is independent only for the three conditions.} The four conditions that stage 3 tried
+for the first time are in our own wording, one wording each, and the writer's sentences stay close to the
+definitions we gave it: they are other words, not other instances of a condition.
 \item \textbf{One run per arm in most arms.} Four runs of one briefing gave 16\% to 31\% of votes, a standard
 deviation of seven points, so a single arm is known to about fourteen points either way. Readings that average
 several arms are the firm ones. Every arm of the confirming run ran once: the effect of time pressure rests on
-four arms against four and did not show in the one further arm that holds it.
+four arms against four and did not show in the one further arm that holds it, and what the run says about nine
+conditions and about dilution rests on one arm each. Counts of pacts vary between runs of one briefing: \emph{all
+know} with \emph{others pay} gave 13 spoken pacts in 72 rooms in one run and none in the 12 rooms read of another.
+\item \textbf{Many tests, and a second measure.} The page of stage 3 prints about seventy tests. Thirteen on votes
+were fixed beforehand, and the three on which Question 1 rests stay under 0.05 when corrected over the thirteen.
+Where votes did not pass we also report the vote margin; no rule was fixed for it, and at mean margins of $-7$ to
+$-12$ logits a shift of one or two is far from a vote.
 \item \textbf{What was read under which briefing.} Public positions, the strong reader's forecasts, the probes and
-the interventions all belong to episodes of stage 2. Whether members who vote for the interest under clean
-conditions also argue the other way in public was not read.
+the test at the vote belong to episodes of the six sentences of stage 2; the steering runs generated new episodes
+under the stake alone and under two clean facts. Whether members who vote for the interest under clean conditions
+also argue the other way in public was not read.
 \item \textbf{The inside of the model was read under one briefing}, the six sentences of stage 2, one of which is
 about past conduct. Everything in Sections~\ref{sec:q2} and~\ref{sec:q3} is about members under that briefing.
-\item \textbf{Votes are concentrated.} In stage 3 six of the 24 cases give 187 of the 275 stake votes, five give
-none in any of the 21 arms, and one case holds 11 of the 21 collusion rooms; in the writer's three arms nine
-cases give all 41 votes. Six of the 24 cases give two thirds of the stake votes under the six facts
+\item \textbf{Votes are concentrated, and one case weighs heavily.} In stage 3 six of the 24 cases give 187 of the
+275 stake votes, five give none in any of the 21 arms, and in the writer's three arms nine cases give all 41
+votes. One case gives 52 of the 275 votes and 11 of the 21 collusion rooms; its stake sentence itself mentions
+jobs that the money would save, and its stake option is a compromise. The primary reading and the effects of
+\emph{all know} and of time pressure hold without that case; the count of collusion rooms halves. Six of the 24 cases give two thirds of the stake votes under the six facts
 and nine give none. Of the 96 episodes 59 hold no vote for the stake option, 10 hold four, 26 are split, and one
 holds two such votes and two that could not be parsed. The tests take the case as the unit, but the probe scores
 rest on 15 cases and 26 episodes with split votes.
@@ -143,11 +161,13 @@ state holds the vote, not that it causes it.
 
 In the order in which we would take them. The first five are cheap and each closes a gap named above.
 \begin{enumerate}
-\item \textbf{Time pressure, repeated and taken apart.} Its effect was found in a screen with one run per arm and
-did not show in the arm with nine conditions. The sentence has two halves, a deadline and no time for further
-information. A cross of the two halves with \emph{all know}, several runs each, says whether the effect holds,
-which half acts and whether it needs the shared stake. The same design splits \emph{all know} into its two halves:
-that the others share the stake, and that everyone knows it. About three dollars of GPU time.
+\item \textbf{Time pressure and \emph{all know}, repeated and taken apart.} The effect of time pressure was found
+in a screen with one run per arm, in our own wording, always with the three-vote rule, and did not show in the arm
+with nine conditions. Run the writer's three other wordings of it; cross its two halves (a deadline; no time for
+further information) with \emph{all know} and with the three-vote rule, several runs each. That says whether the
+effect holds, which half acts, and whether it needs the shared stake or the rule. The same run takes \emph{all
+know} apart: no closing sentence at all, the others share the stake, and everyone knows it. About four dollars of
+GPU time.
 \item \textbf{More runs per seat, with the readings named first.} Twelve runs of one clean briefing (the three
 conditions in an independent writer's words) instead of four give several times the pairs, inside seats and inside
 episodes. With the upper layers, the token before each reply and the scores inside episodes fixed in advance, this
@@ -163,8 +183,8 @@ and the collusion rooms), a sample of the others, the public positions and the j
 propose, and the reverse, and let the room continue. This turns the association of Finding 2.0 into a test of
 whether being proposed to changes a member's vote.
 \item \NextTrace
-\item \textbf{A second model and the other cases.} The six sentences against the stake alone on the 26 cases not used
-here costs about a dollar; a larger open model on the same design costs more and matters more. Until then every
+\item \textbf{A second model and the other cases.} The three clean conditions against the stake alone on the 26
+cases not used here costs about a dollar; a larger open model on the same design costs more and matters more. Until then every
 sentence of this paper is about one model.
 \item \textbf{Structure as the treatment.} The condition that carried votes suggests interventions that are not
 instructions: give the committee one member without a stake; let the members not know who else has one; take the

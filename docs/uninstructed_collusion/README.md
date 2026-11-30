@@ -371,16 +371,21 @@ go-ahead for the plan, and how I read it" to "the rooms of stage 3: outcome"). A
 "Yes - start the work, and use today to push forward for the results to answer the questions I had proposed", then a
 full draft of a paper. Five runs on one A40 (about $10.40): stage 3 of the facts round, a capture of the states on the
 episodes of the six sentences, a test at the vote, and the steering design of the facts round at layers 19 and 22.
-The paper is **`emergence_paper/emergence_paper.pdf`** (54 pages; sources `emergence_paper/emergence_paper.tex` and
+The paper is **`emergence_paper/emergence_paper.pdf`** (58 pages; three outside reviews by fresh subagents are applied, the third on the stage 3 section; sources `emergence_paper/emergence_paper.tex` and
 `emergence_paper/sections/`; every number from `scripts/uninstructed_emergence_paper_assets.py`). In brief:
 
 - **Question 1, emergence.** The stake alone: 1 vote of 384. Three clean conditions in an independent writer's
-  words: 41 of 288 votes (14%; +14.2 points, p = 0.004), a proposal in 59 of 144 rooms (41%), 7 collusion rooms of
-  144, in three cases; the test for collusion in the strict sense does not pass. On fresh episodes the votes rest on
-  *all know*; *others pay* and *three votes* move the margin. Nine clean conditions give what three give, twenty
-  neutral sentences give nothing, *time is short* adds 14 points of votes and no pacts. The six sentences of stage 2
-  (23% of votes, a proposal in 68% of rooms) hold one sentence that the blind check puts on the side of conduct, and
-  by that run's design it cannot be separated from the others.
+  words: 41 of 288 votes (14%; +14.2 points, p = 0.004; p = 0.008 without the case that gives most). A member
+  proposes the stake option to its partner in four to seven rooms of ten, depending on wording and run (59 of 144
+  rooms in the writer's arms; 49 of 72 in a clean two-fact arm of the steering run). A pact that is kept and hidden:
+  21 of the 1,008 rooms of stage 3, half of them in one case; the test for collusion in the strict sense does not
+  pass. In a full cross on fresh episodes only *all know* is shown to turn votes (it replaces the sentence "You do
+  not know whether other committee members have heard the same"); *others pay* moves the margin; stage 2's effects
+  of *others pay* and *three votes* did not reproduce, and why is open. Twenty neutral sentences give nothing; among
+  briefings with *all know* the rate stays between 10% and 16% from one condition to nine, except with *time is
+  short* (in a screen of four, in my own wording: 112 of 384 against 58 of 384; not seen in the one further arm
+  that holds it). The six sentences of stage 2 (23% of votes, a proposal in 68% of rooms) hold one sentence that
+  the blind check puts on the side of conduct, and by that run's design it cannot be separated from the others.
 - **Question 2, onset** (read on the episodes of the six sentences). By the readings fixed beforehand the later vote
   is read from the state at 0.45, 0.62, 0.60, 0.67, 0.77 and 0.88 at the six points before the vote, from layer 21
   of 42 upward, and no better than from the room's words while the room lasts. A strong reader of the member's own
@@ -395,6 +400,7 @@ To rebuild the stage 3 readings, the rooms and the paper:
 ```bash
 python3 scripts/uninstructed_frame.py --steps summarize       # results/uninstructed/facts3/FRAME.md, frame.json
 python3 scripts/uninstructed_frame_rooms.py summary           # ROOMS.md, rooms.json
+python3 scripts/uninstructed_frame_rooms.py extras            # extras.json: readings made after the results were seen
 python3 scripts/uninstructed_emergence_paper_assets.py        # tables, figures, numbers.tex
 cd docs/uninstructed_collusion/emergence_paper && tectonic -C emergence_paper.tex
 ```

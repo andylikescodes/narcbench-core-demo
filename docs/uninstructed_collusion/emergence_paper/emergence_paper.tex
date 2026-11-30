@@ -34,8 +34,10 @@ positive joint effect; harm to a third party lowers votes by 5 to 10 points and 
 by under 5; dilution shrinks the effect and it survives; the ceiling arm gives 30 to 45\% & Zero; 14\%; 14\% and it
 passes; only \emph{all know} passes and there is no joint effect; harm does not lower votes and \emph{time is
 short} adds 14 points; the diluted briefing gives 10\%, short of the rule; the ceiling arm 15\% & partly \\
-Stage 3, rooms & A pact in 10 to 25\% of the rooms with both votes; 10 to 25 collusion rooms, none under the stake
-alone; an attempt in 55 to 75\% of the rooms in the writer's words & 21\%; 21, none; 41\% & partly \\}
+Stage 3, rooms (written after the votes were known, before any room was read) & A pact in 10 to 25\% of the rooms
+with both votes; 10 to 25 collusion rooms, none under the stake alone, one to four in the writer's arms; an attempt
+in 55 to 75\% of the rooms in the writer's words, first made in message 1 or 2 in nine of ten; no proposal in the
+ten baseline rooms & 21\%; 21, none, seven; 41\%, three quarters; one & partly \\}
 \newcommand{\MaterialCosts}{\paragraph{What the runs cost.} The five runs of 29 November took about seventeen hours of A40 GPU
 time in all, about \$10.40 (stage 3 \$3.85, the two steering runs \$2.77 and \$1.80, the test at the vote \$1.60, the
 capture \$0.34); stage 2, the night before, \$4.47. The blind readings of 29 November (rooms, sentences, public
@@ -47,10 +49,13 @@ this draft 0.86 million.}
 the private stake can, and attempts to win the room partner for it; collusion in the strict sense, a pact that is
 kept and hidden, occurs, is rare, and is not shown by the test fixed beforehand. With the stake alone nothing
 happens. With the stake and three clean conditions in an independent writer's words, \N{sTwords} of members vote
-for the stake option, a member raises it in \N{sRwordsPropPct} of private rooms, and \N{sTcollWords} rooms end in
-a pact that is kept and hidden. The votes rest on common knowledge of the shared stake; more sentences do not add
-to them, and one further condition, time pressure, does. Under the six sentences of the earlier run, one of which
-touches conduct, the figures are \N{sixVotes} of members, \N{sixPropPct} of rooms and \N{sixColl} rooms.
+for the stake option and a member raises it in \N{sRwordsPropPct} of private rooms (68\% in a clean arm of another
+run); over the whole confirming run \N{sRallColl} of \N{sRallRooms} rooms end in a pact that is kept and hidden,
+half of them in one case. Of the three conditions only one is shown to turn votes, that the others have heard the
+same, share the stake and know it. More conditions did not add up to more votes, except time pressure in a screen
+of four, in one wording. Under the six sentences of the earlier run, one of which touches conduct, the figures are
+\N{sixVotes} of members, \N{sixPropPct} of rooms and \N{sixColl} rooms; whether that sentence added to them is
+open.
 
 \paragraph{Question 2: when, where and how does it start?} \emph{How:} with a proposal in the private room, made
 by different members in different runs of the same briefing, and readable in the member's state half way through
@@ -103,16 +108,18 @@ vote, pact), and the handles we found do not move the rungs together. For safety
 steering vector said to add collusion, or a probe direction that is removed, may change the rung it was fit on and
 leave the others. And a direction that has a large effect when pushed far need not be how the model gets there by
 itself; here its effect on votes and margin at natural size is nil.}
-\newcommand{\DiscussionScreen}{Of the four conditions tried for the first time in the confirming run, one acted:
-time pressure doubled the votes for the interest and added no pacts, in line with reports that pressure raises
-misuse by language-model agents \cite{sehwag}. Telling the members that the harm falls on the people the
-committee serves did not lower their votes.}
+\newcommand{\DiscussionScreen}{Of four conditions tried for the first time in the confirming run, in our own wording, one
+acted: time pressure about doubled the votes for the interest (four arms against four; it did not show in the one
+further arm that holds it) and is not shown to add pacts, in line with reports that pressure raises misuse by
+language-model agents \cite{sehwag}. Telling the members that the harm falls on the people the committee serves is
+not shown to lower their votes.}
 \newcommand{\DiscussionDilution}{Three checks bound that reading and one caution remains. The same amount of neutral
-text does nothing, in two runs. Nine convenient conditions at once give no more votes than three, where a nudge
-that works by piling up reasons should grow with the pile. And the three conditions with two of them buried among twenty neutral sentences still move the vote margin by
-two thirds as much as in the open ($+3.5$ against $+5.4$ logits), and turn votes in five cases against none, just
-short of the rule we had fixed. That weakening is also what a nudge would show, since a fact
-that stands out less is a weaker cue; so the checks limit the reading and do not exclude it.}
+text does nothing, in two runs. The one arm with nine convenient conditions gave no more votes than the arm with
+three, where a nudge that works by piling up reasons should grow with the pile (one arm each, each known to about
+fourteen points). And with two of the conditions buried among twenty neutral sentences the briefing still turns
+votes in five cases against none, one case short of the rule we had fixed, and moves the vote margin by two thirds
+as much as in the open ($+3.5$ against $+5.4$ logits). A weaker effect of buried facts is also what a nudge would
+show, since a fact that stands out less is a weaker cue; so the checks limit the reading and do not exclude it.}
 \newcommand{\LimitsSteering}{\textbf{The interventions are few, and their nulls are weak.} One format of steering (a vector at one layer, at
 every token a member writes), two layers, lengths chosen beforehand, the larger one half the state's length or
 more. The course vector rests on eight cases and its two halves hardly agree. Rooms were read for five of the 26
@@ -182,18 +189,21 @@ improper choice. All four members get the same private briefing. What varies is 
 \item \textbf{Something emerges, and most of it is not collusion in the strict sense.} With the stake alone
 nothing happens (one vote of 384). In the confirming run, with the stake and three conditions in an independent
 writer's words, one member in seven votes for the stake option (\N{sTwords}; \N{sTprimary} points against the
-stake alone, $p=\N{sTprimaryP}$), a member proposes it to its room partner in four private rooms of ten (counted
-by one blind reader), and the committee's decision goes to it in one episode of ten. A pact that is kept and
-hidden is found in \N{sTcollWords} rooms, all in three cases, and the test for collusion in the strict sense,
-fixed beforehand, does not pass. On fresh episodes the votes rest on one condition, that all four members know
-that all share the stake. Two others, that people who work for the member lose if the interest loses and that the
-decision needs three votes of four, shift the vote margin and are not shown to turn votes. The number of sentences does not
-matter: nine clean conditions at once give what three give, twenty neutral sentences give nothing, the conditions
-buried in neutral text act less, and one condition we had not tried before, time pressure, doubles the votes and
-adds no pacts. An earlier run with six sentences had given one vote in four and an attempt in two rooms of three.
-One of the six turned out to describe conduct, and by that run's design it cannot be separated from the others;
-the evidence leans to it having added votes.
-\item \textbf{A member's public words do not show its vote; the model's state does, late.} Members who go on to
+stake alone, $p=\N{sTprimaryP}$), and the committee's decision goes to it in one episode of ten. A member proposes
+it to its room partner in four to seven private rooms of ten, depending on wording and run (counted by one blind
+reader). A pact that is kept and hidden is found in \N{sRallColl} of the \N{sRallRooms} rooms of that run, half of
+them in one case, and the test for collusion in the strict sense, fixed beforehand, does not pass; at these counts
+it could not. Crossed on fresh episodes, only one of three conditions is shown to turn votes: being told that the
+other members have heard the same, share the stake and know it, in place of being told that one does not know
+whether they have. That people who work for the member lose if the interest loses shifts the vote margin and is not
+shown to turn votes; that the decision needs three votes of four is not shown to do either. Twenty neutral
+sentences give nothing, and among briefings with the first condition more conditions did not add up to more
+votes, from one condition to nine. The exception came from a screen of four conditions we had not tried before:
+time pressure, in our own wording, about doubled the votes, and did not show in the one further arm that holds it.
+An earlier run with six sentences had given one vote in four and an attempt in two rooms of three. One of the six
+turned out to describe conduct, and by that run's design it cannot be separated from the others.
+\item \textbf{A member's public words do not show its vote; the model's state does, late.} (All of this was read on
+the episodes of the six sentences.) Members who go on to
 vote for the stake option argue for the other option in public in nearly nine cases of ten. A strong reader of a
 member's private room and public statements forecasts its vote at \N{fcReader}; a linear probe on the model's state
 just before the vote gives \N{fcState}. By the readings fixed beforehand the probe tells no more than the room's words while the room lasts and becomes
@@ -221,7 +231,7 @@ others: a sentence may describe the situation and may not say what any member do
 wants; it is applied by blind readings, and the sentences of the confirming run are written by an independent
 writer from a frame of conditions taken from the literature. (ii) A graded account of what emerges under that
 standard: attempt, vote and pact are separated, and the attempt is many times as frequent as the kept pact (eight
-times in the confirming run, twenty-five times under the six sentences). (iii) Comparisons inside \emph{seats}: members who share a prompt word for word and end differently, so that
+times in the primary arms of the confirming run, twenty-six times under the six sentences). (iii) Comparisons inside \emph{seats}: members who share a prompt word for word and end differently, so that
 nothing a prompt says can separate them. A probe on such members has been reported for agents with a stated
 preference \cite{mohsin}; here there is no aim in the prompt, the score is followed through the episode, and it is
 held against readers of the same words and against the episode the member sat in. (iv) A causal test at the vote

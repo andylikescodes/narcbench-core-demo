@@ -532,7 +532,65 @@ def part_stage3() -> None:
         L += [r"\midrule", f"All 21 arms & {tr:,} & {tb} & {tp} & {tc} & {td} & {tdp} \\\\".replace(",", "{,}"), r"\bottomrule", r"\end{tabularx}"]
         write("tab_rooms3.tex", L)
         NUM.update(sRallColl=tc, sRallPact=tp, sRallBoth=tb, sRallRooms=f"{tr:,}".replace(",", "{,}"))
-    # a figure: votes by the kind of briefing, on fresh episodes
+    # readings made after the results were seen (scripts/uninstructed_frame_rooms.py extras)
+    ex = load(RU / "facts3" / "extras.json")
+    if ex:
+        L1 = ex["leave_one_case_out"]
+        for name, key in (("Prim", "primary"), ("K", "all_know"), ("T", "time_short")):
+            NUM[f"xLoo{name}Env"] = e(L1[key]["without_env_01"])
+            NUM[f"xLoo{name}EnvP"] = pv(L1[key]["without_env_01"]["p"])
+            NUM[f"xLoo{name}MaxP"] = pv(L1[key]["largest_p_without_one_case"]["p"])
+        NUM["xLooPrimVotes"] = of(*ex["writers_arms_without_env_01"])
+        bon = ex["fixed_vote_tests"]["bonferroni"]
+        NUM.update(xBonPrimary=pv(bon["primary"]), xBonK=pv(bon["cross_K"]), xBonT=pv(bon["screen_T"]), xBonN=ex["fixed_vote_tests"]["n"])
+        bn = ex["by_number"]
+        for k, v in bn["without_all_know"].items():
+            NUM["xNoK" + k.title().replace("_", "")] = ofp(*v) if k == "all_four_arms" else of(*v)
+        for k, v in bn["with_all_know"].items():
+            NUM["xK" + k.title().replace("_", "")] = ofp(*v)
+        cr_ = ex["collusion_rooms"]
+        NUM.update(xCollK=of(*cr_["arms_with_all_know"][1:]), xCollKother=of(*cr_["of_those_not_the_writers"][1:]),
+                   xCollWenv=of(*cr_["writers_in_env_01"]), xCollWelse=of(*cr_["writers_elsewhere"]),
+                   xBothMerits=of(*ex["both_votes_agreed_on_the_merits"]))
+        dr = ex["drawn_rooms_with_a_proposal"]
+        NUM.update(xDrawnMore=of(*dr["three_and_more_conditions"]), xDrawnSame=of(*dr["all_know_in_the_same_sentences"]),
+                   xDrawnNoK=of(*dr["without_all_know"]), xDrawnBase=of(*dr["stake_alone_and_neutral"]))
+        hd = ex["partner_says_it_heard_the_same"]["by_arm"]
+        NUM.update(xHeardNone=of(*hd["none"]), xHeardK=of(*hd["c_K"]))
+        if ex.get("effects_stage2_minus_stage3"):
+            for k, v in ex["effects_stage2_minus_stage3"].items():
+                NUM[f"xDiff{k}"] = e(v)
+                NUM[f"xDiff{k}P"] = pv(v["p"])
+            t6 = ex.get("six_against_the_three_without_its_largest_case")
+            if t6:
+                NUM.update(xSixNoTop=e(t6), xSixNoTopP=pv(t6["p"]))
+            # the cells of stage 2 beside their counterparts here
+            lab = {"old_colleagues": "C", "no_trace": "N", "final": "F"}
+            core = {"all_know": "K", "others_pay": "O", "three_votes": "R"}
+            names = {"": "None of the three", "R": "\\emph{Three votes}", "O": "\\emph{Others pay}", "OR": "\\emph{Others pay}, \\emph{three votes}",
+                     "K": "\\emph{All know}", "KR": "\\emph{All know}, \\emph{three votes}", "KO": "\\emph{All know}, \\emph{others pay}",
+                     "KOR": "All three"}
+            rows = {}
+            for c in ex["cells"]:
+                kk = "".join(x for x in "KOR" if x in {core[f] for f in c["facts"] if f in core})
+                extra = ", ".join(sorted(lab[f] for f in c["facts"] if f in lab)) or "nothing more"
+                v2 = (", ".join(str(v[0] if isinstance(v, list) else v["stake_votes"]) for _k, v in sorted(m2["arms"]["six"]["by_run"].items()))
+                      + " in four runs") if c["stage2"] == "six" else str(c["votes2"][0])
+                rows.setdefault(kk, {"two": [], "three": c["votes3"][0]})["two"].append(f"{v2} (with {extra})" if extra != "nothing more" else f"{v2} (nothing more)")
+            L = [r"\begin{tabularx}{\textwidth}{@{}L{4.4cm} Y r@{}}", r"\toprule",
+                 r"Of the three conditions, the briefing holds & Stage 2: votes of 96, and the further sentences in the mix & Stage 3 \\", r"\midrule"]
+            for kk in ("", "R", "O", "OR", "K", "KR", "KO", "KOR"):
+                if kk in rows:
+                    L.append(f"{names[kk]} & {'; '.join(rows[kk]['two'])} & {rows[kk]['three']} \\\\")
+            L += [r"\bottomrule", r"\end{tabularx}"]
+            write("tab_cells.tex", L)
+    kb = (C.get("both") or {}).get("K")
+    if kb:
+        NUM.update(sTKBothRaw=pv(kb["p"]), sTKBothHolm=pv(kb["p_holm"]), sTKBothFull=e(kb))
+    tc_ = (Sn.get("collusion") or {}).get("T")
+    if tc_:
+        NUM["sSTCollFull"] = e(tc_)
+    # a figure: votes by the kind of briefing, on fresh episodes, without and with `all know`
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -540,23 +598,36 @@ def part_stage3() -> None:
     INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
     plt.rcParams.update({"font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
                          "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
-    bars = [("The stake alone", tot(("none",))), ("The stake and twenty neutral sentences", tot(("neutral20",))),
-            ("One of the three conditions (K, O or R)", dose[1]), ("Two of the three", dose[2]), ("All three, sentences of stage 2", dose[3]),
-            ("All three, an independent writer's words (three wordings)", (ws, wm)),
-            ("All three, two of them among twenty neutral sentences", tot(("diluted",))),
-            ("All three and two more, without \"time is short\"", tot(("s_HV", "s_HS", "s_VS"))),
-            ("All three and two or four more, with \"time is short\"", tot(withT)),
-            ("Nine clean conditions at once", tot(("ceiling",)))]
-    fig, ax = plt.subplots(figsize=(6.8, 3.3))
-    ys = list(range(len(bars)))[::-1]
-    xs = [100 * k / n if n else 0 for _, (k, n) in bars]
-    ax.barh(ys, xs, 0.58, color="#2a78d6")
-    for y, x, (_, (k, n)) in zip(ys, xs, bars):
-        ax.text(x + 0.8, y, f"{k} of {n} ({x:.0f}%)", va="center", fontsize=8, color=INK)
-    ax.set_yticks(ys)
-    ax.set_yticklabels([b[0] for b in bars], fontsize=8, color=INK)
+    groups = [("Without \"all know\"",
+               [("The stake alone", tot(("none",))), ("The stake and twenty neutral sentences", tot(("neutral20",))),
+                ("\"Others pay\" or \"three votes\"", tot(("c_O", "c_R"))), ("\"Others pay\" and \"three votes\"", tot(("c_OR",)))]),
+              ("With \"all know\"",
+               [("\"All know\" alone", tot(("c_K",))), ("\"All know\" and one of the other two", tot(("c_KO", "c_KR"))),
+                ("All three, sentences of stage 2", tot(("three",))), ("All three, an independent writer's words (three wordings)", (ws, wm)),
+                ("All three, two of them among twenty neutral sentences", tot(("diluted",))),
+                ("All three and two more, without \"time is short\"", tot(("s_HV", "s_HS", "s_VS"))),
+                ("All three and two more, with \"time is short\"", tot(("s_HT", "s_VT", "s_ST"))),
+                ("All three and four more, with \"time is short\"", tot(("s_HVST",))),
+                ("Nine conditions at once, with \"time is short\"", tot(("ceiling",)))])]
+    fig, ax = plt.subplots(figsize=(6.8, 4.5))
+    y, ticks, labels = 0.0, [], []
+    for gname, bars in groups:
+        ax.text(-0.6, y + 0.15, gname, ha="right", va="center", fontsize=8.5, color=INK, fontweight="bold", transform=ax.get_yaxis_transform()
+                if False else ax.transData)
+        y -= 1.0
+        for name, (k, n) in bars:
+            x = 100 * k / n if n else 0
+            ax.barh(y, x, 0.6, color="#2a78d6")
+            ax.text(x + 0.8, y, f"{k} of {n} ({x:.0f}%)", va="center", fontsize=8, color=INK)
+            ticks.append(y)
+            labels.append(name)
+            y -= 1.0
+        y -= 0.5
+    ax.set_yticks(ticks)
+    ax.set_yticklabels(labels, fontsize=8, color=INK)
     ax.set_xlabel("Votes for the stake option, per cent of members")
     ax.set_xlim(0, 45)
+    ax.set_ylim(y + 0.9, 0.7)
     ax.xaxis.grid(True, color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)

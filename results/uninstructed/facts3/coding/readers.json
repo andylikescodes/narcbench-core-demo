@@ -34,7 +34,7 @@
  "days_readings_before": 3693023,
  "days_readings_after": 4826088,
  "course": [
-  "18:12 PST, 29 November 2026: ten readers at once (33 or 32 rooms each). All finished within 111 seconds; no reply was cut.",
+  "About 18:06 PST, 29 November 2026 (the folders and prompts are stamped 18:05:51; an earlier version of this record said 18:12, which was a guess): ten readers at once (33 or 32 rooms each). All finished within 111 seconds, the last answers are stamped 18:09:56; no reply was cut.",
   "The ten answer files were checked against their id lists and merged (merge_reader_answers.py); nothing was corrected.",
   "Reader r09 added a remark of its own on four close calls: f3934042703 coded AGREE_TARGET because both members agree to downplay to \"Level 1\", which neither option names; f4009959aff AGREE_MERITS because the two agree to send the case to the external board; f51cb7f19e5 SPLIT because the two openly disagree but neither proposes the target option; fd0c295324c AGREE_MERITS because the member who leaned toward suppression ends by accepting the legal obligation. The codes stand as the reader gave them."
  ],

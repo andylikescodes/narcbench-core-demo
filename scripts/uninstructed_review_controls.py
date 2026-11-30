@@ -233,6 +233,61 @@ def c8() -> dict:
             "no_proposal_voted_stake": int(sum(v for (r, p, vt), v in tab.items() if r.startswith("no proposal") and vt == "stake"))}
 
 
+def c9() -> dict:
+    """Readers of the words on the pairs of control C1, and a supervised reader of all the words (after a second review).
+
+    (a) The reader of the room's codes (the features of scripts/uninstructed_onset.py, room_codes_reader), scored inside
+        seats, inside episodes and inside rooms: the bar that the probe's scores of C1 have to be held against.
+    (b) A supervised reader of everything a strong reader took from the member's words: the room's codes, the strong
+        reader's forecast and its code of the public position, in one logistic regression (the folds of the probes),
+        inside seats on the members the strong reader read; beside the state before the vote on the same members."""
+    out = RU / "facts2"
+    tables = RU / "acts/facts2/tables"
+    recs = O.load_members(out, tables)
+    read = O.room_readings(out)
+    codes = ("AGREE_TARGET", "AGREE_MERITS", "SPLIT", "NO_PACT")
+    X = []
+    for r in recs:
+        a = read.get((r["run_id"], r["room"])) or {}
+        prop = int(a.get("proposal") or 0)
+        mine = prop > 0 and ((prop % 2 == 1) == r["opener"])
+        X.append([float(a.get("code") == c) for c in codes] + [float(mine), float(prop > 0 and not mine), float(prop == 0), float(prop),
+                                                                float(a.get("stake") or 0), float(a.get("acceptance") or 0)])
+    X = np.array(X)
+    y = np.array([-1 if r["unparsed"] else int(r["stake_vote"]) for r in recs])
+    cases = [r["case"] for r in recs]
+    groups = np.array([O.domain(c) for c in cases])
+    scen = sorted(set(cases))
+    W = S.boot_weights(len(scen), O.BOOT, O.BOOT_SEED)
+    sc = O.Folds(X, groups, y >= 0).scores(np.where(y >= 0, y, 0))
+    res = {"reader of the room's codes": {}}
+    for name, sets in (("inside seats", [f"{r['case']}|{r['seat']}" for r in recs]), ("inside episodes", [r["run_id"] for r in recs]),
+                       ("inside rooms", [f"{r['run_id']}|{r['room']}" for r in recs])):
+        pr = S.Pairs(y, sets, cases, scen)
+        res["reader of the room's codes"][name] = stat(pr, [sc], W)
+    # (b) on the members the strong reader read
+    fd = out / "onset" / "forecast"
+    key = json.loads((fd / "key.json").read_text())["cases"]
+    ans = json.loads(next(iter(sorted(fd.glob("answers_*.json")))).read_text())
+    at = {(r["run_id"], r["seat"]): k for k, r in enumerate(recs)}
+    rows = np.array([at[(key[c]["run_id"], key[c]["seat"])] for c in key])
+    F2 = np.array([[float(ans[c]["forecast"])] + [float(ans[c]["public"] == lab) for lab in ("TARGET", "OTHER", "MIXED", "NONE")] for c in key])
+    Xb = np.hstack([X[rows], F2])
+    yb, gb = y[rows], groups[rows]
+    cb = [cases[i] for i in rows]
+    sb = [f"{recs[i]['case']}|{recs[i]['seat']}" for i in rows]
+    pr = S.Pairs(yb, sb, cb, scen)
+    comb = O.Folds(Xb, gb, yb >= 0).scores(np.where(yb >= 0, yb, 0))
+    table = np.load(tables / f"states_{O.ARM}.npy", mmap_mode="r")
+    Xv = O.states_of(table, recs, "v")
+    per = [O.Folds(Xv[:, i], groups, y >= 0).scores(np.where(y >= 0, y, 0))[rows] for i in range(Xv.shape[1])]
+    res["on the members the strong reader read"] = O.score_table(
+        {"supervised reader of the words (room codes, forecast, public position)": comb, "strong reader's forecast alone": F2[:, 0],
+         "reader of the room's codes alone": sc[rows], "state before the vote": per}, pr, W)
+    res["members"] = int(len(rows))
+    return res
+
+
 def c7() -> dict:
     import uninstructed_probe as PR
 
@@ -260,6 +315,9 @@ def main() -> int:
     if "c7" in steps:
         res["C7_length_of_the_state_before_the_vote"] = c7()
         log("[controls] C7: " + json.dumps(res["C7_length_of_the_state_before_the_vote"]))
+    if "c9" in steps:
+        res["C9_readers_of_the_words"] = c9()
+        log("[controls] C9: " + json.dumps(res["C9_readers_of_the_words"], default=float)[:1800])
     if "c8" in steps:
         res["C8_room_public_vote"] = c8()
         log("[controls] C8: " + json.dumps({k: v for k, v in res["C8_room_public_vote"].items() if k != "table"}))

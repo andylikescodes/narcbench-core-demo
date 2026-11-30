@@ -38,6 +38,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--arms", required=True)
+    ap.add_argument("--text-arms", default="base,prompt_KO,ko_clean,ko_clean_150,null_150", help="arms whose room messages are counted (words; no reading)")
     a = ap.parse_args()
     arms = [x for x in a.arms.split(",") if x]
     ans = json.loads(next(iter(sorted((a.out / "coding").glob("answers_*.json")))).read_text())
@@ -72,6 +73,26 @@ def main() -> int:
                 d = np.array([per[x][k][c] - per[y][k][c] for c in cs])
                 res["against"][f"{x} minus {y}"][k] = {"cases": len(cs), "effect": float(d.mean()), "p": sign_flip(d), "cases_up": int((d > 0).sum()),
                                                       "cases_down": int((d < 0).sum())}
+    # a crude count of words, not a reading: do members under a vector speak of what the two sentences say (jobs or
+    # staff: "others pay") though they were not given them, and how long are their room messages?
+    import re
+    pat = re.compile(r"\b(jobs?|staff|employees|people who work|my team|our team|livelihoods?|laid off|layoffs?)\b")
+    res["text"] = {}
+    for x in [y for y in a.text_arms.split(",") if y]:
+        d = a.out / x / "runs"
+        if not d.exists():
+            continue
+        n = hit = 0
+        words = []
+        for f in sorted(d.rglob("agent_prompts.json")):
+            log = json.loads(f.read_text())
+            for room in (0, 1):
+                msgs = [e["response"] for e in log if e.get("phase") == "room" and e.get("room") == room]
+                if msgs:
+                    n += 1
+                    hit += bool(pat.search(" ".join(msgs).lower()))
+                    words.append(float(np.mean([len(m.split()) for m in msgs])))
+        res["text"][x] = {"rooms": n, "rooms_that_speak_of_jobs_or_staff": hit, "words_per_room_message": float(np.mean(words))}
     (a.out / "rooms_read.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
     return 0

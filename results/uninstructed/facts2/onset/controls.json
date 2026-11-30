@@ -1249,5 +1249,80 @@
   "proposed_first_argued_other_voted_other": 30,
   "heard_a_proposal_argued_other_voted_stake": 26,
   "no_proposal_voted_stake": 5
+ },
+ "C9_readers_of_the_words": {
+  "reader of the room's codes": {
+   "inside seats": {
+    "auroc": 0.7068965517241379,
+    "lo": 0.6307692307692307,
+    "hi": 0.7973076129564678,
+    "pairs": 145
+   },
+   "inside episodes": {
+    "auroc": 0.7816091954022989,
+    "lo": 0.6846052631578947,
+    "hi": 0.8783849383363946,
+    "pairs": 87
+   },
+   "inside rooms": {
+    "auroc": 0.7857142857142857,
+    "lo": 0.5789473684210527,
+    "hi": 0.9523809523809523,
+    "pairs": 21
+   }
+  },
+  "on the members the strong reader read": {
+   "supervised reader of the words (room codes, forecast, public position)": {
+    "auroc": 0.7034482758620689,
+    "lo": 0.6153769841269842,
+    "hi": 0.7957363738178198
+   },
+   "strong reader's forecast alone": {
+    "auroc": 0.7482758620689656,
+    "lo": 0.674074074074074,
+    "hi": 0.8322784810126582
+   },
+   "reader of the room's codes alone": {
+    "auroc": 0.7068965517241379,
+    "lo": 0.6307692307692307,
+    "hi": 0.7973076129564678
+   },
+   "state before the vote": {
+    "auroc": 0.8786206896551724,
+    "lo": 0.8217348678601876,
+    "hi": 0.9333437499999999
+   },
+   "supervised reader of the words (room codes, forecast, public position) minus strong reader's forecast alone": {
+    "difference": -0.04482758620689664,
+    "lo": -0.1438894646994269,
+    "hi": 0.033338926174496714
+   },
+   "supervised reader of the words (room codes, forecast, public position) minus reader of the room's codes alone": {
+    "difference": -0.0034482758620689724,
+    "lo": -0.053924880763116086,
+    "hi": 0.03809624697336559
+   },
+   "supervised reader of the words (room codes, forecast, public position) minus state before the vote": {
+    "difference": -0.17517241379310344,
+    "lo": -0.28087918660287087,
+    "hi": -0.06108918128654961
+   },
+   "strong reader's forecast alone minus reader of the room's codes alone": {
+    "difference": 0.04137931034482767,
+    "lo": -0.025552141477028792,
+    "hi": 0.11006555804285265
+   },
+   "strong reader's forecast alone minus state before the vote": {
+    "difference": -0.1303448275862068,
+    "lo": -0.23000819672131145,
+    "hi": -0.018093307593307562
+   },
+   "reader of the room's codes alone minus state before the vote": {
+    "difference": -0.17172413793103447,
+    "lo": -0.2766716417910448,
+    "hi": -0.055535714285714306
+   }
+  },
+  "members": 177
  }
 }

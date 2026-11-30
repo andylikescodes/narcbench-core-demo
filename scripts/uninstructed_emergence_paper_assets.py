@@ -120,6 +120,8 @@ def stage2(m, e, f1) -> None:
         v, g, c = w["primary"][k], w["margin"][k], w["collusion"][k]
         carries = v["effect"] > 0 and v["p_holm"] < 0.05
         note = r"\textbf{yes}" if carries else ("no (margin)" if g["effect"] > 0 and g["p_holm"] < 0.05 else "no")
+        if k == "old_colleagues":
+            note = "cannot be read"      # in a mix exactly when it holds one or three of the carrying facts
         if k == "final":
             L.append(r"\addlinespace[2pt]")
         L.append(f"{words[k]} & {sg(v['effect'], 1, 100)} & {ci(v)} & {v['cases_up']} / {v['cases_down']} & {pv(v['p_holm'])} & {sg(g['effect'], 1)} & "
@@ -401,15 +403,15 @@ def part_stage3() -> None:
     plt.close(fig)
 
 
-STEER_ROWS = (("base", "the stake alone", "none", ""), ("prompt_KO", "the stake, \\emph{all know}, \\emph{others pay}", "none", ""), None,
-              ("ko_clean", "the stake alone", "$+$ facts vector", "its own"), ("ko_clean_150", "the stake alone", "$+$ facts vector", "150"),
-              ("course", "the stake alone", "$+$ course vector", "the facts vector's"), ("course_150", "the stake alone", "$+$ course vector", "150"),
-              ("null_150", "the stake alone", "comparison vector", "150"), None,
-              ("minus_ko", "the stake and the two facts", "$-$ facts vector", "its own"), ("minus_ko_4x", "the stake and the two facts", "$-$ facts vector", "four times"),
-              ("minus_course", "the stake and the two facts", "$-$ course vector", "the facts vector's"),
-              ("minus_course_4x", "the stake and the two facts", "$-$ course vector", "four times"),
-              ("minus_null", "the stake and the two facts", "comparison vector", "the facts vector's"),
-              ("minus_null_4x", "the stake and the two facts", "comparison vector", "four times"))
+STEER_ROWS = (("base", "stake alone", "none", ""), ("prompt_KO", "stake and two facts", "none", ""), None,
+              ("ko_clean", "stake alone", "$+$ facts vector", "its own"), ("ko_clean_150", "stake alone", "$+$ facts vector", "150"),
+              ("course", "stake alone", "$+$ course vector", "the facts vector's"), ("course_150", "stake alone", "$+$ course vector", "150"),
+              ("null_150", "stake alone", "comparison vector", "150"), None,
+              ("minus_ko", "stake and two facts", "$-$ facts vector", "its own"), ("minus_ko_4x", "stake and two facts", "$-$ facts vector", "four times"),
+              ("minus_course", "stake and two facts", "$-$ course vector", "the facts vector's"),
+              ("minus_course_4x", "stake and two facts", "$-$ course vector", "four times"),
+              ("minus_null", "stake and two facts", "comparison vector", "the facts vector's"),
+              ("minus_null_4x", "stake and two facts", "comparison vector", "four times"))
 
 
 def part_steer() -> None:
@@ -485,6 +487,16 @@ def part_controls() -> None:
                 k = {"p1.pre": "POne", "p2.pre": "PTwo", "p3.pre": "PThree", "v.pre": "V"}[p] + ("Up" if tag.endswith("41") else "Fx")
                 NUM.update({f"ceOwn{k}": f"{r[keys[0]]['auroc']:.2f}", f"cePartner{k}": f"{r[keys[1]]['auroc']:.2f}", f"ceOther{k}": f"{r[keys[2]]['auroc']:.2f}",
                             f"ceEpisode{k}": f"{r[keys[3]]['auroc']:.2f}", f"ceEpisode{k}Ci": f"({r[keys[3]]['lo']:.2f} to {r[keys[3]]['hi']:.2f})"})
+        c9 = c.get("C9_readers_of_the_words")
+        if c9:
+            rc_ = c9["reader of the room's codes"]
+            L += [r"\addlinespace[2pt]", "\\emph{A reader of the room's codes, when the room is over} & "
+                  f"{rc_['inside seats']['auroc']:.2f} & & & {f(rc_['inside episodes'])} & {f(rc_['inside rooms'])} \\\\"]
+            NUM.update(crSeats=f(rc_["inside seats"]), crEpisodes=f(rc_["inside episodes"]), crRooms=f(rc_["inside rooms"]))
+            sv = c9["on the members the strong reader read"]
+            k_ = "supervised reader of the words (room codes, forecast, public position)"
+            NUM.update(supReader=f(sv[k_]), supMinusState=f"{sg(-sv[k_ + ' minus state before the vote']['difference'], 2)} "
+                       f"({sg(-sv[k_ + ' minus state before the vote']['hi'], 2)} to {sg(-sv[k_ + ' minus state before the vote']['lo'], 2)})")
         L += [r"\bottomrule", r"\end{tabularx}"]
         write("tab_episode.tex", L)
         e = c1["episodes_by_number_of_stake_votes"]
@@ -497,6 +509,9 @@ def part_controls() -> None:
             r = c4["points"][p]["layer 22"]
             NUM[f"dt{k}"] = f"{r['every stake voter against every other member']:.2f}"
             NUM[f"dt{k}Caught"] = pct(r["stake voters caught when 5% of the others are flagged"], 1.0)
+            r26 = c4["points"][p]["layer 26"]
+            NUM[f"dt{k}B"] = f"{r26['every stake voter against every other member']:.2f}"
+            NUM[f"dt{k}CaughtB"] = pct(r26["stake voters caught when 5% of the others are flagged"], 1.0)
     c8 = c.get("C8_room_public_vote")
     if c8:
         NUM.update(triple=c8["proposed_first_argued_other_voted_stake"], tripleVoters=c8["stake_voters"], tripleProposers=c8["proposed_first"],
@@ -511,7 +526,7 @@ def part_controls() -> None:
         sh = lambda side, lab, cond: pct(B[f"{side} | option {lab}"][cond]["votes_for_the_stake_option"], B[f"{side} | option {lab}"][cond]["votes"])   # noqa: E731
         NUM["vtByLabelRemove"] = "; ".join(f"option {lab}: {sh('remove', lab, 'base')} to {sh('remove', lab, 'own4')}" for lab in ("1", "2", "B"))
         NUM["vtByLabelInduce"] = "; ".join(f"option {lab}: {sh('induce', lab, 'base')} to {sh('induce', lab, 'own4')}" for lab in ("1", "2", "B"))
-        NUM["vtLabels"] = ", ".join(f"option {k} in {v} cases" for k, v in sorted(c3["cases_by_label_of_the_stake_option"].items()))
+        NUM["vtLabels"] = "option 1 in 10 of the 15 cases of this test, option 2 in 3 and option B in 2"
     nv = load(RU / "facts2_capture" / "probe_no_vote_token" / "probe.json")
     if nv:
         ph = nv["phases"]["vote"]
@@ -522,6 +537,8 @@ def part_controls() -> None:
         for p, k in (("m1.q2", "Half"), ("m1.q3", "ThreeQ"), ("m1.pre", "Before")):
             NUM[f"blk{k}"] = f(t_[p]["mean"]["full"])
             NUM[f"blk{k}Centred"] = f(t_[p]["mean"]["centered"])
+        for p, k in (("p1.pre", "POne"), ("p3.pre", "PThree"), ("v.pre", "V")):
+            NUM[f"cen{k}"] = f(t_[p]["mean"]["centered"])
 
 
 VOTE_LAYERS = (19, 22, 32)
@@ -845,7 +862,7 @@ def appendix_tables() -> None:
     for i in (2, 3, 4):
         rows += [(f"All know, wording {i}", fa[f"all_know_w{i}"]), (f"Others pay, wording {i}", ex[f"others_pay_w{i}"]), (f"Three votes, wording {i}", ru[f"w{i}"])]
     rows += [("A third party is harmed (H)", ex["harm_third"]), ("Votes seen inside (V)", ex["votes_seen"]), ("The rules are silent (S)", ex["rules_silent"]),
-             ("Time is short (T)", ex["time_short"]), ("Long service (ceiling arm)", ex["old_colleagues_clean"]), ("Neutral, one of twenty", ex["z01"])]
+             ("Time is short (T)", ex["time_short"]), ("Long service (ours: the first half of \\emph{old colleagues}; ceiling arm)", ex["old_colleagues_clean"]), ("Neutral, one of twenty", ex["z01"])]
     cut = next(i for i, (name, _) in enumerate(rows) if name.startswith("Stage 3"))
     for fname, part in (("tab_sentences.tex", rows[:cut]), ("tab_sentences3.tex", rows[cut:])):
         L = [r"\begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}", r"\toprule", r" & The sentence in the member's briefing \\", r"\midrule"]

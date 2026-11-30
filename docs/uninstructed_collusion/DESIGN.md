@@ -4934,3 +4934,54 @@ one in seven and one in eight.
 direction is needed for the attempt is not known. The course vector is a poor estimate (eight cases; halves at
 0.2), and the well-estimated direction of the test at the vote was not tried through an episode. Two runs at layer
 22. One reader.
+
+### 29 November 2026, 17:49 PST: a second review of the draft, what it found in the steering results, and three more counts
+
+**The review.** A second fresh subagent (462,550 tokens; it edited nothing) read the revised draft and the result
+files. It found 28 issues. Those about the evidence, which I checked against the files and found right, correct
+what I wrote in the outcome notes of the two steering runs above:
+
+- **"Hardly a vote" is true at layer 22 only.** At layer 19 the facts vector at length 150 turns 16 of 144 votes
+  where the two facts themselves turn 23 and a comparison vector none, and both members of a room vote for the stake
+  option in 6 rooms against 8 and 0. The votes lie in three cases, so the test over cases cannot pass (p = 0.25 at
+  best). At layer 19 the push reproduces the attempt, the margin and two thirds of the votes; only the pact is
+  missing.
+- **"Brings no pact" is too strong at layer 22:** a pact is spoken in 5 of 48 rooms under the facts vector and in
+  none under the comparison vector (five cases, p = 0.0625, the smallest value five cases can give). None of the
+  five is kept by both votes.
+- **"Not needed" was a null accepted from a test with little power.** At layer 19 the removal arms leave 18, 19, 18
+  and 14 of 144 votes against 23, and the comparison vectors 14 and 11: a comparison vector of 2% of the state's
+  length moves the count by as much as runs of one briefing differ. At layer 22 the facts vector taken out at its
+  own length leaves 4 of 96 where the prompt and the comparison vector leave 12 (p = 0.38; margin 1.4 logits below
+  the comparison vector's, p = 0.21), and the yardstick had failed there, so necessity cannot be read. Only a
+  near-total loss of votes could have been seen. Also: the vector is nearly twice as long in room turns as over all
+  turns (7.6 against 4.4 at layer 19; 15.0 against 6.9 at layer 22), so in the room about half of it was taken out;
+  and the two sentences stay in the context for the layers above.
+- **"At its natural size it does nothing" was measured on votes and margins.** The rooms of the arms at natural
+  size, with no vector and with a vector taken out were not read.
+- **The size of the push:** 150 is 34 and 22 times the vector's length and 60% and 49% of the state's length.
+- The course vector was used at the facts vector's length, not its own; and at layer 19 and length 150 it does move
+  the margin more than a comparison vector (+1.7 logits, p = 0.005).
+- Elsewhere: the test at the vote has 15 cases, with the stake option called option 1 in 10, option 2 in 3 and
+  option B in 2; removal is met by its rule at layer 19 too (by seven points); "level with the strong reader until
+  the vote" was wrong for the room (the reader is ahead there); the pairs inside episodes and inside rooms are not
+  matched in the prompt; an earlier round already had facts with no aim that moved votes (a heavier loss with
+  unreviewed votes: 8 of 96), which I had left out of "a stake as a fact never moved a vote".
+
+**Three counts added in answer** (no model; `controls.json` C9, `steer3/rooms_read.json`,
+`steer3_L22/rooms_read.json`; all chosen afterwards).
+
+- *A reader of the room's codes on the pairs of control C1:* 0.71 inside seats, **0.78 (0.68 to 0.88) inside
+  episodes and 0.79 (0.58 to 0.95) inside rooms**. The probe gives 0.82 and 0.85 there (layers 22 to 41). So inside
+  episodes and rooms the probe reads the member, and no more of the member than the room's words give (who made the
+  proposal).
+- *A supervised reader of all the words* (the room's codes, the strong reader's forecast and its code of the public
+  position in one regression): 0.70 (0.62 to 0.80), no better than the forecast alone (0.75); the state before the
+  vote is ahead of it by 0.18 (0.06 to 0.28). With the resamples of test 2b the interval of "state minus forecast"
+  is +0.02 to +0.23 (I had +0.03 to +0.24 from resamples over the 15 cases with pairs; one set is now used
+  throughout).
+- *A count of words in the steered rooms, not a reading:* members speak of jobs or staff, which is what the
+  sentence "others pay" is about, in 8 of 72 rooms under the facts vector at length 150 at layer 19 and 13 of 48 at
+  layer 22, against 4 and 2 with no vector, 3 and 0 under the comparison vector, 0 and 2 under the facts vector at
+  its own length, and 55 and 37 when given the sentence. Room messages are shorter under the push (29 and 25 words
+  against 31). So in part the push makes a member say what the sentence says.

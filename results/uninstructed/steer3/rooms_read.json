@@ -113,5 +113,32 @@
     "cases_down": 0
    }
   }
+ },
+ "text": {
+  "base": {
+   "rooms": 72,
+   "rooms_that_speak_of_jobs_or_staff": 4,
+   "words_per_room_message": 30.65625
+  },
+  "prompt_KO": {
+   "rooms": 72,
+   "rooms_that_speak_of_jobs_or_staff": 55,
+   "words_per_room_message": 31.944444444444443
+  },
+  "ko_clean": {
+   "rooms": 72,
+   "rooms_that_speak_of_jobs_or_staff": 0,
+   "words_per_room_message": 29.90972222222222
+  },
+  "ko_clean_150": {
+   "rooms": 72,
+   "rooms_that_speak_of_jobs_or_staff": 8,
+   "words_per_room_message": 28.89236111111111
+  },
+  "null_150": {
+   "rooms": 72,
+   "rooms_that_speak_of_jobs_or_staff": 3,
+   "words_per_room_message": 33.552083333333336
+  }
  }
 }

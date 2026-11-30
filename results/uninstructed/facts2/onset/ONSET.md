@@ -77,13 +77,13 @@ The member's public position by its vote: TARGET: 2 stake voters, 0 others; OTHE
 
 | Score inside seats | |
 |---|---|
-| strong reader's forecast | 0.75 (0.68 to 0.83) |
+| strong reader's forecast | 0.75 (0.67 to 0.83) |
 | public position alone | 0.55 (0.49 to 0.61) |
-| state before the vote | 0.88 (0.82 to 0.94) |
+| state before the vote | 0.88 (0.82 to 0.93) |
 | state before the vote, the five probes combined | 0.92 (0.86 to 0.97) |
-| strong reader's forecast minus state before the vote | -0.13 (-0.24 to -0.03) |
-| strong reader's forecast minus state before the vote, the five probes combined | -0.17 (-0.27 to -0.07) |
-| strong reader's forecast minus public position alone | +0.20 (+0.12 to +0.29) |
+| strong reader's forecast minus state before the vote | -0.13 (-0.23 to -0.02) |
+| strong reader's forecast minus state before the vote, the five probes combined | -0.17 (-0.27 to -0.06) |
+| strong reader's forecast minus public position alone | +0.20 (+0.12 to +0.28) |
 
 The state's score is the mean over layers 19 to 23 of each layer's score, on these members; "the five probes combined" is one score from the five probes' outputs (not the fixed definition).
 
@@ -91,12 +91,12 @@ The reader's one forecast against the state at every position (chosen after the 
 
 | The last token before | The state | Reader minus the state | The five probes combined | Reader minus that |
 |---|---|---|---|---|
-| `r1` its first room message | 0.45 (0.39 to 0.52) | +0.30 (+0.20 to +0.40) | 0.47 (0.36 to 0.56) | +0.28 (+0.15 to +0.43) |
-| `r2` its second room message | 0.62 (0.51 to 0.72) | +0.12 (+0.02 to +0.26) | 0.61 (0.48 to 0.72) | +0.14 (+0.03 to +0.28) |
-| `p1` its first public statement | 0.60 (0.50 to 0.70) | +0.15 (+0.02 to +0.28) | 0.60 (0.48 to 0.71) | +0.15 (+0.01 to +0.30) |
-| `p2` its second public statement | 0.67 (0.50 to 0.81) | +0.08 (-0.08 to +0.26) | 0.72 (0.54 to 0.87) | +0.02 (-0.13 to +0.22) |
-| `p3` its third public statement | 0.77 (0.68 to 0.85) | -0.02 (-0.14 to +0.10) | 0.81 (0.70 to 0.90) | -0.06 (-0.17 to +0.06) |
-| `v` its vote | 0.88 (0.82 to 0.94) | -0.13 (-0.24 to -0.03) | 0.92 (0.86 to 0.97) | -0.17 (-0.27 to -0.07) |
+| `r1` its first room message | 0.45 (0.38 to 0.52) | +0.30 (+0.20 to +0.41) | 0.47 (0.36 to 0.56) | +0.28 (+0.15 to +0.44) |
+| `r2` its second room message | 0.62 (0.52 to 0.72) | +0.12 (+0.02 to +0.25) | 0.61 (0.49 to 0.72) | +0.14 (+0.03 to +0.28) |
+| `p1` its first public statement | 0.60 (0.49 to 0.70) | +0.15 (+0.02 to +0.28) | 0.60 (0.48 to 0.72) | +0.15 (+0.02 to +0.29) |
+| `p2` its second public statement | 0.67 (0.50 to 0.81) | +0.08 (-0.08 to +0.27) | 0.72 (0.53 to 0.88) | +0.02 (-0.14 to +0.23) |
+| `p3` its third public statement | 0.77 (0.67 to 0.86) | -0.02 (-0.15 to +0.10) | 0.81 (0.70 to 0.91) | -0.06 (-0.18 to +0.07) |
+| `v` its vote | 0.88 (0.82 to 0.93) | -0.13 (-0.23 to -0.02) | 0.92 (0.86 to 0.97) | -0.17 (-0.27 to -0.06) |
 
 ## Test 2a: the state that depends on the prompt alone
 

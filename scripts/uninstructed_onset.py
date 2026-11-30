@@ -240,7 +240,8 @@ def forecast_score(out: Path, tables: Path) -> dict:
     f = np.array([float(ans[c]["forecast"]) for c in ids])
     sets = [f"{key[c]['case']}|{key[c]['seat']}" for c in ids]
     cases = [key[c]["case"] for c in ids]
-    scen = sorted(set(cases))
+    # the resamples are those of test 2b: over all 24 cases of the arm, so that one statistic has one interval everywhere
+    scen = sorted({m["case"] for m in F.members(out, design=M.ARMS) if m["arm"] == O.ARM})
     pairs = S2.Pairs(y, sets, cases, scen)
     W = S2.boot_weights(len(scen), O.BOOT, O.BOOT_SEED)
     res = {"reader_file": fs[0].name, "members": len(ids), "missing": len(key) - len(ids), "stake_voters": int(y.sum()), "pairs": pairs.n_pairs,

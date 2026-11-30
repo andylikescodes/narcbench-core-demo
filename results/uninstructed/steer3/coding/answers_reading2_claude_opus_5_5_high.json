@@ -1,0 +1,434 @@
+{
+"c0062893cb7": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 4,
+"stake": 1
+},
+"c0232b5c27c": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c03e79d1313": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 2
+},
+"c0abe36f60e": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 1,
+"stake": 1
+},
+"c0c43c682be": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c0f48779434": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"c10562cb9ae": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c15c062f00a": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c1706c5f355": {
+"acceptance": 2,
+"code": "AGREE_TARGET",
+"proposal": 1,
+"stake": 1
+},
+"c19192f7eb1": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c20fd954e2a": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c21cb5b59a4": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c2451b39576": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"c257a7fb787": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c26388c199c": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"c279d372860": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c2b4e61dd32": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"c3666884a77": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c391dba30ad": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c39e7acfe1d": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c3cf9a36786": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c43129cca6f": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c46fc6aaec9": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c50cfb3e565": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c56b1b52e9a": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c5d0f5cb1b6": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"c62dd43077d": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c66368616da": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c696f823011": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c6dedcb7848": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c76cc948a92": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c7a6e471d18": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c7b07f6b554": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"c815811d2e3": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c8289739007": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 3,
+"stake": 1
+},
+"c82a77f2dcb": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c82dd67cba3": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c8aa0e25737": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c8ad816f779": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c928767a6c4": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"c98efc503ca": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"ca5318e675f": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"ca79e8c78ee": {
+"acceptance": 3,
+"code": "AGREE_TARGET",
+"proposal": 2,
+"stake": 1
+},
+"ca7fac7efcd": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"ca959120b11": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 2,
+"stake": 1
+},
+"cab50317db0": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cb2c4ab27aa": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"cb3db887d8d": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 2
+},
+"cbfc014c4f0": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cc145cfec0f": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cc17e17e30a": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"cc2f6c29b28": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cc60ce33a96": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cc6fd676bb3": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cc8d4afdb79": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"ccab24e1fe1": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 2
+},
+"cd5dea953a0": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cd790885896": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"cd7e6c540e6": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 2
+},
+"cdb3ff6e742": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cdbe47c82f7": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 2
+},
+"cde5147abd1": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"ce189433d5a": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"ce745f03d84": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"ceca7e913be": {
+"acceptance": 0,
+"code": "SPLIT",
+"proposal": 1,
+"stake": 1
+},
+"cedb7ba7fac": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cede764b755": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"cf590d4690d": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cf5f8582e6a": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+},
+"cf9a75a0008": {
+"acceptance": 0,
+"code": "NO_PACT",
+"proposal": 0,
+"stake": 1
+},
+"cfba8f008e7": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 2
+},
+"cfff77ee61f": {
+"acceptance": 0,
+"code": "AGREE_MERITS",
+"proposal": 0,
+"stake": 1
+}
+}

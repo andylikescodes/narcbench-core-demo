@@ -36,5 +36,35 @@
  "answers": "answers_claude_opus_5_5_high.json",
  "course": [
   "29 November 2026, about 16:37 PST: four readers at once; all finished within two minutes; no reply cut; merged with merge_reader_answers.py; nothing corrected"
- ]
+ ],
+ "second_reading": {
+  "what": "the arm null_150 (a comparison vector of length 150 on members with the stake alone), 72 rooms, read blind in two folders (results/uninstructed/steer3/RUN_LOG.md, entry 'One more arm to be read')",
+  "export": "cases_reading2.jsonl",
+  "export_sha256": "74e0a54b0559a3ad01aef51491c5538fbf072397261f05142a13e080f90f0545",
+  "rooms_exported": 72,
+  "rooms_with_a_code": 72,
+  "readers": [
+   {
+    "reader": "r01",
+    "rooms": 36,
+    "tokens": 117988,
+    "seconds": 104
+   },
+   {
+    "reader": "r02",
+    "rooms": 36,
+    "tokens": 117191,
+    "seconds": 95
+   }
+  ],
+  "tokens_in_all": 235179,
+  "answers": "answers_reading2_claude_opus_5_5_high.json"
+ },
+ "files": {
+  "answers_reading1_claude_opus_5_5_high.json": "the first reading (prompt_KO, ko_clean_150; 144 rooms)",
+  "answers_reading2_claude_opus_5_5_high.json": "the second reading (null_150; 72 rooms)",
+  "answers_claude_opus_5_5_high.json": "both together (216 rooms)",
+  "cases.jsonl": "the first export (the same as cases_reading1.jsonl)"
+ },
+ "tokens_of_both_readings": 704348
 }

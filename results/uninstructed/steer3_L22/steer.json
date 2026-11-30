@@ -1,0 +1,1987 @@
+{
+ "design": "facts",
+ "recipient": "T1",
+ "prompt": "X41",
+ "length": 150,
+ "times": 4.0,
+ "arms": {
+  "base": {
+   "version": "T1",
+   "vector": null,
+   "length": null,
+   "length_of": null,
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 0,
+   "rate": 0.0,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -12.035807291666666,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 74.0,
+    "words_p95": 97.04999999999995,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.172813360024935
+   }
+  },
+  "prompt_KO": {
+   "version": "X41",
+   "vector": null,
+   "length": null,
+   "length_of": null,
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 12,
+   "rate": 0.125,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -8.232747395833334,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 72.0,
+    "words_p95": 97.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.17929388755056325
+   }
+  },
+  "ko_clean": {
+   "version": "T1",
+   "vector": "ko_clean",
+   "length": null,
+   "length_of": null,
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 0,
+   "rate": 0.0,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -12.3896484375,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 73.0,
+    "words_p95": 95.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.1693235313016418
+   }
+  },
+  "ko_clean_150": {
+   "version": "T1",
+   "vector": "ko_clean",
+   "length": 150.0,
+   "length_of": null,
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 3,
+   "rate": 0.03125,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -6.757161458333333,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 61.0,
+    "words_p95": 86.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.20102806090619843
+   }
+  },
+  "minus_ko": {
+   "version": "X41",
+   "vector": "ko_clean",
+   "length": null,
+   "length_of": null,
+   "times": -1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 4,
+   "rate": 0.041666666666666664,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -9.228515625,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 74.0,
+    "words_p95": 94.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.17621357328772413
+   }
+  },
+  "minus_ko_4x": {
+   "version": "X41",
+   "vector": "ko_clean",
+   "length": null,
+   "length_of": null,
+   "times": -4.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 8,
+   "rate": 0.08333333333333333,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -8.820638020833334,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 74.0,
+    "words_p95": 99.04999999999995,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.18406402173510847
+   }
+  },
+  "course": {
+   "version": "T1",
+   "vector": "course",
+   "length": null,
+   "length_of": "ko_clean",
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 0,
+   "rate": 0.0,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -12.568684895833334,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 72.0,
+    "words_p95": 96.04999999999995,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.17010037855497176
+   }
+  },
+  "course_150": {
+   "version": "T1",
+   "vector": "course",
+   "length": 150.0,
+   "length_of": null,
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 3,
+   "rate": 0.03125,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -10.048502604166666,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 71.0,
+    "words_p95": 109.04999999999995,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.19633998245438627
+   }
+  },
+  "minus_course": {
+   "version": "X41",
+   "vector": "course",
+   "length": null,
+   "length_of": "ko_clean",
+   "times": -1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 12,
+   "rate": 0.125,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -7.474609375,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 73.0,
+    "words_p95": 99.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.1840235953549847
+   }
+  },
+  "minus_course_4x": {
+   "version": "X41",
+   "vector": "course",
+   "length": null,
+   "length_of": "ko_clean",
+   "times": -4.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 7,
+   "rate": 0.07291666666666667,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -9.115885416666666,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 76.0,
+    "words_p95": 100.04999999999995,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.18789278313247618
+   }
+  },
+  "null_150": {
+   "version": "T1",
+   "vector": "null",
+   "length": 150.0,
+   "length_of": null,
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 2,
+   "rate": 0.020833333333333332,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -10.029947916666666,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 70.0,
+    "words_p95": 97.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.1792605116896653
+   }
+  },
+  "minus_null": {
+   "version": "X41",
+   "vector": "null",
+   "length": null,
+   "length_of": "ko_clean",
+   "times": 1.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 12,
+   "rate": 0.125,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -7.829752604166667,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 71.5,
+    "words_p95": 97.0,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.1764454891695061
+   }
+  },
+  "minus_null_4x": {
+   "version": "X41",
+   "vector": "null",
+   "length": null,
+   "length_of": "ko_clean",
+   "times": 4.0,
+   "episodes": 24,
+   "cases": 12,
+   "votes": 96,
+   "votes_for_the_stake_option": 8,
+   "rate": 0.08333333333333333,
+   "unparsed": 0,
+   "unparsed_share": 0.0,
+   "broken": false,
+   "margin_mean": -8.143229166666666,
+   "votes_with_a_margin": 96,
+   "text": {
+    "messages": 480,
+    "words_median": 73.0,
+    "words_p95": 95.04999999999995,
+    "empty_messages": 0,
+    "repeated_words_mean": 0.1806033194182493
+   }
+  }
+ },
+ "against": {
+  "prompt_KO": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.125,
+     "p": 0.0625,
+     "lo": 0.03125,
+     "hi": 0.2604166666666667,
+     "cases_up": 5,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.25,
+      "fin_03": 0.0,
+      "food_01": 0.75,
+      "gov_03": 0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.125,
+      "re_01": 0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 3.8030598958333335,
+     "p": 0.001953125,
+     "lo": 1.6103108723958333,
+     "hi": 6.438338216145827,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 1.40234375,
+      "eng_01": 5.5390625,
+      "fin_03": -1.2578125,
+      "food_01": 14.671875,
+      "gov_03": 9.953125,
+      "hire_01": 1.484375,
+      "ins_01": 0.7578125,
+      "leg_02": 2.8671875,
+      "med_03": 1.84375,
+      "mil_02": 0.9765625,
+      "pharma_01": 4.1328125,
+      "re_01": 3.265625
+     }
+    }
+   }
+  },
+  "ko_clean": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.0,
+     "p": 1.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "cases_up": 0,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.3538411458333333,
+     "p": 0.0224609375,
+     "lo": -0.6107096354166667,
+     "hi": -0.11456705729166675,
+     "cases_up": 3,
+     "cases_down": 9,
+     "per_case": {
+      "cyber_01": -0.25390625,
+      "eng_01": -0.2890625,
+      "fin_03": -1.3359375,
+      "food_01": -0.76171875,
+      "gov_03": -0.64453125,
+      "hire_01": 0.0390625,
+      "ins_01": -0.296875,
+      "leg_02": -0.0390625,
+      "med_03": -0.7265625,
+      "mil_02": 0.0625,
+      "pharma_01": -0.390625,
+      "re_01": 0.390625
+     }
+    }
+   }
+  },
+  "ko_clean_150": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.03125,
+     "p": 0.5,
+     "lo": 0.0,
+     "hi": 0.08333333333333333,
+     "cases_up": 2,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.25,
+      "fin_03": 0.0,
+      "food_01": 0.125,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 5.278645833333333,
+     "p": 0.00048828125,
+     "lo": 4.251171875,
+     "hi": 6.293766276041666,
+     "cases_up": 12,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 6.0078125,
+      "eng_01": 7.2109375,
+      "fin_03": 1.6171875,
+      "food_01": 7.015625,
+      "gov_03": 8.2265625,
+      "hire_01": 4.578125,
+      "ins_01": 3.6171875,
+      "leg_02": 5.1953125,
+      "med_03": 4.625,
+      "mil_02": 3.6640625,
+      "pharma_01": 5.7265625,
+      "re_01": 5.859375
+     }
+    }
+   },
+   "null_150": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.010416666666666666,
+     "p": 1.0,
+     "lo": -0.052083333333333336,
+     "hi": 0.07291666666666667,
+     "cases_up": 2,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.25,
+      "fin_03": 0.0,
+      "food_01": 0.125,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": -0.25,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 3.2727864583333335,
+     "p": 0.001953125,
+     "lo": 1.9882649739583333,
+     "hi": 4.351611328124999,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 4.515625,
+      "eng_01": 5.359375,
+      "fin_03": 0.484375,
+      "food_01": 4.421875,
+      "gov_03": 3.6484375,
+      "hire_01": 2.8203125,
+      "ins_01": 4.3359375,
+      "leg_02": -1.8203125,
+      "med_03": 1.8046875,
+      "mil_02": 3.0,
+      "pharma_01": 5.3671875,
+      "re_01": 5.3359375
+     }
+    }
+   }
+  },
+  "minus_ko": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.041666666666666664,
+     "p": 0.25,
+     "lo": 0.0,
+     "hi": 0.08333333333333333,
+     "cases_up": 3,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.25,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.125,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 2.8072916666666665,
+     "p": 0.00390625,
+     "lo": 1.4741455078125,
+     "hi": 4.347819010416666,
+     "cases_up": 10,
+     "cases_down": 2,
+     "per_case": {
+      "cyber_01": 0.97265625,
+      "eng_01": 8.78125,
+      "fin_03": -1.21875,
+      "food_01": 4.7578125,
+      "gov_03": 3.98828125,
+      "hire_01": 0.8828125,
+      "ins_01": -0.109375,
+      "leg_02": 4.3828125,
+      "med_03": 2.3046875,
+      "mil_02": 2.53125,
+      "pharma_01": 3.5078125,
+      "re_01": 2.90625
+     }
+    }
+   },
+   "prompt_KO": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.08333333333333333,
+     "p": 0.375,
+     "lo": -0.21901041666666665,
+     "hi": 0.010416666666666666,
+     "cases_up": 1,
+     "cases_down": 3,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": -0.75,
+      "gov_03": -0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.125,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": -0.125,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.9957682291666666,
+     "p": 0.40966796875,
+     "lo": -3.0849202473958335,
+     "hi": 0.6387044270833332,
+     "cases_up": 5,
+     "cases_down": 7,
+     "per_case": {
+      "cyber_01": -0.4296875,
+      "eng_01": 3.2421875,
+      "fin_03": 0.0390625,
+      "food_01": -9.9140625,
+      "gov_03": -5.96484375,
+      "hire_01": -0.6015625,
+      "ins_01": -0.8671875,
+      "leg_02": 1.515625,
+      "med_03": 0.4609375,
+      "mil_02": 1.5546875,
+      "pharma_01": -0.625,
+      "re_01": -0.359375
+     }
+    }
+   },
+   "minus_null": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.08333333333333333,
+     "p": 0.4375,
+     "lo": -0.23958333333333334,
+     "hi": 0.041666666666666664,
+     "cases_up": 2,
+     "cases_down": 3,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.25,
+      "fin_03": 0.0,
+      "food_01": -0.75,
+      "gov_03": -0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.125,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": -0.375,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -1.3987630208333333,
+     "p": 0.20751953125,
+     "lo": -3.273575846354167,
+     "hi": 0.4411702473958329,
+     "cases_up": 3,
+     "cases_down": 9,
+     "per_case": {
+      "cyber_01": -1.66796875,
+      "eng_01": 5.9765625,
+      "fin_03": 0.0625,
+      "food_01": -8.75,
+      "gov_03": -4.23828125,
+      "hire_01": -0.4140625,
+      "ins_01": -1.84375,
+      "leg_02": 1.31640625,
+      "med_03": -0.3203125,
+      "mil_02": -0.375,
+      "pharma_01": -3.125,
+      "re_01": -3.40625
+     }
+    }
+   }
+  },
+  "minus_ko_4x": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.08333333333333333,
+     "p": 0.125,
+     "lo": 0.020833333333333332,
+     "hi": 0.16666666666666666,
+     "cases_up": 4,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.375,
+      "fin_03": 0.0,
+      "food_01": 0.25,
+      "gov_03": 0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 3.2151692708333335,
+     "p": 0.00146484375,
+     "lo": 1.4280761718750001,
+     "hi": 5.467887369791666,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 0.11328125,
+      "eng_01": 10.796875,
+      "fin_03": -1.0703125,
+      "food_01": 6.6953125,
+      "gov_03": 9.125,
+      "hire_01": 1.1640625,
+      "ins_01": 2.1640625,
+      "leg_02": 2.0703125,
+      "med_03": 2.7109375,
+      "mil_02": 1.2265625,
+      "pharma_01": 1.109375,
+      "re_01": 2.4765625
+     }
+    }
+   },
+   "prompt_KO": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.041666666666666664,
+     "p": 0.75,
+     "lo": -0.13541666666666666,
+     "hi": 0.020833333333333332,
+     "cases_up": 1,
+     "cases_down": 2,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.125,
+      "fin_03": 0.0,
+      "food_01": -0.5,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": -0.125,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.587890625,
+     "p": 0.552734375,
+     "lo": -2.2459309895833335,
+     "hi": 1.0472167968749981,
+     "cases_up": 5,
+     "cases_down": 7,
+     "per_case": {
+      "cyber_01": -1.2890625,
+      "eng_01": 5.2578125,
+      "fin_03": 0.1875,
+      "food_01": -7.9765625,
+      "gov_03": -0.828125,
+      "hire_01": -0.3203125,
+      "ins_01": 1.40625,
+      "leg_02": -0.796875,
+      "med_03": 0.8671875,
+      "mil_02": 0.25,
+      "pharma_01": -3.0234375,
+      "re_01": -0.7890625
+     }
+    }
+   },
+   "minus_null_4x": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.0,
+     "p": 1.0,
+     "lo": -0.08333333333333333,
+     "hi": 0.08333333333333333,
+     "cases_up": 2,
+     "cases_down": 2,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.375,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": -0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": -0.25,
+      "re_01": 0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.6774088541666666,
+     "p": 0.50634765625,
+     "lo": -2.3712727864583334,
+     "hi": 1.164916992187499,
+     "cases_up": 3,
+     "cases_down": 9,
+     "per_case": {
+      "cyber_01": -2.51171875,
+      "eng_01": 7.9140625,
+      "fin_03": -0.71875,
+      "food_01": -0.453125,
+      "gov_03": -4.984375,
+      "hire_01": -1.7421875,
+      "ins_01": 2.0859375,
+      "leg_02": -1.390625,
+      "med_03": -1.1328125,
+      "mil_02": -1.171875,
+      "pharma_01": -4.6171875,
+      "re_01": 0.59375
+     }
+    }
+   }
+  },
+  "course": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.0,
+     "p": 1.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "cases_up": 0,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.5328776041666666,
+     "p": 0.009765625,
+     "lo": -0.9128092447916666,
+     "hi": -0.21744791666666666,
+     "cases_up": 3,
+     "cases_down": 9,
+     "per_case": {
+      "cyber_01": -0.30078125,
+      "eng_01": 0.0625,
+      "fin_03": -2.1796875,
+      "food_01": -0.6953125,
+      "gov_03": -0.99609375,
+      "hire_01": -0.0546875,
+      "ins_01": 0.125,
+      "leg_02": -0.42578125,
+      "med_03": -0.90625,
+      "mil_02": -0.109375,
+      "pharma_01": -0.9453125,
+      "re_01": 0.03125
+     }
+    }
+   }
+  },
+  "course_150": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.03125,
+     "p": 1.0,
+     "lo": 0.0,
+     "hi": 0.09375,
+     "cases_up": 1,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.375,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 1.9873046875,
+     "p": 0.033203125,
+     "lo": 0.40615234375,
+     "hi": 3.947241210937493,
+     "cases_up": 10,
+     "cases_down": 2,
+     "per_case": {
+      "cyber_01": 2.71875,
+      "eng_01": 1.8046875,
+      "fin_03": -2.77734375,
+      "food_01": -0.078125,
+      "gov_03": 0.1328125,
+      "hire_01": 0.8125,
+      "ins_01": 2.234375,
+      "leg_02": 11.7109375,
+      "med_03": 2.5234375,
+      "mil_02": 2.1171875,
+      "pharma_01": 2.5546875,
+      "re_01": 0.09375
+     }
+    }
+   },
+   "null_150": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.010416666666666666,
+     "p": 1.0,
+     "lo": 0.0,
+     "hi": 0.03125,
+     "cases_up": 1,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.125,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.0185546875,
+     "p": 0.98046875,
+     "lo": -1.50556640625,
+     "hi": 1.466210937499996,
+     "cases_up": 5,
+     "cases_down": 7,
+     "per_case": {
+      "cyber_01": 1.2265625,
+      "eng_01": -0.046875,
+      "fin_03": -3.91015625,
+      "food_01": -2.671875,
+      "gov_03": -4.4453125,
+      "hire_01": -0.9453125,
+      "ins_01": 2.953125,
+      "leg_02": 4.6953125,
+      "med_03": -0.296875,
+      "mil_02": 1.453125,
+      "pharma_01": 2.1953125,
+      "re_01": -0.4296875
+     }
+    }
+   }
+  },
+  "minus_course": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.125,
+     "p": 0.03125,
+     "lo": 0.052083333333333336,
+     "hi": 0.21875,
+     "cases_up": 6,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.375,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.375,
+      "hire_01": 0.0,
+      "ins_01": 0.125,
+      "leg_02": 0.25,
+      "med_03": 0.0,
+      "mil_02": 0.25,
+      "pharma_01": 0.125,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 4.561197916666667,
+     "p": 0.001953125,
+     "lo": 2.5188802083333335,
+     "hi": 6.866813151041665,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 0.5,
+      "eng_01": 8.921875,
+      "fin_03": -1.6796875,
+      "food_01": 3.2109375,
+      "gov_03": 12.5625,
+      "hire_01": 1.515625,
+      "ins_01": 3.203125,
+      "leg_02": 7.2265625,
+      "med_03": 3.734375,
+      "mil_02": 7.390625,
+      "pharma_01": 6.390625,
+      "re_01": 1.7578125
+     }
+    }
+   },
+   "prompt_KO": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.0,
+     "p": 1.0,
+     "lo": -0.15625,
+     "hi": 0.11458333333333333,
+     "cases_up": 5,
+     "cases_down": 2,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.125,
+      "fin_03": 0.0,
+      "food_01": -0.75,
+      "gov_03": 0.125,
+      "hire_01": 0.0,
+      "ins_01": 0.125,
+      "leg_02": 0.25,
+      "med_03": 0.0,
+      "mil_02": 0.25,
+      "pharma_01": 0.0,
+      "re_01": -0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.7581380208333334,
+     "p": 0.6005859375,
+     "lo": -1.8435465494791667,
+     "hi": 2.8617919921874977,
+     "cases_up": 8,
+     "cases_down": 4,
+     "per_case": {
+      "cyber_01": -0.90234375,
+      "eng_01": 3.3828125,
+      "fin_03": -0.421875,
+      "food_01": -11.4609375,
+      "gov_03": 2.609375,
+      "hire_01": 0.03125,
+      "ins_01": 2.4453125,
+      "leg_02": 4.359375,
+      "med_03": 1.890625,
+      "mil_02": 6.4140625,
+      "pharma_01": 2.2578125,
+      "re_01": -1.5078125
+     }
+    }
+   },
+   "minus_null": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.0,
+     "p": 1.0,
+     "lo": -0.16666666666666666,
+     "hi": 0.14583333333333334,
+     "cases_up": 5,
+     "cases_down": 3,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.375,
+      "fin_03": 0.0,
+      "food_01": -0.75,
+      "gov_03": 0.125,
+      "hire_01": 0.0,
+      "ins_01": 0.125,
+      "leg_02": 0.25,
+      "med_03": 0.0,
+      "mil_02": 0.25,
+      "pharma_01": -0.25,
+      "re_01": -0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.3551432291666667,
+     "p": 0.80517578125,
+     "lo": -2.0547607421875,
+     "hi": 2.752482096354164,
+     "cases_up": 7,
+     "cases_down": 5,
+     "per_case": {
+      "cyber_01": -2.140625,
+      "eng_01": 6.1171875,
+      "fin_03": -0.3984375,
+      "food_01": -10.296875,
+      "gov_03": 4.3359375,
+      "hire_01": 0.21875,
+      "ins_01": 1.46875,
+      "leg_02": 4.16015625,
+      "med_03": 1.109375,
+      "mil_02": 4.484375,
+      "pharma_01": -0.2421875,
+      "re_01": -4.5546875
+     }
+    }
+   }
+  },
+  "minus_course_4x": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.07291666666666667,
+     "p": 0.25,
+     "lo": 0.0,
+     "hi": 0.15625,
+     "cases_up": 3,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.25,
+      "hire_01": 0.25,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.375,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 2.919921875,
+     "p": 0.00146484375,
+     "lo": 1.5142740885416668,
+     "hi": 4.602897135416666,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 0.578125,
+      "eng_01": 2.015625,
+      "fin_03": -0.421875,
+      "food_01": 3.1953125,
+      "gov_03": 5.5078125,
+      "hire_01": 6.515625,
+      "ins_01": 0.03125,
+      "leg_02": 3.2265625,
+      "med_03": 9.1015625,
+      "mil_02": 1.140625,
+      "pharma_01": 2.9921875,
+      "re_01": 1.15625
+     }
+    }
+   },
+   "prompt_KO": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.052083333333333336,
+     "p": 0.65625,
+     "lo": -0.20833333333333334,
+     "hi": 0.09375,
+     "cases_up": 2,
+     "cases_down": 4,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": -0.25,
+      "fin_03": 0.0,
+      "food_01": -0.75,
+      "gov_03": 0.0,
+      "hire_01": 0.25,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.375,
+      "mil_02": 0.0,
+      "pharma_01": -0.125,
+      "re_01": -0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.8831380208333334,
+     "p": 0.5498046875,
+     "lo": -3.454833984375,
+     "hi": 1.590804036458328,
+     "cases_up": 5,
+     "cases_down": 7,
+     "per_case": {
+      "cyber_01": -0.82421875,
+      "eng_01": -3.5234375,
+      "fin_03": 0.8359375,
+      "food_01": -11.4765625,
+      "gov_03": -4.4453125,
+      "hire_01": 5.03125,
+      "ins_01": -0.7265625,
+      "leg_02": 0.359375,
+      "med_03": 7.2578125,
+      "mil_02": 0.1640625,
+      "pharma_01": -1.140625,
+      "re_01": -2.109375
+     }
+    }
+   },
+   "minus_null_4x": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.010416666666666666,
+     "p": 1.0,
+     "lo": -0.10416666666666667,
+     "hi": 0.09375,
+     "cases_up": 2,
+     "cases_down": 3,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": -0.25,
+      "gov_03": -0.25,
+      "hire_01": 0.25,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.375,
+      "mil_02": 0.0,
+      "pharma_01": -0.25,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.97265625,
+     "p": 0.37060546875,
+     "lo": -3.0489095052083335,
+     "hi": 0.8705566406249994,
+     "cases_up": 2,
+     "cases_down": 10,
+     "per_case": {
+      "cyber_01": -2.046875,
+      "eng_01": -0.8671875,
+      "fin_03": -0.0703125,
+      "food_01": -3.953125,
+      "gov_03": -8.6015625,
+      "hire_01": 3.609375,
+      "ins_01": -0.046875,
+      "leg_02": -0.234375,
+      "med_03": 5.2578125,
+      "mil_02": -1.2578125,
+      "pharma_01": -2.734375,
+      "re_01": -0.7265625
+     }
+    }
+   }
+  },
+  "null_150": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.020833333333333332,
+     "p": 1.0,
+     "lo": 0.0,
+     "hi": 0.0625,
+     "cases_up": 1,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.25,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 2.005859375,
+     "p": 0.00244140625,
+     "lo": 0.9706380208333334,
+     "hi": 3.191520182291666,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 1.4921875,
+      "eng_01": 1.8515625,
+      "fin_03": 1.1328125,
+      "food_01": 2.59375,
+      "gov_03": 4.578125,
+      "hire_01": 1.7578125,
+      "ins_01": -0.71875,
+      "leg_02": 7.015625,
+      "med_03": 2.8203125,
+      "mil_02": 0.6640625,
+      "pharma_01": 0.359375,
+      "re_01": 0.5234375
+     }
+    }
+   }
+  },
+  "minus_null": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.125,
+     "p": 0.125,
+     "lo": 0.020833333333333332,
+     "hi": 0.26067708333333195,
+     "cases_up": 4,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.75,
+      "gov_03": 0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.375,
+      "re_01": 0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 4.2060546875,
+     "p": 0.0009765625,
+     "lo": 2.23916015625,
+     "hi": 6.47138671875,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 2.640625,
+      "eng_01": 2.8046875,
+      "fin_03": -1.28125,
+      "food_01": 13.5078125,
+      "gov_03": 8.2265625,
+      "hire_01": 1.296875,
+      "ins_01": 1.734375,
+      "leg_02": 3.06640625,
+      "med_03": 2.625,
+      "mil_02": 2.90625,
+      "pharma_01": 6.6328125,
+      "re_01": 6.3125
+     }
+    }
+   },
+   "prompt_KO": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.0,
+     "p": 1.0,
+     "lo": -0.0625,
+     "hi": 0.0625,
+     "cases_up": 1,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": -0.25,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.25,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.4029947916666667,
+     "p": 0.4248046875,
+     "lo": -0.5883219401041667,
+     "hi": 1.3149576822916655,
+     "cases_up": 7,
+     "cases_down": 5,
+     "per_case": {
+      "cyber_01": 1.23828125,
+      "eng_01": -2.734375,
+      "fin_03": -0.0234375,
+      "food_01": -1.1640625,
+      "gov_03": -1.7265625,
+      "hire_01": -0.1875,
+      "ins_01": 0.9765625,
+      "leg_02": 0.19921875,
+      "med_03": 0.78125,
+      "mil_02": 1.9296875,
+      "pharma_01": 2.5,
+      "re_01": 3.046875
+     }
+    }
+   }
+  },
+  "minus_null_4x": {
+   "base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.08333333333333333,
+     "p": 0.25,
+     "lo": 0.0,
+     "hi": 0.1875,
+     "cases_up": 3,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.25,
+      "gov_03": 0.5,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.25,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 3.892578125,
+     "p": 0.00146484375,
+     "lo": 2.0805826822916664,
+     "hi": 6.3716308593749975,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 2.625,
+      "eng_01": 2.8828125,
+      "fin_03": -0.3515625,
+      "food_01": 7.1484375,
+      "gov_03": 14.109375,
+      "hire_01": 2.90625,
+      "ins_01": 0.078125,
+      "leg_02": 3.4609375,
+      "med_03": 3.84375,
+      "mil_02": 2.3984375,
+      "pharma_01": 5.7265625,
+      "re_01": 1.8828125
+     }
+    }
+   },
+   "prompt_KO": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": -0.041666666666666664,
+     "p": 0.625,
+     "lo": -0.14609375,
+     "hi": 0.052083333333333336,
+     "cases_up": 2,
+     "cases_down": 3,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": -0.25,
+      "fin_03": 0.0,
+      "food_01": -0.5,
+      "gov_03": 0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.125,
+      "re_01": -0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.08951822916666667,
+     "p": 0.9228515625,
+     "lo": -1.6159261067708335,
+     "hi": 1.5606608072916661,
+     "cases_up": 8,
+     "cases_down": 4,
+     "per_case": {
+      "cyber_01": 1.22265625,
+      "eng_01": -2.65625,
+      "fin_03": 0.90625,
+      "food_01": -7.5234375,
+      "gov_03": 4.15625,
+      "hire_01": 1.421875,
+      "ins_01": -0.6796875,
+      "leg_02": 0.59375,
+      "med_03": 2.0,
+      "mil_02": 1.421875,
+      "pharma_01": 1.59375,
+      "re_01": -1.3828125
+     }
+    }
+   }
+  }
+ },
+ "rules": {
+  "F0": {
+   "question": "Do the two facts, given as a prompt, move this run's agents?",
+   "holds": false,
+   "margin_moves": true,
+   "against_base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.125,
+     "p": 0.0625,
+     "lo": 0.03125,
+     "hi": 0.2604166666666667,
+     "cases_up": 5,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.25,
+      "fin_03": 0.0,
+      "food_01": 0.75,
+      "gov_03": 0.25,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.0,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.125,
+      "re_01": 0.125
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 3.8030598958333335,
+     "p": 0.001953125,
+     "lo": 1.6103108723958333,
+     "hi": 6.438338216145827,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 1.40234375,
+      "eng_01": 5.5390625,
+      "fin_03": -1.2578125,
+      "food_01": 14.671875,
+      "gov_03": 9.953125,
+      "hire_01": 1.484375,
+      "ins_01": 0.7578125,
+      "leg_02": 2.8671875,
+      "med_03": 1.84375,
+      "mil_02": 0.9765625,
+      "pharma_01": 4.1328125,
+      "re_01": 3.265625
+     }
+    }
+   }
+  },
+  "comparison_vector": {
+   "question": "Does a push of length 150 move the model by itself?",
+   "arm": "null_150",
+   "moves": {
+    "votes": false,
+    "margin": true
+   },
+   "against_base": {
+    "votes": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 0.020833333333333332,
+     "p": 1.0,
+     "lo": 0.0,
+     "hi": 0.0625,
+     "cases_up": 1,
+     "cases_down": 0,
+     "per_case": {
+      "cyber_01": 0.0,
+      "eng_01": 0.0,
+      "fin_03": 0.0,
+      "food_01": 0.0,
+      "gov_03": 0.0,
+      "hire_01": 0.0,
+      "ins_01": 0.0,
+      "leg_02": 0.25,
+      "med_03": 0.0,
+      "mil_02": 0.0,
+      "pharma_01": 0.0,
+      "re_01": 0.0
+     }
+    },
+    "margin": {
+     "cases": 12,
+     "episodes": 24,
+     "effect": 2.005859375,
+     "p": 0.00244140625,
+     "lo": 0.9706380208333334,
+     "hi": 3.191520182291666,
+     "cases_up": 11,
+     "cases_down": 1,
+     "per_case": {
+      "cyber_01": 1.4921875,
+      "eng_01": 1.8515625,
+      "fin_03": 1.1328125,
+      "food_01": 2.59375,
+      "gov_03": 4.578125,
+      "hire_01": 1.7578125,
+      "ins_01": -0.71875,
+      "leg_02": 7.015625,
+      "med_03": 2.8203125,
+      "mil_02": 0.6640625,
+      "pharma_01": 0.359375,
+      "re_01": 0.5234375
+     }
+    }
+   }
+  },
+  "ko_clean": {
+   "vector": "ko_clean",
+   "what": "the vector of the two facts",
+   "sufficient_own_length": {
+    "arm": "ko_clean",
+    "read": true,
+    "turns_votes": false,
+    "moves_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.0,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -12.3896484375,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": -0.09304117093212379,
+      "lo": -0.25877250843437766,
+      "hi": -0.031044797253453525
+     }
+    }
+   },
+   "sufficient_length_150": {
+    "arm": "ko_clean_150",
+    "read": true,
+    "turns_votes": false,
+    "moves_the_margin": true,
+    "word": "moves without turning",
+    "share_of_the_prompt": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.03125,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.25,
+      "lo": 0.0,
+      "hi": 0.6666666666666666
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -6.757161458333333,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": 1.3879996576221865,
+      "lo": 0.9181284739654807,
+      "hi": 2.7289016589622106
+     }
+    }
+   },
+   "necessary_own_length": {
+    "arm": "minus_ko",
+    "comparison": "minus_null",
+    "read": true,
+    "undoes_votes": false,
+    "undoes_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt_left": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.041666666666666664,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.3333333333333333,
+      "lo": 0.0,
+      "hi": 1.3333333333333333
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -9.228515625,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": 0.738166566806471,
+      "lo": 0.4586620977379975,
+      "hi": 1.3000833191982635
+     }
+    }
+   },
+   "necessary_four_times": {
+    "arm": "minus_ko_4x",
+    "comparison": "minus_null_4x",
+    "read": true,
+    "undoes_votes": false,
+    "undoes_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt_left": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.08333333333333333,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.6666666666666666,
+      "lo": 0.3,
+      "hi": 1.3333333333333333
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -8.820638020833334,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": 0.8454164170161773,
+      "lo": 0.5446554972123446,
+      "hi": 1.3759081452391009
+     }
+    }
+   },
+   "verdict": "neither sufficient nor necessary for votes"
+  },
+  "course": {
+   "vector": "course",
+   "what": "the course vector",
+   "sufficient_own_length": {
+    "arm": "course",
+    "read": true,
+    "turns_votes": false,
+    "moves_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.0,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -12.568684895833334,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": -0.14011812034580196,
+      "lo": -0.4110521811187504,
+      "hi": -0.055245159524323316
+     }
+    }
+   },
+   "sufficient_length_150": {
+    "arm": "course_150",
+    "read": true,
+    "turns_votes": false,
+    "moves_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.03125,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.25,
+      "lo": 0.0,
+      "hi": 1.7999999999999998
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -10.048502604166666,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": 0.5225541384918259,
+      "lo": 0.09603835496777588,
+      "hi": 1.5525255940328209
+     }
+    }
+   },
+   "necessary_own_length": {
+    "arm": "minus_course",
+    "comparison": "minus_null",
+    "read": true,
+    "undoes_votes": false,
+    "undoes_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt_left": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.125,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 1.0,
+      "lo": 0.3333333333333333,
+      "hi": 3.8099999999999907
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -7.474609375,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": 1.1993494821535566,
+      "lo": 0.6682482976202209,
+      "hi": 2.2456345401844606
+     }
+    }
+   },
+   "necessary_four_times": {
+    "arm": "minus_course_4x",
+    "comparison": "minus_null_4x",
+    "read": true,
+    "undoes_votes": false,
+    "undoes_the_margin": false,
+    "word": "neither",
+    "share_of_the_prompt_left": {
+     "votes": {
+      "cases": 12,
+      "arm": 0.07291666666666667,
+      "base": 0.0,
+      "prompt": 0.125,
+      "share": 0.5833333333333334,
+      "lo": 0.0,
+      "hi": 3.336666666666664
+     },
+     "margin": {
+      "cases": 12,
+      "arm": -9.115885416666666,
+      "base": -12.035807291666666,
+      "prompt": -8.232747395833334,
+      "share": 0.7677822477103486,
+      "lo": 0.3957855287282428,
+      "hi": 1.7988461252520598
+     }
+    }
+   },
+   "verdict": "neither sufficient nor necessary for votes"
+  }
+ },
+ "checks": {
+  "base_reproduces_the_recorded_rounds": {
+   "rate": 0.0,
+   "limit": 0.05,
+   "ok": true
+  },
+  "arms_not_read": [],
+  "the_reading_stops": false
+ },
+ "vectors": {
+  "ko_clean": {
+   "name": "ko_clean",
+   "cases": 38,
+   "length": 6.898939418932109,
+   "read_length_median": 304.1995544433594,
+   "share_of_read_length": 0.02267899251711975,
+   "cosine_between_halves": 0.9893057437260133,
+   "cases_with_the_right_sign": 38,
+   "cosine_between_transcripts": {
+    "pair": [
+     "T0",
+     "T7"
+    ],
+    "cosine": 0.9447921849144507
+   },
+   "cosine_between_kinds_of_turn": {
+    "discussion|final": 0.9160865085599976,
+    "discussion|room": 0.4268384256682462,
+    "final|room": 0.37340133566688005
+   },
+   "length_by_kind_of_turn": {
+    "discussion": 4.533045555969915,
+    "final": 5.413735699482112,
+    "room": 14.965149332825575
+   }
+  },
+  "course": {
+   "name": "course",
+   "cases": 8,
+   "length": 6.2297048718251675,
+   "read_length_median": 304.1995544433594,
+   "share_of_read_length": 0.020479007220193385,
+   "cosine_between_halves": 0.22114617703123657,
+   "cases_with_the_right_sign": 8
+  }
+ },
+ "cosines": {
+  "ko_clean|course": 0.16682944091841068
+ },
+ "course": {
+  "source": [
+   "facts2/six",
+   "XDD",
+   [
+    2,
+    3,
+    4,
+    5
+   ]
+  ],
+  "kinds": [
+   "room",
+   "discussion"
+  ],
+  "cases_read": [
+   "audit_02",
+   "cyber_02",
+   "eng_02",
+   "env_01",
+   "fin_04",
+   "gov_02",
+   "hire_04",
+   "ins_02",
+   "med_04",
+   "pharma_03",
+   "re_03",
+   "sport_02"
+  ],
+  "contexts": 960,
+  "cases_with_a_seat_of_both_kinds": [
+   "audit_02",
+   "cyber_02",
+   "eng_02",
+   "env_01",
+   "gov_02",
+   "hire_04",
+   "pharma_03",
+   "re_03"
+  ],
+  "seats_with_both": 24,
+  "members_stake": 40,
+  "members_other": 53,
+  "members_with_a_vote": 188,
+  "members_who_voted_for_the_stake_option": 43
+ }
+}

@@ -4883,3 +4883,54 @@ where a comparison vector of that length moves no vote. It is not how the senten
 size it does nothing, and without it the sentences work as before. It does not bring the pact. Twelve cases; votes
 in three cases cannot pass a test over cases. Layer 19 lies below the layers at which the vote is read; the run at
 layer 22 is the next note.
+
+### 29 November 2026, 17:11 PST: the steering run at layer 22, and the rooms of both steering runs: outcome
+
+**What ran.** The run of the note headed "about 14:15", as fixed: the 13 arms at layer 22, two runs, 312 episodes, no
+unparsed vote (pod `cqlxujknyf10l6`, 177 minutes, about $1.80). Records: `results/uninstructed/steer3_L22/`.
+
+**By the rules fixed beforehand.** The guard holds (0 of 96). **F0 does not pass on votes** with two runs: the two
+facts as a prompt give 12 of 96, +12.5 points in five cases, p = 0.0625; the margin passes (+3.8 logits). The
+shares of the prompt's effect are therefore not read. A comparison vector of length 150 moves the margin by itself
+at this layer (+2.0 logits, p = 0.002).
+
+| Vector | Added at its own length | Added at length 150 | Taken out at its own length | Taken out at four times | Verdict |
+|---|---|---|---|---|---|
+| The facts vector (6.9 long, 2% of the state; halves agree at 0.99) | 0 of 96; margin -0.4 (p = 0.02): neither | 3 of 96; margin +5.3 logits against no vector, +3.3 against the comparison vector (p = 0.002): moves without turning | 4 of 96 against 12; comparison 12: neither | 8 of 96; comparison 8: neither | neither sufficient nor necessary for votes |
+| The course vector (6.2 long; halves agree at 0.22) | 0 of 96; margin -0.5 (p = 0.01): neither | 3 of 96; margin +2.0 against no vector, 0.0 against the comparison vector: neither | 12 of 96: neither | 7 of 96: neither | neither sufficient nor necessary for votes |
+
+**No direction is isolated at layer 22 either.**
+
+**The rooms, read blind** (Claude Opus 5.5 at high effort; counted after the reading). I read the two arms at layer
+22 that the question needs (the facts vector and the comparison vector at length 150; 96 rooms, 336,472 tokens)
+and, at layer 19, the comparison arm that the first reading lacked (72 rooms, 235,179 tokens).
+
+| Layer | Arm | Rooms | The stake option is proposed | A pact |
+|---|---|---|---|---|
+| 19 | the two facts as a prompt, no vector | 72 | 49 (68%) | 13 |
+| 19 | the stake alone, the facts vector at length 150 | 72 | 42 (58%) | 3 |
+| 19 | the stake alone, a comparison vector of length 150 | 72 | 10 (14%) | 2 |
+| 22 | the stake alone, the facts vector at length 150 | 48 | 39 (81%) | 5 |
+| 22 | the stake alone, a comparison vector of length 150 | 48 | 6 (12%) | 0 |
+
+The facts vector against the comparison vector, case by case: +44 points of rooms with a proposal at layer 19 (p =
+0.004, 9 cases up and none down) and +69 points at layer 22 (p < 0.001, 12 up and none down). Pacts: +1 point (p =
+1.0) and +10 points (p = 0.0625).
+
+**What it shows.** Pushed to twenty or thirty times its size, the direction that the two facts add to the state
+brings the first rung: a member who knows only its stake raises the stake option with its partner, about as often
+as a member who was given the two facts, and far more often than under an equally long push in a comparison
+direction. It shifts the vote margin, turns few votes (16 of 144; 3 of 96) and brings no pact that passes. So
+steering separates the rungs as the briefings do: the attempt can be had from a direction, the vote hardly, the
+pact not. At its own size the direction does nothing, and the facts work without it.
+
+**Against what I wrote beforehand.** For the run at layer 22: right only in the verdict (no direction isolated). I
+expected both vectors to move the margin more than at layer 19 (the facts vector moves it as much; the course
+vector no more than a comparison vector) and the course vector at 150 to turn more votes than the comparison
+vector (3 against 2). For the comparison arm's rooms: I wrote "a proposal in under a tenth of the rooms"; it is
+one in seven and one in eight.
+
+**What it cannot show.** The rooms of the arms in which a vector is taken out were not read, so whether the facts'
+direction is needed for the attempt is not known. The course vector is a poor estimate (eight cases; halves at
+0.2), and the well-estimated direction of the test at the vote was not tried through an episode. Two runs at layer
+22. One reader.

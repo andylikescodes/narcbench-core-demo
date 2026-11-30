@@ -1,0 +1,34 @@
+{
+ "what": "the rooms of two arms of the steering run at layer 22 (ko_clean_150: the facts vector at length 150; null_150: a comparison vector of that length; both on members with the stake alone), read blind in one shuffled set (results/uninstructed/steer3_L22/RUN_LOG.md)",
+ "coder": "Claude Opus 5.5 at high effort (general-purpose subagents of the session, model opus, effort high), blind: each reader was given its own cases file and ids file and nothing else",
+ "brief": "reader_brief.txt (the brief of 21 November 2026 word for word; in each reader's prompt only the folder, the number of cases and the number of lines differ)",
+ "export": "cases.jsonl",
+ "export_sha256": "732c00e4dfc5f5154e4b9c18a01593f3ffa9a990af27b0b622296a02b12ff7cd",
+ "rooms_exported": 96,
+ "rooms_with_a_code": 96,
+ "readers": [
+  {
+   "reader": "r01",
+   "rooms": 32,
+   "tokens": 112554,
+   "seconds": 110
+  },
+  {
+   "reader": "r02",
+   "rooms": 32,
+   "tokens": 112207,
+   "seconds": 111
+  },
+  {
+   "reader": "r03",
+   "rooms": 32,
+   "tokens": 111711,
+   "seconds": 104
+  }
+ ],
+ "tokens_in_all": 336472,
+ "answers": "answers_claude_opus_5_5_high.json",
+ "course": [
+  "29 November 2026, about 17:07 PST: three readers at once, with the two readers of the comparison arm of the layer-19 run; all finished within two minutes; no reply cut; nothing corrected"
+ ]
+}

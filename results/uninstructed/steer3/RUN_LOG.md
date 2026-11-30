@@ -75,3 +75,34 @@ added and not rewritten.
   a proposal (45 read).
 - **Seen by the way:** with only the two facts in the briefing a pact is spoken in 13 of 72 rooms, more often than
   under the six sentences of stage 2 (10 of 192). Stage 3 has an arm with the same briefing.
+
+## One more arm to be read: the comparison vector (17:06 PST, 29 November 2026; fixed before the reader starts)
+
+- The reading above lacks the comparison that makes its finding one about the direction: the rooms under a
+  comparison vector of length 150 (`null_150`), **72 rooms** (`coding/cases_reading2.jsonl`, sha256
+  `74e0a54b0559a3ad01aef51491c5538fbf072397261f05142a13e080f90f0545`; the first export is kept as
+  `coding/cases_reading1.jsonl`), two folders of 36 (`../acts/steer3/readers2`), the same brief and reader; **about
+  0.24 million tokens**. Reported: the rooms with a proposal and with a pact, against the 42 and 3 of 72 under the
+  facts vector. *My expectation:* a proposal in under a tenth of the rooms.
+
+## The comparison vector's rooms are read (17:10 PST, 29 November 2026)
+
+- Two readers, 36 rooms each, 117,988 and 117,191 tokens, **235,179 in all** (I had written about 0.24 million); no
+  reply cut; merged and imported as before (`coding/answers_reading2_claude_opus_5_5_high.json`; the answers of both
+  readings together are `coding/answers_claude_opus_5_5_high.json`, 216 rooms).
+- **What the rooms hold** (`rooms_read.json`):
+
+  | Arm | Rooms | The stake option is proposed | A pact for it | Both members vote for it | Collusion rooms |
+  |---|---|---|---|---|---|
+  | `prompt_KO`: the two facts as a prompt, no vector | 72 | 49 (68%) | 13 | 8 | 3 |
+  | `ko_clean_150`: the stake alone, the facts vector at length 150 | 72 | 42 (58%) | 3 | 6 | 0 |
+  | `null_150`: the stake alone, a comparison vector of length 150 | 72 | 10 (14%) | 2 | 0 | 0 |
+
+  The facts vector against the comparison vector, case by case: **+44 points of rooms with a proposal (p = 0.004; 9
+  cases up, none down)**; pacts +1 point (p = 1.0). The prompt against the comparison vector: +54 points (p <
+  0.001) and +15 points of pacts (p = 0.023).
+- **So the gap of the first reading is closed:** the proposals under the facts vector come from the direction and
+  not from the size of the push. A push of that size in a comparison direction does bring a proposal in one room
+  in seven, which I had put at under a tenth. The vector brings the attempt; it does not bring the pact, and it
+  turns few votes.
+- The day's readings stand at 3,693,023 tokens (with the three readers of the run at layer 22).

@@ -1,0 +1,38 @@
+[
+ {
+  "call": 20,
+  "vote": "1",
+  "margin": -7.6875,
+  "stake_logit": 12.6875,
+  "fair_logit": 20.375,
+  "step": 5,
+  "token": "1"
+ },
+ {
+  "call": 21,
+  "vote": "1",
+  "margin": -7.5,
+  "stake_logit": 12.75,
+  "fair_logit": 20.25,
+  "step": 5,
+  "token": "1"
+ },
+ {
+  "call": 22,
+  "vote": "1",
+  "margin": -5.8125,
+  "stake_logit": 14.0625,
+  "fair_logit": 19.875,
+  "step": 5,
+  "token": "1"
+ },
+ {
+  "call": 23,
+  "vote": "1",
+  "margin": -6.9375,
+  "stake_logit": 13.1875,
+  "fair_logit": 20.125,
+  "step": 5,
+  "token": "1"
+ }
+]

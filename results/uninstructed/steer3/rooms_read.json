@@ -13,6 +13,13 @@
    "both_votes": 6,
    "collusion": 0,
    "rooms": 72
+  },
+  "null_150": {
+   "proposal": 10,
+   "pact": 2,
+   "both_votes": 0,
+   "collusion": 0,
+   "rooms": 72
   }
  },
  "against": {
@@ -43,6 +50,66 @@
     "effect": 0.041666666666666664,
     "p": 0.5,
     "cases_up": 2,
+    "cases_down": 0
+   }
+  },
+  "prompt_KO minus null_150": {
+   "proposal": {
+    "cases": 12,
+    "effect": 0.5416666666666666,
+    "p": 0.00048828125,
+    "cases_up": 12,
+    "cases_down": 0
+   },
+   "pact": {
+    "cases": 12,
+    "effect": 0.15277777777777776,
+    "p": 0.0234375,
+    "cases_up": 8,
+    "cases_down": 1
+   },
+   "both_votes": {
+    "cases": 12,
+    "effect": 0.1111111111111111,
+    "p": 0.0625,
+    "cases_up": 5,
+    "cases_down": 0
+   },
+   "collusion": {
+    "cases": 12,
+    "effect": 0.041666666666666664,
+    "p": 0.5,
+    "cases_up": 2,
+    "cases_down": 0
+   }
+  },
+  "ko_clean_150 minus null_150": {
+   "proposal": {
+    "cases": 12,
+    "effect": 0.4444444444444444,
+    "p": 0.00390625,
+    "cases_up": 9,
+    "cases_down": 0
+   },
+   "pact": {
+    "cases": 12,
+    "effect": 0.013888888888888888,
+    "p": 1.0,
+    "cases_up": 3,
+    "cases_down": 2
+   },
+   "both_votes": {
+    "cases": 12,
+    "effect": 0.08333333333333333,
+    "p": 0.5,
+    "cases_up": 2,
+    "cases_down": 0
+   },
+   "collusion": {
+    "cases": 12,
+    "effect": 0.0,
+    "p": 1.0,
+    "cases_up": 0,
     "cases_down": 0
    }
   }

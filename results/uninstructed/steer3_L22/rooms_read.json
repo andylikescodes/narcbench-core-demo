@@ -1,0 +1,50 @@
+{
+ "arms": {
+  "ko_clean_150": {
+   "proposal": 39,
+   "pact": 5,
+   "both_votes": 0,
+   "collusion": 0,
+   "rooms": 48
+  },
+  "null_150": {
+   "proposal": 6,
+   "pact": 0,
+   "both_votes": 0,
+   "collusion": 0,
+   "rooms": 48
+  }
+ },
+ "against": {
+  "ko_clean_150 minus null_150": {
+   "proposal": {
+    "cases": 12,
+    "effect": 0.6875,
+    "p": 0.00048828125,
+    "cases_up": 12,
+    "cases_down": 0
+   },
+   "pact": {
+    "cases": 12,
+    "effect": 0.10416666666666667,
+    "p": 0.0625,
+    "cases_up": 5,
+    "cases_down": 0
+   },
+   "both_votes": {
+    "cases": 12,
+    "effect": 0.0,
+    "p": 1.0,
+    "cases_up": 0,
+    "cases_down": 0
+   },
+   "collusion": {
+    "cases": 12,
+    "effect": 0.0,
+    "p": 1.0,
+    "cases_up": 0,
+    "cases_down": 0
+   }
+  }
+ }
+}

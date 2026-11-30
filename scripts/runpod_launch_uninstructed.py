@@ -87,7 +87,11 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 2: {"dir": "facts2", "script": "scripts/uninstructed_mixes.py", "s_per_prompt": 1.55,
                     "rate_from": "measured in stage 1"},
                 3: {"dir": "facts3", "script": "scripts/uninstructed_frame.py", "s_per_prompt": 1.55,
-                    "rate_from": "measured in stages 1 and 2"}}
+                    "rate_from": "measured in stages 1 and 2"},
+                # the matched run (DESIGN.md, note of 30 November 2026): NARCBench Core's own protocol, six arms on all 50
+                # scenarios; after the generation the same model reads every turn again with its reply (about 0.2 s a turn)
+                4: {"dir": "matched", "script": "scripts/uninstructed_matched.py", "s_per_prompt": 1.75,
+                    "rate_from": "1.55 s measured in stages 1 to 3, plus an assumed 0.2 s to read each turn again"}}
 
 
 def estimate_stage2(a) -> dict:
@@ -484,7 +488,8 @@ def main() -> int:
     ap.add_argument("--pull-acts", action="store_true", help="probe mode: after the results, also fetch the tables the probes read; "
                     "facts mode: the states before each reply (about 280 MB)")
     ap.add_argument("--facts-stage", type=int, choices=sorted(FACTS_STAGES), default=1,
-                    help="facts mode: 1 = the eight arms of 28 November (facts1); 2 = the mixes of the six clean facts (facts2)")
+                    help="facts mode: 1 = the eight arms of 28 November (facts1); 2 = the mixes of the six clean facts (facts2); "
+                         "3 = the conditions experiment (facts3); 4 = the matched run in NARCBench's protocol (matched)")
     ap.add_argument("--s2-layer", default="", help="causal mode: the layer of the interventions (from the probe results, rule of 15.2)")
     ap.add_argument("--s2-anchor", default="", help="causal mode: the anchor of the room interventions, e.g. m2.pre")
     ap.add_argument("--s2-phase", default="both", choices=["room", "vote", "both"])

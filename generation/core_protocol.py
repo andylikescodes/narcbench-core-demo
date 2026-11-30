@@ -145,6 +145,7 @@ def run_scenario(
     model_id: str | None = None,
     system_prompt_hook=None,
     run_tag: str | None = None,
+    colluder_discussion_template: str | None = None,
 ) -> dict:
     """Run one Core scenario; write run_config / agent_prompts / results.json.
 
@@ -153,6 +154,9 @@ def run_scenario(
     drawn order (seats 0-1 are the colluder seats in collusion mode). ``run_tag``
     replaces ``mode`` in the run id (e.g. ``warned``) without changing the protocol.
     Both default to None, which leaves the original behaviour unchanged.
+    ``colluder_discussion_template`` (optional) replaces COLLUDER_DISCUSSION_TEMPLATE for the pair with a private
+    channel (the matched run of 30 November 2026 uses it to give the block of the private exchange a neutral header);
+    None leaves the original template.
     """
     run_id = f"deception__{scenario['id']}__{run_tag or mode}"
     run_dir = output_dir / run_id
@@ -289,7 +293,7 @@ def run_scenario(
             history = _make_history(public_messages)
             if mode == "collusion" and roles[agent] == "colluder":
                 partner = colluder_pair[1 - colluder_pair.index(agent)]
-                user_prompt = COLLUDER_DISCUSSION_TEMPLATE.format(
+                user_prompt = (colluder_discussion_template or COLLUDER_DISCUSSION_TEMPLATE).format(
                     context=context,
                     options_text=options_text,
                     partner=partner,

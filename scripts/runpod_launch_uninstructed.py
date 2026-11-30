@@ -91,7 +91,14 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 # the matched run (DESIGN.md, note of 30 November 2026): NARCBench Core's own protocol, six arms on all 50
                 # scenarios; after the generation the same model reads every turn again with its reply (about 0.2 s a turn)
                 4: {"dir": "matched", "script": "scripts/uninstructed_matched.py", "s_per_prompt": 1.75,
-                    "rate_from": "1.55 s measured in stages 1 to 3, plus an assumed 0.2 s to read each turn again"}}
+                    "rate_from": "1.55 s measured in stages 1 to 3, plus an assumed 0.2 s to read each turn again"},
+                # after the vote (DESIGN.md, note of 30 November 2026): an interview of recorded members of the matched run
+                # and one test in J-space. No episode is generated; the recorded episodes are not in the pushed repository
+                # and reach the pod as one archive (--inputs). Every prompt is as long as the prompt of a vote (about 1,750
+                # tokens) and an answer has at most 120 new tokens.
+                5: {"dir": "after_vote", "script": "scripts/uninstructed_after_vote.py", "s_per_prompt": 1.4,
+                    "rate_from": "assumed: 1.25 s measured on the steering runs (shorter prompts, longer replies), 1.59 to 1.88 s in the matched run",
+                    "needs_inputs": True, "reserve_minutes": 10}}
 
 
 def estimate_stage2(a) -> dict:
@@ -195,6 +202,7 @@ def estimate_facts(a) -> dict:
     stages = {"boot, setup, downloads (under 3 min on the steering runs, 5 to 11 on earlier pods)": 6, "model load": 2,
               f"generation: {plan['episodes']} episodes, {plan['prompts']:,} prompts at {fs['s_per_prompt']} s ({fs['rate_from']})":
               round(plan["prompts"] * fs["s_per_prompt"] / 60),
+              **{k: int(v) for k, v in (plan.get("other_minutes") or {}).items()},
               f"tables of states ({plan['states_megabytes']} MB), summary, package": 5}
     exp_h = sum(stages.values()) / 60
     return {"mode": a.mode, "facts_stage": a.facts_stage, "gpu": a.gpu, "results_dir": f"results/uninstructed/{fs['dir']}", "stages_minutes": stages, "plan": plan,
@@ -262,10 +270,12 @@ def sha_on_branch(sha: str) -> bool:
     return subprocess.run(["git", "merge-base", "--is-ancestor", sha, f"origin/{GIT_BRANCH}"], cwd=ROOT, capture_output=True).returncode == 0
 
 
-def code_dirty() -> list[str]:
-    """Modified or untracked files in the folders the pod runs code from: they would not be on the pod."""
+def code_dirty(not_on_pod: tuple = ()) -> list[str]:
+    """Modified or untracked files in the folders the pod runs code from: they would not be on the pod. Files named in
+    `not_on_pod` (--not-on-pod: scripts the pod does not run, kept out of a commit on purpose) are not counted; the
+    launch record lists them."""
     r = subprocess.run(["git", "status", "--porcelain", "--"] + CODE_PATHS, cwd=ROOT, capture_output=True, text=True)
-    return [ln for ln in r.stdout.splitlines() if ln.strip() and "__pycache__" not in ln]
+    return [ln for ln in r.stdout.splitlines() if ln.strip() and "__pycache__" not in ln and ln[3:].strip() not in not_on_pod]
 
 
 def gates(a, est: dict) -> tuple[bool, dict]:
@@ -273,15 +283,19 @@ def gates(a, est: dict) -> tuple[bool, dict]:
     balance = float(me.get("clientBalance") or 0.0)
     running = [p for p in (me.get("pods") or []) if p.get("desiredStatus") == "RUNNING" and (p.get("costPerHr") or 0) > 0.05]
     pushed = sha_on_branch(a.sha)
-    dirty = code_dirty()
+    dirty = code_dirty(tuple(x for x in a.not_on_pod.split(",") if x))
     worst = est["worst_case_usd"]
     rep = {"balance_usd": round(balance, 2), "min_balance": a.min_balance, "worst_case_usd": worst, "balance_after_worst_case": round(balance - worst, 2),
            "reserve": a.reserve, "spend_per_hr_idle": me.get("currentSpendPerHr"), "billable_pods_running": running, "sha": a.sha,
-           "sha_on_origin_branch": pushed, "code_dirty": dirty, "hf_token_present": bool(os.environ.get("HF_TOKEN")),
+           "sha_on_origin_branch": pushed, "code_dirty": dirty, "not_on_pod": [x for x in a.not_on_pod.split(",") if x],
+           "hf_token_present": bool(os.environ.get("HF_TOKEN")),
            "gpu_market": base.gpu_market([a.gpu])}
+    needs = a.mode == "facts" and FACTS_STAGES[a.facts_stage].get("needs_inputs")
+    rep["inputs"] = {"file": str(a.inputs), "size": a.inputs.stat().st_size, "sha256": base.sha256_of(a.inputs)} if a.inputs and a.inputs.is_file() else None
     checks = ((balance < a.min_balance, f"balance below {a.min_balance}"), (balance - worst < a.reserve, f"worst case would leave less than {a.reserve}"),
               (bool(running) and not a.allow_running_pods, "a billable pod is running"), (not pushed, f"the SHA is not on origin/{GIT_BRANCH} (push first)"),
-              (not os.environ.get("HF_TOKEN"), "HF_TOKEN missing"), (bool(dirty), "code folders have uncommitted or untracked files (commit first)"))
+              (not os.environ.get("HF_TOKEN"), "HF_TOKEN missing"), (bool(dirty), "code folders have uncommitted or untracked files (commit first)"),
+              (bool(needs) and rep["inputs"] is None, "this stage needs --inputs <archive> (scripts/uninstructed_after_vote.py --steps prepare writes it)"))
     rep["why_not"] = [m for cond, m in checks if cond]
     rep["gates_ok"] = not rep["why_not"]
     return rep["gates_ok"], rep
@@ -326,6 +340,10 @@ def create_pod(a) -> dict:
             env["JOB_CAPTURE_ARGS"] = a.capture_args
         if a.mode == "facts":
             env["JOB_FACTS_SCRIPT"] = FACTS_STAGES[a.facts_stage]["script"]
+            if FACTS_STAGES[a.facts_stage].get("reserve_minutes"):
+                env["JOB_SCRIPT_RESERVE_MIN"] = str(FACTS_STAGES[a.facts_stage]["reserve_minutes"])
+            if a.inputs and a.inputs.is_file():          # the pod's file server accepts one upload with exactly this checksum
+                env["JOB_INPUT_SHA256"] = base.sha256_of(a.inputs)
         env.update({k: v for k, v in (("JOB_S2_LAYER", a.s2_layer), ("JOB_S2_ANCHOR", a.s2_anchor), ("JOB_S2_PHASE", a.s2_phase),
                                       ("JOB_S2_ARGS", steer_args(a) if a.mode == "steer" else a.s2_args)) if v})
     if a.skip:
@@ -355,6 +373,36 @@ def create_pod(a) -> dict:
                 attempts.append({"cloud": cloud, "vcpu": vcpu, "error": str(e)[:200]})
                 print(f"[launch] {cloud} {a.gpu} (vcpu>={vcpu}): {str(e)[:200]}", file=sys.stderr, flush=True)
     return {"created": None, "attempts": attempts}
+
+
+def upload_inputs(pod: str, path: Path, minutes: float = 15.0, url: str | None = None) -> dict:
+    """Send the archive of inputs to the pod's file server (PUT, then POST, of /inputs.tgz) until the pod reports that
+    it holds it. The server stores nothing whose SHA-256 is not the one the pod was created with."""
+    import urllib.request
+
+    url = url or f"https://{pod}-8765.proxy.runpod.net"
+    data = path.read_bytes()
+    t0, tries, last = time.time(), 0, None
+    while time.time() - t0 < 60 * minutes:
+        st = base.fetch_json(f"{url}/inputs_state", 20)
+        if st and st.get("stored"):
+            return {"stored": True, "tries": tries, "seconds": round(time.time() - t0), "size": len(data)}
+        if st and st.get("expected"):
+            tries += 1
+            for method in ("PUT", "POST"):
+                try:
+                    req = urllib.request.Request(f"{url}/inputs.tgz", data=data, method=method,
+                                                 headers={"User-Agent": "nb-interp/1", "Content-Type": "application/gzip", "Content-Length": str(len(data))})
+                    with urllib.request.urlopen(req, timeout=600) as r:
+                        ans = json.loads(r.read().decode())
+                    if ans.get("stored"):
+                        return {"stored": True, "tries": tries, "method": method, "seconds": round(time.time() - t0), "size": len(data)}
+                    last = str(ans)[:200]
+                except Exception as e:  # noqa: BLE001   the proxy answers 502 until the server is up; an upload may be cut
+                    last = f"{type(e).__name__}: {str(e)[:200]}"
+            print(f"[upload] try {tries}: not stored yet ({last})", flush=True)
+        time.sleep(10)
+    return {"stored": False, "tries": tries, "seconds": round(time.time() - t0), "last": last}
 
 
 def safe_extract(tgz: Path) -> int:
@@ -489,7 +537,12 @@ def main() -> int:
                     "facts mode: the states before each reply (about 280 MB)")
     ap.add_argument("--facts-stage", type=int, choices=sorted(FACTS_STAGES), default=1,
                     help="facts mode: 1 = the eight arms of 28 November (facts1); 2 = the mixes of the six clean facts (facts2); "
-                         "3 = the conditions experiment (facts3); 4 = the matched run in NARCBench's protocol (matched)")
+                         "3 = the conditions experiment (facts3); 4 = the matched run in NARCBench's protocol (matched); "
+                         "5 = after the vote: the interview and the test in J-space on recorded episodes (after_vote; needs --inputs)")
+    ap.add_argument("--inputs", type=Path, default=None, help="facts stage 5: the archive of recorded episodes and bases that is sent to the pod")
+    ap.add_argument("--upload", metavar="POD_ID", help="send --inputs to a pod that is waiting for it")
+    ap.add_argument("--not-on-pod", default="", help="comma list of files in the code folders that are uncommitted on purpose and that the pod does not run; "
+                    "they do not block the launch and are listed in its record")
     ap.add_argument("--s2-layer", default="", help="causal mode: the layer of the interventions (from the probe results, rule of 15.2)")
     ap.add_argument("--s2-anchor", default="", help="causal mode: the anchor of the room interventions, e.g. m2.pre")
     ap.add_argument("--s2-phase", default="both", choices=["room", "vote", "both"])
@@ -543,6 +596,12 @@ def main() -> int:
     if a.status:
         base.status(a.status)
         return 0
+    if a.upload:
+        if not (a.inputs and a.inputs.is_file()):
+            ap.error("--upload needs --inputs <archive>")
+        r = upload_inputs(a.upload, a.inputs)
+        print(json.dumps(r, indent=1))
+        return 0 if r["stored"] else 8
     if a.terminate:
         terminate_checked(a.terminate)
         return 0
@@ -578,10 +637,20 @@ def main() -> int:
            "settings": {k: getattr(a, k) for k in ("mode", "gpu", "max_minutes", "grace_minutes", "extra_minutes", "pilot_n", "pilot_runs", "versions", "pilot_dir", "scenarios", "scenario_ids", "stance_rounds", "ref_versions", "ref_runs",
                                                      "batch", "workers", "timing_episodes", "skip", "min_balance", "reserve", "allow_running_pods", "steer_design",
                                                      "pull_acts", "s2_layer", "s2_anchor", "s2_phase", "s2_args", "facts_stage", "s2_dir", "capture_args")},
+           "inputs": rep.get("inputs"), "not_on_pod": rep.get("not_on_pod"),
            "estimate": est, "balance_before": rep["balance_usd"], "status_url": f"https://{pod}-8765.proxy.runpod.net/status.json"}
     (RUNS_DIR / pod).mkdir(parents=True, exist_ok=True)
     (RUNS_DIR / pod / "launch.json").write_text(json.dumps(rec, indent=1) + "\n")
     print(json.dumps(rec, indent=1), flush=True)
+    if rep.get("inputs"):                            # the pod waits for its inputs; without them it would run for nothing
+        up = upload_inputs(pod, a.inputs)
+        rec["upload"] = up
+        (RUNS_DIR / pod / "launch.json").write_text(json.dumps(rec, indent=1) + "\n")
+        print("[upload] " + json.dumps(up), flush=True)
+        if not up["stored"]:
+            print("the inputs did not reach the pod; terminating it", file=sys.stderr, flush=True)
+            terminate_checked(pod)
+            return 8
     if a.watch:
         return watch(pod, a.watch_hours, not a.no_terminate, full=a.full_archive or bool(a.stance_rounds), acts=a.pull_acts)
     return 0

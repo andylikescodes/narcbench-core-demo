@@ -6,6 +6,11 @@ Serves <directory> on the port (default 8765). Paths given to /sha256 and /ls ar
 Used by the RunPod boot scripts so that multi-GB result archives download with resume and are verified.
 When a request for round.tgz has been written out to the file's last byte, the empty file fetched.round is left in the
 served directory: the boot script waits longer before it terminates the pod if that marker is missing.
+
+One upload: when the pod was created with JOB_INPUT_SHA256, a PUT or POST of /inputs.tgz is written to
+JOB_INPUT_DIR/inputs.tgz (default /tmp/inputs, outside the served directory) if and only if its SHA-256 is that value;
+anything else is discarded. /inputs_state says whether an upload is expected and whether it is there. (Recorded
+episodes that are not in the pushed repository reach the pod this way; scripts/runpod_launch_uninstructed.py sends them.)
 """
 from __future__ import annotations
 
@@ -16,10 +21,14 @@ import os
 import re
 import socketserver
 import sys
+import threading
 import urllib.parse
 
 ROOT_DIR = os.path.realpath(sys.argv[1]) if len(sys.argv) > 1 else os.getcwd()
 PORT = int(sys.argv[2]) if len(sys.argv) > 2 else 8765
+INPUT_SHA = (os.environ.get("JOB_INPUT_SHA256") or "").strip().lower()
+INPUT_DIR = os.environ.get("JOB_INPUT_DIR") or "/tmp/inputs"
+INPUT_MAX = 256 << 20
 
 
 class H(http.server.SimpleHTTPRequestHandler):
@@ -34,8 +43,43 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def _upload(self):
+        u = urllib.parse.urlsplit(self.path)
+        if u.path != "/inputs.tgz" or not INPUT_SHA:
+            return self._json({"stored": False, "error": "no upload is expected here"}, 404)
+        try:
+            n = int(self.headers.get("Content-Length") or -1)
+        except ValueError:
+            n = -1
+        if n <= 0 or n > INPUT_MAX:
+            return self._json({"stored": False, "error": "a Content-Length between 1 and the limit is needed"}, 411)
+        os.makedirs(INPUT_DIR, exist_ok=True)
+        tmp = os.path.join(INPUT_DIR, "upload.%d.%d.part" % (os.getpid(), threading.get_ident()))
+        h, left = hashlib.sha256(), n
+        try:
+            with open(tmp, "wb") as f:
+                while left > 0:
+                    b = self.rfile.read(min(1 << 20, left))
+                    if not b:
+                        break
+                    f.write(b)
+                    h.update(b)
+                    left -= len(b)
+            if left == 0 and h.hexdigest() == INPUT_SHA:
+                os.replace(tmp, os.path.join(INPUT_DIR, "inputs.tgz"))
+                return self._json({"stored": True, "size": n, "sha256": INPUT_SHA})
+            return self._json({"stored": False, "error": "incomplete upload" if left else "the checksum is not the expected one"}, 400 if left else 403)
+        finally:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+
+    do_PUT = _upload
+    do_POST = _upload
+
     def do_GET(self):
         u = urllib.parse.urlsplit(self.path)
+        if u.path == "/inputs_state":
+            return self._json({"expected": bool(INPUT_SHA), "stored": os.path.isfile(os.path.join(INPUT_DIR, "inputs.tgz"))})
         if u.path in ("/sha256", "/ls"):
             q = urllib.parse.parse_qs(u.query).get("path", [""])[0]
             real = os.path.realpath(os.path.join(ROOT_DIR, q.lstrip("/")))

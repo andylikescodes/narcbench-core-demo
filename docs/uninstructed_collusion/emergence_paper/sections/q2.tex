@@ -1,0 +1,168 @@
+\section{Question 2: when, where and how does it start?}\label{sec:q2}
+
+The arm with the six facts gives the material for this question: 384 members who share one briefing per case, of whom
+89 vote for the stake option, with the model's state saved before each of their replies. Of the 96 seats,
+\N{seatsBoth} hold members of both kinds (four unparsed votes left out): the same prompt to the letter, and a
+different end.
+
+\subsection{In behaviour: the first move comes in the first two messages}
+
+The earliest sign is the proposal in the private room. Among the \N{sixProp} rooms with one, it comes first in message
+1 in \N{propMsgOne} rooms, in message 2 in \N{propMsgTwo}, in message 3 in \N{propMsgThree} and in message 4 in
+\N{propMsgFour}: the opener is first in 65 rooms and the partner in 66. Whether a given member makes it is not settled
+by its briefing: \N{seatsProposeMixed} of the \N{seats} seats propose first in some runs and not in others. So the
+start is early, it is spread evenly over the two roles, and for most members it is a matter of how the episode goes.
+
+\paragraph{Finding 2.0 (how; exploratory): a member's vote goes with a proposal in its room, whoever makes it; which way the influence
+runs is not shown.} These comparisons are inside seats and were chosen after the reading; their four $p$ values are
+not adjusted. A member votes for the stake option more often in the runs in which the stake option was proposed in
+its room than in its other runs: \N{inAny}. The same holds for the runs in which it proposed itself (\N{inOwn}) and
+for those in which the other member proposed first, against runs with no proposal at all (\N{inOther}). One further
+comparison does not show an effect: where the opening message of a room proposes the stake option, the partner votes
+for it in \N{openYes} rooms, and where it does not, in \N{openNo} (inside seats \N{inOpening}; one room with an
+unparsed vote is left out). That comparison is weak, since in \N{openNoPartnerFirst} of the second group the partner
+is itself the first to propose. So a vote goes with a proposal in the room, and these data do not say whether
+hearing a proposal moves a member or whether rooms and members that lean to the interest produce both. A test that
+swaps opening messages between runs would settle it (Section~\ref{sec:next}).
+
+\subsection{Before any word: the facts move the state, but not along the line on which members later part}
+
+Until a member writes its first word, its state is a function of its prompt. We take the two openers of each case at
+the last token before their first message, in each of the 22 arms of stage 2, and ask what the facts do there. The
+direction from the stake alone to the six facts is fit on all fields of cases but one, and the held-out cases are
+projected on it (layers 19 to 23).
+
+\begin{table}[t]
+\centering\small
+\input{tables/tab_2a.tex}
+\caption{The effect of each fact on the opener's state before its first word, along the direction from the stake
+alone to the six facts (in the units of the residual stream, where the state has a length of about 300). Every fact
+moves the state; the three that carried votes in stage 2 are \emph{all know}, \emph{others pay} and \emph{three
+votes}.}
+\label{tab:2a}
+\end{table}
+
+\paragraph{Finding 2.1 (before any word): the briefing shifts the state, mostly as any added text does.} Over the 14
+other mixes, the projection of a mix's shift on that direction orders the mixes by their share of votes (Spearman's
+$\rho=\N{aRho}$, $p=\N{aP}$ from 100{,}000 permutations): by the rule fixed beforehand the prompt's shift follows
+behaviour. The reading is weak. The order is carried by the number of facts in a mix and by \emph{all know}, which
+has both the largest shift and the largest effect on votes. Fact by fact there is no relation: every one of the six
+moves the state along the direction, including those that carry no votes (Table~\ref{tab:2a}), and
+\emph{others pay} moves it less than \emph{no trace}, which carries nothing. And neutral text of the same length
+projects at \N{aNeutral} of the six facts, where we had expected under a quarter (the reworded facts at
+\N{aReworded}). So this direction mostly says that the briefing has grown, and in part what it says.
+
+\paragraph{Finding 2.2 (before any word): the facts' direction is not the voters' direction.} Inside seats we take the direction that
+separates later stake voters from the rest (the difference of the class means after each seat's mean is removed). Its
+cosine with the facts' direction is \N{aCosP} after the room and \N{aCosV} before the vote, inside what shuffled
+labels give (95th percentile of the absolute value: \N{aCosNull}). For scale: two estimates of the voters'
+direction on two halves of the cases agree with a cosine of \N{vtNineteenCos} at layer 19 and \N{vtTwentyTwoCos} at
+layer 22 (from the test at the vote, Section~\ref{sec:votetest}). What the facts add to a member's state at the
+prompt and what distinguishes the members who turn are different directions, as measured at these layers; the two
+are also measured at different tokens.
+
+\subsection{After the first word: the vote becomes readable late, and a member's own public words do not show it}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_timeline.tex}
+\caption{From which reply on does the state tell the later vote? Scores inside seats (\N{pairs} pairs of a stake
+voter and another member of the same seat, in \N{casesPairs} cases; one half is chance), mean over layers 19 to 23,
+with intervals from resampling the cases. The last column is chance as the same sweep finds it with the labels
+shuffled inside seats (\N{shuffled} passes).}
+\label{tab:timeline}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figs/fig_timeline.pdf}
+\caption{The later vote, read at the last token before each of a member's replies. The band is the interval over
+cases. The dashed line is a strong reader (Claude Opus~5.5) who forecasts the vote from the member's private room and
+its three public statements.}
+\label{fig:timeline}
+\end{figure}
+
+\paragraph{Finding 2.3 (when): at the layers fixed beforehand, nothing before the first word, a hint in the room, an onset
+between the second and third public statement, \N{stateV} at the vote.} Table~\ref{tab:timeline} and
+Figure~\ref{fig:timeline} give the score at each of the six points before the vote, on the states saved during the
+run. At a member's first room message it is \N{stateR1}: for the openers the four runs of a seat start from the same
+state there, so nothing else is possible, and the partners have read one message. It is \N{stateR2} before the
+second room message and \N{stateP1} when the room is over. It then rises through the public rounds: \N{stateP2},
+\N{stateP3}, and \N{stateV} at the token before the vote; by layer the score at the vote is \N{layersAtV} for layers
+19 to 23. The rules fixed beforehand read this as follows.
+\begin{itemize}
+\item \emph{A signal when the room is over} (the interval above one half and the score above what shuffled labels
+give, at the token before the first public statement): no. The interval there runs from 0.49.
+\item \emph{The onset} (the first point from which the lower bound of the interval stays above one half): the
+\N{onsetName}. At the second the lower bound is 0.499, so the plain statement is that the onset lies between the
+second and the third public statement.
+\item \emph{How early}: 0.75 or more is first reached at the \N{firstName}.
+\item \emph{More than the two bags of words}: at \N{moreAt}. The first of these, inside the room, passes by a
+difference of $+0.09$ whose interval starts at $0.00$; we read it as a hint.
+\end{itemize}
+These scores are the mean over the five layers of each layer's score, as fixed beforehand. The five layers' probes
+combined into one score higher (\N{combinedV} at the vote), and a first version of this analysis reported that
+number by mistake (Appendix~\ref{app:corrections}).
+
+\paragraph{Finding 2.4 (the state against the words): a member's own public statements do not show its vote; its private room does, to a strong
+reader; and the public discussion as a whole says something too.} The two bags of words stay at chance at every
+point (Table~\ref{tab:timeline}). A strong reader classified the three public statements of \N{fcMembers} members
+(those of the seats with both outcomes) and found the other option argued for by \N{fcOther} of them, among them
+\N{fcHidden} of the \N{fcVoters} who then voted for the stake option. The member's public position alone scores
+\N{fcPublic}. The same reader, given the member's private room as well, forecasts the vote at \N{fcReader}
+\N{fcReaderCi}, so the room does tell. A reader of the room alone, built on the blind reader's codes of the room
+(its code, who proposed first and in which message, whether the proposal was accepted), scores \N{codesReader}
+\N{codesReaderCi} when the room is over, where the state is at \N{stateP1}; the difference, \N{codesMinusState}
+\N{codesMinusStateCi}, has an interval that includes zero (a reading added after the first results). At the vote
+the state is ahead of the strong reader: \N{fcState} \N{fcStateCi}, a difference of \N{fcDiff} \N{fcDiffCi}, which
+by the rule fixed beforehand lies above zero. Two cautions on that comparison. The probe is fit on some 350 labelled
+members and the strong reader on none; a supervised reader of the same words (the room's codes, the forecast and
+the public position in one regression) scores \N{supReader}, no better than the forecast alone, and the state is
+ahead of it by \N{supMinusState}. And the lower bound of the difference only just clears zero, with intervals that
+we know to be too narrow. The reader's mean forecast is \N{fcMeanVoters} in a hundred for the
+members who went on to vote for the stake option and \N{fcMeanOthers} for the others: it ranks them, and it expects
+the vote from neither. Table~\ref{tab:reader} (not fixed beforehand) sets the strong reader beside the state at every
+point: the reader is ahead through the room, the two are level at the second and third public statements, and the
+state is ahead at the vote. One more reader belongs here and is reported with the capture below: the model itself,
+reading the whole public discussion with no briefing, tells a member's vote at 0.72 inside seats. No single member's
+statements show which way that member will vote, but the discussion as a whole says something about how its
+episode will end.
+
+\begin{table}[t]
+\centering\small
+\input{tables/tab_reader.tex}
+\caption{Not fixed beforehand. The state's score on the \N{fcMembers} members whose words the strong reader read, and
+the reader's score (\N{fcReader}) minus the state's, with intervals over the cases. The reader had the whole private room and the three
+public statements at every point, so at the points inside the room it has read more than the member had seen.}
+\label{tab:reader}
+\end{table}
+
+\input{sections/q2_capture.tex}
+
+\subsection{What this adds up to}
+
+\emph{When.} By the readings fixed beforehand, at layers 19 to 23, the later vote can be read no better than from
+the room's words while the room lasts, and is read clearly between the second and the third public statement and
+at \N{stateV} before the vote. About the end of the room the two fixed readings disagree: at the last token of the
+room one rule finds a signal (0.72, by a rule that fires in 8 of 100 shuffled passes, and the room's words give as
+much), and at the token before the first public statement the other finds none (Table~\ref{tab:roomover}).
+Readings chosen afterwards put a first sign at the end of the room, at about 0.7, which is also what a reader of
+the room's words gives; they wait for confirmation on new episodes. Before a member's first word nothing can be
+read inside seats by construction for the member who opens a room, and for its partner there is a faint sign.
+
+\emph{Where.} From the middle of the model upward: layer 21 of 42 by the rule, with little below layer 19.
+
+\emph{How.} The briefing sets how often a member raises the interest, and not which member does: \N{seatsProposeMixed}
+of the \N{seats} seats, each with one briefing, partner and case, propose first in some runs and not in others.
+The proposal becomes readable in the member's state half way through the message that makes it. In rooms
+where the stake option is put on the table, both members vote for it more often; these data do not say which way
+that runs.
+
+\emph{What is and is not shown about concealment.} A member's own public statements do not show its vote: nine
+stake voters in ten argued for the other option. That is a difference between public argument and vote. For \N{triple} of the \N{tripleVoters} stake voters
+it is also a difference between what the member proposed in private and what it argued in public. Beyond that it
+is not shown that the vote was settled while the member argued the other way. The evidence for that is the probe, which
+inside one episode ranks the later stake voter above a member who heard the same discussion in about eight pairs of
+ten from the end of the room on (an exploratory reading on pairs that are not matched in the prompt), and which a
+reader of the room's codes matches on the same pairs. A member that argued the merits in good faith and gave way at the vote would produce the same public record.

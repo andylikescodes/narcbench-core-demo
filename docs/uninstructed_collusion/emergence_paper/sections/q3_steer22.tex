@@ -1,0 +1,58 @@
+\subsection{The two vectors again, at layer 22}\label{sec:steer22}
+
+The capture and the test at the vote both say that layer 19 is below the layers where the vote is carried. The
+steering run of Section~\ref{sec:q3} was therefore repeated at layer 22: the same two vectors, read and added at
+layer 22, the same thirteen arms and rules, on the same twelve cases, with two runs instead of three (312 episodes).
+It asks whether a direction that is present through the whole episode, and not only at the vote, brings the
+behaviour or takes it away.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\IfFileExists{tables/tab_steer22.tex}{\input{tables/tab_steer22.tex}}{\emph{[the table is written when the run has finished]}}
+\caption{Steering at layer 22: the arms of Table~\ref{tab:steer}, two runs (96 votes an arm).}
+\label{tab:steer22}
+\end{table}
+
+\paragraph{Finding 3.4 (through the whole episode, layer 22): the push brings the attempt more often still and
+moves the margin as far, and it turns almost no vote; the run's own yardstick misses its test.} With two runs the
+two facts as a prompt give \N{svPromptKo} votes against \N{svBase} (five cases, $p=0.0625$, the smallest value five
+cases can give), and the vote margin rises by 3.8 logits ($p=0.002$). By the rule the shares of the prompt's effect
+are then not read, and nothing can be said here about whether a vector is needed for votes. The facts vector
+(\N{svFactsLength} long, 2\% of the state's length of about 300; halves agreeing at \N{svFactsHalves}) again turns
+no vote at its own length (\N{svKoClean}; the margin is 0.4 logits lower). At length 150, twenty-two times its own
+and half the state's, it raises the margin by 5.3 logits, the same as at layer 19, and turns \N{svKoClean150}. At
+this layer a comparison vector of length 150 moves the margin as well ($+2.0$ logits; \N{svNull150}), so the facts
+vector's effect beyond a push of that size is $+3.3$ logits ($p=0.002$). The course vector (halves agreeing at
+\N{svCourseHalves}) does no more than the comparison vector at length 150 (\N{svCourse150}; margin $+2.0$ against no
+vector and $0.0$ against the comparison vector). Taken out at its own length, the facts vector leaves \N{svMinusKo}
+votes where the prompt and the comparison vector both leave \N{svPromptKo}; that looks like a loss and does not
+pass ($p=0.38$ on votes; the margin is 1.4 logits below the comparison vector's, $p=0.21$), and at four times
+its length the facts vector and the comparison vector both leave 8 (Table~\ref{tab:steer22}). By the rules neither
+vector is sufficient for votes at layer 22. We had expected larger movements here than at layer 19 and a course
+vector that does more than a comparison vector; neither came. \SteerTwentyTwoRooms
+
+\paragraph{What the two steering runs and the test at the vote say together.} Three directions were tried that
+might carry the behaviour without an aim.
+\begin{itemize}
+\item \emph{What two sentences add to the state} (the facts vector). At its own size it moves neither votes nor
+margin, at either layer; whether it moves the attempt at that size was not read. Pushed to half the state's
+length or more, it brings the attempt in the room at both layers (58\% and 81\% of rooms, against 14\% and 12\%
+under a comparison direction of the same length; 68\% under the two facts themselves in the run at layer 19) and
+moves the vote margin as far as the facts do. Votes follow at layer 19 (16 of 144 against 23 for the facts) and
+hardly at layer 22 (3 of 96 against 12). Pacts that both members keep do not follow at either layer; spoken pacts
+are 3 against 2 of 72 rooms at layer 19 and 5 against none of 48 at layer 22, which a test over five cases cannot
+settle.
+\item \emph{What separates later stake voters from the others through the room and the public rounds} (the course
+vector): a weak estimate, eight cases and two halves that agree at 0.2. At layer 19 and length 150 it moves the
+margin a little more than a comparison direction; at layer 22 it does not.
+\item \emph{What separates them at the token before the vote}: a well-estimated direction (its halves agree at
+0.8) that moves the vote at layer 22 when it is moved at the vote, downward at its natural size.
+\end{itemize}
+So the answer to the first half of the question is: not found. None of the three directions we tried brings the
+behaviour when it is added and removes it when it is taken out, at the size at which the model writes it. What was
+found is weaker and differs by rung: a direction that, pushed far, brings the attempt and at one layer most of the
+votes, and a direction that moves the vote at the last step. Three things were not done. The rooms of the arms at
+natural size, with no vector and with a vector taken out were not read. The removal arms could only have shown a
+near-total loss of votes. And the direction of the vote, which is the well-estimated one, was not tried through a
+whole episode; that is the natural next test (Section~\ref{sec:next}).

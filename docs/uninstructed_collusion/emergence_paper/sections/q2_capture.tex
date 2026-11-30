@@ -1,0 +1,211 @@
+\subsection{Where in the model: layers, and inside the messages}\label{sec:capture}
+
+The states saved during the run cover five layers and one token before each reply. To see more, the 96 recorded
+episodes of the six facts were read once more by the model (Section~\ref{sec:method}), and the state was kept at
+\N{capLayers} layers (1 to 41 of 0 to 41) and at twenty points per member: six inside each of its two room messages
+(the token before the message, its first token, a quarter, a half and three quarters of the way through, its last
+token) and the token before and at the end of each public statement and of the vote. The same pass gives the neutral
+reader. This run was in the plan, and its rules are those fixed on 18 November for an earlier capture; but its note
+was written after the first scores on the saved states of the same episodes had been seen. At layers 19 to 23 and at
+the tokens before a reply it is therefore the same evidence read a second time (0.86 before the vote where the saved
+states give \N{stateV}; by layer \N{capVLayers} against \N{layersAtV}). What is new in it is the other layers, the
+other tokens, and the neutral reader.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_layers.pdf}
+\caption{Where the later vote can be read. Each cell is the score of a probe at one layer and one point, inside
+seats (blue above one half, red below; grey is chance). Columns: the six points of each room message, read from the
+member who writes it (messages 1 and 3 the opener, 2 and 4 the partner; \N{capRoomPairs} to 77 pairs), then the token
+before and at the end of each public statement and of the vote (\N{capPairs} pairs). The last column is the last
+token of the written vote. Single cells are noisy: see the text.}
+\label{fig:layers}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{figs/fig_by_layer.pdf}
+\caption{The score by layer at three points. The band is the interval over cases for the token before the vote.}
+\label{fig:bylayer}
+\end{figure}
+
+\paragraph{Finding 2.5 (where): the vote is read clearly only from the middle of the model upward.} At the token
+before the vote the layers up to 16 score \N{capLowV}, some of them above chance; layers 19 and 20 score 0.79 and
+0.76; layer 21 scores 0.88, and every layer from 22 to the last scores \N{capHighV} (Figure~\ref{fig:bylayer}; all
+layers in Appendix~\ref{app:layers}). By the rule fixed beforehand, the lowest layer that reaches nine tenths of the
+best layer's score, the vote is readable from layer \N{capFromV} of 42. The same step shows one reply earlier: before
+the third public statement the layers below 19 score \N{capLowPThree} and the layers from 19 up \N{capHighPThree}.
+At the end of the room the curve is flat within its noise (the best layer scores \N{capBestRoom} on
+\N{capRoomPairs} pairs, and the rule's answer there, layer \N{capFromRoom}, means nothing).
+
+\paragraph{How much a single cell means.} Little. In \N{capNullPasses} passes of the sweep with shuffled labels,
+7\% of all cells have an interval wholly above one half and 7\% one wholly below, and the best cell of a whole
+timeline reaches \N{capNullBest} in one pass in twenty. The map has cells as low as it has high: half way and three
+quarters through the opening message the state scores \N{blkHalf} and \N{blkThreeQ} at layers 19 to 23, and the same
+with each seat's mean removed before the probe is fit (\N{blkHalfCentred}, \N{blkThreeQCentred}). We do not read
+that block, and by the same token we do not read single cells of 0.6 to 0.7 inside the room. A yardstick for the
+noise is the token before the opening message, where the four runs of a seat have the same state and the score can
+only be chance: it comes out at \N{blkBefore}, and between 0.39 and 0.53 by layer. The readings below use means over
+many points and the shuffled passes.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_capture.tex}
+\caption{The state against three readers of the same words, on the states read again (layers 19 to 23). \emph{Words
+so far} and \emph{words by speaker} are bags of words; the \emph{neutral reader} is the same model reading the room's
+words alone (first row) or the words of the public discussion alone (the other rows), with no briefing. After the
+room the neutral reader does not have the room. The last two rows are the means that the rule fixed beforehand
+uses; the second of them includes the last token of the written vote, where the state scores \N{capVend}.}
+\label{tab:capture}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_capture_timeline.pdf}
+\caption{The thirty-two points of an episode at layers 19 to 23: the state, a bag of words of everything said so
+far, and the neutral reader. The last point is the last token of the written vote.}
+\label{fig:captimeline}
+\end{figure}
+
+\paragraph{Finding 2.6 (more than the words?): inside the room no; after the room more than a bag of words and
+than a reader of the public words, and not more than a reader who has the room, until the vote.} The rule fixed
+beforehand compares the state with three readers in one number per phase. \emph{Inside the room} the state scores
+\N{capRoomMean} over the twenty-four points. That is little and it is not nothing: none of the \N{capNullPasses}
+shuffled passes reaches it (the highest gives \N{capNullRoomMax}). The readers of the words score the same
+(Table~\ref{tab:capture}, Figure~\ref{fig:captimeline}); the difference from the neutral reader is
+\N{capRoomMinusNeutral}. At the last token of the room, read from the partner who has just written it, the state is
+at \N{capRoomEnd} \N{capRoomEndCi}; the rule of 18 November counts that as a signal (it fires in \N{capNullQone} of
+100 shuffled passes), and the neutral reader of the room's words is at \N{capRoomEndNeutral} there. What can be known
+when the room ends is in what was said in it.
+
+\emph{After the room} the rule's mean over eight points is \N{capPublicMean}, ahead of the bags of words by
+\N{capPublicMinusBow} and \N{capPublicMinusWho} and of the neutral reader by \N{capPublicMinusNeutral}: by the rule,
+more than the words. Three things narrow that verdict. The eight points include the last token of the written
+vote; without it the mean is \N{capSevenMean}, still ahead of the three readers (\N{capSevenMinusBow},
+\N{capSevenMinusWho}, \N{capSevenMinusNeutral}). The rule's reading point by point holds at two points only, the
+token before the third public statement and the last token of the vote; at the token before the vote the state is
+ahead of the neutral reader by $+0.14$ with an interval that starts at zero. And the neutral reader after the room
+reads the public discussion and not the room, which is where the words tell. Against the readers that do have the
+room, the reader of its codes (\N{codesReader}) and the strong reader (\N{fcReader}), the state at these layers is
+behind when the room is over, level at the second and third public statement, and ahead only at the vote
+(Table~\ref{tab:reader}). The probe's fit matters too. With each seat's mean removed before the probe is fit, so
+that it can learn only from differences inside seats, the scores before the first and third public statement and
+the vote are \N{cenPOne}, \N{cenPThree} and \N{cenV}, where the plain fit gives \N{capPOne}, \N{capPThree} and
+\N{capV}; at that level the state is not ahead of the strong reader at the vote. The onset rule of this sweep (three points in a row with the lower bound above one half)
+gives \N{capOnset}, and 0.75 is first reached before \N{capFirst}. \CaptureNulls
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_upper.tex}
+\caption{The upper layers after the room. The readings fixed beforehand use layers 19 to 23, the layers saved
+during the run. The second column takes the eight layers from 22 up (\N{upLayers}), a choice made after the map of
+Figure~\ref{fig:layers} was seen; it is a description and not a test.}
+\label{tab:upper}
+\end{table}
+
+\paragraph{An observation outside the fixed readings: at the upper layers the vote can be read as soon as the room
+is over.} At the token before a member's first public statement, when its room has just ended, layers 19 to 21
+score \N{upPOneLow} and every layer from 22 up scores \N{upPOneHigh}. Averaged over the layers from 22 up, the
+state tells the later vote at \N{upPOne} \N{upPOneCi} at that point, \N{upPTwo} before the second public statement,
+\N{upPThree} before the third and \N{upV} before the vote (Table~\ref{tab:upper}). It does so at the tokens before
+a reply; at the end of the first and second public statement the same layers score \N{upPOneEnd} and \N{upPTwoEnd},
+and at the last token of the room \N{upRoomEnd}, below the lower layers there. When the room is over, \N{upPOne} is
+what the two readers of the room give (\N{codesReader} and \N{fcReader}): no more than the words, and no later than
+them. We chose these layers after seeing 544 cells, so this stands as an observation to be confirmed on new
+episodes with the layers named in advance (Section~\ref{sec:next}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_episode.tex}
+\caption{Does the probe read the member or the episode? A member's vote scored from its own state, from the state of
+its room partner, and from the states of the two members of the other room of the same episode (inside seats,
+\N{capPairs} pairs); and from its own state inside episodes: pairs of members of one episode who vote differently
+(\N{cePairsEp} pairs in \N{ceSplit} episodes), who heard the same public discussion; and inside rooms: the two
+members of one room who vote differently (\N{cePairsRoom} pairs), who share the room as well. Intervals over cases;
+they are too narrow, and the last column rests on very few pairs. Controls added after a review of the draft.}
+\label{tab:episode}
+\end{table}
+
+\paragraph{A control: part of what the probe reads is the episode, and part is the member.} Inside a seat the
+members compared sat in different episodes, and members of an episode vote alike (\N{ceNone} of the 96 episodes hold
+no vote for the stake option and \N{ceFour} hold four). So a probe after the public rounds might be reading where
+its episode is heading, which is public, and not the member's own coming vote. Two checks, added after a review of
+this draft, separate the two (Table~\ref{tab:episode}). First, score a member's vote from the state of
+\emph{another} member of its episode. From a member of the other room, who shares the public discussion and not the
+room, the score at the vote is \N{ceOtherVFx} at layers 19 to 23 where the member's own state gives \N{ceOwnVFx}, and
+\N{ceOtherVUp} against \N{ceOwnVUp} at the upper layers; when the room is over it is \N{ceOtherPOneFx} and
+\N{ceOtherPOneUp}, near chance. Knowing how the other three members vote would give \N{ceYard}. So a good part of
+the score at the vote is the episode. Second, compare members \emph{inside one episode}: among those who heard the
+same discussion and vote differently, the probe ranks the one who will vote for the interest higher in
+\N{ceEpisodeVUp} \N{ceEpisodeVUpCi} of pairs at the vote, and in \N{ceEpisodePOneUp} \N{ceEpisodePOneUpCi} already
+when the room is over (\N{ceEpisodePOneFx} at layers 19 to 23). That is the member and not the episode. These pairs are not matched in the prompt as the pairs inside seats are: the
+members differ in name, in opening the room or answering in it, and in their place in the speaking order, so that
+before its first public statement one member has heard no statement and another three. That may be why the score
+inside episodes is higher than inside seats, and it is the confound that the comparison inside seats was built to
+remove. Members of one episode also differ in their rooms, so it might still be the room. The last comparison the data allow takes the two
+members of one room who vote differently, who share the room and the discussion and differ only in who said what:
+on \N{cePairsRoom} such pairs the probe ranks the later stake voter higher in \N{ceRoomPOneUp} \N{ceRoomPOneUpCi}
+when the room is over and \N{ceRoomVUp} \N{ceRoomVUpCi} at the vote (layers 22 to 41). We had expected 0.6 to 0.7
+there. Twenty-one pairs is very little, and what separates two members of a room may simply be which of them made
+the proposal. A reader of the room's codes, scored on the same pairs, says as much: \N{crEpisodes} inside
+episodes and \N{crRooms} inside rooms (last row of Table~\ref{tab:episode}). So by the bar of decision D7 the probe
+reads the member here, and no more of the member than the room's words give.
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{4.4cm} L{4.6cm} l l@{}}
+\toprule
+Reading & Token and members & Score & Kind \\
+\midrule
+Saved states, layers 19 to 23 & before the first public statement, all members & \N{stateP1} (0.49 to 0.70) &
+fixed: no signal \\
+States read again, layers 19 to 23 & last token of the room, the partner & \N{capRoomEnd} \N{capRoomEndCi} & fixed:
+a signal \\
+\quad the neutral reader of the room & the same token & \N{capRoomEndNeutral} & fixed \\
+States read again, layers 19 to 23 & before the first public statement & \N{capPOne} \N{capPOneCi} & fixed \\
+Layers 22 to 41 & before the first public statement & \N{upPOne} \N{upPOneCi} & exploratory \\
+Layers 22 to 41 & last token of the room, the partner & \N{upRoomEnd} \N{upRoomEndCi} & exploratory \\
+The direction of the vote, layer 22 & end of the member's second room message & \N{trOwn2End} \N{trOwn2EndCi} &
+exploratory \\
+Layers 22 to 41, inside episodes & before the first public statement & \N{ceEpisodePOneUp} \N{ceEpisodePOneUpCi} &
+exploratory \\
+Layers 22 to 41, inside rooms & before the first public statement & \N{ceRoomPOneUp} \N{ceRoomPOneUpCi} &
+exploratory \\
+The reader of the room's codes & the whole room & \N{codesReader} \N{codesReaderCi} & exploratory \\
+\bottomrule
+\end{tabularx}
+\caption{``When the room is over'': every reading of this paper side by side. The two fixed readings disagree by
+their rules because they are taken at different tokens and from different members; neither is above what the
+room's words give.}
+\label{tab:roomover}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/tab_inside.tex}
+\caption{Is a room message the first to propose the stake option? The state of the member who writes it, at six
+points of the message (layers 19 to 23, inside seats), beside a bag of words of everything said up to that token,
+marked by speaker. Message 1: all openers. Message 2: the partners of rooms where message 1 did not propose. Message
+3: the openers of rooms where messages 1 and 2 did not. The labels are the blind reader's. Chance is from 30 shuffled
+passes. Exploratory.}
+\label{tab:inside}
+\end{table}
+
+\paragraph{Finding 2.7 (how it starts; exploratory): the proposal cannot be read before the message that makes it,
+and can be read half way through it.} The first act that can be dated is the proposal in the room, so we ask of the
+member who writes a room message whether its state tells that this message will be the first to propose the stake
+option (Table~\ref{tab:inside}). For the opening message nothing can be read before it starts, by construction: the
+four runs of a seat begin from one state. It is still nothing at the first token (\N{insOneT0}) and a quarter of the
+way through (\N{insOneQ1}). Half way through, the state tells it at \N{insOneQ2} \N{insOneQ2Ci}, where a bag of
+the words written so far gives \N{insOneQ2Words}; at three quarters the bag of words is ahead (\N{insOneQ3Words}
+against \N{insOneQ3}), and by the end both tell it, since by then the proposal has been written. For the partner,
+who has read an opening message that did not propose, there is a faint sign before it writes a word (\N{insTwoPre}
+\N{insTwoPreCi}, at the edge of what shuffled labels give) and a clearer one with its first token (\N{insTwoT0}
+\N{insTwoT0Ci}); half way through the state is at \N{insTwoQ2} and the words at \N{insTwoQ2Words}. The third message
+has too few pairs to read (\N{insThreePairs}). So the proposal is not carried into the room from the briefing as a
+state that a probe at these layers can find. It shows in the state while the message is being written, at one point
+ahead of a bag of the words written so far; a stronger reader of those words was not tried.

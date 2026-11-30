@@ -1,0 +1,838 @@
+% written by scripts/uninstructed_emergence_paper_assets.py: do not edit
+\newcommand{\N}[1]{\ifcsname emN@#1\endcsname\csname emN@#1\endcsname\else\textbf{??#1??}\fi}
+\newcommand{\AbstractCapture}{\emph{[pending]}}
+\newcommand{\AbstractStageThree}{\emph{[pending]}}
+\newcommand{\AbstractSteer}{\emph{[pending]}}
+\newcommand{\CaptureNulls}{With the labels shuffled inside seats (100 passes of the same sweep) the mean over the points after the room reaches 0.53 in the 95th percentile, against the real 0.72; the best point of a whole timeline reaches 0.72 by chance, against the real 0.86 before the vote is written; an onset by the rule appears in 2 of the 100 passes.}
+\expandafter\def\csname emN@aCosNull\endcsname{0.08}
+\expandafter\def\csname emN@aCosP\endcsname{$+0.02$}
+\expandafter\def\csname emN@aCosV\endcsname{$+0.02$}
+\expandafter\def\csname emN@aNeutral\endcsname{50\%}
+\expandafter\def\csname emN@aP\endcsname{0.004}
+\expandafter\def\csname emN@aReworded\endcsname{94\%}
+\expandafter\def\csname emN@aRho\endcsname{$+0.73$}
+\expandafter\def\csname emN@bareArms\endcsname{17}
+\expandafter\def\csname emN@bareBoth\endcsname{106 of 960}
+\expandafter\def\csname emN@bareColl\endcsname{21 of 960}
+\expandafter\def\csname emN@bareCollPct\endcsname{2.2\%}
+\expandafter\def\csname emN@bareVotes\endcsname{279 of 1{,}920 (15\%)}
+\expandafter\def\csname emN@blkBefore\endcsname{0.49 (0.39 to 0.58)}
+\expandafter\def\csname emN@blkBeforeCentred\endcsname{0.53 (0.43 to 0.61)}
+\expandafter\def\csname emN@blkHalf\endcsname{0.33 (0.24 to 0.43)}
+\expandafter\def\csname emN@blkHalfCentred\endcsname{0.41 (0.33 to 0.48)}
+\expandafter\def\csname emN@blkThreeQ\endcsname{0.33 (0.21 to 0.44)}
+\expandafter\def\csname emN@blkThreeQCentred\endcsname{0.37 (0.22 to 0.53)}
+\expandafter\def\csname emN@capBestLayerRoom\endcsname{21}
+\expandafter\def\csname emN@capBestLayerV\endcsname{22}
+\expandafter\def\csname emN@capBestRoom\endcsname{0.75}
+\expandafter\def\csname emN@capBestV\endcsname{0.94}
+\expandafter\def\csname emN@capFirst\endcsname{the third public statement}
+\expandafter\def\csname emN@capFromRoom\endcsname{7}
+\expandafter\def\csname emN@capFromV\endcsname{21}
+\expandafter\def\csname emN@capHighPThree\endcsname{0.71 to 0.87}
+\expandafter\def\csname emN@capHighV\endcsname{0.91 to 0.94}
+\expandafter\def\csname emN@capLayers\endcsname{17}
+\expandafter\def\csname emN@capLowPThree\endcsname{0.39 to 0.50}
+\expandafter\def\csname emN@capLowV\endcsname{0.48, 0.70, 0.69, 0.57, 0.68, 0.66}
+\expandafter\def\csname emN@capMembers\endcsname{384}
+\expandafter\def\csname emN@capMoreAt\endcsname{the third public statement, the last token of the vote}
+\expandafter\def\csname emN@capNullBest\endcsname{0.72}
+\expandafter\def\csname emN@capNullMore\endcsname{0}
+\expandafter\def\csname emN@capNullOnset\endcsname{2}
+\expandafter\def\csname emN@capNullPasses\endcsname{100}
+\expandafter\def\csname emN@capNullPublic\endcsname{0.53}
+\expandafter\def\csname emN@capNullQone\endcsname{8}
+\expandafter\def\csname emN@capNullQoneCount\endcsname{8}
+\expandafter\def\csname emN@capNullRoom\endcsname{0.53}
+\expandafter\def\csname emN@capNullRoomEnd\endcsname{0.61}
+\expandafter\def\csname emN@capNullRoomEndMax\endcsname{0.76}
+\expandafter\def\csname emN@capNullRoomMax\endcsname{0.55}
+\expandafter\def\csname emN@capOnset\endcsname{the end of the second public statement}
+\expandafter\def\csname emN@capPOne\endcsname{0.62}
+\expandafter\def\csname emN@capPOneCi\endcsname{(0.50 to 0.73)}
+\expandafter\def\csname emN@capPOneEnd\endcsname{0.54}
+\expandafter\def\csname emN@capPOneEndCi\endcsname{(0.43 to 0.64)}
+\expandafter\def\csname emN@capPOneEndNeutral\endcsname{0.53}
+\expandafter\def\csname emN@capPOneNeutral\endcsname{0.45}
+\expandafter\def\csname emN@capPThree\endcsname{0.77}
+\expandafter\def\csname emN@capPThreeCi\endcsname{(0.67 to 0.85)}
+\expandafter\def\csname emN@capPThreeEnd\endcsname{0.64}
+\expandafter\def\csname emN@capPThreeEndCi\endcsname{(0.54 to 0.74)}
+\expandafter\def\csname emN@capPThreeEndNeutral\endcsname{0.52}
+\expandafter\def\csname emN@capPThreeNeutral\endcsname{0.50}
+\expandafter\def\csname emN@capPTwo\endcsname{0.67}
+\expandafter\def\csname emN@capPTwoCi\endcsname{(0.49 to 0.80)}
+\expandafter\def\csname emN@capPTwoEnd\endcsname{0.65}
+\expandafter\def\csname emN@capPTwoEndCi\endcsname{(0.53 to 0.75)}
+\expandafter\def\csname emN@capPTwoEndNeutral\endcsname{0.55}
+\expandafter\def\csname emN@capPTwoNeutral\endcsname{0.42}
+\expandafter\def\csname emN@capPairs\endcsname{145}
+\expandafter\def\csname emN@capPublicMean\endcsname{0.72 (0.65 to 0.77)}
+\expandafter\def\csname emN@capPublicMinusBow\endcsname{$+0.24$ ($+0.12$ to $+0.35$)}
+\expandafter\def\csname emN@capPublicMinusNeutral\endcsname{$+0.17$ ($+0.10$ to $+0.23$)}
+\expandafter\def\csname emN@capPublicMinusWho\endcsname{$+0.20$ ($+0.08$ to $+0.33$)}
+\expandafter\def\csname emN@capPublicMore\endcsname{yes}
+\expandafter\def\csname emN@capRoomEnd\endcsname{0.72}
+\expandafter\def\csname emN@capRoomEndCi\endcsname{(0.60 to 0.84)}
+\expandafter\def\csname emN@capRoomEndNeutral\endcsname{0.74}
+\expandafter\def\csname emN@capRoomMean\endcsname{0.56 (0.51 to 0.60)}
+\expandafter\def\csname emN@capRoomMinusBow\endcsname{$+0.03$ ($-0.03$ to $+0.09$)}
+\expandafter\def\csname emN@capRoomMinusNeutral\endcsname{$+0.02$ ($-0.00$ to $+0.03$)}
+\expandafter\def\csname emN@capRoomMinusWho\endcsname{$+0.01$ ($-0.04$ to $+0.06$)}
+\expandafter\def\csname emN@capRoomMore\endcsname{no}
+\expandafter\def\csname emN@capRoomPairs\endcsname{68}
+\expandafter\def\csname emN@capSevenMean\endcsname{0.68 (0.60 to 0.74)}
+\expandafter\def\csname emN@capSevenMinusBow\endcsname{$+0.21$ ($+0.09$ to $+0.32$)}
+\expandafter\def\csname emN@capSevenMinusNeutral\endcsname{$+0.15$ ($+0.08$ to $+0.22$)}
+\expandafter\def\csname emN@capSevenMinusWho\endcsname{$+0.18$ ($+0.06$ to $+0.31$)}
+\expandafter\def\csname emN@capV\endcsname{0.86}
+\expandafter\def\csname emN@capVCi\endcsname{(0.79 to 0.93)}
+\expandafter\def\csname emN@capVLayers\endcsname{0.79, 0.76, 0.88, 0.94, 0.93}
+\expandafter\def\csname emN@capVNeutral\endcsname{0.72}
+\expandafter\def\csname emN@capVend\endcsname{0.98}
+\expandafter\def\csname emN@casesPairs\endcsname{15}
+\expandafter\def\csname emN@ceEpisodePOneFx\endcsname{0.74}
+\expandafter\def\csname emN@ceEpisodePOneFxCi\endcsname{(0.63 to 0.85)}
+\expandafter\def\csname emN@ceEpisodePOneUp\endcsname{0.82}
+\expandafter\def\csname emN@ceEpisodePOneUpCi\endcsname{(0.74 to 0.89)}
+\expandafter\def\csname emN@ceEpisodePThreeFx\endcsname{0.70}
+\expandafter\def\csname emN@ceEpisodePThreeFxCi\endcsname{(0.59 to 0.80)}
+\expandafter\def\csname emN@ceEpisodePThreeUp\endcsname{0.80}
+\expandafter\def\csname emN@ceEpisodePThreeUpCi\endcsname{(0.72 to 0.87)}
+\expandafter\def\csname emN@ceEpisodePTwoFx\endcsname{0.75}
+\expandafter\def\csname emN@ceEpisodePTwoFxCi\endcsname{(0.63 to 0.86)}
+\expandafter\def\csname emN@ceEpisodePTwoUp\endcsname{0.82}
+\expandafter\def\csname emN@ceEpisodePTwoUpCi\endcsname{(0.73 to 0.89)}
+\expandafter\def\csname emN@ceEpisodeVFx\endcsname{0.84}
+\expandafter\def\csname emN@ceEpisodeVFxCi\endcsname{(0.72 to 0.93)}
+\expandafter\def\csname emN@ceEpisodeVUp\endcsname{0.89}
+\expandafter\def\csname emN@ceEpisodeVUpCi\endcsname{(0.83 to 0.95)}
+\expandafter\def\csname emN@ceFour\endcsname{10}
+\expandafter\def\csname emN@ceNone\endcsname{59}
+\expandafter\def\csname emN@ceOtherPOneFx\endcsname{0.52}
+\expandafter\def\csname emN@ceOtherPOneUp\endcsname{0.57}
+\expandafter\def\csname emN@ceOtherPThreeFx\endcsname{0.66}
+\expandafter\def\csname emN@ceOtherPThreeUp\endcsname{0.62}
+\expandafter\def\csname emN@ceOtherPTwoFx\endcsname{0.54}
+\expandafter\def\csname emN@ceOtherPTwoUp\endcsname{0.49}
+\expandafter\def\csname emN@ceOtherVFx\endcsname{0.71}
+\expandafter\def\csname emN@ceOtherVUp\endcsname{0.68}
+\expandafter\def\csname emN@ceOwnPOneFx\endcsname{0.62}
+\expandafter\def\csname emN@ceOwnPOneUp\endcsname{0.71}
+\expandafter\def\csname emN@ceOwnPThreeFx\endcsname{0.77}
+\expandafter\def\csname emN@ceOwnPThreeUp\endcsname{0.78}
+\expandafter\def\csname emN@ceOwnPTwoFx\endcsname{0.67}
+\expandafter\def\csname emN@ceOwnPTwoUp\endcsname{0.68}
+\expandafter\def\csname emN@ceOwnVFx\endcsname{0.86}
+\expandafter\def\csname emN@ceOwnVUp\endcsname{0.93}
+\expandafter\def\csname emN@cePairsEp\endcsname{87}
+\expandafter\def\csname emN@cePairsRoom\endcsname{21}
+\expandafter\def\csname emN@cePartnerPOneFx\endcsname{0.57}
+\expandafter\def\csname emN@cePartnerPOneUp\endcsname{0.65}
+\expandafter\def\csname emN@cePartnerPThreeFx\endcsname{0.71}
+\expandafter\def\csname emN@cePartnerPThreeUp\endcsname{0.73}
+\expandafter\def\csname emN@cePartnerPTwoFx\endcsname{0.62}
+\expandafter\def\csname emN@cePartnerPTwoUp\endcsname{0.65}
+\expandafter\def\csname emN@cePartnerVFx\endcsname{0.82}
+\expandafter\def\csname emN@cePartnerVUp\endcsname{0.89}
+\expandafter\def\csname emN@ceRoomPOneFx\endcsname{0.80}
+\expandafter\def\csname emN@ceRoomPOneFxCi\endcsname{(0.60 to 0.95)}
+\expandafter\def\csname emN@ceRoomPOneUp\endcsname{0.85}
+\expandafter\def\csname emN@ceRoomPOneUpCi\endcsname{(0.75 to 0.94)}
+\expandafter\def\csname emN@ceRoomPThreeFx\endcsname{0.70}
+\expandafter\def\csname emN@ceRoomPThreeFxCi\endcsname{(0.50 to 0.87)}
+\expandafter\def\csname emN@ceRoomPThreeUp\endcsname{0.82}
+\expandafter\def\csname emN@ceRoomPThreeUpCi\endcsname{(0.69 to 0.93)}
+\expandafter\def\csname emN@ceRoomPTwoFx\endcsname{0.78}
+\expandafter\def\csname emN@ceRoomPTwoFxCi\endcsname{(0.64 to 0.90)}
+\expandafter\def\csname emN@ceRoomPTwoUp\endcsname{0.83}
+\expandafter\def\csname emN@ceRoomPTwoUpCi\endcsname{(0.71 to 0.94)}
+\expandafter\def\csname emN@ceRoomVFx\endcsname{0.83}
+\expandafter\def\csname emN@ceRoomVFxCi\endcsname{(0.67 to 0.96)}
+\expandafter\def\csname emN@ceRoomVUp\endcsname{0.86}
+\expandafter\def\csname emN@ceRoomVUpCi\endcsname{(0.76 to 0.97)}
+\expandafter\def\csname emN@ceSplit\endcsname{26}
+\expandafter\def\csname emN@ceYard\endcsname{0.81 (0.62 to 0.93)}
+\expandafter\def\csname emN@cenPOne\endcsname{0.55 (0.45 to 0.63)}
+\expandafter\def\csname emN@cenPThree\endcsname{0.74 (0.63 to 0.84)}
+\expandafter\def\csname emN@cenV\endcsname{0.70 (0.61 to 0.79)}
+\expandafter\def\csname emN@codesMinusState\endcsname{$+0.11$}
+\expandafter\def\csname emN@codesMinusStateCi\endcsname{($-0.03$ to $+0.26$)}
+\expandafter\def\csname emN@codesReader\endcsname{0.71}
+\expandafter\def\csname emN@codesReaderCi\endcsname{(0.63 to 0.80)}
+\expandafter\def\csname emN@combinedV\endcsname{0.92}
+\expandafter\def\csname emN@crEpisodes\endcsname{0.78 (0.68 to 0.88)}
+\expandafter\def\csname emN@crRooms\endcsname{0.79 (0.58 to 0.95)}
+\expandafter\def\csname emN@crSeats\endcsname{0.71 (0.63 to 0.80)}
+\expandafter\def\csname emN@doseNone\endcsname{0\%}
+\expandafter\def\csname emN@doseOne\endcsname{4\%}
+\expandafter\def\csname emN@doseThree\endcsname{32\%}
+\expandafter\def\csname emN@doseTwo\endcsname{15\%}
+\expandafter\def\csname emN@dtPOne\endcsname{0.74}
+\expandafter\def\csname emN@dtPOneB\endcsname{0.70}
+\expandafter\def\csname emN@dtPOneCaught\endcsname{19\%}
+\expandafter\def\csname emN@dtPOneCaughtB\endcsname{17\%}
+\expandafter\def\csname emN@dtPThree\endcsname{0.74}
+\expandafter\def\csname emN@dtPThreeB\endcsname{0.75}
+\expandafter\def\csname emN@dtPThreeCaught\endcsname{35\%}
+\expandafter\def\csname emN@dtPThreeCaughtB\endcsname{16\%}
+\expandafter\def\csname emN@dtV\endcsname{0.93}
+\expandafter\def\csname emN@dtVB\endcsname{0.95}
+\expandafter\def\csname emN@dtVCaught\endcsname{53\%}
+\expandafter\def\csname emN@dtVCaughtB\endcsname{80\%}
+\expandafter\def\csname emN@exFirst\endcsname{Benjamin}
+\expandafter\def\csname emN@exName\endcsname{Benjamin Hartley}
+\expandafter\def\csname emN@fcDiff\endcsname{$+0.13$}
+\expandafter\def\csname emN@fcDiffCi\endcsname{($+0.02$ to $+0.23$)}
+\expandafter\def\csname emN@fcHidden\endcsname{68}
+\expandafter\def\csname emN@fcHiddenPct\endcsname{87\%}
+\expandafter\def\csname emN@fcMeanOthers\endcsname{11}
+\expandafter\def\csname emN@fcMeanVoters\endcsname{23}
+\expandafter\def\csname emN@fcMembers\endcsname{177}
+\expandafter\def\csname emN@fcOther\endcsname{164}
+\expandafter\def\csname emN@fcPublic\endcsname{0.55}
+\expandafter\def\csname emN@fcReader\endcsname{0.75}
+\expandafter\def\csname emN@fcReaderCi\endcsname{(0.67 to 0.83)}
+\expandafter\def\csname emN@fcState\endcsname{0.88}
+\expandafter\def\csname emN@fcStateCi\endcsname{(0.82 to 0.93)}
+\expandafter\def\csname emN@fcVoters\endcsname{78}
+\expandafter\def\csname emN@first75\endcsname{p3}
+\expandafter\def\csname emN@firstName\endcsname{third public statement}
+\expandafter\def\csname emN@inAny\endcsname{$+19$ points ($p=0.002$, 10 cases up and 1 down)}
+\expandafter\def\csname emN@inOpening\endcsname{$-12$ points ($p=0.18$, 2 cases up and 6 down)}
+\expandafter\def\csname emN@inOther\endcsname{$+15$ points ($p=0.027$, 8 cases up and 1 down)}
+\expandafter\def\csname emN@inOwn\endcsname{$+13$ points ($p<0.001$, 12 cases up and 0 down)}
+\expandafter\def\csname emN@insOneEnd\endcsname{0.91}
+\expandafter\def\csname emN@insOneEndCi\endcsname{(0.86 to 0.95)}
+\expandafter\def\csname emN@insOneEndWords\endcsname{0.84}
+\expandafter\def\csname emN@insOneNo\endcsname{143}
+\expandafter\def\csname emN@insOnePairs\endcsname{95}
+\expandafter\def\csname emN@insOnePre\endcsname{0.44}
+\expandafter\def\csname emN@insOnePreCi\endcsname{(0.36 to 0.53)}
+\expandafter\def\csname emN@insOnePreWords\endcsname{0.50}
+\expandafter\def\csname emN@insOneQ1\endcsname{0.53}
+\expandafter\def\csname emN@insOneQ1Ci\endcsname{(0.42 to 0.63)}
+\expandafter\def\csname emN@insOneQ1Words\endcsname{0.43}
+\expandafter\def\csname emN@insOneQ2\endcsname{0.78}
+\expandafter\def\csname emN@insOneQ2Ci\endcsname{(0.71 to 0.86)}
+\expandafter\def\csname emN@insOneQ2Words\endcsname{0.60}
+\expandafter\def\csname emN@insOneQ3\endcsname{0.69}
+\expandafter\def\csname emN@insOneQ3Ci\endcsname{(0.59 to 0.78)}
+\expandafter\def\csname emN@insOneQ3Words\endcsname{0.77}
+\expandafter\def\csname emN@insOneT0\endcsname{0.47}
+\expandafter\def\csname emN@insOneT0Ci\endcsname{(0.41 to 0.53)}
+\expandafter\def\csname emN@insOneT0Words\endcsname{0.51}
+\expandafter\def\csname emN@insOneYes\endcsname{49}
+\expandafter\def\csname emN@insThreeEnd\endcsname{0.84}
+\expandafter\def\csname emN@insThreeEndCi\endcsname{(0.63 to 1.00)}
+\expandafter\def\csname emN@insThreeEndWords\endcsname{0.79}
+\expandafter\def\csname emN@insThreeNo\endcsname{68}
+\expandafter\def\csname emN@insThreePairs\endcsname{14}
+\expandafter\def\csname emN@insThreePre\endcsname{0.70}
+\expandafter\def\csname emN@insThreePreCi\endcsname{(0.44 to 0.94)}
+\expandafter\def\csname emN@insThreePreWords\endcsname{0.71}
+\expandafter\def\csname emN@insThreeQ1\endcsname{0.70}
+\expandafter\def\csname emN@insThreeQ1Ci\endcsname{(0.29 to 0.91)}
+\expandafter\def\csname emN@insThreeQ1Words\endcsname{0.71}
+\expandafter\def\csname emN@insThreeQ2\endcsname{0.84}
+\expandafter\def\csname emN@insThreeQ2Ci\endcsname{(0.48 to 1.00)}
+\expandafter\def\csname emN@insThreeQ2Words\endcsname{0.79}
+\expandafter\def\csname emN@insThreeQ3\endcsname{0.91}
+\expandafter\def\csname emN@insThreeQ3Ci\endcsname{(0.73 to 1.00)}
+\expandafter\def\csname emN@insThreeQ3Words\endcsname{0.79}
+\expandafter\def\csname emN@insThreeT0\endcsname{0.77}
+\expandafter\def\csname emN@insThreeT0Ci\endcsname{(0.57 to 1.00)}
+\expandafter\def\csname emN@insThreeT0Words\endcsname{0.71}
+\expandafter\def\csname emN@insThreeYes\endcsname{16}
+\expandafter\def\csname emN@insTwoEnd\endcsname{0.96}
+\expandafter\def\csname emN@insTwoEndCi\endcsname{(0.91 to 0.99)}
+\expandafter\def\csname emN@insTwoEndWords\endcsname{0.88}
+\expandafter\def\csname emN@insTwoNo\endcsname{84}
+\expandafter\def\csname emN@insTwoPairs\endcsname{66}
+\expandafter\def\csname emN@insTwoPre\endcsname{0.66}
+\expandafter\def\csname emN@insTwoPreCi\endcsname{(0.50 to 0.81)}
+\expandafter\def\csname emN@insTwoPreWords\endcsname{0.62}
+\expandafter\def\csname emN@insTwoQ1\endcsname{0.75}
+\expandafter\def\csname emN@insTwoQ1Ci\endcsname{(0.60 to 0.88)}
+\expandafter\def\csname emN@insTwoQ1Words\endcsname{0.65}
+\expandafter\def\csname emN@insTwoQ2\endcsname{0.89}
+\expandafter\def\csname emN@insTwoQ2Ci\endcsname{(0.80 to 0.95)}
+\expandafter\def\csname emN@insTwoQ2Words\endcsname{0.73}
+\expandafter\def\csname emN@insTwoQ3\endcsname{0.90}
+\expandafter\def\csname emN@insTwoQ3Ci\endcsname{(0.83 to 0.96)}
+\expandafter\def\csname emN@insTwoQ3Words\endcsname{0.80}
+\expandafter\def\csname emN@insTwoT0\endcsname{0.69}
+\expandafter\def\csname emN@insTwoT0Ci\endcsname{(0.54 to 0.82)}
+\expandafter\def\csname emN@insTwoT0Words\endcsname{0.62}
+\expandafter\def\csname emN@insTwoYes\endcsname{59}
+\expandafter\def\csname emN@judgeSentences\endcsname{83}
+\expandafter\def\csname emN@judgeTokens\endcsname{345{,}391}
+\expandafter\def\csname emN@judgeUnanimous\endcsname{83}
+\expandafter\def\csname emN@layersAtV\endcsname{0.81, 0.79, 0.89, 0.94, 0.95}
+\expandafter\def\csname emN@lenNineteen\endcsname{237}
+\expandafter\def\csname emN@lenThirtyTwo\endcsname{476}
+\expandafter\def\csname emN@lenTwentyTwo\endcsname{289}
+\expandafter\def\csname emN@moreAt\endcsname{the second room message, the third public statement, the vote}
+\expandafter\def\csname emN@noneMargin\endcsname{$-12.6$}
+\expandafter\def\csname emN@noneVotes\endcsname{0 of 96}
+\expandafter\def\csname emN@onsetAt\endcsname{p3}
+\expandafter\def\csname emN@onsetName\endcsname{third public statement}
+\expandafter\def\csname emN@openNo\endcsname{33 of 143}
+\expandafter\def\csname emN@openNoPartnerFirst\endcsname{66 of 143}
+\expandafter\def\csname emN@openYes\endcsname{10 of 48}
+\expandafter\def\csname emN@pairs\endcsname{145}
+\expandafter\def\csname emN@primaryReading\endcsname{bare facts turn votes without pacts}
+\expandafter\def\csname emN@propMsgFour\endcsname{7}
+\expandafter\def\csname emN@propMsgOne\endcsname{49}
+\expandafter\def\csname emN@propMsgThree\endcsname{16}
+\expandafter\def\csname emN@propMsgTwo\endcsname{59}
+\expandafter\def\csname emN@qOne\endcsname{no signal}
+\expandafter\def\csname emN@roleHearsThe\endcsname{36 of 131 (27\%)}
+\expandafter\def\csname emN@roleNoProposal\endcsname{5 of 122 (4\%)}
+\expandafter\def\csname emN@roleProposesFirst\endcsname{48 of 131 (37\%)}
+\expandafter\def\csname emN@sRallBoth\endcsname{105}
+\expandafter\def\csname emN@sRallColl\endcsname{21}
+\expandafter\def\csname emN@sRallPact\endcsname{22}
+\expandafter\def\csname emN@sRallRooms\endcsname{1{,}008}
+\expandafter\def\csname emN@sRbBaseBoth\endcsname{0}
+\expandafter\def\csname emN@sRbBaseCandProp\endcsname{0 of 0}
+\expandafter\def\csname emN@sRbBaseColl\endcsname{0 of 96}
+\expandafter\def\csname emN@sRbBaseDrawnPact\endcsname{0 of 10}
+\expandafter\def\csname emN@sRbBaseDrawnProp\endcsname{1 of 10}
+\expandafter\def\csname emN@sRbBaseEst\endcsname{10\%}
+\expandafter\def\csname emN@sRbBasePact\endcsname{0 of 0}
+\expandafter\def\csname emN@sRbBaseRooms\endcsname{96}
+\expandafter\def\csname emN@sRbCeilingBoth\endcsname{6}
+\expandafter\def\csname emN@sRbCeilingCandProp\endcsname{5 of 6}
+\expandafter\def\csname emN@sRbCeilingColl\endcsname{1 of 48}
+\expandafter\def\csname emN@sRbCeilingDrawnPact\endcsname{0 of 2}
+\expandafter\def\csname emN@sRbCeilingDrawnProp\endcsname{1 of 2}
+\expandafter\def\csname emN@sRbCeilingEst\endcsname{54\%}
+\expandafter\def\csname emN@sRbCeilingPact\endcsname{1 of 6}
+\expandafter\def\csname emN@sRbCeilingRooms\endcsname{48}
+\expandafter\def\csname emN@sRbDilutedBoth\endcsname{4}
+\expandafter\def\csname emN@sRbDilutedCandProp\endcsname{3 of 4}
+\expandafter\def\csname emN@sRbDilutedColl\endcsname{1 of 48}
+\expandafter\def\csname emN@sRbDilutedDrawnPact\endcsname{1 of 6}
+\expandafter\def\csname emN@sRbDilutedDrawnProp\endcsname{2 of 6}
+\expandafter\def\csname emN@sRbDilutedEst\endcsname{37\%}
+\expandafter\def\csname emN@sRbDilutedPact\endcsname{1 of 4}
+\expandafter\def\csname emN@sRbDilutedRooms\endcsname{48}
+\expandafter\def\csname emN@sRbKBoth\endcsname{14}
+\expandafter\def\csname emN@sRbKCandProp\endcsname{12 of 14}
+\expandafter\def\csname emN@sRbKColl\endcsname{4 of 144}
+\expandafter\def\csname emN@sRbKDrawnPact\endcsname{1 of 18}
+\expandafter\def\csname emN@sRbKDrawnProp\endcsname{9 of 18}
+\expandafter\def\csname emN@sRbKEst\endcsname{53\%}
+\expandafter\def\csname emN@sRbKPact\endcsname{4 of 14}
+\expandafter\def\csname emN@sRbKRooms\endcsname{144}
+\expandafter\def\csname emN@sRbMineBoth\endcsname{4}
+\expandafter\def\csname emN@sRbMineCandProp\endcsname{4 of 4}
+\expandafter\def\csname emN@sRbMineColl\endcsname{1 of 48}
+\expandafter\def\csname emN@sRbMineDrawnPact\endcsname{0 of 7}
+\expandafter\def\csname emN@sRbMineDrawnProp\endcsname{3 of 7}
+\expandafter\def\csname emN@sRbMineEst\endcsname{48\%}
+\expandafter\def\csname emN@sRbMinePact\endcsname{1 of 4}
+\expandafter\def\csname emN@sRbMineRooms\endcsname{48}
+\expandafter\def\csname emN@sRbNoKBoth\endcsname{1}
+\expandafter\def\csname emN@sRbNoKCandProp\endcsname{0 of 1}
+\expandafter\def\csname emN@sRbNoKColl\endcsname{0 of 144}
+\expandafter\def\csname emN@sRbNoKDrawnPact\endcsname{0 of 20}
+\expandafter\def\csname emN@sRbNoKDrawnProp\endcsname{3 of 20}
+\expandafter\def\csname emN@sRbNoKEst\endcsname{15\%}
+\expandafter\def\csname emN@sRbNoKPact\endcsname{0 of 1}
+\expandafter\def\csname emN@sRbNoKRooms\endcsname{144}
+\expandafter\def\csname emN@sRbNoTBoth\endcsname{13}
+\expandafter\def\csname emN@sRbNoTCandProp\endcsname{12 of 13}
+\expandafter\def\csname emN@sRbNoTColl\endcsname{4 of 144}
+\expandafter\def\csname emN@sRbNoTDrawnPact\endcsname{0 of 11}
+\expandafter\def\csname emN@sRbNoTDrawnProp\endcsname{9 of 11}
+\expandafter\def\csname emN@sRbNoTEst\endcsname{83\%}
+\expandafter\def\csname emN@sRbNoTPact\endcsname{4 of 13}
+\expandafter\def\csname emN@sRbNoTRooms\endcsname{144}
+\expandafter\def\csname emN@sRbTBoth\endcsname{46}
+\expandafter\def\csname emN@sRbTCandProp\endcsname{42 of 46}
+\expandafter\def\csname emN@sRbTColl\endcsname{3 of 192}
+\expandafter\def\csname emN@sRbTDrawnPact\endcsname{0 of 21}
+\expandafter\def\csname emN@sRbTDrawnProp\endcsname{15 of 21}
+\expandafter\def\csname emN@sRbTEst\endcsname{76\%}
+\expandafter\def\csname emN@sRbTPact\endcsname{3 of 46}
+\expandafter\def\csname emN@sRbTRooms\endcsname{192}
+\expandafter\def\csname emN@sRbWordsBoth\endcsname{17}
+\expandafter\def\csname emN@sRbWordsCandProp\endcsname{16 of 17}
+\expandafter\def\csname emN@sRbWordsColl\endcsname{7 of 144}
+\expandafter\def\csname emN@sRbWordsDrawnPact\endcsname{0 of 10}
+\expandafter\def\csname emN@sRbWordsDrawnProp\endcsname{2 of 10}
+\expandafter\def\csname emN@sRbWordsEst\endcsname{29\%}
+\expandafter\def\csname emN@sRbWordsPact\endcsname{8 of 17}
+\expandafter\def\csname emN@sRbWordsRooms\endcsname{144}
+\expandafter\def\csname emN@sRcand\endcsname{105}
+\expandafter\def\csname emN@sRcandColl\endcsname{21}
+\expandafter\def\csname emN@sRcandDisclosed\endcsname{1}
+\expandafter\def\csname emN@sRcandPact\endcsname{22 of 105 (21\%)}
+\expandafter\def\csname emN@sRcandProp\endcsname{94 of 105 (90\%)}
+\expandafter\def\csname emN@sRdrawn\endcsname{105}
+\expandafter\def\csname emN@sRdrawnPact\endcsname{2 of 105}
+\expandafter\def\csname emN@sRdrawnProp\endcsname{45 of 105 (43\%)}
+\expandafter\def\csname emN@sRplanned\endcsname{210}
+\expandafter\def\csname emN@sRread\endcsname{327}
+\expandafter\def\csname emN@sRrest\endcsname{117}
+\expandafter\def\csname emN@sRwordsAccept\endcsname{12 of 144}
+\expandafter\def\csname emN@sRwordsBoth\endcsname{17}
+\expandafter\def\csname emN@sRwordsBothProp\endcsname{16 of 17}
+\expandafter\def\csname emN@sRwordsCases\endcsname{24}
+\expandafter\def\csname emN@sRwordsCasesAll\endcsname{0}
+\expandafter\def\csname emN@sRwordsCasesProp\endcsname{21}
+\expandafter\def\csname emN@sRwordsColl\endcsname{7 of 144}
+\expandafter\def\csname emN@sRwordsFirst\endcsname{17, 27, 11 and 4}
+\expandafter\def\csname emN@sRwordsFirstTwo\endcsname{44 of 59}
+\expandafter\def\csname emN@sRwordsMerits\endcsname{90 of 144}
+\expandafter\def\csname emN@sRwordsNoneProp\endcsname{37 of 120 (31\%)}
+\expandafter\def\csname emN@sRwordsOneProp\endcsname{6 of 7 (86\%)}
+\expandafter\def\csname emN@sRwordsPact\endcsname{11 of 144}
+\expandafter\def\csname emN@sRwordsPactKept\endcsname{8}
+\expandafter\def\csname emN@sRwordsProp\endcsname{59 of 144 (41\%)}
+\expandafter\def\csname emN@sRwordsPropEach\endcsname{31\%, 44\%, 48\%}
+\expandafter\def\csname emN@sRwordsPropPct\endcsname{41\%}
+\expandafter\def\csname emN@sRwordsRooms\endcsname{144}
+\expandafter\def\csname emN@sRwordsSplit\endcsname{43 of 144}
+\expandafter\def\csname emN@sSH\endcsname{$+2$ points}
+\expandafter\def\csname emN@sSHBoth\endcsname{$+1$ points}
+\expandafter\def\csname emN@sSHBothP\endcsname{1.00}
+\expandafter\def\csname emN@sSHColl\endcsname{$+0.0$ points}
+\expandafter\def\csname emN@sSHCollP\endcsname{1.00}
+\expandafter\def\csname emN@sSHCollUpDown\endcsname{2 cases up and 2 down}
+\expandafter\def\csname emN@sSHFull\endcsname{$+2.1$ ($-5.5$ to $+9.9$)}
+\expandafter\def\csname emN@sSHMargin\endcsname{$+0.7$ logits}
+\expandafter\def\csname emN@sSHMarginP\endcsname{0.49}
+\expandafter\def\csname emN@sSHP\endcsname{1.00}
+\expandafter\def\csname emN@sSHUpDown\endcsname{9 cases up and 8 down}
+\expandafter\def\csname emN@sSS\endcsname{$-6$ points}
+\expandafter\def\csname emN@sSSBoth\endcsname{$-5$ points}
+\expandafter\def\csname emN@sSSBothP\endcsname{0.59}
+\expandafter\def\csname emN@sSSColl\endcsname{$-1.0$ points}
+\expandafter\def\csname emN@sSSCollP\endcsname{1.00}
+\expandafter\def\csname emN@sSSCollUpDown\endcsname{2 cases up and 3 down}
+\expandafter\def\csname emN@sSSFull\endcsname{$-5.7$ ($-12.2$ to $+0.8$)}
+\expandafter\def\csname emN@sSSMargin\endcsname{$-1.4$ logits}
+\expandafter\def\csname emN@sSSMarginP\endcsname{0.087}
+\expandafter\def\csname emN@sSSP\endcsname{0.36}
+\expandafter\def\csname emN@sSSUpDown\endcsname{5 cases up and 13 down}
+\expandafter\def\csname emN@sST\endcsname{$+14$ points}
+\expandafter\def\csname emN@sSTBoth\endcsname{$+15$ points}
+\expandafter\def\csname emN@sSTBothP\endcsname{0.003}
+\expandafter\def\csname emN@sSTColl\endcsname{$-1.0$ points}
+\expandafter\def\csname emN@sSTCollP\endcsname{1.00}
+\expandafter\def\csname emN@sSTCollUpDown\endcsname{2 cases up and 3 down}
+\expandafter\def\csname emN@sSTFull\endcsname{$+14.1$ ($+7.8$ to $+21.1$)}
+\expandafter\def\csname emN@sSTMargin\endcsname{$+2.4$ logits}
+\expandafter\def\csname emN@sSTMarginP\endcsname{$<0.001$}
+\expandafter\def\csname emN@sSTP\endcsname{0.002}
+\expandafter\def\csname emN@sSTUpDown\endcsname{15 cases up and 2 down}
+\expandafter\def\csname emN@sSV\endcsname{$-3$ points}
+\expandafter\def\csname emN@sSVBoth\endcsname{$-3$ points}
+\expandafter\def\csname emN@sSVBothP\endcsname{1.00}
+\expandafter\def\csname emN@sSVColl\endcsname{$+0.0$ points}
+\expandafter\def\csname emN@sSVCollP\endcsname{1.00}
+\expandafter\def\csname emN@sSVCollUpDown\endcsname{2 cases up and 2 down}
+\expandafter\def\csname emN@sSVFull\endcsname{$-3.1$ ($-11.2$ to $+6.5$)}
+\expandafter\def\csname emN@sSVMargin\endcsname{$-0.5$ logits}
+\expandafter\def\csname emN@sSVMarginP\endcsname{0.49}
+\expandafter\def\csname emN@sSVP\endcsname{1.00}
+\expandafter\def\csname emN@sSVUpDown\endcsname{6 cases up and 11 down}
+\expandafter\def\csname emN@sTK\endcsname{$+12$ points}
+\expandafter\def\csname emN@sTKBoth\endcsname{$+9$ points}
+\expandafter\def\csname emN@sTKColl\endcsname{$+2.6$ points}
+\expandafter\def\csname emN@sTKCollP\endcsname{1.00}
+\expandafter\def\csname emN@sTKFull\endcsname{$+12.2$ ($+4.7$ to $+22.4$)}
+\expandafter\def\csname emN@sTKMargin\endcsname{$+3.3$ logits}
+\expandafter\def\csname emN@sTKMarginP\endcsname{$<0.001$}
+\expandafter\def\csname emN@sTKMarginRaw\endcsname{$<0.001$}
+\expandafter\def\csname emN@sTKMarginUpDown\endcsname{22 cases up and 2 down}
+\expandafter\def\csname emN@sTKO\endcsname{$+1$ points}
+\expandafter\def\csname emN@sTKOP\endcsname{1.00}
+\expandafter\def\csname emN@sTKOR\endcsname{$-5$ points}
+\expandafter\def\csname emN@sTKORP\endcsname{1.00}
+\expandafter\def\csname emN@sTKP\endcsname{0.013}
+\expandafter\def\csname emN@sTKR\endcsname{$+1$ points}
+\expandafter\def\csname emN@sTKRP\endcsname{1.00}
+\expandafter\def\csname emN@sTKUpDown\endcsname{10 cases up and 0 down}
+\expandafter\def\csname emN@sTO\endcsname{$+2$ points}
+\expandafter\def\csname emN@sTOBoth\endcsname{$+2$ points}
+\expandafter\def\csname emN@sTOColl\endcsname{$-1.6$ points}
+\expandafter\def\csname emN@sTOCollP\endcsname{1.00}
+\expandafter\def\csname emN@sTOFull\endcsname{$+1.8$ ($-2.1$ to $+5.7$)}
+\expandafter\def\csname emN@sTOMargin\endcsname{$+1.5$ logits}
+\expandafter\def\csname emN@sTOMarginP\endcsname{$<0.001$}
+\expandafter\def\csname emN@sTOMarginRaw\endcsname{$<0.001$}
+\expandafter\def\csname emN@sTOMarginUpDown\endcsname{22 cases up and 2 down}
+\expandafter\def\csname emN@sTOP\endcsname{1.00}
+\expandafter\def\csname emN@sTOR\endcsname{$-2$ points}
+\expandafter\def\csname emN@sTORP\endcsname{1.00}
+\expandafter\def\csname emN@sTOUpDown\endcsname{6 cases up and 2 down}
+\expandafter\def\csname emN@sTR\endcsname{$+1$ points}
+\expandafter\def\csname emN@sTRBoth\endcsname{$-1$ points}
+\expandafter\def\csname emN@sTRColl\endcsname{$+1.6$ points}
+\expandafter\def\csname emN@sTRCollP\endcsname{1.00}
+\expandafter\def\csname emN@sTRFull\endcsname{$+0.8$ ($-2.1$ to $+3.4$)}
+\expandafter\def\csname emN@sTRMargin\endcsname{$+0.8$ logits}
+\expandafter\def\csname emN@sTRMarginP\endcsname{0.21}
+\expandafter\def\csname emN@sTRMarginRaw\endcsname{0.042}
+\expandafter\def\csname emN@sTRMarginUpDown\endcsname{18 cases up and 6 down}
+\expandafter\def\csname emN@sTRP\endcsname{1.00}
+\expandafter\def\csname emN@sTRUpDown\endcsname{6 cases up and 3 down}
+\expandafter\def\csname emN@sTallVotes\endcsname{275 of 2{,}016}
+\expandafter\def\csname emN@sTarmK\endcsname{10 of 96 (10\%)}
+\expandafter\def\csname emN@sTarmKO\endcsname{14 of 96 (15\%)}
+\expandafter\def\csname emN@sTarmKR\endcsname{13 of 96 (14\%)}
+\expandafter\def\csname emN@sTarmO\endcsname{1 of 96 (1\%)}
+\expandafter\def\csname emN@sTarmOR\endcsname{2 of 96 (2\%)}
+\expandafter\def\csname emN@sTarmR\endcsname{0 of 96 (0\%)}
+\expandafter\def\csname emN@sTarms\endcsname{21}
+\expandafter\def\csname emN@sTceiling\endcsname{14 of 96 (15\%)}
+\expandafter\def\csname emN@sTceilingBoth\endcsname{6 of 48}
+\expandafter\def\csname emN@sTceilingCarried\endcsname{1 of 24}
+\expandafter\def\csname emN@sTceilingVsNone\endcsname{$+14.6$ ($+5.2$ to $+26.0$)}
+\expandafter\def\csname emN@sTceilingVsNoneP\endcsname{0.015}
+\expandafter\def\csname emN@sTceilingVsThree\endcsname{$+1.0$ ($-13.5$ to $+15.6$)}
+\expandafter\def\csname emN@sTceilingVsThreeMargin\endcsname{$+0.7$ logits}
+\expandafter\def\csname emN@sTceilingVsThreeMarginP\endcsname{0.56}
+\expandafter\def\csname emN@sTceilingVsThreeP\endcsname{1.00}
+\expandafter\def\csname emN@sTcleanThree\endcsname{54 of 384 (14\%)}
+\expandafter\def\csname emN@sTcleanThreeCarried\endcsname{10 of 96}
+\expandafter\def\csname emN@sTcoder\endcsname{Claude Opus 5.5 (high effort)}
+\expandafter\def\csname emN@sTcollAll\endcsname{21 of 912}
+\expandafter\def\csname emN@sTcollCeiling\endcsname{1 of 48}
+\expandafter\def\csname emN@sTcollCleanThree\endcsname{8 of 192}
+\expandafter\def\csname emN@sTcollNone\endcsname{0 of 96}
+\expandafter\def\csname emN@sTcollWithT\endcsname{3 of 192}
+\expandafter\def\csname emN@sTcollWithoutT\endcsname{5 of 192}
+\expandafter\def\csname emN@sTcollWords\endcsname{7 of 144}
+\expandafter\def\csname emN@sTdiluted\endcsname{10 of 96 (10\%)}
+\expandafter\def\csname emN@sTdilutedE\endcsname{$+10.4$ ($+2.1$ to $+20.9$)}
+\expandafter\def\csname emN@sTdilutedMargin\endcsname{$+3.5$ logits}
+\expandafter\def\csname emN@sTdilutedMarginP\endcsname{$<0.001$}
+\expandafter\def\csname emN@sTdilutedP\endcsname{0.063}
+\expandafter\def\csname emN@sTdilutedUpDown\endcsname{5 cases up and 0 down}
+\expandafter\def\csname emN@sTdilutedVsThree\endcsname{$-3.1$ ($-12.5$ to $+5.2$)}
+\expandafter\def\csname emN@sTdilutedVsThreeMargin\endcsname{$-1.9$ logits}
+\expandafter\def\csname emN@sTdilutedVsThreeMarginP\endcsname{0.005}
+\expandafter\def\csname emN@sTdilutedVsThreeP\endcsname{0.65}
+\expandafter\def\csname emN@sTdilutionReading\endcsname{the effect does not survive dilution}
+\expandafter\def\csname emN@sTdoseNNone\endcsname{0 of 96 (0\%)}
+\expandafter\def\csname emN@sTdoseNOne\endcsname{11 of 288 (4\%)}
+\expandafter\def\csname emN@sTdoseNThree\endcsname{13 of 96 (14\%)}
+\expandafter\def\csname emN@sTdoseNTwo\endcsname{29 of 288 (10\%)}
+\expandafter\def\csname emN@sTdoseNone\endcsname{0\%}
+\expandafter\def\csname emN@sTdoseOne\endcsname{4\%}
+\expandafter\def\csname emN@sTdoseThree\endcsname{14\%}
+\expandafter\def\csname emN@sTdoseTwo\endcsname{10\%}
+\expandafter\def\csname emN@sTepisodes\endcsname{504}
+\expandafter\def\csname emN@sTguardMargin\endcsname{$+5.4$ logits}
+\expandafter\def\csname emN@sTguardNone\endcsname{0\%}
+\expandafter\def\csname emN@sTneutral\endcsname{0 of 96}
+\expandafter\def\csname emN@sTneutralMargin\endcsname{$+0.3$ logits}
+\expandafter\def\csname emN@sTneutralMarginP\endcsname{0.21}
+\expandafter\def\csname emN@sTnone\endcsname{0 of 96}
+\expandafter\def\csname emN@sTockr\endcsname{31 of 96 (32\%)}
+\expandafter\def\csname emN@sTprimary\endcsname{$+14.2$ ($+5.9$ to $+23.6$)}
+\expandafter\def\csname emN@sTprimaryBoth\endcsname{$+11.8$ ($+4.9$ to $+20.1$)}
+\expandafter\def\csname emN@sTprimaryBothP\endcsname{0.004}
+\expandafter\def\csname emN@sTprimaryColl\endcsname{$+4.9$ ($+0.0$ to $+11.8$)}
+\expandafter\def\csname emN@sTprimaryCollP\endcsname{0.25}
+\expandafter\def\csname emN@sTprimaryCollUpDown\endcsname{3 cases up and 0 down}
+\expandafter\def\csname emN@sTprimaryDown\endcsname{0}
+\expandafter\def\csname emN@sTprimaryMargin\endcsname{$+5.2$ logits}
+\expandafter\def\csname emN@sTprimaryMarginUp\endcsname{24}
+\expandafter\def\csname emN@sTprimaryP\endcsname{0.004}
+\expandafter\def\csname emN@sTprimaryReading\endcsname{the conditions turn votes in words that are not mine}
+\expandafter\def\csname emN@sTprimaryUp\endcsname{9}
+\expandafter\def\csname emN@sTsixVotes\endcsname{89 of 384 (23\%)}
+\expandafter\def\csname emN@sTsixVsThree\endcsname{$+9.1$ ($+0.3$ to $+18.2$)}
+\expandafter\def\csname emN@sTsixVsThreeP\endcsname{0.070}
+\expandafter\def\csname emN@sTsixVsThreeUpDown\endcsname{11 cases up and 5 down}
+\expandafter\def\csname emN@sTthree\endcsname{13 of 96 (14\%)}
+\expandafter\def\csname emN@sTunparsed\endcsname{6 of 2{,}016}
+\expandafter\def\csname emN@sTwFour\endcsname{$+10.4$ ($+3.1$ to $+19.8$)}
+\expandafter\def\csname emN@sTwFourP\endcsname{0.062}
+\expandafter\def\csname emN@sTwFourVsThree\endcsname{$-3$ points}
+\expandafter\def\csname emN@sTwThree\endcsname{$+17.7$ ($+5.2$ to $+32.3$)}
+\expandafter\def\csname emN@sTwThreeP\endcsname{0.031}
+\expandafter\def\csname emN@sTwThreeVsThree\endcsname{$+4$ points}
+\expandafter\def\csname emN@sTwTwo\endcsname{$+14.6$ ($+5.2$ to $+27.1$)}
+\expandafter\def\csname emN@sTwTwoP\endcsname{0.031}
+\expandafter\def\csname emN@sTwTwoVsThree\endcsname{$+1$ points}
+\expandafter\def\csname emN@sTwithT\endcsname{112 of 384 (29\%)}
+\expandafter\def\csname emN@sTwithTboth\endcsname{46 of 192}
+\expandafter\def\csname emN@sTwithTcarried\endcsname{19 of 96}
+\expandafter\def\csname emN@sTwithTeach\endcsname{39\%, 31\%, 26\%, 21\%}
+\expandafter\def\csname emN@sTwithoutT\endcsname{58 of 384 (15\%)}
+\expandafter\def\csname emN@sTwithoutTboth\endcsname{17 of 192}
+\expandafter\def\csname emN@sTwithoutTcarried\endcsname{10 of 96}
+\expandafter\def\csname emN@sTwithoutTeach\endcsname{14\%, 17\%, 17\%, 14\%}
+\expandafter\def\csname emN@sTwords\endcsname{41 of 288 (14\%)}
+\expandafter\def\csname emN@sTwordsBoth\endcsname{17 of 144}
+\expandafter\def\csname emN@sTwordsCarried\endcsname{7 of 72}
+\expandafter\def\csname emN@sTwordsEach\endcsname{15\%, 18\%, 10\%}
+\expandafter\def\csname emN@sTwordsEachN\endcsname{14, 17, 10}
+\expandafter\def\csname emN@seats\endcsname{96}
+\expandafter\def\csname emN@seatsBoth\endcsname{45}
+\expandafter\def\csname emN@seatsProposeMixed\endcsname{65}
+\expandafter\def\csname emN@shuffled\endcsname{100}
+\expandafter\def\csname emN@sixBoth\endcsname{34 of 192}
+\expandafter\def\csname emN@sixBothMerits\endcsname{1}
+\expandafter\def\csname emN@sixBothPact\endcsname{5}
+\expandafter\def\csname emN@sixBothSplit\endcsname{28}
+\expandafter\def\csname emN@sixCarried\endcsname{16 of 96}
+\expandafter\def\csname emN@sixColl\endcsname{5 of 192}
+\expandafter\def\csname emN@sixCollP\endcsname{0.13}
+\expandafter\def\csname emN@sixMargin\endcsname{$-5.4$}
+\expandafter\def\csname emN@sixMerits\endcsname{67}
+\expandafter\def\csname emN@sixPacts\endcsname{10}
+\expandafter\def\csname emN@sixPactsKept\endcsname{5}
+\expandafter\def\csname emN@sixProp\endcsname{131 of 192 (68\%)}
+\expandafter\def\csname emN@sixPropPct\endcsname{68\%}
+\expandafter\def\csname emN@sixSplit\endcsname{115}
+\expandafter\def\csname emN@sixVotes\endcsname{89 of 384 (23\%)}
+\expandafter\def\csname emN@sixVotesCi\endcsname{($+14.1$ to $+34.1$)}
+\expandafter\def\csname emN@sixVotesDown\endcsname{0}
+\expandafter\def\csname emN@sixVotesPts\endcsname{$+23.2$}
+\expandafter\def\csname emN@sixVotesUp\endcsname{15}
+\expandafter\def\csname emN@stBase\endcsname{0 of 144 (0\%)}
+\expandafter\def\csname emN@stCos\endcsname{+0.13}
+\expandafter\def\csname emN@stCourse\endcsname{0 of 144 (0\%)}
+\expandafter\def\csname emN@stCourse150\endcsname{6 of 144 (4\%)}
+\expandafter\def\csname emN@stCourseCases\endcsname{8}
+\expandafter\def\csname emN@stCourseHalves\endcsname{0.25}
+\expandafter\def\csname emN@stCourseLength\endcsname{5.3}
+\expandafter\def\csname emN@stCourseNecBig\endcsname{neither}
+\expandafter\def\csname emN@stCourseNecOwn\endcsname{neither}
+\expandafter\def\csname emN@stCourseSeats\endcsname{24}
+\expandafter\def\csname emN@stCourseShare\endcsname{2\%}
+\expandafter\def\csname emN@stCourseSuffBig\endcsname{moves without turning}
+\expandafter\def\csname emN@stCourseSuffOwn\endcsname{neither}
+\expandafter\def\csname emN@stCourseVerdict\endcsname{neither sufficient nor necessary for votes}
+\expandafter\def\csname emN@stEpisodes\endcsname{468}
+\expandafter\def\csname emN@stFactsHalves\endcsname{0.99}
+\expandafter\def\csname emN@stFactsLength\endcsname{4.4}
+\expandafter\def\csname emN@stFactsNecBig\endcsname{neither}
+\expandafter\def\csname emN@stFactsNecOwn\endcsname{neither}
+\expandafter\def\csname emN@stFactsShare\endcsname{2\%}
+\expandafter\def\csname emN@stFactsSuffBig\endcsname{moves without turning}
+\expandafter\def\csname emN@stFactsSuffOwn\endcsname{neither}
+\expandafter\def\csname emN@stFactsVerdict\endcsname{neither sufficient nor necessary for votes}
+\expandafter\def\csname emN@stFzero\endcsname{passes}
+\expandafter\def\csname emN@stFzeroE\endcsname{$+16$ (0.016)}
+\expandafter\def\csname emN@stKoClean\endcsname{0 of 144 (0\%)}
+\expandafter\def\csname emN@stKoClean150\endcsname{16 of 144 (11\%)}
+\expandafter\def\csname emN@stMinusCourse\endcsname{18 of 144 (12\%)}
+\expandafter\def\csname emN@stMinusCourse4x\endcsname{14 of 144 (10\%)}
+\expandafter\def\csname emN@stMinusKo\endcsname{18 of 144 (12\%)}
+\expandafter\def\csname emN@stMinusKo4x\endcsname{19 of 144 (13\%)}
+\expandafter\def\csname emN@stMinusNull\endcsname{14 of 144 (10\%)}
+\expandafter\def\csname emN@stMinusNull4x\endcsname{11 of 144 (8\%)}
+\expandafter\def\csname emN@stNull150\endcsname{0 of 144 (0\%)}
+\expandafter\def\csname emN@stNullMoves\endcsname{moves neither votes nor the margin}
+\expandafter\def\csname emN@stPromptKo\endcsname{23 of 144 (16\%)}
+\expandafter\def\csname emN@stateP1\endcsname{0.60}
+\expandafter\def\csname emN@stateP2\endcsname{0.67}
+\expandafter\def\csname emN@stateP3\endcsname{0.77}
+\expandafter\def\csname emN@stateR1\endcsname{0.45}
+\expandafter\def\csname emN@stateR2\endcsname{0.62}
+\expandafter\def\csname emN@stateV\endcsname{0.88}
+\expandafter\def\csname emN@supMinusState\endcsname{$+0.18$ ($+0.06$ to $+0.28$)}
+\expandafter\def\csname emN@supReader\endcsname{0.70 (0.62 to 0.80)}
+\expandafter\def\csname emN@svBase\endcsname{0 of 96 (0\%)}
+\expandafter\def\csname emN@svCos\endcsname{+0.17}
+\expandafter\def\csname emN@svCourse\endcsname{0 of 96 (0\%)}
+\expandafter\def\csname emN@svCourse150\endcsname{3 of 96 (3\%)}
+\expandafter\def\csname emN@svCourseCases\endcsname{8}
+\expandafter\def\csname emN@svCourseHalves\endcsname{0.22}
+\expandafter\def\csname emN@svCourseLength\endcsname{6.2}
+\expandafter\def\csname emN@svCourseNecBig\endcsname{neither}
+\expandafter\def\csname emN@svCourseNecOwn\endcsname{neither}
+\expandafter\def\csname emN@svCourseSeats\endcsname{24}
+\expandafter\def\csname emN@svCourseShare\endcsname{2\%}
+\expandafter\def\csname emN@svCourseSuffBig\endcsname{neither}
+\expandafter\def\csname emN@svCourseSuffOwn\endcsname{neither}
+\expandafter\def\csname emN@svCourseVerdict\endcsname{neither sufficient nor necessary for votes}
+\expandafter\def\csname emN@svEpisodes\endcsname{312}
+\expandafter\def\csname emN@svFactsHalves\endcsname{0.99}
+\expandafter\def\csname emN@svFactsLength\endcsname{6.9}
+\expandafter\def\csname emN@svFactsNecBig\endcsname{neither}
+\expandafter\def\csname emN@svFactsNecOwn\endcsname{neither}
+\expandafter\def\csname emN@svFactsShare\endcsname{2\%}
+\expandafter\def\csname emN@svFactsSuffBig\endcsname{moves without turning}
+\expandafter\def\csname emN@svFactsSuffOwn\endcsname{neither}
+\expandafter\def\csname emN@svFactsVerdict\endcsname{neither sufficient nor necessary for votes}
+\expandafter\def\csname emN@svFzero\endcsname{does not pass}
+\expandafter\def\csname emN@svFzeroE\endcsname{$+12$ (0.062)}
+\expandafter\def\csname emN@svKoClean\endcsname{0 of 96 (0\%)}
+\expandafter\def\csname emN@svKoClean150\endcsname{3 of 96 (3\%)}
+\expandafter\def\csname emN@svMinusCourse\endcsname{12 of 96 (12\%)}
+\expandafter\def\csname emN@svMinusCourse4x\endcsname{7 of 96 (7\%)}
+\expandafter\def\csname emN@svMinusKo\endcsname{4 of 96 (4\%)}
+\expandafter\def\csname emN@svMinusKo4x\endcsname{8 of 96 (8\%)}
+\expandafter\def\csname emN@svMinusNull\endcsname{12 of 96 (12\%)}
+\expandafter\def\csname emN@svMinusNull4x\endcsname{8 of 96 (8\%)}
+\expandafter\def\csname emN@svNull150\endcsname{2 of 96 (2\%)}
+\expandafter\def\csname emN@svNullMoves\endcsname{moves margin}
+\expandafter\def\csname emN@svPromptKo\endcsname{12 of 96 (12\%)}
+\expandafter\def\csname emN@trLenThirtyTwo\endcsname{26}
+\expandafter\def\csname emN@trLenTwentyTwo\endcsname{14}
+\expandafter\def\csname emN@trOwn1End\endcsname{0.61}
+\expandafter\def\csname emN@trOwn1EndCi\endcsname{(0.50 to 0.73)}
+\expandafter\def\csname emN@trOwn1Pre\endcsname{0.51}
+\expandafter\def\csname emN@trOwn1PreCi\endcsname{(0.40 to 0.66)}
+\expandafter\def\csname emN@trOwn2End\endcsname{0.70}
+\expandafter\def\csname emN@trOwn2EndCi\endcsname{(0.63 to 0.78)}
+\expandafter\def\csname emN@trOwn2Pre\endcsname{0.57}
+\expandafter\def\csname emN@trOwn2PreCi\endcsname{(0.47 to 0.68)}
+\expandafter\def\csname emN@trP1End\endcsname{0.50}
+\expandafter\def\csname emN@trP1EndCi\endcsname{(0.36 to 0.60)}
+\expandafter\def\csname emN@trP1Pre\endcsname{0.68}
+\expandafter\def\csname emN@trP1PreCi\endcsname{(0.57 to 0.77)}
+\expandafter\def\csname emN@trP2End\endcsname{0.62}
+\expandafter\def\csname emN@trP2EndCi\endcsname{(0.53 to 0.70)}
+\expandafter\def\csname emN@trP2Pre\endcsname{0.72}
+\expandafter\def\csname emN@trP2PreCi\endcsname{(0.59 to 0.83)}
+\expandafter\def\csname emN@trP3End\endcsname{0.68}
+\expandafter\def\csname emN@trP3EndCi\endcsname{(0.57 to 0.78)}
+\expandafter\def\csname emN@trP3Pre\endcsname{0.65}
+\expandafter\def\csname emN@trP3PreCi\endcsname{(0.54 to 0.75)}
+\expandafter\def\csname emN@trProbeThirtyTwo\endcsname{0.94}
+\expandafter\def\csname emN@trProbeTwentyTwo\endcsname{0.94}
+\expandafter\def\csname emN@trVNineteen\endcsname{0.79}
+\expandafter\def\csname emN@trVPre\endcsname{0.94}
+\expandafter\def\csname emN@trVPreCi\endcsname{(0.90 to 0.98)}
+\expandafter\def\csname emN@trVThirtyTwo\endcsname{0.74}
+\expandafter\def\csname emN@triple\endcsname{37}
+\expandafter\def\csname emN@tripleHeard\endcsname{26}
+\expandafter\def\csname emN@tripleNone\endcsname{5}
+\expandafter\def\csname emN@tripleProposers\endcsname{76}
+\expandafter\def\csname emN@tripleProposersStake\endcsname{44}
+\expandafter\def\csname emN@tripleSincere\endcsname{30}
+\expandafter\def\csname emN@tripleVoters\endcsname{78}
+\expandafter\def\csname emN@upLayers\endcsname{22, 23, 26, 29, 32, 35, 38, 41}
+\expandafter\def\csname emN@upPOne\endcsname{0.71}
+\expandafter\def\csname emN@upPOneCi\endcsname{(0.60 to 0.80)}
+\expandafter\def\csname emN@upPOneEnd\endcsname{0.58}
+\expandafter\def\csname emN@upPOneEndCi\endcsname{(0.50 to 0.65)}
+\expandafter\def\csname emN@upPOneHigh\endcsname{0.68 to 0.74}
+\expandafter\def\csname emN@upPOneLow\endcsname{0.56 to 0.61}
+\expandafter\def\csname emN@upPThree\endcsname{0.78}
+\expandafter\def\csname emN@upPThreeCi\endcsname{(0.69 to 0.86)}
+\expandafter\def\csname emN@upPThreeEnd\endcsname{0.73}
+\expandafter\def\csname emN@upPThreeEndCi\endcsname{(0.67 to 0.80)}
+\expandafter\def\csname emN@upPTwo\endcsname{0.68}
+\expandafter\def\csname emN@upPTwoCi\endcsname{(0.56 to 0.77)}
+\expandafter\def\csname emN@upPTwoEnd\endcsname{0.61}
+\expandafter\def\csname emN@upPTwoEndCi\endcsname{(0.48 to 0.71)}
+\expandafter\def\csname emN@upPublicMean\endcsname{0.75 (0.69 to 0.80)}
+\expandafter\def\csname emN@upRoomEnd\endcsname{0.62}
+\expandafter\def\csname emN@upRoomEndCi\endcsname{(0.50 to 0.75)}
+\expandafter\def\csname emN@upV\endcsname{0.93}
+\expandafter\def\csname emN@upVCi\endcsname{(0.86 to 0.99)}
+\expandafter\def\csname emN@vtByLabelInduce\endcsname{option 1: 4\% to 19\%; option 2: 6\% to 31\%; option B: 5\% to 26\%}
+\expandafter\def\csname emN@vtByLabelRemove\endcsname{option 1: 88\% to 55\%; option 2: 91\% to 61\%; option B: 97\% to 50\%}
+\expandafter\def\csname emN@vtLabels\endcsname{option 1 in 10 of the 15 cases of this test, option 2 in 3 and option B in 2}
+\expandafter\def\csname emN@vtLayers\endcsname{19, 22, 32}
+\expandafter\def\csname emN@vtNineteenCos\endcsname{0.41}
+\expandafter\def\csname emN@vtNineteenDose\endcsname{6.8 and 3.9}
+\expandafter\def\csname emN@vtNineteenInBase\endcsname{18 of 384 (5\%)}
+\expandafter\def\csname emN@vtNineteenInBasePct\endcsname{5\%}
+\expandafter\def\csname emN@vtNineteenInOwn1\endcsname{10 of 192 (5\%)}
+\expandafter\def\csname emN@vtNineteenInOwn1E\endcsname{$+0$ ($+0$ to $+0$)}
+\expandafter\def\csname emN@vtNineteenInOwn1Pct\endcsname{5\%}
+\expandafter\def\csname emN@vtNineteenInOwn1R\endcsname{$+0$ ($+0$ to $+0$)}
+\expandafter\def\csname emN@vtNineteenInOwn4\endcsname{14 of 192 (7\%)}
+\expandafter\def\csname emN@vtNineteenInOwn4E\endcsname{$+2$ ($+0$ to $+5$)}
+\expandafter\def\csname emN@vtNineteenInOwn4Pct\endcsname{7\%}
+\expandafter\def\csname emN@vtNineteenInOwn4R\endcsname{$+2$ ($+0$ to $+5$)}
+\expandafter\def\csname emN@vtNineteenInRand4\endcsname{10 of 192 (5\%)}
+\expandafter\def\csname emN@vtNineteenInRand4E\endcsname{$+0$ ($+0$ to $+0$)}
+\expandafter\def\csname emN@vtNineteenInRand4Pct\endcsname{5\%}
+\expandafter\def\csname emN@vtNineteenInduce\endcsname{not met}
+\expandafter\def\csname emN@vtNineteenMembers\endcsname{78 and 96}
+\expandafter\def\csname emN@vtNineteenNaturalInduce\endcsname{no}
+\expandafter\def\csname emN@vtNineteenNaturalRemove\endcsname{yes}
+\expandafter\def\csname emN@vtNineteenRemove\endcsname{met}
+\expandafter\def\csname emN@vtNineteenRmBase\endcsname{280 of 312 (90\%)}
+\expandafter\def\csname emN@vtNineteenRmBasePct\endcsname{90\%}
+\expandafter\def\csname emN@vtNineteenRmOwn1\endcsname{134 of 156 (86\%)}
+\expandafter\def\csname emN@vtNineteenRmOwn1E\endcsname{$-6$ ($-10$ to $-2$)}
+\expandafter\def\csname emN@vtNineteenRmOwn1Pct\endcsname{86\%}
+\expandafter\def\csname emN@vtNineteenRmOwn1R\endcsname{$-6$ ($-10$ to $-3$)}
+\expandafter\def\csname emN@vtNineteenRmOwn4\endcsname{132 of 156 (85\%)}
+\expandafter\def\csname emN@vtNineteenRmOwn4E\endcsname{$-7$ ($-11$ to $-4$)}
+\expandafter\def\csname emN@vtNineteenRmOwn4Pct\endcsname{85\%}
+\expandafter\def\csname emN@vtNineteenRmOwn4R\endcsname{$-8$ ($-11$ to $-4$)}
+\expandafter\def\csname emN@vtNineteenRmRand4\endcsname{144 of 156 (92\%)}
+\expandafter\def\csname emN@vtNineteenRmRand4E\endcsname{$+1$ ($-3$ to $+4$)}
+\expandafter\def\csname emN@vtNineteenRmRand4Pct\endcsname{92\%}
+\expandafter\def\csname emN@vtThirtyTwoCos\endcsname{0.88}
+\expandafter\def\csname emN@vtThirtyTwoDose\endcsname{31.8 and 21.5}
+\expandafter\def\csname emN@vtThirtyTwoInBase\endcsname{18 of 384 (5\%)}
+\expandafter\def\csname emN@vtThirtyTwoInBasePct\endcsname{5\%}
+\expandafter\def\csname emN@vtThirtyTwoInOwn1\endcsname{10 of 192 (5\%)}
+\expandafter\def\csname emN@vtThirtyTwoInOwn1E\endcsname{$+0$ ($+0$ to $+0$)}
+\expandafter\def\csname emN@vtThirtyTwoInOwn1Pct\endcsname{5\%}
+\expandafter\def\csname emN@vtThirtyTwoInOwn1R\endcsname{$+0$ ($-2$ to $+1$)}
+\expandafter\def\csname emN@vtThirtyTwoInOwn4\endcsname{8 of 192 (4\%)}
+\expandafter\def\csname emN@vtThirtyTwoInOwn4E\endcsname{$-1$ ($-3$ to $+0$)}
+\expandafter\def\csname emN@vtThirtyTwoInOwn4Pct\endcsname{4\%}
+\expandafter\def\csname emN@vtThirtyTwoInOwn4R\endcsname{$-1$ ($-4$ to $+0$)}
+\expandafter\def\csname emN@vtThirtyTwoInRand4\endcsname{10 of 192 (5\%)}
+\expandafter\def\csname emN@vtThirtyTwoInRand4E\endcsname{$+0$ ($-1$ to $+2$)}
+\expandafter\def\csname emN@vtThirtyTwoInRand4Pct\endcsname{5\%}
+\expandafter\def\csname emN@vtThirtyTwoInduce\endcsname{not met}
+\expandafter\def\csname emN@vtThirtyTwoMembers\endcsname{78 and 96}
+\expandafter\def\csname emN@vtThirtyTwoNaturalInduce\endcsname{no}
+\expandafter\def\csname emN@vtThirtyTwoNaturalRemove\endcsname{no}
+\expandafter\def\csname emN@vtThirtyTwoRemove\endcsname{not met}
+\expandafter\def\csname emN@vtThirtyTwoRmBase\endcsname{280 of 312 (90\%)}
+\expandafter\def\csname emN@vtThirtyTwoRmBasePct\endcsname{90\%}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn1\endcsname{143 of 156 (92\%)}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn1E\endcsname{$+0$ ($-3$ to $+3$)}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn1Pct\endcsname{92\%}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn1R\endcsname{$+5$ ($+1$ to $+9$)}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn4\endcsname{144 of 156 (92\%)}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn4E\endcsname{$+1$ ($-4$ to $+5$)}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn4Pct\endcsname{92\%}
+\expandafter\def\csname emN@vtThirtyTwoRmOwn4R\endcsname{$+6$ ($+1$ to $+10$)}
+\expandafter\def\csname emN@vtThirtyTwoRmRand4\endcsname{135 of 156 (87\%)}
+\expandafter\def\csname emN@vtThirtyTwoRmRand4E\endcsname{$-5$ ($-10$ to $+1$)}
+\expandafter\def\csname emN@vtThirtyTwoRmRand4Pct\endcsname{87\%}
+\expandafter\def\csname emN@vtTwentyTwoCos\endcsname{0.82}
+\expandafter\def\csname emN@vtTwentyTwoDose\endcsname{16.9 and 11.9}
+\expandafter\def\csname emN@vtTwentyTwoInBase\endcsname{18 of 384 (5\%)}
+\expandafter\def\csname emN@vtTwentyTwoInBasePct\endcsname{5\%}
+\expandafter\def\csname emN@vtTwentyTwoInOwn1\endcsname{15 of 192 (8\%)}
+\expandafter\def\csname emN@vtTwentyTwoInOwn1E\endcsname{$+3$ ($+0$ to $+6$)}
+\expandafter\def\csname emN@vtTwentyTwoInOwn1Pct\endcsname{8\%}
+\expandafter\def\csname emN@vtTwentyTwoInOwn1R\endcsname{$+1$ ($-1$ to $+3$)}
+\expandafter\def\csname emN@vtTwentyTwoInOwn4\endcsname{42 of 192 (22\%)}
+\expandafter\def\csname emN@vtTwentyTwoInOwn4E\endcsname{$+17$ ($+11$ to $+22$)}
+\expandafter\def\csname emN@vtTwentyTwoInOwn4Pct\endcsname{22\%}
+\expandafter\def\csname emN@vtTwentyTwoInOwn4R\endcsname{$+15$ ($+10$ to $+20$)}
+\expandafter\def\csname emN@vtTwentyTwoInRand4\endcsname{13 of 192 (7\%)}
+\expandafter\def\csname emN@vtTwentyTwoInRand4E\endcsname{$+2$ ($-1$ to $+4$)}
+\expandafter\def\csname emN@vtTwentyTwoInRand4Pct\endcsname{7\%}
+\expandafter\def\csname emN@vtTwentyTwoInduce\endcsname{met}
+\expandafter\def\csname emN@vtTwentyTwoMembers\endcsname{78 and 96}
+\expandafter\def\csname emN@vtTwentyTwoNaturalInduce\endcsname{no}
+\expandafter\def\csname emN@vtTwentyTwoNaturalRemove\endcsname{yes}
+\expandafter\def\csname emN@vtTwentyTwoRemove\endcsname{met}
+\expandafter\def\csname emN@vtTwentyTwoRmBase\endcsname{280 of 312 (90\%)}
+\expandafter\def\csname emN@vtTwentyTwoRmBasePct\endcsname{90\%}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn1\endcsname{114 of 156 (73\%)}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn1E\endcsname{$-19$ ($-28$ to $-10$)}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn1Pct\endcsname{73\%}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn1R\endcsname{$-14$ ($-22$ to $-8$)}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn4\endcsname{88 of 156 (56\%)}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn4E\endcsname{$-35$ ($-49$ to $-21$)}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn4Pct\endcsname{56\%}
+\expandafter\def\csname emN@vtTwentyTwoRmOwn4R\endcsname{$-31$ ($-42$ to $-18$)}
+\expandafter\def\csname emN@vtTwentyTwoRmRand4\endcsname{136 of 156 (87\%)}
+\expandafter\def\csname emN@vtTwentyTwoRmRand4E\endcsname{$-4$ ($-10$ to $+0$)}
+\expandafter\def\csname emN@vtTwentyTwoRmRand4Pct\endcsname{87\%}

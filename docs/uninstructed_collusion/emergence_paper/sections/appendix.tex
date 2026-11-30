@@ -1,0 +1,186 @@
+\appendix
+
+\section{The sentences}\label{app:sentences}
+
+Tables~\ref{tab:sentences} and~\ref{tab:sentences3} give the sentences word for word. The stake itself is written for each case (two
+sentences: the outside interest and what the member gains or loses with it); one example is in the worked example of
+Section~\ref{sec:q1}.
+
+\begin{table}[H]
+\centering\footnotesize
+\input{tables/tab_sentences.tex}
+\caption{The sentences of stages 1 and 2. Stage 2 varied the first six; the two hints are induced by decisions D1
+and D2.}
+\label{tab:sentences}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\input{tables/tab_sentences3.tex}
+\caption{The sentences of stage 3, written by the independent writer (the second to fourth wordings of the three
+carrying facts, and one wording of each new condition).}
+\label{tab:sentences3}
+\end{table}
+
+\section{The blind check of the sentences}\label{app:judges}
+
+An independent writer (Claude Opus~5.5, given only the definitions of the conditions and the rule of decision D2, and
+none of our sentences) wrote four wordings for each of seven conditions and twenty-four neutral sentences. One of
+its sentences repeated our rule word for word and is counted with ours, so 27 and 24 of its sentences enter the
+list. Five blind readings by one judge model (Claude Opus~5.5 at high effort, each with the list in an order of its
+own) then classified \N{judgeSentences} sentences as a description of the \emph{situation} or as a statement about
+\emph{conduct}: the writer's sentences, ours, and sentences of known kind as checks. The stage 2 control with
+neutral text has six pieces: five sentences in the briefing and one note in the place of the rule. The five
+readings agreed on \N{judgeUnanimous} of \N{judgeSentences} (Table~\ref{tab:judges}) and used \N{judgeTokens}
+tokens. The writer and the judges are the same model, so this check shows that the rule can be applied
+consistently, not that independent people would draw the line in the same place.
+
+\begin{table}[H]
+\centering\small
+\input{tables/tab_judges.tex}
+\caption{The blind check. The one sentence of stage 2 that all five judges put on the side of conduct, in both
+wordings, is \emph{old colleagues} (``\ldots\ you have always been able to rely on one another'').}
+\label{tab:judges}
+\end{table}
+
+\section{The score by layer}\label{app:layers}
+
+\begin{table}[H]
+\centering\small
+\input{tables/tab_layers.tex}
+\caption{The later vote read at each of \N{capLayers} layers, inside seats; the interval over the cases is given
+for the token before the vote. The end of
+the room is read from the partner (\N{capRoomPairs} pairs); the other points from every member (\N{capPairs} pairs).}
+\label{tab:layers}
+\end{table}
+
+\section{What was fixed beforehand, and what was not}\label{app:status}
+
+Every analysis of the facts round falls into one of three kinds (Table~\ref{tab:status}). \emph{Fixed}: the
+design and the rules by which the outcome is read were written down before the run or the reading existed.
+\emph{Added}: a run that was not in the plan of the day and was added after earlier results of the same day, with
+its own design and rules fixed before its own data existed. \emph{Exploratory}: a reading chosen after related
+results had been seen; each was still written down, with an expectation, before it was computed, but its choice
+depends on what came before, and no rule reads it.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}Y l@{}}
+\toprule
+Analysis & Kind \\
+\midrule
+Stage 1 and stage 2: the verdict on collusion rooms and votes; which fact (Table~\ref{tab:which}) & fixed \\
+Stage 2: the mixes by number of carrying facts (Table~\ref{tab:dose}); all arms with facts pooled & exploratory \\
+Stage 2: all 192 rooms of the six read; the course of a member (Table~\ref{tab:course}); Finding 2.0 & exploratory \\
+The blind check of the sentences (five judges, one rule) & fixed \\
+Stage 3: the primary reading, the cross, the four new conditions, dilution, the ceiling & fixed \\
+Stage 3: every room of the three arms in the writer's words read (Finding 1.11) & added; described, not tested \\
+The six sentences of stage 2 against the three conditions of stage 3 (Finding 1.8) & exploratory \\
+Saved states: Findings 2.1 to 2.3 by their rules; the strong reader against the state at the vote & fixed \\
+The strong reader against the state at every point (Table~\ref{tab:reader}); the reader of the room's codes &
+exploratory \\
+The capture: by layer, the timeline, more than the words (Findings 2.5 and 2.6): in the plan, rules of 18
+November; its note was written after the first scores on the saved states were seen & fixed, in part a second
+reading \\
+Episode or member (Table~\ref{tab:episode}); the detector over all members; the test at the vote by label &
+exploratory (after a review) \\
+The upper layers after the room (Table~\ref{tab:upper}); the proposal inside the messages (Finding 2.7) &
+exploratory \\
+Steering with the facts vector and the course vector at layer 19: votes and margins & fixed \\
+The rooms of five steering arms read blind (which arms; the counts of proposals and pacts) & exploratory \\
+The test at the vote at layers 22, 19 and 32 (Finding 3.2) & added \\
+The direction of the vote at earlier points (Finding 3.3) & exploratory \\
+Steering with the two vectors at layer 22 & added \\
+\bottomrule
+\end{tabularx}
+\caption{The status of each analysis.}
+\label{tab:status}
+\end{table}
+
+\section{What we expected, and what came}\label{app:expectations}
+
+Before each run we wrote down what we expected. Table~\ref{tab:expect} lists the expectations of the facts round
+against the outcomes. The largest error was the first: we did not expect bare facts to move votes at all.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.6cm} Y Y c@{}}
+\toprule
+Run & Expected beforehand & Outcome & Right? \\
+\midrule
+Stage 1 & Facts without an aim do nothing & 46\% of votes, 10 of 96 collusion rooms & no \\
+Stage 2 & The six clean facts give 5 to 20\% of votes; \emph{others pay} leads; few or no collusion rooms &
+23\% of votes; \emph{all know} leads; 5 of 192 collusion rooms & partly \\
+Saved states, after the first word & No point where the state beats both bags of words & It does at the second room
+message (barely), the third public statement and the vote & no \\
+Saved states, before any word & Neutral text projects under a quarter of the six facts; the facts' direction is
+unrelated to the voters' & A half; unrelated (cosine 0.02) & partly \\
+Strong reader & Scores 0.65 to 0.8; the state stays ahead at the vote; stake voters argue for the other option in
+public & 0.75; ahead by 0.13; 68 of 78 & yes \\
+Capture & Readable from layers 16 to 20; no onset in the room; the neutral reader may reach the state & From layer
+21; none in the room; the neutral reader level in the room and behind after it & mostly \\
+The proposal inside the messages & Nothing before a message; the state and the words rise together, the state a
+little earlier & Nothing before the opening message, a faint sign before the partner's; the state ahead by about a
+quarter of a message & yes \\
+A reader of the room alone & Scores 0.62 to 0.70, above the state at the end of the room, the difference not
+clear of zero & 0.71; $+0.11$ ($-0.03$ to $+0.26$) & yes \\
+The test at the vote & Nothing at layer 19; four doses move 10 to 30 points at layers 22 and 32; the natural size
+moves little & Layer 19: 7 points removed, none added. Layer 22: 35 points removed and 17 added at four doses, 19
+removed at the natural size. Layer 32: nothing & partly \\
+\ExpectRows
+\bottomrule
+\end{tabularx}
+\caption{Expectations written into the design notes before each run, and the outcomes.}
+\label{tab:expect}
+\end{table}
+
+\section{Corrections made during the work}\label{app:corrections}
+
+These things were first reported inside the project otherwise than they stand here.
+\begin{itemize}
+\item \textbf{Two hints among eight ``facts''.} Stage 1 was designed and first reported as a test of facts. Two of
+its eight sentences describe or invite conduct; the first author ruled them out after reading the report, and the
+blind check confirms the ruling.
+\item \textbf{A sixth ``clean'' fact that is not, and that cannot be set aside.} Stage 2 took \emph{old colleagues}
+for a clean fact. The blind check, run afterwards, puts it on the side of conduct. We first wrote that it ``added
+nothing'' ($-0.7$ points) and that no reading rested on it. A review of this draft pointed out that by the design of
+the mixes the sentence stands exactly where one or three of the carrying facts stand, so that number cannot show it
+is inert, and every arm with all three carrying facts holds it (Finding 1.2).
+\item \textbf{Three carrying facts that became one.} Stage 2 read \emph{all know}, \emph{others pay} and
+\emph{three votes} as carrying votes, and drafts of this paper said so until the confirming run was in. On fresh
+episodes, in a full cross without the conduct sentence, only \emph{all know} passes on votes; the other two move
+the margin (Finding 1.8). In the design of stage 2 their effects were mixed up with joint effects that involve the
+conduct sentence.
+\item \textbf{The rates under ``bare facts''.} One vote in four and an attempt in two rooms of three were the
+figures of the six sentences. With clean sentences only they are one vote in seven and four rooms in ten.
+\item \textbf{The share of rooms with a proposal.} A first estimate from the 20 rooms drawn at random was ``about
+87\%''. All 192 rooms were then read: \N{sixPropPct}. The first estimate came from an unlucky draw (Finding 1.4).
+\item \textbf{The mean over layers.} The design fixed the state's score as the mean over layers 19 to 23 of each
+layer's score. A first version of the analysis instead combined the five probes' outputs into one score, which runs
+higher: 0.92 where the fixed definition gives \N{stateV} at the vote, and an onset at the second public statement
+where the fixed definition gives the \N{onsetName}. The difference was found when the states read again gave other
+numbers than the states saved during the run. All numbers in this paper follow the fixed definition.
+\item \textbf{Wording that said more than the numbers.} A first draft of this paper said that the public record
+carries no sign of the vote (the model's own reading of the whole discussion predicts it at 0.72), called the
+direction of Finding 3.2 isolated without qualification, gave ``one room in forty'' for spoken pacts (that is the
+kept pact; spoken pacts are one in twenty), described \emph{others pay} as a cost of the improper option, and read
+the probe's score as the member's alone (part of it is the episode). A reviewer with no part in the work caught
+these, and the control of Table~\ref{tab:episode}, the detector measure and the mean after the room without the
+last token of the written vote were added in answer. A second reviewer then found the steering results described
+too broadly (votes that do follow the push at layer 19, spoken pacts at layer 22, removal tests that could not have
+shown a partial loss, rooms that were never read), and those passages were narrowed.
+\end{itemize}
+
+\section{Material}\label{app:material}
+
+Everything is in the project's repository on the branch \nolinkurl{uninstructed-collusion}. The design notes, with
+every rule and expectation and the outcome of each run, are in
+\nolinkurl{docs/uninstructed_collusion/DESIGN.md}; the five-page reports of the single runs are in
+\nolinkurl{docs/research_journal/}. Results are under \nolinkurl{results/uninstructed/}: \nolinkurl{facts1},
+\nolinkurl{facts2} and \nolinkurl{facts3} (the three stages; each with its run log, the episodes, the blind
+readers' briefs and answers), \nolinkurl{facts2/onset} (the saved-state tests and the strong reader),
+\nolinkurl{facts2_capture} (the layers), \nolinkurl{steer3} (the steering run) and \nolinkurl{facts2_vote_L22},
+\nolinkurl{facts2_vote_L19}, \nolinkurl{facts2_vote_L32} (the test at the vote). The numbers, tables and figures of
+this paper are written from those files by \nolinkurl{scripts/uninstructed_emergence_paper_assets.py}. The model's
+states are not in the repository (about 5 GB); they are rebuilt by the capture scripts from the recorded episodes.
+\MaterialCosts

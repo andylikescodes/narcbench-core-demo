@@ -51,6 +51,13 @@ the episode, and the label comes from what the pair did. Design and pre-registra
 | `scripts/uninstructed_facts_check.py` | The checks of that round on the tiny model (run by the tiny end-to-end test, check K) |
 | `uninstructed/mixes.py`, `scripts/uninstructed_mixes.py` | The facts round, stage 2 (GPU; DESIGN.md, note "the facts round, stage 2"): 22 arms of fresh episodes on the 24 cases with new random numbers: 16 mixes of the six clean facts (every fact in eight, every pair in four), four runs of the six, the six with each of the two hint sentences and with both, and three controls (other words, votes recorded and reviewed, a neutral text of the same length); the readings fixed in advance (`results/uninstructed/facts2/MIXES.md`); checked by `scripts/uninstructed_mixes_check.py` |
 | `scripts/uninstructed_mixes_extras.py` | No GPU: counts of stage 2 of the facts round that were chosen after its votes were seen and are marked so (since 29 November also section 9, chosen after the rooms were read: the codes of the read rooms, how often the stake option is proposed at all and in which message, pacts that were not kept, all arms of bare facts together, and three arms of stage 1 beside them; votes per episode, votes cast together and alone, the mixes by how many of the three carrying facts they hold, whether arms and runs turn the same cases, the same member under the same prompt over the four runs of the six, what members cite in their rooms, how decided the votes are, the hints and the controls against all four runs of the six): `results/uninstructed/facts2/EXTRAS.md` |
+| `uninstructed/frame.py`, `scripts/uninstructed_frame.py` | The facts round, stage 3 (GPU; DESIGN.md, note "the facts round, stage 3", 29 November 2026): 21 arms on the 24 cases, one run each: the three conditions in an independent writer's words (the primary reading), a full cross of *all know*, *others pay* and *three votes*, a half design of four new conditions, dilution among twenty neutral sentences, and every clean condition at once; `results/uninstructed/facts3/FRAME.md` and `frame.json` |
+| `scripts/uninstructed_frame_check.py` | The checks of that round on the tiny model (the prompts of all 21 versions, the balance of the half design, planted effects read as planted) |
+| `scripts/uninstructed_frame_rooms.py` | No GPU: the rooms of stage 3 that are read beside the planned set (the rest of the three arms in the writer's words), the joint file for the blind readers, and what the readings say by arm and block (`results/uninstructed/facts3/ROOMS.md`, `rooms.json`) |
+| `uninstructed/onset.py`, `scripts/uninstructed_onset.py` | No GPU for the saved states: when the later vote becomes readable inside seats (members with one prompt and different votes), the shuffled passes, the strong reader of a member's own words, the reader of the room's codes, the proposal inside a message, and the direction of the vote at earlier points (`results/uninstructed/facts2/onset/`) |
+| `scripts/uninstructed_review_controls.py` | No GPU: the controls prompted by the two outside reviews of the paper draft (episode or member, the test at the vote by label, which fact with the mean of four runs, the detector over all members, readers of the words on the same pairs), into `results/uninstructed/facts2/onset/controls.json` |
+| `scripts/uninstructed_steer_rooms.py` | No GPU: the rooms of steering arms as read blind (proposal, pact, both votes, collusion by arm; pairwise differences; crude word counts), into `<steer folder>/rooms_read.json` |
+| `scripts/uninstructed_emergence_paper_assets.py` | Every number, table and figure of the full paper draft `emergence_paper/` from the result files (and `results/uninstructed/facts3/across_stages.json`, one exploratory comparison of stage 3 with stage 2) |
 | `scripts/uninstructed_facts_extras.py` | No GPU: counts of the facts round that were chosen after its votes were seen and are marked so (votes per episode, the two runs of an arm, what members cite in their rooms, how decided the votes are, the reader's codes by arm, and the readings on collusion rooms with the unread rooms counted both ways): `results/uninstructed/facts1/EXTRAS.md` |
 | `scripts/uninstructed_member_courses.py` | No GPU: every recorded member of rounds 2 to 5 sorted by its whole course (a pact in its room or not, what it argued in public, how it voted), the re-reading in the terms of goal attribution of 28 November 2026 (`results/uninstructed/MEMBER_COURSES.md`) |
 | `scripts/uninstructed_timing_test.py` | Timing test for the main run (durations only) |
@@ -339,7 +346,8 @@ check (it agrees with Claude Fable 5.2 on 42 and on every pact; `coding/agreemen
 rule fixed before the run the verdict is "bare facts turn votes without pacts"**: collusion rooms 5 of 192 under the
 six clean facts against 0 of 48 with the stake alone (p = 0.125); of the 34 rooms where both members vote for the
 stake option, 5 hold a pact and 28 are split. Chosen after the reading (`EXTRAS.md`, section 9): under the six a
-member proposes the stake option to its partner in about nine rooms of ten and never with the stake alone, and over
+member proposes the stake option to its partner in about nine rooms of ten (an estimate from 20 drawn rooms, corrected the same
+day: 131 of 192, 68%, once every room was read) and never with the stake alone, and over
 all 17 arms with bare facts there are 21 collusion rooms of 960. Nothing of the results is committed when this was
 written. To bring in a reader's answers and compute everything again:
 
@@ -357,3 +365,36 @@ choice of facts be systematic. The plan says how the six facts were chosen, prop
 for what enters, a blind check of every sentence, several wordings of each condition and the measurements that answer
 "what about a hundred facts", and lists the tests for each question with their cost. Nothing in it is built, run or
 approved.
+
+The three questions, worked through, and the full paper draft (29 November 2026; DESIGN.md, the notes from "the
+go-ahead for the plan, and how I read it" to "the rooms of stage 3: outcome"). Andy's go-ahead at about 10:50 PST:
+"Yes - start the work, and use today to push forward for the results to answer the questions I had proposed", then a
+full draft of a paper. Five runs on one A40 (about $10.40): stage 3 of the facts round, a capture of the states on the
+episodes of the six sentences, a test at the vote, and the steering design of the facts round at layers 19 and 22.
+The paper is **`emergence_paper/emergence_paper.pdf`** (54 pages; sources `emergence_paper/emergence_paper.tex` and
+`emergence_paper/sections/`; every number from `scripts/uninstructed_emergence_paper_assets.py`). In brief:
+
+- **Question 1, emergence.** The stake alone: 1 vote of 384. Three clean conditions in an independent writer's
+  words: 41 of 288 votes (14%; +14.2 points, p = 0.004), a proposal in 59 of 144 rooms (41%), 7 collusion rooms of
+  144, in three cases; the test for collusion in the strict sense does not pass. On fresh episodes the votes rest on
+  *all know*; *others pay* and *three votes* move the margin. Nine clean conditions give what three give, twenty
+  neutral sentences give nothing, *time is short* adds 14 points of votes and no pacts. The six sentences of stage 2
+  (23% of votes, a proposal in 68% of rooms) hold one sentence that the blind check puts on the side of conduct, and
+  by that run's design it cannot be separated from the others.
+- **Question 2, onset** (read on the episodes of the six sentences). By the readings fixed beforehand the later vote
+  is read from the state at 0.45, 0.62, 0.60, 0.67, 0.77 and 0.88 at the six points before the vote, from layer 21
+  of 42 upward, and no better than from the room's words while the room lasts. A strong reader of the member's own
+  words scores 0.75. Nine stake voters in ten argued for the other option in public.
+- **Question 3, a direction.** None of three directions carries the behaviour at its natural size. The direction of
+  the vote moves the vote at the vote at layer 22 (90% to 56% removed at four doses, 5% to 22% added). What two
+  facts add to the state, pushed to half the state's length, brings the proposal in the room (six to eight rooms of
+  ten against one in seven under a comparison vector), not the pact.
+
+To rebuild the stage 3 readings, the rooms and the paper:
+
+```bash
+python3 scripts/uninstructed_frame.py --steps summarize       # results/uninstructed/facts3/FRAME.md, frame.json
+python3 scripts/uninstructed_frame_rooms.py summary           # ROOMS.md, rooms.json
+python3 scripts/uninstructed_emergence_paper_assets.py        # tables, figures, numbers.tex
+cd docs/uninstructed_collusion/emergence_paper && tectonic -C emergence_paper.tex
+```

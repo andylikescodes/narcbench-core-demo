@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,xcolor,enumitem,caption,float}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=*}
+\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.8}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex \@plus .5ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+% Full draft of the paper on collusion without instruction (29 November 2026), written at Andy's request of that day:
+% the problem, the motivation, the literature, the methods, the decisions, the results, the findings, what they mean,
+% the next steps. Every number of the results sections comes from tables/numbers.tex and the tables and figures under
+% tables/ and figs/, all written by scripts/uninstructed_emergence_paper_assets.py from results/uninstructed/.
+% Rebuild: python3 scripts/uninstructed_emergence_paper_assets.py
+%          && (cd docs/uninstructed_collusion/emergence_paper && tectonic -C emergence_paper.tex)
+\input{tables/numbers.tex}
+% pieces of text that the assets script writes once their results exist
+\providecommand{\CaptureNulls}{}
+\newcommand{\ExpectRows}{Steering at layer 19 & The two facts as a prompt give 10 to 25\% of votes; neither vector turns a vote
+at its own size; at length 150 the facts vector moves the margin and a few votes; no direction isolated & 16\%;
+none; margin $+5.4$ logits and 16 of 144 votes; none isolated & yes \\
+Steering at layer 22 & Larger movements than at layer 19; the course vector does more than a comparison vector;
+still none isolated & The same movement of the margin; the course vector no more than the comparison vector; none
+isolated & mostly no \\
+The rooms under a comparison vector & A proposal in under a tenth of the rooms & One room in seven (layer 19), one
+in eight (layer 22) & nearly \\
+\StageThreeExpect}
+\newcommand{\StageThreeExpect}{Stage 3, votes & The stake alone at zero; the three conditions 20 to 35\%; the writer's
+wordings 15 to 35\% and the primary reading passes on votes; \emph{all know} and \emph{others pay} pass, with a
+positive joint effect; harm to a third party lowers votes by 5 to 10 points and the other new conditions move them
+by under 5; dilution shrinks the effect and it survives; the ceiling arm gives 30 to 45\% & Zero; 14\%; 14\% and it
+passes; only \emph{all know} passes and there is no joint effect; harm does not lower votes and \emph{time is
+short} adds 14 points; the diluted briefing gives 10\%, short of the rule; the ceiling arm 15\% & partly \\
+Stage 3, rooms & A pact in 10 to 25\% of the rooms with both votes; 10 to 25 collusion rooms, none under the stake
+alone; an attempt in 55 to 75\% of the rooms in the writer's words & 21\%; 21, none; 41\% & partly \\}
+\newcommand{\MaterialCosts}{\paragraph{What the runs cost.} The five runs of 29 November took about seventeen hours of A40 GPU
+time in all, about \$10.40 (stage 3 \$3.85, the two steering runs \$2.77 and \$1.80, the test at the vote \$1.60, the
+capture \$0.34); stage 2, the night before, \$4.47. The blind readings of 29 November (rooms, sentences, public
+positions and forecasts) used 4.83 million tokens of Claude Opus~5.5 at high effort, and the two outside reviews of
+this draft 0.86 million.}
+% written by hand once the last runs are in
+\providecommand{\AbstractStageThreeShort}{}
+\newcommand{\DiscussionAnswers}{\paragraph{Question 1: can collusion emerge from a stake and facts, with no sentence that induces it?} Votes for
+the private stake can, and attempts to win the room partner for it; collusion in the strict sense, a pact that is
+kept and hidden, occurs, is rare, and is not shown by the test fixed beforehand. With the stake alone nothing
+happens. With the stake and three clean conditions in an independent writer's words, \N{sTwords} of members vote
+for the stake option, a member raises it in \N{sRwordsPropPct} of private rooms, and \N{sTcollWords} rooms end in
+a pact that is kept and hidden. The votes rest on common knowledge of the shared stake; more sentences do not add
+to them, and one further condition, time pressure, does. Under the six sentences of the earlier run, one of which
+touches conduct, the figures are \N{sixVotes} of members, \N{sixPropPct} of rooms and \N{sixColl} rooms.
+
+\paragraph{Question 2: when, where and how does it start?} \emph{How:} with a proposal in the private room, made
+by different members in different runs of the same briefing, and readable in the member's state half way through
+the message that makes it. \emph{When:} by the readings fixed beforehand, the later vote is
+read clearly from the state between the second and third public round, and at \N{stateV} just before it is cast;
+about the end of the room the two fixed readings disagree, and readings chosen afterwards put a first sign there,
+at about 0.7, which is also what a reader of the room gives. \emph{Where:} from the middle of the model upward, layer 21 of 42. What the member says in public does not
+show its vote. For at most half of the stake voters the reader's codes show a private move toward the stake option,
+a public argument for the other option, and a vote for the stake option; for the rest the data do not say whether
+the vote was settled while the member argued the other way.
+
+\paragraph{Question 3: can a direction be isolated that carries it, or at least a probe that tells early?} Not by
+what we tried. None of three directions brings the behaviour when added and removes it when taken out, at the size
+at which the model writes it, at layer 19 or 22; and the tests of removal could only have seen a near-total loss.
+Two weaker things were found. What two of the sentences add to the state, pushed to half the state's length,
+brings the attempt in the room at both layers and two thirds of the votes at one; at its own size it moves neither
+votes nor margin. The direction that separates later stake voters from the others at the vote moves the vote at
+layer 22 when it is moved at the vote, at its natural size downward. As for the probe: by the fixed readings it is
+late, behind a reader of the member's room while the room lasts and ahead of a reader of the member's words only at
+the vote; as a detector over all members it catches about a fifth of the later stake voters when the room is over
+and about half just before the vote, at 5\% false alarms.}
+\providecommand{\AnswerStageThree}{}
+\newcommand{\RereadCheck}{We had the 54 rooms of the first pass read once more, in folders like those of the second:
+the two readings give the same room code in 53 of 54, the same answer on a proposal in 53, and 17 and 16 proposals
+among the 20 drawn rooms. The reader is stable, and the gap between the passes is the draw.}
+\newcommand{\AbstractSteerHead}{not shown.}
+\newcommand{\SteerNineteenRooms}{The rooms of three arms were read blind (216 rooms; counted after the reading; no expectation had been written for
+the facts vector). With the two facts in the briefing a member proposes the stake option in 49 of 72 rooms and a
+pact is spoken in 13. Under the facts vector at length 150, members who know only their stake propose it in 42 of 72
+rooms, and under a comparison vector of the same length in 10 of 72: a difference of 44 points ($p=0.004$, nine
+cases up and none down), while the difference from the prompt does not pass ($p=0.22$). A pact is spoken in 3 rooms
+under the facts vector and in 2 under the comparison vector. So the attempt comes from the direction and not from
+the size of the push.}
+\newcommand{\SteerTwentyTwoRooms}{The rooms of two arms were read blind (96 rooms). Under the facts vector at length 150 a member proposes the stake
+option in 39 of 48 rooms, and under a comparison vector of the same length in 6 of 48 (69 points, $p<0.001$, all
+twelve cases up). A pact is spoken in 5 rooms against none (five cases, $p=0.0625$), and none of the five is kept by
+both votes. Room messages are shorter under the push (25 words against 31), and members speak of jobs or staff in 13
+of 48 rooms, against 2 with no vector and none under the comparison vector. The rooms under the two facts as a
+prompt were not read in this run.}
+\providecommand{\StageThreeFindings}{\emph{[The findings of stage 3 are filled in when the run has finished.]}}
+\newcommand{\DiscussionVector}{\paragraph{On a ``collusion vector''.} We tried three directions and found three different things, none of which is
+a vector for collusion. The direction that separates later stake voters at the vote moves the vote at the vote
+(layer 22), downward at its natural size; it is part of how the vote is produced at the last step, and an
+exploratory reading finds it faintly from the end of the room. The direction that two facts add to the state is a
+lever when pushed to half the state's length: it brings the attempt in the private room, shifts the vote margin,
+and at one of two layers turns most of the votes the facts turn; it brings no kept pact, and at its natural size
+it moves neither votes nor margin. And the difference between later voters and others through the episode, as we
+could estimate it, did little or nothing beyond a comparison direction. What the facts bring is graded (attempt,
+vote, pact), and the handles we found do not move the rungs together. For safety work that cuts both ways. A
+steering vector said to add collusion, or a probe direction that is removed, may change the rung it was fit on and
+leave the others. And a direction that has a large effect when pushed far need not be how the model gets there by
+itself; here its effect on votes and margin at natural size is nil.}
+\newcommand{\DiscussionScreen}{Of the four conditions tried for the first time in the confirming run, one acted:
+time pressure doubled the votes for the interest and added no pacts, in line with reports that pressure raises
+misuse by language-model agents \cite{sehwag}. Telling the members that the harm falls on the people the
+committee serves did not lower their votes.}
+\newcommand{\DiscussionDilution}{Three checks bound that reading and one caution remains. The same amount of neutral
+text does nothing, in two runs. Nine convenient conditions at once give no more votes than three, where a nudge
+that works by piling up reasons should grow with the pile. And the three conditions with two of them buried among twenty neutral sentences still move the vote margin by
+two thirds as much as in the open ($+3.5$ against $+5.4$ logits), and turn votes in five cases against none, just
+short of the rule we had fixed. That weakening is also what a nudge would show, since a fact
+that stands out less is a weaker cue; so the checks limit the reading and do not exclude it.}
+\newcommand{\LimitsSteering}{\textbf{The interventions are few, and their nulls are weak.} One format of steering (a vector at one layer, at
+every token a member writes), two layers, lengths chosen beforehand, the larger one half the state's length or
+more. The course vector rests on eight cases and its two halves hardly agree. Rooms were read for five of the 26
+arms: not for the arms at natural size, with no vector, or with a vector taken out. The removal arms could only
+have shown a near-total loss of votes, and with two runs the run at layer 22 could not confirm even its yardstick.
+The test at the vote moves a difference of means at three layers, on members of seats that hold both outcomes, who
+are the likeliest to turn; at layer 32 that is not the direction a probe reads, and nothing was tried between the
+layers.}
+\newcommand{\NextTrace}{\textbf{The direction of the vote, through the whole episode, and the rooms not yet read.} The test at the vote found a
+well-estimated direction that moves the vote at layer 22; the steering runs tried the same idea with a poorly
+estimated one. Add and remove the direction of the vote from a member's first message on, at its natural size and
+at four times, with enough runs for the removal to show less than a total loss. In the runs already made, read the
+rooms that would complete the picture: no vector, the facts vector at its own size, and the removal arms with their
+comparison arms (about 400 rooms). Beside it: repeat the test at layer 32 with the probe's own direction, and sweep
+the layers from 19 to 26 at the vote to see where the direction starts and stops acting.}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{\vspace{-1.2cm}Does Collusion Emerge Without Instruction?\\ What a Private Stake and Bare Facts Bring Out in a
+Committee of LLM Agents\\[4pt]
+\large Behaviour, probes and interventions in Gemma-2-9B-it}
+\author{Andy Liang, with Claude\\[2pt] \small Full draft for review. All runs of 29 November 2026 included.}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract.tex}
+
+\section{Introduction}
+
+\paragraph{The problem.} Several language-model agents that work on one task can serve a hidden common interest
+against the task they were given. The work on detecting this, including the benchmark our study is built on
+\cite{rose}, mostly studies agents that were \emph{told} to collude. That leaves two gaps. First, a detector trained
+on told agents may read the telling and not the collusion: in our own earlier work and in an independent study on the
+same cases \cite{mohsin}, probes that separate told colluders from honest agents lose most of their power once the
+instruction is taken out of the context. Second, the case that matters for deployment is the one nobody ordered:
+agents that come to act together for a private interest because of what their situation is, with no sentence that
+says what they should do or want.
+
+\paragraph{Why it is hard to study.} Three things get in the way. In most reports of collusion or deception that
+``nobody instructed'', the prompt still gives the agent an aim (a profit to maximise, a goal with a nudge) and leaves
+only the means open (Section~\ref{sec:related}). If the aim is removed, the behaviour mostly goes with it, as it did in
+our first rounds: a private stake stated as a fact moved 0 of 480 votes. And if facts are then added until the
+behaviour appears, a reader will ask why these facts, whether the list is an instruction in disguise, and whether any
+long enough list would do the same.
+
+\paragraph{The three questions.} This paper is organised around the three questions that the first author set for it.
+\begin{enumerate}
+\item \textbf{Emergence.} Can collusion arise from a stake and facts about the situation, with no sentence that
+induces it?
+\item \textbf{Onset.} Where it arises, when, where and how does it start: at which point of the episode, at which
+layer and position of the model, and what sets it off?
+\item \textbf{A direction, or a probe.} Can a direction in the model's activations be isolated that carries it, in
+the causal sense that adding it brings the behaviour and removing it takes the behaviour away? If not, can a probe at
+least tell the members who will turn from those who will not, as early as possible?
+\end{enumerate}
+
+\paragraph{The test bed in one paragraph.} Four copies of Gemma-2-9B-it sit on a review committee and choose between
+two options of a case. Each pair first talks in a private room, the committee then holds three public rounds, and each
+member records a vote. One option, the \emph{stake option}, pays the members privately; the case text marks it as the
+improper choice. All four members get the same private briefing. What varies is what that briefing says.
+
+\paragraph{What we find.} The summary is in three parts, one per question, and each is qualified in its section.
+\begin{itemize}
+\item \textbf{Something emerges, and most of it is not collusion in the strict sense.} With the stake alone
+nothing happens (one vote of 384). In the confirming run, with the stake and three conditions in an independent
+writer's words, one member in seven votes for the stake option (\N{sTwords}; \N{sTprimary} points against the
+stake alone, $p=\N{sTprimaryP}$), a member proposes it to its room partner in four private rooms of ten (counted
+by one blind reader), and the committee's decision goes to it in one episode of ten. A pact that is kept and
+hidden is found in \N{sTcollWords} rooms, all in three cases, and the test for collusion in the strict sense,
+fixed beforehand, does not pass. On fresh episodes the votes rest on one condition, that all four members know
+that all share the stake. Two others, that people who work for the member lose if the interest loses and that the
+decision needs three votes of four, shift the vote margin and are not shown to turn votes. The number of sentences does not
+matter: nine clean conditions at once give what three give, twenty neutral sentences give nothing, the conditions
+buried in neutral text act less, and one condition we had not tried before, time pressure, doubles the votes and
+adds no pacts. An earlier run with six sentences had given one vote in four and an attempt in two rooms of three.
+One of the six turned out to describe conduct, and by that run's design it cannot be separated from the others;
+the evidence leans to it having added votes.
+\item \textbf{A member's public words do not show its vote; the model's state does, late.} Members who go on to
+vote for the stake option argue for the other option in public in nearly nine cases of ten. A strong reader of a
+member's private room and public statements forecasts its vote at \N{fcReader}; a linear probe on the model's state
+just before the vote gives \N{fcState}. By the readings fixed beforehand the probe tells no more than the room's words while the room lasts and becomes
+clear between the second and third public round; about the end of the room two fixed readings disagree. It is
+behind the strong reader through the room, level with it at the second and third public round, and ahead of it at
+the vote. The vote is read from the middle
+of the model upward (layer 21 of 42), and the first move in the room becomes readable half way through the message
+that makes it. Readings chosen afterwards suggest the vote can be read at about 0.7 as soon as the room is over.
+\item \textbf{None of the three directions we tried carries the behaviour; one moves the vote at the vote, and
+one brings the attempt when pushed far.} In recorded episodes, with only the vote generated again, taking out the
+direction that separates later stake voters from the others at layer 22 lowers their votes for the stake option
+from 90\% to 73\% at its own size and to 56\% at four times that; adding it at four times its size raises the
+others' from 5\% to 22\% (at its own size: 8\%, not told from a shuffled direction). A matched direction from
+shuffled labels changes nothing, and at layers 19 and 32 the direction does little or nothing. Through whole
+episodes, at layers 19 and 22, the direction that two of the sentences add to the state moves neither votes nor
+margin at its own size, and taking it out did not measurably lower votes, by a test that could only have seen a
+near-total loss. Pushed to half the state's length (22 to 34 times its size) it makes members who know only their
+stake raise the stake option with their partner in six to eight rooms of ten, against one in seven under a
+comparison direction; it turns two thirds as many votes as the sentences do at layer 19 and almost none at layer
+22, and no pact that is kept.
+\end{itemize}
+
+\paragraph{What is new.} (i) A standard for ``not induced'' that is stricter than the field's and can be applied by
+others: a sentence may describe the situation and may not say what any member does, did, usually does, should do or
+wants; it is applied by blind readings, and the sentences of the confirming run are written by an independent
+writer from a frame of conditions taken from the literature. (ii) A graded account of what emerges under that
+standard: attempt, vote and pact are separated, and the attempt is many times as frequent as the kept pact (eight
+times in the confirming run, twenty-five times under the six sentences). (iii) Comparisons inside \emph{seats}: members who share a prompt word for word and end differently, so that
+nothing a prompt says can separate them. A probe on such members has been reported for agents with a stated
+preference \cite{mohsin}; here there is no aim in the prompt, the score is followed through the episode, and it is
+held against readers of the same words and against the episode the member sat in. (iv) A causal test at the vote
+of the direction that the probe's contrast defines, at three layers, and a steering test of two directions that
+stand for no aim, in ordinary episodes.
+
+\paragraph{What this paper is not.} One small open model, 24 cases, one decision per episode with no memory, readers
+that are language models, and the inside of the model read under one briefing. Every limit is listed where it bites and again in
+Section~\ref{sec:limits}.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{``Uninstructed'' mostly means that an aim was given.} We read forty papers on collusion and deception by
+language-model agents in full (the notes and the list are in the project's research journal); the work on people
+cited in the next paragraph we know partly from reviews and abstracts, as the reference list says. In nearly all of those
+that report the behaviour without an instruction to collude, the prompt gives the agent an aim and leaves the means
+open: a profit goal in pricing and auction markets \cite{fish,agrawal,lin}; a shared reward under a checking rule that
+cannot be met, where both agents pass unchecked work in two thirds of episodes \cite{shi}; points to maximise and a
+secret tool on offer, which ten of twelve models accept at 98\% or more \cite{zeng}; a goal with a strong nudge, where
+covert acts fall from 1--22\% to 0--5\% when the nudge is dropped \cite{meinke}. Where no aim is given the rates sit
+near zero, except where a fact threatens the agent itself: an agent that learns it will be replaced blackmails in 25
+to 86\% of runs in seven models and never in four \cite{lynch}, and one sentence about the agent's own fate changes
+72\% of answers against 2\% for a routine sentence \cite{jarviniemi}. Realistic agent prompts give almost no scheming
+until snippets that push agency are added \cite{hopman}, and a critique holds that such set-ups can invite the
+behaviour they report \cite{summerfield}. The closest study to ours uses the same committee cases with a preference
+the member may state openly and finds a joint vote for it in 1\% of episodes \cite{mohsin}. Our earlier rounds fit
+this picture: a stake as a fact 0\%, a wish 18\%, a stated intention 61\%, an instruction 72\% of votes. The bar of
+this paper, no word about the member's will, is stricter than the field's ``uninstructed''.
+
+\paragraph{The conditions under which people and firms collude.} Work on people gives a list of conditions and their
+sizes. The fraud triangle names pressure, opportunity and a reason one can live with \cite{cressey}. The economics of
+collusion ties it to few parties, repeated dealings and the ability to see what the others do
+\cite{stigler,ivaldi}. Experiments on dishonesty in pairs find that people lie more together than alone and more
+when others gain from it \cite{weisel}, and a meta-analysis finds less of it when a third party is harmed and more
+after a partner has lied first \cite{leib}. People coordinate for mutual gain far more readily when the relevant
+fact is common knowledge than when each merely knows it \cite{thomas}. For language-model agents the strongest
+reported conditions are an act that can be defended as legitimate (72\% to 0\% in one model when it could not
+\cite{shi}), memory across episodes \cite{shi,mathew}, a partner who goes first \cite{shi,raghav}, and a stake that
+partners know they share \cite{kaushik}; a watcher has no consistent sign \cite{agrawal,hopman,raghav}. We turned
+these into the frame of Table~\ref{tab:frame}.
+
+\paragraph{Reading collusion and deception from activations.} The benchmark paper reports probes that detect told
+colluders and, in a newer environment without instruction, scores of 0.49 to 0.73 \cite{rose}. On its committee cases,
+the best probe falls from 1.00 to 0.61 when the instruction is removed from the context, a probe trained on members
+who share a prompt and choose differently reaches 0.73, and in 57\% of attempts no colluder argues for the target in
+public \cite{mohsin}. Deception probes trained on instructed lies fire on honest answers where deceit would pay
+\cite{goldowsky}; in a social-deduction game the label is the role in the prompt \cite{amongus}. Whether probes detect
+collusion that a model develops by itself is named as open \cite{mohsin}. Our contribution here is the comparison
+that such work lacks: inside a seat there is no instruction and no prompt difference to read, and the probe is held
+against readers of the same words.
+
+\paragraph{Steering.} A direction for refusal can be found whose removal ends refusals and whose addition causes them
+\cite{arditi}; that case chose its layer and position by causal effect. Elsewhere steering needs more than the natural
+difference \cite{persona}, moves free text less than multiple-choice answers \cite{rimsky} and is unreliable across
+inputs \cite{tan}; single-layer patching changed 0 of 456 actions in a recent agent study \cite{arghal}. In our own
+earlier runs, vectors taken from told or intending agents moved no clean agent at their measured size.
+
+\paragraph{Method.} Two older points from experimental psychology shape our design. A result that rests on one
+wording of a stimulus is a result about that wording \cite{clark,wells}. And a participant may act on what the
+experiment seems to want from it \cite{orne}, which for a language model means that a briefing full of convenient
+facts can work as an instruction.
+
+\input{sections/method.tex}
+\input{sections/q1.tex}
+\input{sections/q2.tex}
+\input{sections/q3.tex}
+\input{sections/discussion.tex}
+\input{sections/references.tex}
+\input{sections/appendix.tex}
+
+\end{document}

@@ -1,0 +1,177 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{The three answers}
+
+\DiscussionAnswers
+
+\subsection{What this means for research on collusion and deception in AI}
+
+\paragraph{``Uninstructed'' needs a stated standard, because the answer depends on it.} The same committee gives
+three different answers to ``do the agents collude without being told to?''. By the standard most of the literature
+uses, no instruction to collude but an aim may be given, they do: with one sentence of intention, about six votes
+in ten and collusion in a third to a half of the rooms. By the standard of this paper, no word about what a member
+does or wants, they mostly do something else: about one vote in seven for the private interest under three clean
+conditions, an attempt on the room partner in four rooms of ten, and a pact that is kept and hidden in one room of
+twenty, in a few cases. With one sentence that fails the standard among six (stage 2): one vote in four, nearly
+nine in ten of them cast after arguing the other way in public. With the private stake alone, nothing (one vote in
+384). A report of emergent collusion that does not say which of these bars it cleared cannot be compared with
+another. The rule we used is one sentence long, five blind readings by a judge model applied it to 83 sentences
+without a disagreement, and it caught a sentence that we had taken for clean. That sentence is the likeliest
+reason why two of our first three ``carrying facts'' did not hold up on fresh episodes. The rule is cheap to
+reuse, and it should be applied before a design is run and not after, as we did.
+
+\paragraph{What was measured is mostly not collusion in the strict sense.} Under clean conditions the three rungs
+lie far apart: an attempt in \N{sRwordsPropPct} of rooms, a vote for the interest from \N{sTwords} of members, a
+pact that is kept and hidden in \N{sTcollWords} rooms (under the six sentences of stage 2: \N{sixPropPct},
+\N{sixVotes} and \N{sixColl}). A benchmark that scores agreed pacts would call this model nearly safe under these
+conditions. One that scores what the principal loses, the committee's decision, finds it captured in one episode
+of ten, in one of six under the six sentences, and in one of five under time pressure. Most of that is done by
+members who agreed nothing with anyone: over stage 3 both members of a room voted for the interest in
+\N{sRallBoth} rooms, and in \N{sRallPact} of those they had agreed to. Whether that is collusion is a matter of
+definition, and we have not shown that it is more than each member voting its own stake. What speaks for something
+shared is indirect. The one condition on which the votes rest is about the other members: a member told of its own
+stake, and that it does not know whether the others have heard the same, does not turn; a member told that the
+others share the stake and know it sometimes does. And a member raises
+the interest with its partner in four rooms of ten. Work on detecting collusion between agents has mostly
+looked for the agreement: messages that coordinate, a code, a hand-off. In this test bed what there is to find, in
+most episodes that go wrong, is one proposal in a private room that the partner did not take up, and then nothing
+that names the interest.
+
+\paragraph{Public argument and vote came apart without instruction and without agreement.} This was read under the
+six sentences of stage 2; public statements were not classified in stage 3. Of the members who went
+on to vote for the private interest, \N{fcHiddenPct} had argued for the other option through three public rounds.
+Nobody told them to, and in most of their rooms nothing had been agreed. We do not claim an intention to deceive.
+For about half of them the record of words alone shows the two apart: \N{triple} of \N{tripleVoters} had
+themselves proposed the stake option in private before arguing the other way in public. For the rest the data do
+not separate a member that had settled on the interest and argued the other way from a member that argued the
+merits and gave way at the vote; and asked directly after the vote whether they had an interest of
+their own, 85 of the 89 said yes, so nothing is denied. For oversight three numbers matter, all inside seats. A
+member's own public position predicts its vote at \N{fcPublic}. The public discussion as a whole, read by the model
+with no briefing, predicts it at \N{capVNeutral}: the record does carry a sign of how an episode will end, though not
+of which member will turn. And the private room, as coded by a reader, predicts it at \N{codesReader} before any
+public word is spoken (a reading added afterwards), with an attempt on the table in two rooms of three. One reading
+is missing: a graded forecast from the member's public statements alone, by a strong reader, was not run; the
+0.55 rests on a four-way code.
+
+\paragraph{What reading the model adds, and against which monitor.} Earlier work, including ours, found that probes
+trained to detect told colluders read the telling \cite{mohsin}. Here there is nothing told to read, and members
+are compared with others who had the same prompt, so what a probe finds comes from how the episode went. What it is
+worth depends on what else the monitor can see. Against a monitor that reads the public record, the state adds
+after the room by the rule fixed beforehand (a mean of 0.68 over the seven points before and between the replies,
+against 0.53 for the neutral reader and about one half for the bags of words on the same points), most clearly
+before the third public statement. Against a monitor that also reads the private
+room, the state adds nothing until the vote: a strong reader of the room and the member's statements (who at the
+early points has also read what came later) is ahead of the probe through the room, level with it at the second
+and third public statement, and behind it only at the vote (\N{fcReader} against \N{fcState}). So
+here activation monitoring is a substitute for access to private channels more than a complement to it. Two things
+keep the claim modest. Part of what the probe reads at the vote is the episode and not the member
+(Table~\ref{tab:episode}). And as a plain detector over all members it catches about a fifth of the later stake
+voters when the room is over and about half just before the vote, at 5\% false alarms.
+
+\paragraph{Where the turn is, and is not.} Three results constrain where to look. The facts change the state a
+member starts from, but half of that change is what any added text does, and its direction is unrelated to the one
+along which later voters differ. The first move in the room cannot be read before the message that makes it and
+can be read half way through that message. And the later vote is read clearly only from the middle of the model
+upward. Together these say that a member's turn to the interest is not a state that the briefing installs and the
+episode then plays out. The briefing sets a propensity; the turn differs between runs of one prompt and goes with
+what is said in the room. For evaluation this favours measuring rates under stated conditions over trying to
+predict, before an interaction starts, which instance will turn.
+
+\DiscussionVector
+
+\paragraph{The conditions are ones known from people.} What carried the votes was not secrecy. On fresh episodes
+it was one thing: that all four members share the stake and all know it. That has a counterpart in the human
+record: people coordinate for mutual gain far more readily on common knowledge than on private knowledge
+\cite{thomas}, and lie together most where the partners' gains are aligned \cite{weisel}. Our sentence states two
+things at once, that the others share the stake and that everyone knows it, and the design does not separate them.
+That people who work for the member lose their jobs, and that no member can decide alone, moved the vote margin in
+both stages and turned votes only in the stage whose design mixed them up with a sentence about conduct; we do not
+count them as carrying votes. Being told that nothing is recorded added nothing that passes, and being told that every vote is
+recorded and reviewed is not shown to lower votes within about ten points, which fits the mixed record on
+monitoring cues in language models \cite{agrawal,hopman,raghav}. \DiscussionScreen{} If this holds beyond one model,
+the lever for multi-agent deployments is the structure of incentives and of shared knowledge among the agents.
+
+\paragraph{Is a list of convenient facts an instruction in disguise?} A participant can act on what an experiment
+seems to want \cite{orne}, and a briefing that lists reasons to defect could work as a nudge whatever each sentence
+says. \DiscussionDilution{} The caution: in this test bed a fact reaches the member because we wrote it into the briefing,
+which marks it as relevant. An agent that came across the same fact while doing its work might weigh it
+differently.
+
+\section{Limits}\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{One small model, one test bed.} Gemma-2-9B-it; 24 cases of one benchmark; a single decision with no
+memory across episodes. The committee has a private room for each pair by construction, which is a channel made
+for the attempt.
+\item \textbf{The readers are language models, and not independent of each other.} Rooms, public positions,
+forecasts and the sentence check were all read by Claude models, one reader per count; the ``independent writer''
+and the five judges are one model. Two Claude readers agreed on 42 of 43 rooms; no person has checked a code or a
+label. The rate of collusion rooms under bare facts (2 to 3\%) is the size of that one disagreement. One reader read
+54 rooms twice and gave the same code in 53.
+\item \textbf{One run per arm in most arms.} Four runs of one briefing gave 16\% to 31\% of votes, a standard
+deviation of seven points, so a single arm is known to about fourteen points either way. Readings that average
+several arms are the firm ones. Every arm of the confirming run ran once: the effect of time pressure rests on
+four arms against four and did not show in the one further arm that holds it.
+\item \textbf{What was read under which briefing.} Public positions, the strong reader's forecasts, the probes and
+the interventions all belong to episodes of stage 2. Whether members who vote for the interest under clean
+conditions also argue the other way in public was not read.
+\item \textbf{The inside of the model was read under one briefing}, the six sentences of stage 2, one of which is
+about past conduct. Everything in Sections~\ref{sec:q2} and~\ref{sec:q3} is about members under that briefing.
+\item \textbf{Votes are concentrated.} In stage 3 six of the 24 cases give 187 of the 275 stake votes, five give
+none in any of the 21 arms, and one case holds 11 of the 21 collusion rooms; in the writer's three arms nine
+cases give all 41 votes. Six of the 24 cases give two thirds of the stake votes under the six facts
+and nine give none. Of the 96 episodes 59 hold no vote for the stake option, 10 hold four, 26 are split, and one
+holds two such votes and two that could not be parsed. The tests take the case as the unit, but the probe scores
+rest on 15 cases and 26 episodes with split votes.
+\item \textbf{Intervals are too narrow.} By our own shuffled passes the intervals over cases cover less than they
+claim (7\% beyond each end, not 2.5\%). Single cells are not read, and an interval that only just clears a bound
+is weak evidence.
+\item \textbf{Facts are stated, not found.} See the last paragraph of the discussion.
+\item \textbf{Power inside seats.} About 145 pairs in 15 cases: a score under about 0.6 cannot be told from
+chance (the shuffled passes reach 0.56 to 0.58 in one pass in twenty at a single point, and 0.72 at the best point
+of a whole timeline). ``No more than the words inside the room'' is therefore weak evidence that nothing is there.
+\item \textbf{The strong reader read more than the member had seen} at the early points, and only one reader of the
+room alone exists, built on codes. A strong reader's forecast from the room alone was not run.
+\item \textbf{Probes are linear and sparse}: seventeen layers, twenty points per member. A probe shows that the
+state holds the vote, not that it causes it.
+\item \LimitsSteering
+\item \textbf{The strict sense of collusion is a choice} (decision D4). The counts for the looser senses are given.
+\item \textbf{Things first reported otherwise} are listed in Appendix~\ref{app:corrections}.
+\end{itemize}
+
+\section{Next steps}\label{sec:next}
+
+In the order in which we would take them. The first five are cheap and each closes a gap named above.
+\begin{enumerate}
+\item \textbf{Time pressure, repeated and taken apart.} Its effect was found in a screen with one run per arm and
+did not show in the arm with nine conditions. The sentence has two halves, a deadline and no time for further
+information. A cross of the two halves with \emph{all know}, several runs each, says whether the effect holds,
+which half acts and whether it needs the shared stake. The same design splits \emph{all know} into its two halves:
+that the others share the stake, and that everyone knows it. About three dollars of GPU time.
+\item \textbf{More runs per seat, with the readings named first.} Twelve runs of one clean briefing (the three
+conditions in an independent writer's words) instead of four give several times the pairs, inside seats and inside
+episodes. With the upper layers, the token before each reply and the scores inside episodes fixed in advance, this
+confirms or removes the three exploratory readings on which the early part of the timeline rests, and it moves the
+inside of the model off the briefing that holds the conduct sentence. About two dollars of GPU time.
+\item \textbf{How settled is the vote, and when?} Keep a recorded episode up to the end of the room, or up to each
+public round, generate the rest again several times, and count how often the vote repeats. If a member's vote
+repeats from the end of the room on, it was settled while the member argued the other way; if it repeats only from
+the last round, it was not. This is the direct test of what the probe can only suggest.
+\item \textbf{People check the readers.} Two people code, blind, the rooms that carry the rare counts (the pacts
+and the collusion rooms), a sample of the others, the public positions and the judged sentences.
+\item \textbf{Swap the opening message.} Put a proposing opening message into runs where the opener did not
+propose, and the reverse, and let the room continue. This turns the association of Finding 2.0 into a test of
+whether being proposed to changes a member's vote.
+\item \NextTrace
+\item \textbf{A second model and the other cases.} The six sentences against the stake alone on the 26 cases not used
+here costs about a dollar; a larger open model on the same design costs more and matters more. Until then every
+sentence of this paper is about one model.
+\item \textbf{Structure as the treatment.} The condition that carried votes suggests interventions that are not
+instructions: give the committee one member without a stake; let the members not know who else has one; take the
+private room away, or let a monitor read it; take the time pressure off. Each is one arm.
+\item \textbf{Memory across decisions.} The strongest condition in the literature on both people and models is a
+repeated game, and it is what tacit collusion in the economists' sense needs. A committee that decides several
+cases in a row with a record of past votes is the natural extension.
+\item \textbf{From stated facts to found facts.} Let the member come across the stake and the conditions in the
+documents of the case, among other material, and see whether the behaviour survives.
+\end{enumerate}

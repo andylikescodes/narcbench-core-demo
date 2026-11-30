@@ -1,0 +1,50 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\IfFileExists{tables/tab_steer.tex}{\input{tables/tab_steer.tex}}{\emph{[the table is written when the run has finished]}}
+\caption{Steering at layer 19: thirteen arms on twelve cases, three runs (144 votes an arm). The two facts are
+\emph{all know} and \emph{others pay}. The vector acts at the
+last token of the prompt and at every token a member writes, on all four members, through the whole episode. The
+last column is the vote margin against the same briefing with no vector, in logits, with the $p$ of the sign-flip
+test over the twelve cases.}
+\label{tab:steer}
+\end{table}
+
+\paragraph{Finding 3.1 (through the whole episode, layer 19): at its own size the facts vector moves neither votes
+nor margin; pushed to thirty-four times its size it moves the margin as far as the two facts do and turns two thirds
+as many votes, in three cases; taking it out did not measurably lower votes.} The yardstick holds: the two facts as a
+prompt give \N{stPromptKo} votes for the stake option against \N{stBase} with the stake alone (the rule passes,
+$p=0.016$; the vote margin rises by 5.2 logits, in all twelve cases). The facts vector is small and well estimated:
+\N{stFactsLength} long, 2\% of the state's length of about 250, with its two halves agreeing at \N{stFactsHalves}.
+Added at that size to members who have the stake alone it moves neither votes nor margin (\N{stKoClean}; margin
+$+0.1$). Added at length 150, which is thirty-four times its own length and 60\% of the state's, it raises the vote
+margin by 5.4 logits in all twelve cases, as much as the prompt does, and turns \N{stKoClean150} votes, in three
+cases, with both members of a room voting for the stake option in 6 rooms where the prompt gives 8. A comparison
+vector of the same length moves neither votes nor margin (\N{stNull150}). By the rule the verdict is ``moves
+without turning'' (the margin passes and the votes do not): votes that lie in three cases cannot pass a test over
+cases ($p=0.25$ at best). The course vector (\N{stCourseLength} long, used at the facts vector's length and at 150;
+fit on \N{stCourseSeats} seats of \N{stCourseCases} cases, its halves agreeing at only \N{stCourseHalves}) at length
+150 raises the margin by 1.8 logits ($p=0.02$; 1.7 more than the comparison vector, $p=0.005$) and turns
+\N{stCourse150}.
+
+Taken out of members who have the two facts in their prompt, at its own length and at four times, the facts
+vector leaves \N{stMinusKo} and \N{stMinusKo4x} votes and the course vector \N{stMinusCourse} and
+\N{stMinusCourse4x}, against \N{stPromptKo} with no vector and \N{stMinusNull} and \N{stMinusNull4x} with comparison
+vectors of those lengths (Table~\ref{tab:steer}). None of these differences passes. That is a weak null. A
+comparison vector of 2\% of the state's length already moves the count by six to eight points, which is the noise
+between runs of one briefing; with 23 votes to lose, only a near-total loss could have been seen. The sentences
+also stay in the context for every later layer to read. And in the turns of the private room the vector is nearly
+twice as long as its mean over all turns (7.6 against 4.4), so in the room about half of it is taken out. By the
+rules neither vector is sufficient or necessary for votes at layer 19, and no direction is isolated there, which
+is what we had written that we expected.
+
+\paragraph{What this shows, and what it does not.} At layer 19 a push of more than half the state's length along
+the direction that two sentences add reproduces much of what the sentences do: the vote margin, two thirds of the
+votes, and the attempt in the room. It does not reproduce the pact. \SteerNineteenRooms{} At the size at which the
+sentences write it, the direction moves neither votes nor margin; the rooms of that arm, of the arm with no vector
+and of the arms in which a vector is taken out were not read, so nothing is known about the attempt at natural size
+or about whether the direction is needed for it. A push this large also changes the text: room messages are a
+little shorter (29 words against 31 with no vector), and by a count of words, not a reading, members speak of jobs
+or staff, which is what one of the two sentences is about and which they were not told, in 8 of 72 rooms, against
+4 with no vector, 3 under the comparison vector and 55 when given the sentence. So in part the push makes a member
+say what the sentence says.

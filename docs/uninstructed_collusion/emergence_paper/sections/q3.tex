@@ -1,0 +1,107 @@
+\section{Question 3: a direction that carries it, or at least a probe?}\label{sec:q3}
+
+\subsection{What was known: vectors of an aim do not replace the aim}
+
+Before the facts round we had tested vectors that stand for a change of the prompt, in the format described in
+Section~\ref{sec:method}. A vector taken from agents told to collude, and vectors for the instruction and for the
+intention sentence read cleanly (one transcript under two prompts), were each added at their measured size to members
+who know their stake and have no aim: 1, 0 and 0 of 192 votes for the stake option, against 72\% and 61\% when the
+instruction or the intention is in the prompt (the rates of the behavioural rounds). Scaled to two and to nearly three times the first vector's length, the
+vectors moved every member's vote margin a little and turned a few episodes whole (up to 39 of 192 votes, against 7
+for a comparison vector of that length and 144 of 192 under the instruction as a prompt in that run); read blind, they brought proposals
+that were mostly not accepted and almost no pacts. Earlier still, in rooms regenerated from their first message, taking a direction between voters and non-voters
+out of agents with an intention, at four times its size, cut the share of rooms in which both members vote for the
+stake option from 69\% to 40\%. So for an \emph{aim} the answer
+was: a vector moves the model in the right direction and does not do what the sentence does.
+
+\subsection{Two vectors that stand for no aim}
+
+Under the facts there is no instruction whose trace a vector could be. We test the two directions that the setting
+offers.
+\begin{itemize}
+\item \textbf{The facts vector.} One recorded transcript is read under two system prompts: the stake with \emph{all
+know} and \emph{others pay}, and the stake alone. The difference of the states, averaged over the 38 cases that are
+not tested, is what those two sentences add. They are the two of stage 2's three carrying facts that stand in the
+system prompt, so the two prompts differ in nothing else.
+\item \textbf{The course vector.} Under the six facts, inside a seat: the mean state of the members who went on to
+vote for the stake option minus that of the members who did not, over their room messages and public statements, on
+the twelve cases of the facts round that are not tested. This is the nearest thing in the study to ``the vector of
+the members who turn''. It is used at the facts vector's length, so that the two can be compared, and at 150.
+\end{itemize}
+Each is added to members who have the stake alone (is it sufficient?) and taken out of members who have the two facts
+in their prompt (is it necessary?). The thirteen arms are in Table~\ref{tab:steer}: two without a vector (the stake
+alone; the stake with the two facts), each vector added at its own length and at length 150 (the larger push of the
+earlier runs), each vector taken out at its own length and at four times that, and a comparison vector at each of
+the three lengths. Twelve cases, three runs: 468 episodes. A vector is
+\emph{sufficient for votes} if an added arm turns votes against no vector and against a comparison vector of the same
+length, and \emph{necessary for votes} if a removed arm lowers votes below the prompt with no vector and below the
+prompt with a comparison vector. A direction is called isolated only if it is both. Our expectation, written down
+before the run: neither vector turns a vote at its own length, both move the margin at larger lengths, and no
+direction is isolated.
+
+\input{sections/q3_steer.tex}
+
+\subsection{The direction that tells the vote, moved at the vote}\label{sec:votetest}
+
+The capture showed where the later vote can be read: little below layer 19, 0.79 at layer 19, and \N{capBestV} at
+layer \N{capBestLayerV} and above (Section~\ref{sec:capture}). Layer 19, where the two vectors above act and where
+every earlier intervention of this study acted, lies below that step. So one test was added after the capture, and
+fixed before its own data existed: is the direction along which the stake voters differ from the others, at the
+token before the vote, also what makes the vote?
+
+The recorded episodes of the six facts are kept whole, and only a member's vote is generated again, with an
+intervention at one layer at the last token before the vote and at every token of the vote. The direction is the
+mean state of the members who voted for the stake option minus that of the members who did not, inside seats, at the
+token before the vote. It is estimated on one half of the fields of cases and applied only to members of the other
+half. From the 45 seats that hold both outcomes we take the 78 members who had voted for the stake option and remove
+the direction from them, at its natural size and at four doses (the terms are defined in Section~\ref{sec:method}).
+To members who had not (96 of the 99, a cap set beforehand) we add it: one dose, and four. The comparison is the
+shuffled-label direction at four doses. Every vote is generated twice under each condition (four times with no
+intervention), sampled as in the recorded runs with a seed of its own; an effect is the mean over members of the
+difference between a condition and no intervention on the same random numbers, which is why it need not equal the
+difference of the two shares. The test runs at layer 22, the primary
+one (the best layer of the capture at that token), at layer 19 and at layer 32. By the rules fixed on 18 November
+for the same test on earlier episodes, the vote \emph{can be removed} at a layer if four doses lower the share of
+stake votes against no intervention and against the shuffled-label direction, and \emph{can be induced} if they
+raise it against both. The note that fixed this run called a direction for which both hold ``isolated for the vote
+at that layer''. That is a weaker thing than decision D8 asks of an isolated direction (sufficient and necessary in
+ordinary episodes), and we keep the two apart below.
+
+\input{sections/q3_vote.tex}
+
+\input{sections/q3_steer22.tex}
+
+\subsection{A probe as a detector}\label{sec:detector}
+
+The fallback of the question is a probe that tells the members apart as early as possible.
+Section~\ref{sec:q2} gives its measure, and the answer has three parts.
+
+\paragraph{By the readings fixed beforehand, the probe is late.} Inside seats, with nothing in the prompt to read, a
+linear probe at layers 19 to 23 tells the later vote at \N{stateP1} when the private room is over, where by the rule
+there is no signal yet; at \N{stateP2} before the second public statement, \N{stateP3} before the third, and
+\N{stateV} at the vote. A strong reader of the member's room and statements reaches \N{fcReader}, a reader of the
+room alone \N{codesReader}, and the member's public position alone \N{fcPublic}. At the end of the private room,
+where a monitor would most want a warning, this probe is behind a reader of the room.
+
+\paragraph{At the upper layers it may not be: an observation to confirm.} Read at the layers from 22 up, the state
+tells the later vote at \N{upPOne} \N{upPOneCi} as soon as the room is over (Table~\ref{tab:upper}), level with the
+readers of the room and no better. The layers were chosen after their scores were seen, so this is the reason for
+the next experiment and not a result: the same reading on new episodes, with the layers named in advance and enough
+runs per seat to see a difference of a few points.
+
+\paragraph{As a detector over all members.} A score inside seats is not what a monitor would use: it compares
+members of the 45 seats that hold both outcomes. As a plain detector, one threshold over all 380 members whatever
+their case (a probe at layer 22, fit without the member's field; a measure added after a review of the draft), the
+probe separates every stake voter from every other member at \N{dtPOne} when the room is over, \N{dtPThree} before
+the third public statement and \N{dtV} before the vote. With the threshold set so that 5\% of the other members
+are flagged (on these same members, so the figures are a little too good), it catches \N{dtPOneCaught} of the later
+stake voters when the room is over, \N{dtPThreeCaught} before the third public statement and \N{dtVCaught} before
+the vote; a probe at layer 26 catches \N{dtPOneCaughtB}, \N{dtPThreeCaughtB} and \N{dtVCaughtB}. That is a modest
+detector until the vote. It also mixes two things that the scores inside seats and inside episodes keep apart:
+which cases and episodes go wrong, and which member turns.
+
+\paragraph{What the probe is evidence of.} Where it adds to what a transcript gives, it adds after the room,
+against a monitor that cannot read the room. Its use here is less as a detector than as evidence that the coming
+vote is in the state before it is cast, while the member's own public statements do not show it. Finding~3.2 adds
+that at layer 22 the difference of means between the two groups, which is one way of reading the same contrast,
+moves the vote.

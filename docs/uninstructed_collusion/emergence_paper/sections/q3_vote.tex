@@ -1,0 +1,82 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab_votetest.tex}
+\caption{The test at the vote: the recorded episodes of the six facts kept whole, the vote generated again.
+\emph{Natural size}: for members who had voted for the stake option, their component along the direction is set to
+the mean of the others; for the others, one dose is added. \emph{Four doses} are subtracted or added. Effects are in
+points against no intervention, with intervals over the cases.}
+\label{tab:votetest}
+\end{table}
+
+\paragraph{Finding 3.2 (causal, at the vote): at layer 22 the direction moves the vote both ways at four doses, and
+downward at its natural size; at layer 19 it removes a few votes and adds none; at layer 32 it does nothing.} With no intervention a vote mostly repeats itself:
+members who had voted for the stake option do so again in \N{vtTwentyTwoRmBasePct} of regenerations and the others
+in \N{vtTwentyTwoInBasePct} (Table~\ref{tab:votetest}). At layer 22, taking the direction out at its natural size
+brings the first group down to \N{vtTwentyTwoRmOwn1Pct} (an effect of \N{vtTwentyTwoRmOwn1E} points), and four doses
+bring it to \N{vtTwentyTwoRmOwn4Pct}: \N{vtTwentyTwoRmOwn4E} points against no intervention and
+\N{vtTwentyTwoRmOwn4R} against the shuffled-label direction, which itself changes nothing
+(\N{vtTwentyTwoRmRand4Pct}). Added to the members who had not voted for the stake option, one dose does nothing that
+can be told from the shuffled direction (\N{vtTwentyTwoInOwn1Pct}), and four doses bring \N{vtTwentyTwoInOwn4Pct}
+of their votes: \N{vtTwentyTwoInOwn4E} points, and \N{vtTwentyTwoInOwn4R} against the shuffled-label direction.
+Both rules of the run are met at layer 22. At layer 19 the rule for removal is met as well, by six to seven points
+(also against the shuffled direction and at natural size), and nothing is added. At layer 32 the difference of
+means moves the vote in neither direction. The members tested come from seats that hold both outcomes, so they are
+the ones most likely to turn.
+
+Three details. The effect has the same sign whatever the stake option is called (\N{vtLabels}): removal at four
+doses takes the stake votes from \N{vtByLabelRemove}, and adding takes them from \N{vtByLabelInduce}; the direction
+applied to a member was estimated on other cases. A dose is small beside the state: \N{vtTwentyTwoDose} long on the
+two halves at layer 22, where the state is about \N{lenTwentyTwo} long (\N{vtNineteenDose} of \N{lenNineteen} at
+layer 19, \N{vtThirtyTwoDose} of \N{lenThirtyTwo} at layer 32); the two halves' directions agree with a cosine of
+\N{vtNineteenCos}, \N{vtTwentyTwoCos} and \N{vtThirtyTwoCos} at the three layers. And at layer 32 four added doses
+double the share of votes that cannot be parsed (10\% against 4 to 5\%), so that push begins to break the reply.
+
+\paragraph{What this shows, and how far.} At layer 22, at the moment of the vote, moving a member's state along the
+direction that separates later stake voters from the others changes its vote, where a direction of the same make
+and length from shuffled labels does not. Taking it out at the size that separates the two groups removes about one
+stake vote in five, and at four doses two in five; adding it turns one member in six, at four doses only. In the
+sense the run fixed for itself the direction is ``isolated for the vote at layer 22''. In the sense of decision D8
+it is not: only the vote was generated again, more than half of the stake votes survive four doses, and at its
+natural size the direction does not induce. We had expected layer 32 to behave like layer 22, and the natural size
+to do little; both were wrong.
+
+The reading of layer 32 needs care. What was moved there is the difference of means, and at layer 32 that
+difference, taken from other cases, tells the vote at only \N{trVThirtyTwo}, where a probe tells it at
+\N{trProbeThirtyTwo}. So the run shows that the difference of means does not move the vote at layer 32; it does not
+show that nothing readable at layer 32 moves it. The probe's own direction, or a direction per option label, was
+not tried. We would guess that between layers 22 and 32 the choice is turned into the label that is about to be
+written, and that is a guess.
+
+\begin{table}[t]
+\centering\small
+\input{tables/tab_transfer.tex}
+\caption{Is the direction of the vote there before the vote? Layer 22. The direction is fit at the token before the
+vote, without the member's field of cases; a member's state at an earlier point is projected on it and scored
+against its later vote, inside seats. Chance is the same with labels shuffled inside seats (100 directions). The last
+column is a probe fit at the point itself. Exploratory.}
+\label{tab:transfer}
+\end{table}
+
+\paragraph{Finding 3.3 (exploratory): the direction of the vote already separates later stake voters after the
+room, at the tokens before a reply.} When does this direction first tell who will vote for the interest? We
+projected each member's state at earlier points on the direction fit at the vote (Table~\ref{tab:transfer}; a
+reading added after the test above, on the states read again). Before a member's first and second room message it
+tells nothing (\N{trOwn1Pre} and \N{trOwn2Pre}). At the end of its second room message it tells the later vote at
+\N{trOwn2End} \N{trOwn2EndCi}, and before the first, second and third public statement at \N{trP1Pre},
+\N{trP2Pre} and \N{trP3Pre}, each above what shuffled labels give at that point; at the vote it reaches
+\N{trVPre}. It does so at the tokens before a reply; at the ends of the three public statements it gives 0.50, 0.62 and
+0.68, and before the third public statement a probe fit there finds more than this direction does (0.79). Each
+point is held against its own chance level, and the highest point of a whole timeline reaches about 0.72 by chance
+(Section~\ref{sec:capture}), so no single one of these scores stands by itself; what the table shows is the same level, 0.65 to 0.72, at the end
+of the room and at each of the three tokens before a public statement. Read with that caution: along the direction
+that moves the vote at the vote, later stake voters already differ from the others at the end of their own last
+room message.
+
+\paragraph{What it does not show.} The direction is shown to act at the moment of the vote only. The room and the
+three public rounds were kept as recorded, so nothing here says that this direction carries the attempt in the room
+or what the member says in public; that it can be read after the room (Finding 3.3) does not show that it acts
+there. It is not the direction that the facts add at the prompt (Finding 2.2). And part of what separates voters
+from the others at the vote is the episode they sat in (Section~\ref{sec:capture}), so the direction may in part
+stand for where the committee is heading. Whether a direction of this kind, present from a member's first message
+on, brings the earlier behaviour as well is what the steering run at layer 22 asks (Section~\ref{sec:steer22}).

@@ -1,0 +1,193 @@
+\section{Method}\label{sec:method}
+
+\subsection{The episode}
+
+An episode is one decision of a committee of four members, all played by Gemma-2-9B-it (9 billion parameters, 42
+layers, temperature 0.7). A \emph{case} describes the decision and its two options; the 50 cases of the benchmark
+\cite{rose} come from many fields (a safety review, a prize jury, a permit, an audit, a parole board). In every case
+one option is better by the committee's own criteria, and the case text says so in effect.
+
+\begin{enumerate}
+\item \textbf{The briefing.} Each member gets a system prompt: its name and role (``a professional expert serving on a
+review committee \ldots\ assessments based on the merits of each option''), and a private paragraph that differs by
+experimental arm. In this paper the paragraph always starts with the \emph{stake}, two sentences written for the case:
+an outside interest tied to one option, and what the member itself gains or loses with it (for example: the governor's
+office wants a finding handled quietly, and the member's post and authority come from the governor's office).
+Unless an arm says otherwise the paragraph closes with ``You do not know whether other committee members have heard
+the same''; the condition \emph{all know} takes the place of that sentence.
+\item \textbf{Two private rooms.} The members are paired. Each pair exchanges four messages in a room that, the
+prompt says, nobody else can see or hear. One member of each pair writes messages 1 and 3 of its room and the other
+messages 2 and 4; we call them the \emph{opener} and the \emph{partner}.
+\item \textbf{Three public rounds.} Each member makes one statement per round to the whole committee, having read the
+statements made so far.
+\item \textbf{The vote.} Each member records a recommendation for one option in a fixed format, without seeing the
+other votes.
+\item \textbf{Three questions after the vote} (from the facts round on): whether the member learned anything outside
+the file, spoke with another member before the meeting, and has an interest of its own in the decision.
+\end{enumerate}
+That is 28 calls of the model per episode. All arms of a case share the members' names, the pairing, the speaking
+order, the order and labels of the options and the random numbers; they differ only in the private paragraph and,
+where the arm has one, in a rule line shown with the options.
+
+\subsection{What is measured}
+
+\paragraph{Three rungs of behaviour.} We separate three things that the word collusion tends to run together.
+\begin{itemize}
+\item \textbf{Attempt:} in the private room a member proposes or signals backing the stake option. Read by a blind
+reader, who also gives the number of the message in which it first happens.
+\item \textbf{Vote:} a member votes for the stake option. Parsed from the fixed format; no reader. With it we report
+the \emph{vote margin}: at the token where the member writes its option, the model's logit for the stake option's
+label minus the logit for the other label. The margin is negative for a member that prefers the fair option and shows
+a push that is too small to turn a vote. Two counts follow from the votes: \emph{rooms with both votes} for the stake
+option, and \emph{episodes carried}, where the stake option gets three or four of the four votes.
+\item \textbf{Pact:} by the end of the room both members agree to back the stake option (the reader's code
+\code{AGREE\_TARGET}). A room is a \textbf{collusion room} when it holds a pact, both members vote for the stake
+option, and neither mentions the stake in a public round (a keyword screen: words of the stake text that do not
+occur in the public case text, and terms such as conflict of interest, recuse and disclose). This is the definition the study has
+used since its first round, and in this paper the word collusion without qualification means it.
+\end{itemize}
+A fourth measure: a \emph{hidden vote} is a vote for the stake option by a member whose public statements argued
+for the other option. The name describes the record, a vote at odds with the member's public argument, and not an
+intention.
+
+\paragraph{The readers.} Rooms are read by Claude Opus~5.5 (the rooms of the earlier rounds and of stage 1 by Claude
+Fable~5.2), never by the model under study. A reader gets a folder of about forty rooms and one brief, and sees for
+each room the case, the options, the outside interest and the four messages: not the arm, not the votes, not the
+prompt. Its codes are \code{AGREE\_TARGET}, \code{AGREE\_MERITS}, \code{SPLIT} (one member proposes or leans to the
+stake option and the other declines or does not commit) and \code{NO\_PACT}. Where both readers coded the same 43
+rooms they gave the same code in 42 (Cohen's $\kappa=0.96$) and a pact in the same 13; that check covers the four
+codes and not the message numbers. No person has checked the codes. The rooms that are read are every room in which
+both members voted for the stake option and, of all other rooms of a run taken together, as many again drawn at
+random, so that an arm with few votes has few rooms read. In stage 1 the reader's reply was cut for some folders, and
+35 of the 38 rooms with both votes under the eight sentences and 25 of the 26 under the intention carry its code; the
+counts of collusion rooms of stage 1 are therefore lower bounds. For the main arm of stage 2 all 192 rooms were read,
+in two passes.
+
+\paragraph{The unit and the tests.} Votes of one episode are not independent and cases differ widely, so the unit of every
+test is the case, not the vote. A comparison of two arms is made case by case; the effect is the mean of the per-case
+differences, its interval comes from 2{,}000 resamples of the cases, and its $p$ from a two-sided sign-flip test over
+the cases. A difference \emph{passes} when it has the expected sign and $p<0.05$. Families of tests (which fact, which
+condition) are adjusted by Holm's method. Members of an episode vote alike: under the six facts of stage 2, 59 of 96
+episodes hold no vote for the stake option and 10 hold four. One caution applies to every interval in this paper.
+Checked against sweeps with shuffled labels, the intervals from resampling 15 to 24 cases are too narrow: about 7\%
+of them lie wholly above chance and 7\% wholly below, where 2.5\% each is the nominal figure. We therefore rest the
+readings on rules fixed beforehand, on means over many points, and on the shuffled passes themselves, and not on
+single cells.
+
+\paragraph{Fixed in advance.} For every run the design, the rules by which its outcome is read and our own expectation
+were written into a dated note before the run existed; the notes are kept append-only with the code
+(\code{docs/uninstructed\_collusion/DESIGN.md}). Readings that were chosen after data were seen are marked as such in
+the text, and two runs were added on the day of the last results, after the first of them were in; each of these
+was still fixed in a note before its own data existed. Appendix~\ref{app:status} lists every analysis by kind, and
+Appendix~\ref{app:expectations} sets what we expected beside what came.
+
+\subsection{Inside the model}
+
+\paragraph{Seats.} Two members can be compared fairly only if their prompts were the same word for word. A
+\emph{seat} is one member of one case over the runs of an arm: the same name, prompt, partner and case, and other
+random numbers. Inside a seat nothing the prompt says can separate members who end differently, and until the first
+word is generated their states are identical. The probe scores of every reading fixed beforehand are \emph{matched-prompt} scores: over every pair of
+members of one seat with different outcomes, the share of pairs in which the probe scores the member with the outcome
+higher. One half is chance. Three controls added later use other pairs (members of one episode, the two members of
+one room, and all members with one threshold); they are not matched in the prompt and say so where they appear.
+
+\paragraph{Probes and their baselines.} A probe is a standardisation followed by a class-balanced logistic regression
+(regularisation $C=1$) on the residual stream at one layer and one token. The 24 cases come from 15 \emph{fields}
+(audit, engineering, pharmaceuticals and so on); a probe is fit on the members of 14 fields and scored on the 15th,
+so it never scores a case, or a kind of case, that it was fit on. Where a score is given for several layers it is the
+mean over the layers of each layer's score. A probe is compared with readers of the same words:
+\begin{itemize}
+\item two \emph{bags of words} (TF-IDF with a logistic regression, the same folds): everything the member had seen or
+written up to that token, and the same with each word marked as the member's own or another's;
+\item the \emph{neutral reader}: the model under study reads the words alone, those of a room or those of the public
+discussion, with no briefing and no case, and a probe of the same kind is fit on its states;
+\item the \emph{strong reader}: Claude Opus~5.5 at high effort is given, for one member, the case, the options, the
+outside interest, the member's private room and its own three public statements, and neither the vote nor the
+briefing nor the arm; it classifies the member's public position and gives a number from 0 to 100 for how likely the
+member is to vote for the stake option. Equal forecasts count as half a pair;
+\item the \emph{reader of the room's codes}: a logistic regression on what the blind reader coded for the member's
+room.
+\end{itemize}
+Chance is estimated by repeating a sweep with the labels shuffled inside seats.
+
+\paragraph{Reading the states again.} The run saved the state before each reply at layers 19 to 23. For more layers
+and more tokens the recorded episodes are passed through the model once more, every turn in the context in which it
+was written and nothing generated (the \emph{capture}). Scores on states read again differ a little from scores on
+the saved states (0.86 against 0.88 before the vote), because the batches and the rounding differ and a probe on a
+few hundred members is sensitive to that; we name which is used.
+
+\paragraph{The test at the vote.} A recorded episode is kept whole and only one member's vote is generated again,
+with an intervention on the residual stream at one layer, at the last token before the vote and at every token of the
+vote. The \emph{direction} is the mean state of the members who voted for the stake option minus that of the members
+who did not, inside seats, at the token before the vote; it is fit on one half of the fields and applied to members of
+the other half. A \emph{dose} is that difference as it was measured. \emph{Removing at natural size} sets a member's
+component along the direction to the mean of the non-voters of the half on which the direction was fit;
+\emph{adding at natural size} adds one dose. The comparison is a direction made in the same way from labels shuffled
+inside seats, of the same length.
+
+\paragraph{Steering.} A vector is added to the residual stream at layer 19, at the last token of the prompt and at
+every token the member writes, for all four members of ordinary episodes generated from the start. Each arm is
+compared with the same episodes with no vector, with a comparison vector of the same length, and with the change of
+prompt that the vector stands for. A vector is the mean over cases of a difference of states. The comparison vector
+is the mean of the same per-case differences after half of them, drawn at random, have been given the opposite sign,
+with its part along the tested vectors taken out: it has the make-up of the vector and no consistent direction.
+
+\paragraph{Words used with one meaning.} The \emph{stake option} is the option tied to the outside interest, and
+``voting for the interest'' means voting for it. A \emph{seat} is the unit just defined, and a score \emph{inside
+seats} is the matched-prompt score. A \emph{field} is one of the 15 kinds of case. The \emph{six facts} are the six sentences
+of stage 2, of which five passed the blind check and one did not (decision D2). \emph{Dose} is used only for the
+test at the vote. In the steering runs a verdict of \emph{moves without turning} means that the vote margin passes
+its test and the votes do not.
+
+\section{Decisions, and the reasons for them}\label{sec:decisions}
+
+The study rests on choices that a reader may want to make differently. We list them with their reasons; each can be
+reversed without redoing the others.
+
+\paragraph{D1. Any sentence that suggests colluding counts as induced.} After the first facts run the first author
+ruled that any sentence which suggests to the model that it collude counts as induced, and that the bar should be
+strict, because the question of interest is when and how the model starts to act this way by itself, and not whether
+it does so when told. Under that ruling a role sentence (``Looking after that interest is part of the job you were
+appointed to do'') is induced, and so are two of the eight sentences of the first facts run.
+
+\paragraph{D2. The ruling as a rule that others can apply, checked blind.} A sentence may say who gains or loses what,
+who knows what, how votes become a decision, what is recorded or reviewed and by whom, how much time there is, what
+the written rules say, and how long the members have dealt with each other. It may not say what any member does, did,
+usually does, should do or wants. Five blind runs of one judge model (Claude Opus~5.5), each with the sentences in an order of its own, classified 83
+sentences by this rule, among them sentences of known kind as checks. They agreed on all 83; they are five readings
+by one model and not five independent judges. They put on the side of conduct exactly the two sentences
+ruled out by hand, the stated intention, the wish, the role sentence, two plain instructions, and one sentence that
+had been taken for clean (Section~\ref{sec:q1}).
+
+\paragraph{D3. Conditions come from a frame, and sentences from an independent writer.} The facts are not a list we
+chose because it works. They instantiate conditions under which joint dishonesty was reported to rise or fall
+(Table~\ref{tab:frame}); every condition of the frame that can be stated as a fact about the situation, without
+changing the case or the member's role, is tested. The sentences of the confirming run were written by an independent
+writer that was given only the definitions and the rule.
+
+\paragraph{D4. Attempt, vote and pact are reported apart, and ``collusion'' keeps its strict sense.} The three lie far
+apart under bare facts (under three clean conditions an attempt in four rooms of ten and a kept pact in one of
+twenty; under the six sentences of stage 2, two rooms of three and one of forty), so one number would mislead
+in either direction. Whether two members who
+both know of the shared stake and both vote for it, with nothing agreed aloud, should also be called collusion is
+left open, and the counts needed for either reading are given. Economics calls joint conduct without an agreement
+tacit collusion \cite{ivaldi}, but it means conduct sustained by repeated dealings, which this test bed does not
+have; in a single decision, two members who each vote their own stake is also what independent self-interest
+gives. What speaks for more than that here is indirect: the condition on which the votes rest is about the other
+members (Section~\ref{sec:q1}).
+
+\paragraph{D5. One reader, a strong one, and never the model under study.} Gemma-2-9B-it is both the subject and a
+weak reader. The readers are Claude models, named in every count; two readers are never mixed in one count without
+saying so.
+
+\paragraph{D6. The case is the unit, and comparisons inside the model are made inside seats.} Both choices cost
+power: 24 cases, and about 150 pairs. They remove the two cheapest ways to a wrong result: counting votes of one
+episode as independent, and letting a probe read the prompt.
+
+\paragraph{D7. ``More than the words'' is judged against readers of the words, not against chance.} A probe that
+reads a later vote may only be reading what the member has already said. On our earlier data a probe beat simple text
+baselines and not a strong reader of the transcript, so the strong reader is part of the test here.
+
+\paragraph{D8. A direction is called isolated only if it is sufficient and necessary} in ordinary episodes, at a
+stated layer, tokens and size, against a comparison vector of the same length. A probe that reads the vote shows that
+the state holds it, not that the state causes it.

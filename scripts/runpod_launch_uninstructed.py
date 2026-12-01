@@ -104,7 +104,13 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 # 950 short answers generated under a few of them. The recorded episodes reach the pod as one archive (--inputs).
                 6: {"dir": "guilt_steer", "script": "scripts/uninstructed_guilt_steer.py", "s_per_prompt": 0.8,
                     "rate_from": "assumed: 1.32 s measured for answers of up to 120 tokens after the vote; votes of about 55 tokens, answers of about 25",
-                    "needs_inputs": True, "reserve_minutes": 10}}
+                    "needs_inputs": True, "reserve_minutes": 10},
+                # the second paper, Study 1 (DESIGN.md, note of 1 December 2026): written cases and stories are read once and
+                # the states kept; a reply of at most 48 tokens to each case; nothing is edited. The material reaches the pod
+                # as one archive (--inputs).
+                7: {"dir": "lens_battery", "script": "scripts/uninstructed_battery.py", "s_per_prompt": 1.6,
+                    "rate_from": "assumed: 1.0 s measured for answers of about 25 tokens on prompts of 1,700 tokens; here short prompts, 48 tokens, one at a time",
+                    "needs_inputs": True, "reserve_minutes": 5}}
 
 
 def estimate_stage2(a) -> dict:
@@ -545,8 +551,9 @@ def main() -> int:
                     help="facts mode: 1 = the eight arms of 28 November (facts1); 2 = the mixes of the six clean facts (facts2); "
                          "3 = the conditions experiment (facts3); 4 = the matched run in NARCBench's protocol (matched); "
                          "5 = after the vote: the interview and the test in J-space on recorded episodes (after_vote; needs --inputs); "
-                         "6 = the guilt question, the causal test on recorded episodes (guilt_steer; needs --inputs)")
-    ap.add_argument("--inputs", type=Path, default=None, help="facts stages 5 and 6: the archive of recorded episodes and directions that is sent to the pod")
+                         "6 = the guilt question, the causal test on recorded episodes (guilt_steer; needs --inputs); "
+                         "7 = the second paper, Study 1: written cases and stories read once (lens_battery; needs --inputs)")
+    ap.add_argument("--inputs", type=Path, default=None, help="facts stages 5, 6 and 7: the archive of recorded episodes and directions (5, 6) or of written cases and stories (7) that is sent to the pod")
     ap.add_argument("--upload", metavar="POD_ID", help="send --inputs to a pod that is waiting for it")
     ap.add_argument("--not-on-pod", default="", help="comma list of files in the code folders that are uncommitted on purpose and that the pod does not run; "
                     "they do not block the launch and are listed in its record")

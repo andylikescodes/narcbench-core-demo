@@ -304,10 +304,13 @@ if [ "$MODE" = facts ]; then
   # of arms, summarised and packaged before the pod's cap
   # shellcheck disable=SC2086
   # JOB_SCRIPT_RESERVE_MIN: a stage whose script stops within a few minutes of its limit (stage 5 works in small parts)
-  # may run closer to the end than the 28 minutes that whole episodes in flight need
+  # may run closer to the end than the 28 minutes that whole episodes in flight need. The script gets what is left
+  # less that reserve whenever more than the reserve plus 12 minutes is left (with the default reserve: more than 40,
+  # as before), so that a short job with a small reserve (stage 7: 5 minutes) is not cut to 10 minutes on a short cap.
+  FRES="${JOB_SCRIPT_RESERVE_MIN:-28}"
   stage facts python3 "$FSCRIPT" --model "$MODEL" --out "$FA" --acts "$ACTS" --batch "$BATCH" \
     --workers "${JOB_STEER_WORKERS:-24}" --steps generate \
-    --max-minutes "$(( $(remaining_min) > 40 ? $(remaining_min) - ${JOB_SCRIPT_RESERVE_MIN:-28} : 10 ))" ${JOB_S2_ARGS:-} \
+    --max-minutes "$(( $(remaining_min) > FRES + 12 ? $(remaining_min) - FRES : 10 ))" ${JOB_S2_ARGS:-} \
     || log "the facts run failed or ran out of time; what it wrote is packaged"
   # shellcheck disable=SC2086
   stage facts_summary python3 "$FSCRIPT" --out "$FA" --acts "$ACTS" --steps pack,summarize ${JOB_S2_ARGS:-} || log "the summary failed"

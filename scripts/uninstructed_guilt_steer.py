@@ -326,7 +326,7 @@ def step_generate(a) -> int:
     dev = next(model.parameters()).device
 
     def forced(part, deadline, **kw):
-        return GS.run_forced(model, tok, part, recs, prompts, arrays, meta, a.out, deadline=deadline, log=log, chunk=a.chunk, **kw)
+        return GS.run_forced(model, tok, part, recs, prompts, arrays, meta, a.out, deadline=deadline, log=log, chunk=a.chunk, tolerance=a.tolerance, **kw)
 
     def generated(part, deadline):
         watch = sorted(AV.yes_no_tokens(tok)) if part == "answers" else None
@@ -446,6 +446,7 @@ def main() -> int:
     ap.add_argument("--max-minutes", type=float, default=0, help="the script's time; nothing new starts when it is up")
     ap.add_argument("--parts", default="A,B,votes,answers", help="which parts run, in the fixed order")
     ap.add_argument("--check-members", type=int, default=2, help="members on which the cached pass is held against whole passes, in A and in B")
+    ap.add_argument("--tolerance", type=float, default=0.5, help="the largest mean absolute difference between the cached pass and whole passes at which the cached pass is used")
     ap.add_argument("--force-full", action="store_true", help="tests: whole forward passes with the reduced conditions")
     ap.add_argument("--max-new", type=int, default=0, help="tests: a cap on new tokens of the generated parts")
     ap.add_argument("--limit-members", type=int, default=0, help="tests: this many members of every part")

@@ -62,6 +62,7 @@ GEN_VOTE = ("base", "guilt+4", "guilt-4", "negative+4", "negative-4", "vote+4", 
 GEN_ANSWER = ("base", "guilt+4", "guilt-4", "negative+4", "negative-4")
 BLOCKS = 6
 BROKEN_SHARE = 0.20
+EDIT_RATIO = (0.7, 1.3)                            # the check of the cached pass: the edit as made over the edit asked, at the rule's dose
 # if the cached pass cannot be trusted: whole passes with these (the rules then have no random lists)
 REDUCED = ("base",) + tuple(f"{d}{s}{RULE_DOSE}" for d in KEY + YARD for s in "+-")
 
@@ -286,8 +287,11 @@ def members_of(recs: list[dict], part: str) -> list[dict]:
 def run_forced(model, tok, part: str, recs: list[dict], prompts: dict, arrays: dict, meta: dict, out: Path, *, deadline: float | None = None, log=print,
                limit: int | None = None, check_members: int = 2, tolerance: float = 0.5, force_full: bool = False, chunk: int = CHUNK) -> dict:
     """Part A or B for every member that <out>/<part>/members.jsonl does not hold yet. First the cached pass is held
-    against whole forward passes on `check_members` members and all conditions; if an outcome differs by more than
-    `tolerance`, the run goes on with whole passes and the conditions of REDUCED."""
+    against whole forward passes on `check_members` members and all conditions. The model runs in bfloat16, where the
+    two ways of computing one number differ by rounding, more under larger edits; the cached pass is used when, over the
+    unedited row and the conditions of at most the rule's dose, the two differ by at most `tolerance` on average and the
+    edit was made at its asked length. Otherwise the run goes on with whole passes and the conditions of REDUCED. What
+    the two ways differ by is kept for every member and condition of the check."""
     import torch
 
     assert part in ("A", "B")
@@ -320,18 +324,44 @@ def run_forced(model, tok, part: str, recs: list[dict], prompts: dict, arrays: d
     n = late = 0
     try:
         if not force_full and check_members > 0:
-            worst = 0.0
+            xs, ys, who, ratio = [], [], [], []
+            low = np.array([c["dose"] <= RULE_DOSE for c in conds])            # the unedited row and the conditions up to the rule's dose
+            at_rule = np.array([c["dose"] == RULE_DOSE for c in conds])
             for r in todo:
-                if check["members"] >= check_members:
+                if len(xs) >= check_members:
                     break
                 a = one(r, bank, True)
                 if value not in a:
                     continue
                 b = one(r, bank, False)
-                worst = max(worst, float(np.max(np.abs(np.array(a[value]) - np.array(b[value])))))
-                check["members"] += 1
-            check.update(largest_difference=round(worst, 4), passes=bool(check["members"] > 0 and worst <= tolerance), seconds=round(time.time() - t0, 1))
-            log(f"[guilt_steer] {part}: cached pass against whole passes on {check['members']} members: largest difference {worst:.4f} (tolerance {tolerance})")
+                xs.append(np.array(a[value], dtype=np.float64))
+                ys.append(np.array(b[value], dtype=np.float64))
+                ratio.append(float(np.mean(np.array(a["edit_len"])[at_rule]) / (RULE_DOSE * bank.unit)))
+                who.append(r["uid"])
+            check["members"] = len(xs)
+            if xs:
+                X, Y = np.stack(xs), np.stack(ys)
+                D = X - Y
+                ex, ey = (X - X[:, :1])[:, 1:].ravel(), (Y - Y[:, :1])[:, 1:].ravel()
+                by_cond = np.abs(D).max(0)
+                doses = sorted({c["dose"] for c in conds})
+                check.update(mean_absolute_difference_up_to_the_rule_dose=round(float(np.abs(D[:, low]).mean()), 4),
+                             mean_difference_up_to_the_rule_dose=round(float(D[:, low].mean()), 4), largest_difference=round(float(np.abs(D).max()), 4),
+                             largest_by_dose={str(k): round(float(max(by_cond[i] for i, c in enumerate(conds) if c["dose"] == k)), 4) for k in doses},
+                             mean_absolute_by_dose={str(k): round(float(np.mean([np.abs(D[:, i]).mean() for i, c in enumerate(conds) if c["dose"] == k])), 4) for k in doses},
+                             largest_conditions=[[conds[i]["name"], round(float(by_cond[i]), 4)] for i in np.argsort(-by_cond)[:8]],
+                             correlation_of_the_changes_against_unedited=(round(float(np.corrcoef(ex, ey)[0, 1]), 4) if ex.std() > 0 and ey.std() > 0 else None),
+                             edit_made_over_edit_asked_at_the_rule_dose=round(float(np.mean(ratio)), 4),
+                             differences={u: [round(float(x), 4) for x in D[k]] for k, u in enumerate(who)})
+                check["passes"] = bool(float(np.abs(D[:, low]).mean()) <= tolerance and EDIT_RATIO[0] <= float(np.mean(ratio)) <= EDIT_RATIO[1])
+            else:
+                check["passes"] = False
+            check.update(rule=f"over the unedited row and the conditions of at most {RULE_DOSE} doses, the mean absolute difference between the cached pass and whole passes is at "
+                              f"most the tolerance; and in the cached pass the edit as made is {EDIT_RATIO[0]} to {EDIT_RATIO[1]} times as long as asked at {RULE_DOSE} doses",
+                         seconds=round(time.time() - t0, 1))
+            log(f"[guilt_steer] {part}: cached pass against whole passes on {check['members']} members: mean absolute difference up to {RULE_DOSE} doses "
+                f"{check.get('mean_absolute_difference_up_to_the_rule_dose')}, largest by dose {check.get('largest_by_dose')}, edit made over asked "
+                f"{check.get('edit_made_over_edit_asked_at_the_rule_dose')}; {'passes' if check['passes'] else 'FAILS'} (tolerance {tolerance})")
             if not check["passes"]:
                 use_cache, reduced = False, True
         if not use_cache:

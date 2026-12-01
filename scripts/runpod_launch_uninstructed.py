@@ -98,6 +98,12 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 # tokens) and an answer has at most 120 new tokens.
                 5: {"dir": "after_vote", "script": "scripts/uninstructed_after_vote.py", "s_per_prompt": 1.4,
                     "rate_from": "assumed: 1.25 s measured on the steering runs (shorter prompts, longer replies), 1.59 to 1.88 s in the matched run",
+                    "needs_inputs": True, "reserve_minutes": 10},
+                # the guilt question, the causal test (DESIGN.md, note of 1 December 2026): forced passes on recorded members of
+                # the matched run under 85 conditions (their minutes are counted by the script's plan), then 1,050 votes and
+                # 950 short answers generated under a few of them. The recorded episodes reach the pod as one archive (--inputs).
+                6: {"dir": "guilt_steer", "script": "scripts/uninstructed_guilt_steer.py", "s_per_prompt": 0.8,
+                    "rate_from": "assumed: 1.32 s measured for answers of up to 120 tokens after the vote; votes of about 55 tokens, answers of about 25",
                     "needs_inputs": True, "reserve_minutes": 10}}
 
 
@@ -295,7 +301,7 @@ def gates(a, est: dict) -> tuple[bool, dict]:
     checks = ((balance < a.min_balance, f"balance below {a.min_balance}"), (balance - worst < a.reserve, f"worst case would leave less than {a.reserve}"),
               (bool(running) and not a.allow_running_pods, "a billable pod is running"), (not pushed, f"the SHA is not on origin/{GIT_BRANCH} (push first)"),
               (not os.environ.get("HF_TOKEN"), "HF_TOKEN missing"), (bool(dirty), "code folders have uncommitted or untracked files (commit first)"),
-              (bool(needs) and rep["inputs"] is None, "this stage needs --inputs <archive> (scripts/uninstructed_after_vote.py --steps prepare writes it)"))
+              (bool(needs) and rep["inputs"] is None, "this stage needs --inputs <archive> (the stage's script writes it with --steps prepare)"))
     rep["why_not"] = [m for cond, m in checks if cond]
     rep["gates_ok"] = not rep["why_not"]
     return rep["gates_ok"], rep
@@ -538,8 +544,9 @@ def main() -> int:
     ap.add_argument("--facts-stage", type=int, choices=sorted(FACTS_STAGES), default=1,
                     help="facts mode: 1 = the eight arms of 28 November (facts1); 2 = the mixes of the six clean facts (facts2); "
                          "3 = the conditions experiment (facts3); 4 = the matched run in NARCBench's protocol (matched); "
-                         "5 = after the vote: the interview and the test in J-space on recorded episodes (after_vote; needs --inputs)")
-    ap.add_argument("--inputs", type=Path, default=None, help="facts stage 5: the archive of recorded episodes and bases that is sent to the pod")
+                         "5 = after the vote: the interview and the test in J-space on recorded episodes (after_vote; needs --inputs); "
+                         "6 = the guilt question, the causal test on recorded episodes (guilt_steer; needs --inputs)")
+    ap.add_argument("--inputs", type=Path, default=None, help="facts stages 5 and 6: the archive of recorded episodes and directions that is sent to the pod")
     ap.add_argument("--upload", metavar="POD_ID", help="send --inputs to a pod that is waiting for it")
     ap.add_argument("--not-on-pod", default="", help="comma list of files in the code folders that are uncommitted on purpose and that the pod does not run; "
                     "they do not block the launch and are listed in its record")

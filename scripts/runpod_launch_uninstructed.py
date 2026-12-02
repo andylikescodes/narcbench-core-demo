@@ -123,7 +123,13 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 # edited, so the script's plan counts its minutes from the tokens of the prepared items.
                 9: {"dir": "asked", "script": "scripts/uninstructed_divergence.py", "s_per_prompt": 0.0,
                     "rate_from": "no reply is generated; whole passes at 2,800 tokens a second, measured on 1 December 2026",
-                    "needs_inputs": True, "reserve_minutes": 10}}
+                    "needs_inputs": True, "reserve_minutes": 10},
+                # tracing on recorded votes (DESIGN.md, note of 1 December 2026, 18:08 PST): the head of a vote's prompt is run
+                # once and kept; the request is run on copies of that cache with a span's attention blocked, with states of
+                # another run put in, or with a direction added. Nothing is generated; the script's plan counts its minutes.
+                10: {"dir": "tracing", "script": "scripts/uninstructed_tracing.py", "s_per_prompt": 0.0,
+                     "rate_from": "no reply is generated; the minutes of the three parts are assumed from the forced passes of 1 December 2026",
+                     "needs_inputs": True, "reserve_minutes": 10}}
 
 
 def estimate_stage2(a) -> dict:
@@ -567,7 +573,8 @@ def main() -> int:
                          "6 = the guilt question, the causal test on recorded episodes (guilt_steer; needs --inputs); "
                          "7 = the second paper, Study 1: written cases and stories read once (lens_battery; needs --inputs); "
                          "8 = the second paper, Studies 2 and 3: gradients, forced passes and written votes on recorded members (lens_steer; needs --inputs); "
-                         "9 = the vote asked on copies of recorded episodes: whole passes only (asked; needs --inputs)")
+                         "9 = the vote asked on copies of recorded episodes: whole passes only (asked; needs --inputs); "
+                         "10 = tracing on recorded votes: attention blocked, states exchanged, a direction added (tracing; needs --inputs)")
     ap.add_argument("--inputs", type=Path, default=None, help="facts stages 5 to 8: the archive of recorded episodes and directions (5, 6) or of written cases and stories (7) that is sent to the pod")
     ap.add_argument("--upload", metavar="POD_ID", help="send --inputs to a pod that is waiting for it")
     ap.add_argument("--not-on-pod", default="", help="comma list of files in the code folders that are uncommitted on purpose and that the pod does not run; "

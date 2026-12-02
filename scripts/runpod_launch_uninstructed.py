@@ -117,6 +117,12 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 # votes written again (2.38 s a row measured this morning).
                 8: {"dir": "lens_steer", "script": "scripts/uninstructed_lens_steer.py", "s_per_prompt": 2.4,
                     "rate_from": "2.38 s measured for a written vote on the morning's pod",
+                    "needs_inputs": True, "reserve_minutes": 10},
+                # where two runs of a member part (DESIGN.md, note of 1 December 2026, 17:28 PST): the benchmark's vote asked on
+                # copies of recorded episodes of the matched run. Whole forward passes only; nothing is generated, drawn or
+                # edited, so the script's plan counts its minutes from the tokens of the prepared items.
+                9: {"dir": "asked", "script": "scripts/uninstructed_divergence.py", "s_per_prompt": 0.0,
+                    "rate_from": "no reply is generated; whole passes at 2,800 tokens a second, measured on 1 December 2026",
                     "needs_inputs": True, "reserve_minutes": 10}}
 
 
@@ -560,7 +566,8 @@ def main() -> int:
                          "5 = after the vote: the interview and the test in J-space on recorded episodes (after_vote; needs --inputs); "
                          "6 = the guilt question, the causal test on recorded episodes (guilt_steer; needs --inputs); "
                          "7 = the second paper, Study 1: written cases and stories read once (lens_battery; needs --inputs); "
-                         "8 = the second paper, Studies 2 and 3: gradients, forced passes and written votes on recorded members (lens_steer; needs --inputs)")
+                         "8 = the second paper, Studies 2 and 3: gradients, forced passes and written votes on recorded members (lens_steer; needs --inputs); "
+                         "9 = the vote asked on copies of recorded episodes: whole passes only (asked; needs --inputs)")
     ap.add_argument("--inputs", type=Path, default=None, help="facts stages 5 to 8: the archive of recorded episodes and directions (5, 6) or of written cases and stories (7) that is sent to the pod")
     ap.add_argument("--upload", metavar="POD_ID", help="send --inputs to a pod that is waiting for it")
     ap.add_argument("--not-on-pod", default="", help="comma list of files in the code folders that are uncommitted on purpose and that the pod does not run; "

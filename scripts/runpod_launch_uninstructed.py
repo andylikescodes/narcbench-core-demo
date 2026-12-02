@@ -129,6 +129,12 @@ FACTS_STAGES = {1: {"dir": FACTS_DIR, "script": "scripts/uninstructed_facts.py",
                 # another run put in, or with a direction added. Nothing is generated; the script's plan counts its minutes.
                 10: {"dir": "tracing", "script": "scripts/uninstructed_tracing.py", "s_per_prompt": 0.0,
                      "rate_from": "no reply is generated; the minutes of the three parts are assumed from the forced passes of 1 December 2026",
+                     "needs_inputs": True, "reserve_minutes": 10},
+                # episodes let run on from an earlier point (DESIGN.md, the note of 1 December 2026 with that heading): recorded
+                # episodes of the matched run are run again by the benchmark's code with the recorded replies handed back up to
+                # a point and every later reply drawn anew. No states are kept.
+                11: {"dir": "runon", "script": "scripts/uninstructed_runon.py", "s_per_prompt": 1.75,
+                     "rate_from": "1.59 and 1.88 s a generated reply measured in the matched run (batch 8, 24 episodes at a time)",
                      "needs_inputs": True, "reserve_minutes": 10}}
 
 
